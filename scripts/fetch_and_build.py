@@ -202,6 +202,32 @@ def filter_completed_us_daily_rows(rows, now_utc=None):
         print(f"INFO: dropped incomplete US daily candle {today_ny}")
     return filtered
 
+def drop_non_session_rows(rows, label=""):
+    """Drop daily rows dated on a day that is not an NYSE session (holiday or weekend).
+
+    Yahoo published a ^VIX bar dated Thanksgiving 2026-11-26 (26.8, no session). It reached
+    market_indicators.vix, market_regime.vix and the VIX strategy rows while the market data was still
+    11/25 (#357 fixed only the regime note). Used for the US cash indices (^GSPC, ^IXIC, ^VIX) only:
+    24-hour markets such as BTC-USD or GC=F legitimately trade on those days.
+    """
+    try:
+        from trading_calendar import is_session
+    except ModuleNotFoundError:  # loaded by file path (tests) without scripts/ on sys.path
+        import sys as _sys
+        _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from trading_calendar import is_session
+    kept, dropped = [], []
+    for r in rows or []:
+        d = str(r.get("datetime", ""))[:10]
+        try:
+            ok = is_session(datetime.date.fromisoformat(d))
+        except ValueError:
+            ok = True  # unparseable dates are left to the existing guards
+        (kept if ok else dropped).append(r)
+    if dropped:
+        print(f"INFO: dropped non-session daily bar(s) {label}: {', '.join(str(r.get('datetime'))[:10] for r in dropped)}")
+    return kept
+
 def fetch_yahoo_index(y_symbol, range_="1y"):
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{y_symbol}?interval=1d&range={range_}&events=splits"
     req = urllib.request.Request(url, headers=HEADERS)
@@ -233,6 +259,8 @@ def fetch_yahoo_index(y_symbol, range_="1y"):
         open_ = float(q["open"][i] if q["open"][i] is not None else q["close"][i]) * factor
         rows.append({"datetime": d, "close": str(close), "high": str(high), "low": str(low), "open": str(open_)})
     rows.reverse()
+    if y_symbol.startswith(("%5E", "^")):  # US cash indices: no bar exists for a non-session day
+        rows = drop_non_session_rows(rows, y_symbol)
     rows = filter_completed_us_daily_rows(rows)
     if not rows: raise RuntimeError("Yahoo returned no completed daily rows")
     return rows

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-11-30T04:08:57.867966+00:00",
+  "generated_at": "2026-11-30T21:29:18.103975+00:00",
   "methodology": {
     "executed_action_baseline": "first trading session open strictly after source date when no reliable intraday timestamp exists",
     "planned_entry_baseline": "explicit stock-entry plans begin only on the first later session whose low touches the stated level; each tranche is validated separately",
@@ -16,13 +16,13 @@
     "attribution_limit": "third-party examples are excluded; unconfirmed source context is visible but excluded from aggregate method memory"
   },
   "counts": {
-    "events": 319,
-    "author_owned": 116,
+    "events": 320,
+    "author_owned": 117,
     "unconfirmed": 203,
-    "triggered_author_owned": 115,
+    "triggered_author_owned": 116,
     "untriggered_plans": 1,
     "mature60": 43,
-    "developing": 72,
+    "developing": 73,
     "symbols": 36
   },
   "missing_history": {},
@@ -52,11 +52,11 @@
     },
     "buy": {
       "5": {
-        "n": 32,
-        "avg_return": -0.015759474394397177,
-        "median_return": -0.018451833783694083,
-        "avg_excess_vs_qqq": -0.023641953577593175,
-        "alignment_rate": 0.36
+        "n": 33,
+        "avg_return": -0.018145597478799683,
+        "median_return": -0.02197608484884106,
+        "avg_excess_vs_qqq": -0.026713656582296668,
+        "alignment_rate": 0.34615384615384615
       },
       "20": {
         "n": 25,
@@ -190,11 +190,11 @@
     },
     "sell": {
       "5": {
-        "n": 27,
-        "avg_return": -0.06560857966715392,
-        "median_return": -0.09192413582135206,
-        "avg_excess_vs_qqq": -0.05516837950267135,
-        "alignment_rate": 0.65
+        "n": 28,
+        "avg_return": -0.06664047097117269,
+        "median_return": -0.09208079164584593,
+        "avg_excess_vs_qqq": -0.05766265711803339,
+        "alignment_rate": 0.6666666666666666
       },
       "20": {
         "n": 19,
@@ -376,11 +376,11 @@
     },
     "三心三意": {
       "5": {
-        "n": 5,
-        "avg_return": -0.09000030557213794,
-        "median_return": -0.08567415730337069,
-        "avg_excess_vs_qqq": -0.06464054115693915,
-        "alignment_rate": 0.75
+        "n": 7,
+        "avg_return": -0.09128637146000708,
+        "median_return": -0.09450153617967993,
+        "avg_excess_vs_qqq": -0.08188843017861602,
+        "alignment_rate": 0.6666666666666666
       },
       "20": {
         "n": 1,
@@ -445,6 +445,55 @@
     }
   },
   "events": [
+    {
+      "event_id": "30e9edc0d0f20c85858c:0:TSLA:0",
+      "author": "三心三意",
+      "title": "冲过410就会有FOMO交易量买入，TSLA是这次回调中很坚挺的一只股，我本来以为它会掉到300下方:）",
+      "url": "https://bbs.wenxuecity.com/cfzh/127602.html",
+      "published_at": "2026-11-27 07:25:00",
+      "symbol": "TSLA",
+      "operation": {
+        "symbols": [
+          "TSLA"
+        ],
+        "actions": [
+          "buy"
+        ],
+        "attribution": "author_action",
+        "attribution_confidence": "high"
+      },
+      "actions": [
+        "buy"
+      ],
+      "attribution": "author_action",
+      "attribution_confidence": "high",
+      "baseline_kind": "next_session",
+      "baseline_assumption": "next trading session open because source date has no reliable intraday timestamp",
+      "planned_level": null,
+      "triggered": true,
+      "baseline_date": "2026-11-30",
+      "baseline_price": 415.0,
+      "price_provenance": {
+        "price_source": "stooq_archive",
+        "adjustment_basis": "stooq_archive_native_series",
+        "baseline_source": "stooq_archive",
+        "horizon_source": "stooq_archive",
+        "same_source": true
+      },
+      "outcomes": {
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "alignment": {
+        "direction": "bullish",
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "level_checks": {},
+      "status": "developing"
+    },
     {
       "event_id": "f1ba1c296de21859bab2:0:QQQ:0",
       "author": "三心三意",
@@ -1426,13 +1475,20 @@
         "same_source": true
       },
       "outcomes": {
-        "5": null,
+        "5": {
+          "date": "2026-11-30",
+          "return": -0.09450153617967993,
+          "mae": -0.2151075325776035,
+          "mfe": 0.01182328636508112,
+          "benchmark_return": 0.030506616553128252,
+          "excess_vs_qqq": -0.1250081527328082
+        },
         "20": null,
         "60": null
       },
       "alignment": {
         "direction": "bearish",
-        "5": null,
+        "5": "aligned",
         "20": null,
         "60": null
       },
@@ -1475,13 +1531,20 @@
         "same_source": true
       },
       "outcomes": {
-        "5": null,
+        "5": {
+          "date": "2026-11-30",
+          "return": -0.09450153617967993,
+          "mae": -0.2151075325776035,
+          "mfe": 0.01182328636508112,
+          "benchmark_return": 0.030506616553128252,
+          "excess_vs_qqq": -0.1250081527328082
+        },
         "20": null,
         "60": null
       },
       "alignment": {
         "direction": "bullish",
-        "5": null,
+        "5": "not_aligned",
         "20": null,
         "60": null
       },
@@ -1524,13 +1587,20 @@
         "same_source": true
       },
       "outcomes": {
-        "5": null,
+        "5": {
+          "date": "2026-11-30",
+          "return": 0.08968568531661902,
+          "mae": -0.09374135865056687,
+          "mfe": 0.10111531016683561,
+          "benchmark_return": 0.030506616553128252,
+          "excess_vs_qqq": 0.05917906876349077
+        },
         "20": null,
         "60": null
       },
       "alignment": {
         "direction": "bullish",
-        "5": null,
+        "5": "aligned",
         "20": null,
         "60": null
       },

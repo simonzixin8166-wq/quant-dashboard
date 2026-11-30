@@ -1,6 +1,6 @@
 {
  "version": "6.11-p2",
- "generated_at": "2026-11-28T04:45:21.003107Z",
+ "generated_at": "2026-11-30T04:16:06.940354Z",
  "module": "v6.11-gold-dca",
  "freshness": {
   "live_max_age_minutes": 20,
@@ -18,7 +18,7 @@
    "已进入第4档 深度调整下有条件建仓；BUY 条件未齐备"
   ],
   "blockers": [
-   "市场休市/报价非盘中，不生成新 BUY",
+   "宏观风险数据缺失（DXY/实际利率），无法排除 PAUSE",
    "宏观/价格风险已出现 1 项，等待复核"
   ],
   "next_band": null,
@@ -28,41 +28,41 @@
    "rule": "BUY 仅在可信现货日线下生成；估算/代理日线最多 WATCH"
   },
   "quote": {
-   "price": 3650.0,
+   "price": 3697.8,
    "basis": "spot",
    "source": "gold-api.com 现货",
-   "as_of": "2026-11-28T04:44:51Z",
-   "freshness": "CLOSED",
-   "age_minutes": 0.5,
-   "market_open": false,
+   "as_of": "2026-11-30T04:15:59Z",
+   "freshness": "LIVE",
+   "age_minutes": 0.1,
+   "market_open": true,
    "errors": null
   },
   "fx": {
-   "usdcny": 6.6541,
-   "as_of": "2026-11-28T03:30:50Z",
+   "usdcny": 6.6421,
+   "as_of": "2026-11-30T04:16:21Z",
    "source": "Yahoo CNY=X"
   },
-  "cny_per_gram": 780.86,
+  "cny_per_gram": 789.66,
   "band_cny_per_gram": [
    {
     "usd": 4050,
-    "cny_per_gram": 866.43
+    "cny_per_gram": 864.87
    },
    {
     "usd": 4000,
-    "cny_per_gram": 855.74
+    "cny_per_gram": 854.19
    },
    {
     "usd": 3950,
-    "cny_per_gram": 845.04
+    "cny_per_gram": 843.52
    },
    {
     "usd": 3850,
-    "cny_per_gram": 823.65
+    "cny_per_gram": 822.16
    },
    {
     "usd": 3650,
-    "cny_per_gram": 780.86
+    "cny_per_gram": 779.45
    }
   ],
   "year_stats": {
@@ -89,22 +89,22 @@
     "cny_per_gram": 864.34
    },
    "low_estimate_after_verified": {
-    "value": 3406.7,
+    "value": 3424.4,
     "date": "2026-11-25",
     "basis": "spot_estimate_from_futures",
     "note": "期货基差估算，未经核实",
     "usdcny": 6.664,
     "usdcny_date": "2026-11-25",
-    "cny_per_gram": 729.89
+    "cny_per_gram": 733.69
    },
    "coverage": {
     "from": "2026-01-02",
-    "to": "2026-11-27",
-    "sessions": 228
+    "to": "2026-11-29",
+    "sessions": 229
    },
    "low_is_full_year_confirmed": false,
-   "drawdown_from_high_pct": -34.77,
-   "above_low_pct": -7.81
+   "drawdown_from_high_pct": -33.91,
+   "above_low_pct": -6.61
   },
   "etf_quotes": {
    "GLDM": {
@@ -143,44 +143,44 @@
       "id": "gold_close_below",
       "met": true,
       "value": [
-       3517.300048828125,
-       3650.0
+       3535.000097828125,
+       3638.80014665625
       ],
       "rule": "连续2个交易日收在 $4,000 以下"
      },
      {
       "id": "real_yield_rise",
-      "met": false,
-      "value_bp": -15.0,
+      "met": null,
+      "value_bp": null,
       "rule": "10Y 实际收益率 5 日上升 ≥ 20bp"
      },
      {
       "id": "dxy_rise",
       "met": false,
-      "value_pct": 0.11,
+      "value_pct": 0.33,
       "rule": "DXY 5 日涨幅 > 1.5%"
      }
     ],
     "met": 1,
-    "unknown": 0,
+    "unknown": 1,
     "pause": false,
-    "complete": true,
-    "ry_change_bp_5d": -15.0,
-    "dxy_change_pct_5d": 0.11
+    "complete": false,
+    "ry_change_bp_5d": null,
+    "dxy_change_pct_5d": 0.33
    },
    "deep_review": {
     "triggered": false,
-    "weekly_closes_below": false,
+    "weekly_closes_below": true,
     "real_yield_worsening": false,
     "etf_flows": "unavailable_free_source",
     "weeks": [
      {
       "date": "2026-11-20",
-      "close": 3496.9
+      "close": 3514.6
      },
      {
       "date": "2026-11-27",
-      "close": 3650.0
+      "close": 3638.8
      }
     ]
    },
@@ -188,30 +188,30 @@
     "ok": true,
     "stabilized": true,
     "trend": true,
-    "sma5": 3568.1,
-    "detail": "收盘突破前日高点；收盘 3,650 ≥ 5日均线 3,568",
+    "sma5": 3580.02,
+    "detail": "收盘突破前日高点；收盘 3,639 ≥ 5日均线 3,580",
     "as_of": "2026-11-27"
    }
   },
   "inputs": {
    "daily": {
-    "source": "COMEX期货日线 − 实时基差 +18.5（现货估算）",
+    "source": "COMEX期货日线 − 实时基差 +0.8（现货估算）",
     "basis": "spot_estimate_from_futures",
-    "futures_spot_basis": 18.5,
-    "last_date": "2026-11-27",
+    "futures_spot_basis": 0.8,
+    "last_date": "2026-11-29",
     "fresh": true
    },
    "real_yield": {
-    "source": "FRED DFII10 (10Y TIPS)",
-    "last_date": "2026-11-25",
-    "last": 2.73
+    "source": null,
+    "last_date": null,
+    "last": null
    },
    "dxy": {
     "source": "Yahoo DX-Y.NYB",
-    "last_date": "2026-11-27",
-    "last": 104.01
+    "last_date": "2026-11-29",
+    "last": 104.15
    },
-   "macro_fresh": true,
+   "macro_fresh": false,
    "etf_flows": "unavailable_free_source"
   },
   "stages": [
@@ -327,7 +327,7 @@
   "observation_eligible": 30,
   "scoreable_predictions": 3,
   "mature_any": {
-   "20d": 10,
+   "20d": 12,
    "60d": 0,
    "120d": 0
   },

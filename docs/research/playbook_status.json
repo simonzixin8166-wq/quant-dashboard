@@ -1,22 +1,22 @@
 {
   "version": "6.10a.0",
   "schema_version": "1.0",
-  "generated_at": "2026-11-30T21:28:06.895841+00:00",
+  "generated_at": "2026-11-30T21:39:59.294369+00:00",
   "market_date": "2026-11-30",
   "expected_market_date": "2026-11-30",
   "mode": "silent_forward",
   "heartbeat": {
     "status": "pass",
     "scan_completed": true,
-    "scan_completed_at": "2026-11-30T21:28:06.895841+00:00",
+    "scan_completed_at": "2026-11-30T21:39:59.294369+00:00",
     "observed_market_date": "2026-11-30",
     "expected_market_date": "2026-11-30",
     "missing_sessions": []
   },
   "data_quality": {
-    "status": "pass",
+    "status": "attention",
     "global_reasons": [],
-    "undetermined_count": 0,
+    "undetermined_count": 2,
     "split_adjustment_gate": true,
     "missing_session_gate": true,
     "freshness_gate": true
@@ -65,10 +65,10 @@
   },
   "counts": {
     "entities": 7,
-    "triggered": 3,
-    "near_trigger": 3,
-    "undetermined": 0,
-    "transitions": 0,
+    "triggered": 2,
+    "near_trigger": 2,
+    "undetermined": 2,
+    "transitions": 2,
     "private_trigger_events_pending": 0,
     "late_detected_entities": 0
   },
@@ -117,7 +117,7 @@
         "detection_window_start": null,
         "detection_window_end": null,
         "previous_valid_state_key": "TRIGGERED:tier1",
-        "previous_valid_market_date": "2026-11-27",
+        "previous_valid_market_date": "2026-11-30",
         "prior_unknown_since_market_date": null
       },
       "last_valid_state_key": "TRIGGERED:tier1",
@@ -137,29 +137,28 @@
       "entity_key": "CP-01:VGT",
       "playbook_id": "CP-01",
       "symbol": "VGT",
-      "state": "TRIGGERED",
-      "detail": "tier1",
-      "state_key": "TRIGGERED:tier1",
+      "state": "UNDETERMINED",
+      "detail": "history_quarantined",
+      "state_key": "UNDETERMINED:history_quarantined",
       "market_date": "2026-11-30",
       "rule_version": "1.0.0",
       "rule_hash": "d9b0fd2812a09d4709f4df173bf6d816f4dc58c89debde69866841ca7f391c5e",
       "lifecycle": "active",
       "evidence": "unverified",
       "quality": {
-        "eligible": true,
-        "reasons": [],
+        "eligible": false,
+        "reasons": [
+          "history_quarantined"
+        ],
         "date": "2026-11-30",
         "source": "docs/data.json",
         "as_of": "2026-11-30",
-        "freshness": "fresh",
-        "split_adjustment_check": "pass"
+        "freshness": "failed",
+        "split_adjustment_check": "fail"
       },
-      "baseline_close": 106.04,
+      "baseline_close": null,
       "benchmark": "QQQ",
-      "metrics": {
-        "level": 1,
-        "drawdown": -0.18842800376599889
-      },
+      "metrics": {},
       "runtime": {
         "enabled": true,
         "ledger_enabled": true,
@@ -170,27 +169,24 @@
       "continuity": {
         "last_valid_state_key": "TRIGGERED:tier1",
         "last_valid_market_date": "2026-11-30",
-        "unknown_since_market_date": null,
+        "unknown_since_market_date": "2026-11-30",
         "detection_delay_sessions": 0,
         "late_detected": false,
         "timing_uncertain": false,
         "detection_window_start": null,
-        "detection_window_end": null,
-        "previous_valid_state_key": "TRIGGERED:tier1",
-        "previous_valid_market_date": "2026-11-27",
-        "prior_unknown_since_market_date": null
+        "detection_window_end": null
       },
       "last_valid_state_key": "TRIGGERED:tier1",
       "last_valid_market_date": "2026-11-30",
-      "unknown_since_market_date": null,
+      "unknown_since_market_date": "2026-11-30",
       "late_detected": false,
       "detection_delay_sessions": 0,
       "timing_uncertain": false,
       "previous_state_key": "TRIGGERED:tier1",
-      "transition_detected": false,
+      "transition_detected": true,
       "suppressed_by_kill_switch": false,
       "bootstrap": false,
-      "committed_state_key": "TRIGGERED:tier1",
+      "committed_state_key": "UNDETERMINED:history_quarantined",
       "pending_transition": false
     },
     {
@@ -237,7 +233,7 @@
         "detection_window_start": null,
         "detection_window_end": null,
         "previous_valid_state_key": "TRIGGERED:tier1",
-        "previous_valid_market_date": "2026-11-27",
+        "previous_valid_market_date": "2026-11-30",
         "prior_unknown_since_market_date": null
       },
       "last_valid_state_key": "TRIGGERED:tier1",
@@ -279,7 +275,7 @@
       "metrics": {
         "target_position": 0,
         "target_daily_exposure": 0.0,
-        "vix": 21.989999771118164
+        "vix": 21.959999084472656
       },
       "runtime": {
         "enabled": true,
@@ -298,7 +294,7 @@
         "detection_window_start": null,
         "detection_window_end": null,
         "previous_valid_state_key": "IDLE:hold",
-        "previous_valid_market_date": "2026-11-27",
+        "previous_valid_market_date": "2026-11-30",
         "prior_unknown_since_market_date": null
       },
       "last_valid_state_key": "IDLE:hold",
@@ -360,7 +356,7 @@
         "detection_window_start": null,
         "detection_window_end": null,
         "previous_valid_state_key": "NEAR_TRIGGER:watch",
-        "previous_valid_market_date": "2026-11-27",
+        "previous_valid_market_date": "2026-11-30",
         "prior_unknown_since_market_date": null
       },
       "last_valid_state_key": "NEAR_TRIGGER:watch",
@@ -422,7 +418,7 @@
         "detection_window_start": null,
         "detection_window_end": null,
         "previous_valid_state_key": "NEAR_TRIGGER:watch",
-        "previous_valid_market_date": "2026-11-27",
+        "previous_valid_market_date": "2026-11-30",
         "prior_unknown_since_market_date": null
       },
       "last_valid_state_key": "NEAR_TRIGGER:watch",
@@ -442,31 +438,28 @@
       "entity_key": "CP-03:VGT",
       "playbook_id": "CP-03",
       "symbol": "VGT",
-      "state": "NEAR_TRIGGER",
-      "detail": "watch",
-      "state_key": "NEAR_TRIGGER:watch",
+      "state": "UNDETERMINED",
+      "detail": "history_quarantined",
+      "state_key": "UNDETERMINED:history_quarantined",
       "market_date": "2026-11-30",
       "rule_version": "1.0.0",
       "rule_hash": "20aaf8cf9b5c9dfcc137305750b16ccd04a08f873a4a2ddb83d6ef6ffd99220d",
       "lifecycle": "active",
       "evidence": "unverified",
       "quality": {
-        "eligible": true,
-        "reasons": [],
+        "eligible": false,
+        "reasons": [
+          "history_quarantined"
+        ],
         "date": "2026-11-30",
         "source": "docs/data.json",
         "as_of": "2026-11-30",
-        "freshness": "fresh",
-        "split_adjustment_check": "pass"
+        "freshness": "failed",
+        "split_adjustment_check": "fail"
       },
-      "baseline_close": 106.04,
+      "baseline_close": null,
       "benchmark": "QQQ",
-      "metrics": {
-        "drawdown63": -0.18305084745762712,
-        "rsi14": 42.033261375174966,
-        "trend_risk": false,
-        "vix_risk": false
-      },
+      "metrics": {},
       "runtime": {
         "enabled": true,
         "ledger_enabled": true,
@@ -477,27 +470,24 @@
       "continuity": {
         "last_valid_state_key": "NEAR_TRIGGER:watch",
         "last_valid_market_date": "2026-11-30",
-        "unknown_since_market_date": null,
+        "unknown_since_market_date": "2026-11-30",
         "detection_delay_sessions": 0,
         "late_detected": false,
         "timing_uncertain": false,
         "detection_window_start": null,
-        "detection_window_end": null,
-        "previous_valid_state_key": "NEAR_TRIGGER:watch",
-        "previous_valid_market_date": "2026-11-27",
-        "prior_unknown_since_market_date": null
+        "detection_window_end": null
       },
       "last_valid_state_key": "NEAR_TRIGGER:watch",
       "last_valid_market_date": "2026-11-30",
-      "unknown_since_market_date": null,
+      "unknown_since_market_date": "2026-11-30",
       "late_detected": false,
       "detection_delay_sessions": 0,
       "timing_uncertain": false,
       "previous_state_key": "NEAR_TRIGGER:watch",
-      "transition_detected": false,
+      "transition_detected": true,
       "suppressed_by_kill_switch": false,
       "bootstrap": false,
-      "committed_state_key": "NEAR_TRIGGER:watch",
+      "committed_state_key": "UNDETERMINED:history_quarantined",
       "pending_transition": false
     }
   ],

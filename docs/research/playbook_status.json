@@ -1,22 +1,22 @@
 {
   "version": "6.10a.0",
   "schema_version": "1.0",
-  "generated_at": "2026-11-30T21:39:59.294369+00:00",
-  "market_date": "2026-11-30",
-  "expected_market_date": "2026-11-30",
+  "generated_at": "2026-12-01T21:28:26.226284+00:00",
+  "market_date": "2026-12-01",
+  "expected_market_date": "2026-12-01",
   "mode": "silent_forward",
   "heartbeat": {
     "status": "pass",
     "scan_completed": true,
-    "scan_completed_at": "2026-11-30T21:39:59.294369+00:00",
-    "observed_market_date": "2026-11-30",
-    "expected_market_date": "2026-11-30",
+    "scan_completed_at": "2026-12-01T21:28:26.226284+00:00",
+    "observed_market_date": "2026-12-01",
+    "expected_market_date": "2026-12-01",
     "missing_sessions": []
   },
   "data_quality": {
-    "status": "attention",
+    "status": "pass",
     "global_reasons": [],
-    "undetermined_count": 2,
+    "undetermined_count": 0,
     "split_adjustment_gate": true,
     "missing_session_gate": true,
     "freshness_gate": true
@@ -65,11 +65,11 @@
   },
   "counts": {
     "entities": 7,
-    "triggered": 2,
-    "near_trigger": 2,
-    "undetermined": 2,
+    "triggered": 3,
+    "near_trigger": 3,
+    "undetermined": 0,
     "transitions": 2,
-    "private_trigger_events_pending": 0,
+    "private_trigger_events_pending": 2,
     "late_detected_entities": 0
   },
   "playbooks": [
@@ -80,7 +80,7 @@
       "state": "TRIGGERED",
       "detail": "tier1",
       "state_key": "TRIGGERED:tier1",
-      "market_date": "2026-11-30",
+      "market_date": "2026-12-01",
       "rule_version": "1.0.0",
       "rule_hash": "d9b0fd2812a09d4709f4df173bf6d816f4dc58c89debde69866841ca7f391c5e",
       "lifecycle": "active",
@@ -88,17 +88,17 @@
       "quality": {
         "eligible": true,
         "reasons": [],
-        "date": "2026-11-30",
+        "date": "2026-12-01",
         "source": "docs/data.json",
-        "as_of": "2026-11-30",
+        "as_of": "2026-12-01",
         "freshness": "fresh",
         "split_adjustment_check": "pass"
       },
-      "baseline_close": 270.95,
+      "baseline_close": 275.94,
       "benchmark": "QQQ",
       "metrics": {
         "level": 1,
-        "drawdown": -0.13741779786494024
+        "drawdown": -0.12153189571083811
       },
       "runtime": {
         "enabled": true,
@@ -109,7 +109,7 @@
       },
       "continuity": {
         "last_valid_state_key": "TRIGGERED:tier1",
-        "last_valid_market_date": "2026-11-30",
+        "last_valid_market_date": "2026-12-01",
         "unknown_since_market_date": null,
         "detection_delay_sessions": 0,
         "late_detected": false,
@@ -121,7 +121,7 @@
         "prior_unknown_since_market_date": null
       },
       "last_valid_state_key": "TRIGGERED:tier1",
-      "last_valid_market_date": "2026-11-30",
+      "last_valid_market_date": "2026-12-01",
       "unknown_since_market_date": null,
       "late_detected": false,
       "detection_delay_sessions": 0,
@@ -137,28 +137,29 @@
       "entity_key": "CP-01:VGT",
       "playbook_id": "CP-01",
       "symbol": "VGT",
-      "state": "UNDETERMINED",
-      "detail": "history_quarantined",
-      "state_key": "UNDETERMINED:history_quarantined",
-      "market_date": "2026-11-30",
+      "state": "TRIGGERED",
+      "detail": "tier1",
+      "state_key": "TRIGGERED:tier1",
+      "market_date": "2026-12-01",
       "rule_version": "1.0.0",
       "rule_hash": "d9b0fd2812a09d4709f4df173bf6d816f4dc58c89debde69866841ca7f391c5e",
       "lifecycle": "active",
       "evidence": "unverified",
       "quality": {
-        "eligible": false,
-        "reasons": [
-          "history_quarantined"
-        ],
-        "date": "2026-11-30",
+        "eligible": true,
+        "reasons": [],
+        "date": "2026-12-01",
         "source": "docs/data.json",
-        "as_of": "2026-11-30",
-        "freshness": "failed",
-        "split_adjustment_check": "fail"
+        "as_of": "2026-12-01",
+        "freshness": "fresh",
+        "split_adjustment_check": "pass"
       },
-      "baseline_close": null,
+      "baseline_close": 108.21,
       "benchmark": "QQQ",
-      "metrics": {},
+      "metrics": {
+        "level": 1,
+        "drawdown": -0.17182001402790215
+      },
       "runtime": {
         "enabled": true,
         "ledger_enabled": true,
@@ -168,25 +169,28 @@
       },
       "continuity": {
         "last_valid_state_key": "TRIGGERED:tier1",
-        "last_valid_market_date": "2026-11-30",
-        "unknown_since_market_date": "2026-11-30",
+        "last_valid_market_date": "2026-12-01",
+        "unknown_since_market_date": null,
         "detection_delay_sessions": 0,
         "late_detected": false,
         "timing_uncertain": false,
-        "detection_window_start": null,
-        "detection_window_end": null
+        "detection_window_start": "2026-12-01",
+        "detection_window_end": null,
+        "previous_valid_state_key": "TRIGGERED:tier1",
+        "previous_valid_market_date": "2026-11-30",
+        "prior_unknown_since_market_date": "2026-11-30"
       },
       "last_valid_state_key": "TRIGGERED:tier1",
-      "last_valid_market_date": "2026-11-30",
-      "unknown_since_market_date": "2026-11-30",
+      "last_valid_market_date": "2026-12-01",
+      "unknown_since_market_date": null,
       "late_detected": false,
       "detection_delay_sessions": 0,
       "timing_uncertain": false,
-      "previous_state_key": "TRIGGERED:tier1",
+      "previous_state_key": "UNDETERMINED:history_quarantined",
       "transition_detected": true,
       "suppressed_by_kill_switch": false,
       "bootstrap": false,
-      "committed_state_key": "UNDETERMINED:history_quarantined",
+      "committed_state_key": "TRIGGERED:tier1",
       "pending_transition": false
     },
     {
@@ -196,7 +200,7 @@
       "state": "TRIGGERED",
       "detail": "tier1",
       "state_key": "TRIGGERED:tier1",
-      "market_date": "2026-11-30",
+      "market_date": "2026-12-01",
       "rule_version": "1.0.0",
       "rule_hash": "d9b0fd2812a09d4709f4df173bf6d816f4dc58c89debde69866841ca7f391c5e",
       "lifecycle": "active",
@@ -204,17 +208,17 @@
       "quality": {
         "eligible": true,
         "reasons": [],
-        "date": "2026-11-30",
+        "date": "2026-12-01",
         "source": "docs/data.json",
-        "as_of": "2026-11-30",
+        "as_of": "2026-12-01",
         "freshness": "fresh",
         "split_adjustment_check": "pass"
       },
-      "baseline_close": 73.33,
+      "baseline_close": 76.01,
       "benchmark": "QQQ",
       "metrics": {
         "level": 1,
-        "drawdown": -0.27839010019642574
+        "drawdown": -0.25201733964176076
       },
       "runtime": {
         "enabled": true,
@@ -225,7 +229,7 @@
       },
       "continuity": {
         "last_valid_state_key": "TRIGGERED:tier1",
-        "last_valid_market_date": "2026-11-30",
+        "last_valid_market_date": "2026-12-01",
         "unknown_since_market_date": null,
         "detection_delay_sessions": 0,
         "late_detected": false,
@@ -237,7 +241,7 @@
         "prior_unknown_since_market_date": null
       },
       "last_valid_state_key": "TRIGGERED:tier1",
-      "last_valid_market_date": "2026-11-30",
+      "last_valid_market_date": "2026-12-01",
       "unknown_since_market_date": null,
       "late_detected": false,
       "detection_delay_sessions": 0,
@@ -256,7 +260,7 @@
       "state": "IDLE",
       "detail": "hold",
       "state_key": "IDLE:hold",
-      "market_date": "2026-11-30",
+      "market_date": "2026-12-01",
       "rule_version": "1.0.0",
       "rule_hash": "f89277cd0b6f80aa2682799ee45d3c02a0cd76633d855cb0621557bc18db8fb5",
       "lifecycle": "active",
@@ -264,18 +268,18 @@
       "quality": {
         "eligible": true,
         "reasons": [],
-        "date": "2026-11-30",
+        "date": "2026-12-01",
         "source": "docs/data.json",
-        "as_of": "2026-11-30",
+        "as_of": "2026-12-01",
         "freshness": "fresh",
         "split_adjustment_check": "pass"
       },
-      "baseline_close": 658.03,
+      "baseline_close": 670.16,
       "benchmark": "QQQ",
       "metrics": {
         "target_position": 0,
         "target_daily_exposure": 0.0,
-        "vix": 21.959999084472656
+        "vix": 19.209999084472656
       },
       "runtime": {
         "enabled": true,
@@ -286,7 +290,7 @@
       },
       "continuity": {
         "last_valid_state_key": "IDLE:hold",
-        "last_valid_market_date": "2026-11-30",
+        "last_valid_market_date": "2026-12-01",
         "unknown_since_market_date": null,
         "detection_delay_sessions": 0,
         "late_detected": false,
@@ -298,7 +302,7 @@
         "prior_unknown_since_market_date": null
       },
       "last_valid_state_key": "IDLE:hold",
-      "last_valid_market_date": "2026-11-30",
+      "last_valid_market_date": "2026-12-01",
       "unknown_since_market_date": null,
       "late_detected": false,
       "detection_delay_sessions": 0,
@@ -317,7 +321,7 @@
       "state": "NEAR_TRIGGER",
       "detail": "watch",
       "state_key": "NEAR_TRIGGER:watch",
-      "market_date": "2026-11-30",
+      "market_date": "2026-12-01",
       "rule_version": "1.0.0",
       "rule_hash": "20aaf8cf9b5c9dfcc137305750b16ccd04a08f873a4a2ddb83d6ef6ffd99220d",
       "lifecycle": "active",
@@ -325,17 +329,17 @@
       "quality": {
         "eligible": true,
         "reasons": [],
-        "date": "2026-11-30",
+        "date": "2026-12-01",
         "source": "docs/data.json",
-        "as_of": "2026-11-30",
+        "as_of": "2026-12-01",
         "freshness": "fresh",
         "split_adjustment_check": "pass"
       },
-      "baseline_close": 658.03,
+      "baseline_close": 670.16,
       "benchmark": "QQQ",
       "metrics": {
-        "drawdown63": -0.1337835005311654,
-        "rsi14": 44.42002251067627,
+        "drawdown63": -0.11781583015358843,
+        "rsi14": 48.841774376044064,
         "trend_risk": false,
         "vix_risk": false
       },
@@ -348,7 +352,7 @@
       },
       "continuity": {
         "last_valid_state_key": "NEAR_TRIGGER:watch",
-        "last_valid_market_date": "2026-11-30",
+        "last_valid_market_date": "2026-12-01",
         "unknown_since_market_date": null,
         "detection_delay_sessions": 0,
         "late_detected": false,
@@ -360,7 +364,7 @@
         "prior_unknown_since_market_date": null
       },
       "last_valid_state_key": "NEAR_TRIGGER:watch",
-      "last_valid_market_date": "2026-11-30",
+      "last_valid_market_date": "2026-12-01",
       "unknown_since_market_date": null,
       "late_detected": false,
       "detection_delay_sessions": 0,
@@ -379,7 +383,7 @@
       "state": "NEAR_TRIGGER",
       "detail": "watch",
       "state_key": "NEAR_TRIGGER:watch",
-      "market_date": "2026-11-30",
+      "market_date": "2026-12-01",
       "rule_version": "1.0.0",
       "rule_hash": "20aaf8cf9b5c9dfcc137305750b16ccd04a08f873a4a2ddb83d6ef6ffd99220d",
       "lifecycle": "active",
@@ -387,17 +391,17 @@
       "quality": {
         "eligible": true,
         "reasons": [],
-        "date": "2026-11-30",
+        "date": "2026-12-01",
         "source": "docs/data.json",
-        "as_of": "2026-11-30",
+        "as_of": "2026-12-01",
         "freshness": "fresh",
         "split_adjustment_check": "pass"
       },
-      "baseline_close": 448.43,
+      "baseline_close": 467.05,
       "benchmark": "QQQ",
       "metrics": {
-        "drawdown63": -0.29258560364140707,
-        "rsi14": 42.44046186892944,
+        "drawdown63": -0.2632118863160787,
+        "rsi14": 46.9595831854813,
         "trend_risk": false,
         "vix_risk": false
       },
@@ -410,7 +414,7 @@
       },
       "continuity": {
         "last_valid_state_key": "NEAR_TRIGGER:watch",
-        "last_valid_market_date": "2026-11-30",
+        "last_valid_market_date": "2026-12-01",
         "unknown_since_market_date": null,
         "detection_delay_sessions": 0,
         "late_detected": false,
@@ -422,7 +426,7 @@
         "prior_unknown_since_market_date": null
       },
       "last_valid_state_key": "NEAR_TRIGGER:watch",
-      "last_valid_market_date": "2026-11-30",
+      "last_valid_market_date": "2026-12-01",
       "unknown_since_market_date": null,
       "late_detected": false,
       "detection_delay_sessions": 0,
@@ -438,28 +442,31 @@
       "entity_key": "CP-03:VGT",
       "playbook_id": "CP-03",
       "symbol": "VGT",
-      "state": "UNDETERMINED",
-      "detail": "history_quarantined",
-      "state_key": "UNDETERMINED:history_quarantined",
-      "market_date": "2026-11-30",
+      "state": "NEAR_TRIGGER",
+      "detail": "watch",
+      "state_key": "NEAR_TRIGGER:watch",
+      "market_date": "2026-12-01",
       "rule_version": "1.0.0",
       "rule_hash": "20aaf8cf9b5c9dfcc137305750b16ccd04a08f873a4a2ddb83d6ef6ffd99220d",
       "lifecycle": "active",
       "evidence": "unverified",
       "quality": {
-        "eligible": false,
-        "reasons": [
-          "history_quarantined"
-        ],
-        "date": "2026-11-30",
+        "eligible": true,
+        "reasons": [],
+        "date": "2026-12-01",
         "source": "docs/data.json",
-        "as_of": "2026-11-30",
-        "freshness": "failed",
-        "split_adjustment_check": "fail"
+        "as_of": "2026-12-01",
+        "freshness": "fresh",
+        "split_adjustment_check": "pass"
       },
-      "baseline_close": null,
+      "baseline_close": 108.21,
       "benchmark": "QQQ",
-      "metrics": {},
+      "metrics": {
+        "drawdown63": -0.16633281972265035,
+        "rsi14": 46.95972608369182,
+        "trend_risk": false,
+        "vix_risk": false
+      },
       "runtime": {
         "enabled": true,
         "ledger_enabled": true,
@@ -469,25 +476,28 @@
       },
       "continuity": {
         "last_valid_state_key": "NEAR_TRIGGER:watch",
-        "last_valid_market_date": "2026-11-30",
-        "unknown_since_market_date": "2026-11-30",
+        "last_valid_market_date": "2026-12-01",
+        "unknown_since_market_date": null,
         "detection_delay_sessions": 0,
         "late_detected": false,
         "timing_uncertain": false,
-        "detection_window_start": null,
-        "detection_window_end": null
+        "detection_window_start": "2026-12-01",
+        "detection_window_end": null,
+        "previous_valid_state_key": "NEAR_TRIGGER:watch",
+        "previous_valid_market_date": "2026-11-30",
+        "prior_unknown_since_market_date": "2026-11-30"
       },
       "last_valid_state_key": "NEAR_TRIGGER:watch",
-      "last_valid_market_date": "2026-11-30",
-      "unknown_since_market_date": "2026-11-30",
+      "last_valid_market_date": "2026-12-01",
+      "unknown_since_market_date": null,
       "late_detected": false,
       "detection_delay_sessions": 0,
       "timing_uncertain": false,
-      "previous_state_key": "NEAR_TRIGGER:watch",
+      "previous_state_key": "UNDETERMINED:history_quarantined",
       "transition_detected": true,
       "suppressed_by_kill_switch": false,
       "bootstrap": false,
-      "committed_state_key": "UNDETERMINED:history_quarantined",
+      "committed_state_key": "NEAR_TRIGGER:watch",
       "pending_transition": false
     }
   ],

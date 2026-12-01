@@ -155,9 +155,23 @@
     } catch (e) { /* the research row never fails because of the simulation row */ }
   }
 
+  // S4-3 (Owner 2026-11-21): 今日面板 new homepage, opt-in while on trial; loaded the same way (no template change)
+  function loadTodayPanel() {
+    try {
+      if (document.getElementById('todayPanelScript')) return;
+      var me = document.querySelector('script[src*="auto-research-row.js"]');
+      var v = me && /[?&]v=([^&]+)/.exec(me.getAttribute('src')) ? /[?&]v=([^&]+)/.exec(me.getAttribute('src'))[1] : '';
+      var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/today-panel.css?v=' + v;
+      document.head.appendChild(css);
+      var s = document.createElement('script'); s.id = 'todayPanelScript'; s.src = 'assets/today-panel.js?v=' + v;
+      document.body.appendChild(s);
+    } catch (e) { /* the research row never fails because of the today panel */ }
+  }
+
   function init() {
     loadMacroEventRow();
     loadSimCard();
+    loadTodayPanel();
     var el = document.getElementById('autoResearchRow');
     if (!el || typeof fetch !== 'function') return;
     var marketAsOf = el.getAttribute('data-market-as-of') || '';

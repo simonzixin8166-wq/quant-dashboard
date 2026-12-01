@@ -1,6 +1,6 @@
 {
  "version": "6.11-p2",
- "generated_at": "2026-12-01T11:55:03.773851Z",
+ "generated_at": "2026-12-01T15:53:35.871597Z",
  "module": "v6.11-gold-dca",
  "freshness": {
   "live_max_age_minutes": 20,
@@ -9,60 +9,61 @@
   "real_yield_max_age_days": 7
  },
  "gold": {
-  "state": "WATCH",
-  "review_kind": null,
-  "zone": "deep_plan",
-  "stage": 4,
-  "stage_budget_pct": 20,
+  "state": "REVIEW",
+  "review_kind": "BELOW_PLAN",
+  "zone": "below_plan",
+  "stage": null,
+  "stage_budget_pct": null,
   "reasons": [
-   "已进入第4档 深度调整下有条件建仓；BUY 条件未齐备"
+   "跌破全部计划档位：不机械越跌越买，等待复核"
   ],
-  "blockers": [
-   "宏观风险数据缺失（DXY/实际利率），无法排除 PAUSE",
-   "宏观/价格风险已出现 1 项，等待复核"
-  ],
-  "next_band": null,
+  "blockers": [],
+  "next_band": {
+   "min": 4000,
+   "max": 4050,
+   "stage": 1
+  },
   "buy_data_gate": {
    "trusted_spot_daily": false,
    "daily_basis": "spot_estimate_from_futures",
    "rule": "BUY 仅在可信现货日线下生成；估算/代理日线最多 WATCH"
   },
   "quote": {
-   "price": 3696.05,
+   "price": 3608.81,
    "basis": "spot",
    "source": "gold-api.com 现货",
-   "as_of": "2026-12-01T11:55:02Z",
+   "as_of": "2026-12-01T15:53:13Z",
    "freshness": "LIVE",
-   "age_minutes": 0.0,
+   "age_minutes": 0.4,
    "market_open": true,
    "errors": null
   },
   "fx": {
-   "usdcny": 6.652,
-   "as_of": "2026-12-01T11:52:35Z",
+   "usdcny": 6.6525,
+   "as_of": "2026-12-01T15:52:27Z",
    "source": "Yahoo CNY=X"
   },
-  "cny_per_gram": 790.46,
+  "cny_per_gram": 771.86,
   "band_cny_per_gram": [
    {
     "usd": 4050,
-    "cny_per_gram": 866.16
+    "cny_per_gram": 866.23
    },
    {
     "usd": 4000,
-    "cny_per_gram": 855.47
+    "cny_per_gram": 855.53
    },
    {
     "usd": 3950,
-    "cny_per_gram": 844.77
+    "cny_per_gram": 844.84
    },
    {
     "usd": 3850,
-    "cny_per_gram": 823.39
+    "cny_per_gram": 823.45
    },
    {
     "usd": 3650,
-    "cny_per_gram": 780.61
+    "cny_per_gram": 780.67
    }
   ],
   "year_stats": {
@@ -89,13 +90,13 @@
     "cny_per_gram": 864.34
    },
    "low_estimate_after_verified": {
-    "value": 3426.25,
+    "value": 3400.61,
     "date": "2026-11-25",
     "basis": "spot_estimate_from_futures",
     "note": "期货基差估算，未经核实",
     "usdcny": 6.664,
     "usdcny_date": "2026-11-25",
-    "cny_per_gram": 734.08
+    "cny_per_gram": 728.59
    },
    "coverage": {
     "from": "2026-01-02",
@@ -103,35 +104,35 @@
     "sessions": 230
    },
    "low_is_full_year_confirmed": false,
-   "drawdown_from_high_pct": -33.95,
-   "above_low_pct": -6.65
+   "drawdown_from_high_pct": -35.5,
+   "above_low_pct": -8.85
   },
   "etf_quotes": {
    "GLDM": {
-    "price": 71.73,
+    "price": 71.31,
     "currency": "USD",
-    "as_of": "2026-11-30T21:00:00Z",
+    "as_of": "2026-12-01T15:53:54Z",
     "source": "Yahoo GLDM",
     "delayed": true
    },
    "IAU": {
-    "price": 68.12,
+    "price": 67.75,
     "currency": "USD",
-    "as_of": "2026-11-30T21:00:01Z",
+    "as_of": "2026-12-01T15:53:55Z",
     "source": "Yahoo IAU",
     "delayed": true
    },
    "GLD": {
-    "price": 332.15,
+    "price": 330.32,
     "currency": "USD",
-    "as_of": "2026-11-30T21:00:00Z",
+    "as_of": "2026-12-01T15:53:56Z",
     "source": "Yahoo GLD",
     "delayed": true
    },
    "SGLN": {
-    "price": 5440.0,
+    "price": 5380.0,
     "currency": "GBp",
-    "as_of": "2026-12-01T11:38:09Z",
+    "as_of": "2026-12-01T15:38:39Z",
     "source": "Yahoo SGLN.L",
     "delayed": true
    }
@@ -143,8 +144,8 @@
       "id": "gold_close_below",
       "met": true,
       "value": [
-       3640.65014665625,
-       3666.850097828125
+       3615.01015665625,
+       3641.210107828125
       ],
       "rule": "连续2个交易日收在 $4,000 以下"
      },
@@ -157,7 +158,7 @@
      {
       "id": "dxy_rise",
       "met": false,
-      "value_pct": -0.12,
+      "value_pct": 0.24,
       "rule": "DXY 5 日涨幅 > 1.5%"
      }
     ],
@@ -166,21 +167,21 @@
     "pause": false,
     "complete": false,
     "ry_change_bp_5d": null,
-    "dxy_change_pct_5d": -0.12
+    "dxy_change_pct_5d": 0.24
    },
    "deep_review": {
     "triggered": false,
-    "weekly_closes_below": false,
+    "weekly_closes_below": true,
     "real_yield_worsening": false,
     "etf_flows": "unavailable_free_source",
     "weeks": [
      {
       "date": "2026-11-27",
-      "close": 3640.65
+      "close": 3615.01
      },
      {
       "date": "2026-11-30",
-      "close": 3666.85
+      "close": 3641.21
      }
     ]
    },
@@ -188,16 +189,16 @@
     "ok": true,
     "stabilized": true,
     "trend": true,
-    "sma5": 3611.95,
-    "detail": "两日未创新低；收盘 3,667 ≥ 5日均线 3,612",
+    "sma5": 3586.31,
+    "detail": "两日未创新低；收盘 3,641 ≥ 5日均线 3,586",
     "as_of": "2026-11-30"
    }
   },
   "inputs": {
    "daily": {
-    "source": "COMEX期货日线 − 实时基差 -1.1（现货估算）",
+    "source": "COMEX期货日线 − 实时基差 +24.6（现货估算）",
     "basis": "spot_estimate_from_futures",
-    "futures_spot_basis": -1.05,
+    "futures_spot_basis": 24.59,
     "last_date": "2026-12-01",
     "fresh": true
    },
@@ -209,7 +210,7 @@
    "dxy": {
     "source": "Yahoo DX-Y.NYB",
     "last_date": "2026-12-01",
-    "last": 104.2
+    "last": 104.57
    },
    "macro_fresh": false,
    "etf_flows": "unavailable_free_source"
@@ -251,7 +252,7 @@
   },
   "events_this_run": [],
   "delivery": [],
-  "signal_id": "1fa008a8f9487268"
+  "signal_id": "9a5676b430ec3ec3"
  },
  "dca_calendar": {
   "timezone": "Asia/Shanghai",
@@ -286,23 +287,23 @@
   ],
   "quotes": {
    "QQQM": {
-    "price": 270.85,
+    "price": 274.1,
     "currency": "USD",
-    "as_of": "2026-11-30T21:00:01Z",
+    "as_of": "2026-12-01T15:53:54Z",
     "source": "Yahoo QQQM",
     "delayed": true
    },
    "QLD": {
-    "price": 73.35,
+    "price": 75.04,
     "currency": "USD",
-    "as_of": "2026-11-30T21:00:00Z",
+    "as_of": "2026-12-01T15:53:48Z",
     "source": "Yahoo QLD",
     "delayed": true
    },
    "VGT": {
-    "price": 106.08,
+    "price": 107.65,
     "currency": "USD",
-    "as_of": "2026-11-30T21:00:00Z",
+    "as_of": "2026-12-01T15:53:54Z",
     "source": "Yahoo VGT",
     "delayed": true
    }
@@ -312,8 +313,8 @@
   "armed_watch": false,
   "armed_breakout": true,
   "buy_sent_stages": [],
-  "last_state": "WATCH",
-  "last_review_kind": null
+  "last_state": "REVIEW",
+  "last_review_kind": "BELOW_PLAN"
  },
  "guardrails": {
   "automatic_orders": false,
@@ -323,8 +324,8 @@
   "thresholds_are_initial_hypotheses": true
  },
  "learning": {
-  "journal_entries": 35,
-  "observation_eligible": 32,
+  "journal_entries": 36,
+  "observation_eligible": 33,
   "scoreable_predictions": 3,
   "mature_any": {
    "20d": 12,

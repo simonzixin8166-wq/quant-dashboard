@@ -4,7 +4,7 @@
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const frac=r=>r&&r.n?`${r.k}/${r.n} = ${Number(r.value).toFixed(2)}`:'不可用';
 const ci=r=>r&&r.ci95?`<small>95% 区间 [${r.ci95[0].toFixed(2)}, ${r.ci95[1].toFixed(2)}]</small>`:'';
-const ROLE={production:'生产',shadow:'影子',challenger:'对照',forum_shadow:'论坛影子'};
+const ROLE={production:'生产',shadow:'影子',challenger:'对照',former_production:'原生产（11/24 前）',forum_shadow:'论坛影子'};
 const STATUS={complete:'已测完',partial:'进行中'};
 const CAT_STATUS={INSUFFICIENT:'样本不足',reportable_minimum_only:'达到最低报告门槛'};
 

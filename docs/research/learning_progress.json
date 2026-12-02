@@ -1,6 +1,6 @@
 {
  "version": "learning-progress-1.0",
- "generated_at": "2026-12-01T21:28:09+00:00",
+ "generated_at": "2026-12-02T05:49:31+00:00",
  "learning_state": "UNPROVEN",
  "final": "NO",
  "measures": {
@@ -29,7 +29,7 @@
    "rows": [
     {
      "extractor": "ce-4",
-     "role": "production",
+     "role": "former_production",
      "set": "s2_v5_test",
      "set_label_zh": "S2 v5 冻结测试集",
      "status": "complete",
@@ -87,7 +87,7 @@
     },
     {
      "extractor": "gemini-claims-0.2",
-     "role": "challenger",
+     "role": "production",
      "set": "s2_v5_test",
      "set_label_zh": "S2 v5 冻结测试集",
      "status": "complete",
@@ -116,7 +116,7 @@
     },
     {
      "extractor": "ce-4",
-     "role": "production",
+     "role": "former_production",
      "set": "forum_test_v1",
      "set_label_zh": "论坛测试集 v1（回帖与主帖）",
      "status": "complete",
@@ -174,7 +174,7 @@
     },
     {
      "extractor": "gemini-claims-0.2",
-     "role": "challenger",
+     "role": "production",
      "set": "forum_test_v1",
      "set_label_zh": "论坛测试集 v1（回帖与主帖）",
      "status": "complete",
@@ -203,33 +203,33 @@
     }
    ],
    "production": {
-    "extractor": "ce-4",
+    "extractor": "gemini-claims-0.2",
     "role": "production",
     "set": "s2_v5_test",
     "set_label_zh": "S2 v5 冻结测试集",
     "status": "complete",
     "answered_posts": null,
     "precision": {
-     "k": 27,
-     "n": 37,
-     "value": 0.73,
+     "k": 52,
+     "n": 54,
+     "value": 0.963,
      "ci95": [
-      0.57,
-      0.85
+      0.87,
+      0.99
      ]
     },
     "recall": {
-     "k": 27,
+     "k": 52,
      "n": 70,
-     "value": 0.386,
+     "value": 0.743,
      "ci95": [
-      0.28,
-      0.5
+      0.63,
+      0.83
      ]
     },
-    "measured_at": "2026-11-10",
-    "evidence": "wxc-bot research/gold/claims_gold_test_v5_extractor_scores.json",
-    "note_zh": null
+    "measured_at": "2026-11-16",
+    "evidence": "wxc-bot Actions gemini-claims run 43829128133 (resume, day 7; 85/85 answered, 3 calls)",
+    "note_zh": "85/85 篇全部答完（7 天续跑，免费额度）。精确率 52/54，召回率 52/70。是否切换生产由 Owner 决定，不自动切换。"
    },
    "dev_only": [
     {
@@ -526,13 +526,13 @@
      "session": "2026-11-30"
     },
     {
-     "session": "2026-12-01",
-     "observations": 984,
-     "matured_20": 464,
-     "scored_20": 407,
      "hits_20": 263,
+     "matured_20": 464,
+     "observations": 984,
+     "production_extractor": "ce-4",
      "production_recall": 0.386,
-     "production_extractor": "ce-4"
+     "scored_20": 407,
+     "session": "2026-12-01"
     }
    ],
    "note_zh": "至少 4 周的记录才描述趋势；描述趋势也不等于证明能力提升。",

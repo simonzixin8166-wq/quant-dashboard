@@ -79,3 +79,9 @@ for p in ("scripts/fetch_and_build.py", "docs/index.html"):
 js = (ROOT / "docs/assets/learning-progress.js").read_text(encoding="utf-8")
 assert "research/learning_progress.json" in js and "不可用" in js and "localStorage" not in js
 print("PASS page wiring and config")
+
+# 2026-11-24 (#117): Gemini became the production understanding; ce-4 is kept as the former production row
+prods = [x for x in cfg["results"] if x["role"] == "production"]
+assert prods and all(x["extractor"].startswith("gemini-claims") for x in prods), prods
+assert "former_production" in js
+print("PASS production understanding row is the current method")

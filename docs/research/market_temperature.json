@@ -1,14 +1,14 @@
 {
  "version": 4,
  "method": "each component = percentile of today vs its trailing 252 readings; fixed linear scale (labelled) until 252 readings exist; inputs > 2 sessions behind the market date are excluded; composite rounded to an integer",
- "reference_date": "2026-12-01",
+ "reference_date": "2026-12-02",
  "max_lag_sessions": 2,
  "fixed_scale_components": 3,
  "validation_plan": "docs/development/market_temperature_validation.md",
- "generated_at": "2026-12-02T05:50:38Z",
- "as_of": "2026-12-01",
- "score": 42,
- "label": "恐惧",
+ "generated_at": "2026-12-02T21:30:09Z",
+ "as_of": "2026-12-02",
+ "score": 47,
+ "label": "中性",
  "components_available": 6,
  "components_total": 6,
  "components": [
@@ -18,9 +18,9 @@
    "status": "ok",
    "score": 10.7,
    "method": "percentile_252",
-   "raw": -0.020987,
-   "value": -0.021,
-   "as_of": "2026-12-01",
+   "raw": -0.021222,
+   "value": -0.0212,
+   "as_of": "2026-12-02",
    "source": "archive SPY close vs 125-session average",
    "lag_sessions": 0
   },
@@ -28,14 +28,14 @@
    "key": "strength",
    "name": "股价强度",
    "status": "ok",
-   "score": 60.0,
+   "score": 76.2,
    "method": "fixed_scale",
-   "raw": 0.02008,
+   "raw": 0.052419,
    "value": {
-    "new_high": 0.0201,
+    "new_high": 0.0524,
     "new_low": 0.0
    },
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "source": "breadth_intelligence (S&P 500 net 52-week highs)",
    "lag_sessions": 0
   },
@@ -43,11 +43,11 @@
    "key": "breadth",
    "name": "市场宽度",
    "status": "ok",
-   "score": 63.9,
+   "score": 65.3,
    "method": "fixed_scale",
-   "raw": 0.638554,
-   "value": 0.6386,
-   "as_of": "2026-12-01",
+   "raw": 0.653226,
+   "value": 0.6532,
+   "as_of": "2026-12-02",
    "source": "breadth_intelligence (S&P 500 above 50-day MA)",
    "lag_sessions": 0
   },
@@ -55,14 +55,14 @@
    "key": "volatility",
    "name": "波动率",
    "status": "ok",
-   "score": 47.2,
+   "score": 58.7,
    "method": "percentile_252",
-   "raw": -0.022359,
+   "raw": -0.069626,
    "value": {
-    "vix": 19.23,
-    "vs_ma50": -0.0224
+    "vix": 18.36,
+    "vs_ma50": -0.0696
    },
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "source": "archive VIX vs 50-session average",
    "lag_sessions": 0
   },
@@ -70,11 +70,11 @@
    "key": "safe_haven",
    "name": "避险需求",
    "status": "ok",
-   "score": 39.7,
+   "score": 32.5,
    "method": "percentile_252",
-   "raw": 0.00543,
-   "value": 0.0054,
-   "as_of": "2026-12-01",
+   "raw": -0.00441,
+   "value": -0.0044,
+   "as_of": "2026-12-02",
    "source": "archive SPY vs TLT 20-session return (latest common date)",
    "lag_sessions": 0
   },
@@ -82,14 +82,14 @@
    "key": "credit",
    "name": "信用风险",
    "status": "ok",
-   "score": 33.0,
+   "score": 39.0,
    "method": "fixed_scale",
-   "raw": 0.17,
+   "raw": 0.11,
    "value": {
-    "hy_oas": 3.6,
-    "chg20_pp": 0.17
+    "hy_oas": 3.51,
+    "chg20_pp": 0.11
    },
-   "as_of": "2026-11-30",
+   "as_of": "2026-12-01",
    "source": "FRED ICE BofA US High Yield OAS (via cross_asset_divergence)",
    "lag_sessions": 1
   }
@@ -100,7 +100,7 @@
  "cnn_link": "https://www.cnn.com/markets/fear-and-greed",
  "decision": "#133 2026-10-17 owner-approved; SENT-01 CNN stays link-out only",
  "change_vs": {
-  "as_of": "2026-11-24",
-  "delta": 19
+  "as_of": "2026-11-25",
+  "delta": 23
  }
 }

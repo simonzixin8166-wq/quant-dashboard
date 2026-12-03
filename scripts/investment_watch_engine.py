@@ -271,7 +271,7 @@ def decide(price, freshness, daily, real_yield, dxy, cfg, daily_fresh=True, macr
         return {**base, "state": "DATA_STALE", "reasons": ["黄金报价过期或缺失：停止生成新的 BUY 建议"]}
     if dr["triggered"]:
         return {**base, "state": "REVIEW", "review_kind": "DEEP_REVIEW",
-                "reasons": ["连续两周周收盘低于 $3,650，且实际利率恶化：深度复核，暂停按档买入"]}
+                "reasons": [f"连续两周周收盘低于 ${cfg['rules']['deep_review']['weekly_close_below']:,}，且实际利率恶化：深度复核，暂停按档买入"]}
     if pc["pause"]:
         hit = [c["rule"] for c in pc["checks"] if c["met"]]
         return {**base, "state": "PAUSE", "reasons": ["风险升高，暂停新买入：" + "；".join(hit)]}
@@ -301,6 +301,10 @@ def decide(price, freshness, daily, real_yield, dxy, cfg, daily_fresh=True, macr
     if blockers:
         return {**base, "state": "WATCH", "blockers": blockers,
                 "reasons": [f"已进入第{stage['stage']}档 {stage['label_zh']}；BUY 条件未齐备"]}
+    if cfg.get("observe_only"):
+        # Owner 2026-12-03: limited cash, gold is watched only; a confirmed stage is reported, never a BUY alert.
+        return {**base, "state": "WATCH", "observe_only": True,
+                "reasons": [f"已到第{stage['stage']}档 {stage['label_zh']}，买入条件已满足；Owner 暂不加仓，仅观察"]}
     return {**base, "state": "BUY",
             "reasons": [f"第{stage['stage']}档条件确认：{conf['detail']}；DXY/实际利率未恶化"]}
 
@@ -970,6 +974,8 @@ def build_status(data, cfg, dca_cfg, prev, at):
             "stages": cfg["stages"],
             "reserved_pct": cfg["reserved_pct"],
             "core_watch_zone": cfg["core_watch_zone_usd_oz"],
+            "breakout_above": cfg["rules"]["breakout_review"]["above"],
+            "observe_only": bool(cfg.get("observe_only")),
             "events_this_run": events,
         },
         "dca_calendar": {

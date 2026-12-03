@@ -4,28 +4,73 @@
   "strategy_id": "gold-etf-long-term-watch",
   "name_zh": "黄金ETF长期配置观察 · 分阶段建仓提醒",
   "status": "research_only_not_execution",
-  "as_of": "2026-10-08",
+  "as_of": "2026-12-03",
   "horizon_years": "3-5+",
   "execution": "alerts_only_no_auto_trading",
   "universe": {
     "reference_symbol": "XAUUSD",
     "reference_basis": "spot_usd_per_troy_ounce",
-    "ibkr_candidates": ["GLDM", "IAU", "GLD", "SGLN"],
+    "ibkr_candidates": [
+      "GLDM",
+      "IAU",
+      "GLD",
+      "SGLN"
+    ],
     "note": "ETF/ETC 报价不得使用现货金价直接下单；BUY 提醒同时展示 ETF 最新有效报价"
   },
   "provenance": {
-    "spot_high_2026": {"value": 5595.47, "date": "2026-01-29", "source": "World Gold Council 2026 Mid-Year Outlook"},
-    "verified_spot_low_h1_2026": {"value": 3959.33, "date": "2026-06-24", "source": "World Gold Council 2026 Mid-Year Outlook"},
+    "spot_high_2026": {
+      "value": 5595.47,
+      "date": "2026-01-29",
+      "source": "World Gold Council 2026 Mid-Year Outlook"
+    },
+    "verified_spot_low_h1_2026": {
+      "value": 3959.33,
+      "date": "2026-06-24",
+      "source": "World Gold Council 2026 Mid-Year Outlook"
+    },
     "full_year_low_confirmed": false
   },
-  "core_watch_zone_usd_oz": {"min": 3950, "max": 4050},
+  "core_watch_zone_usd_oz": {
+    "min": 3040,
+    "max": 3275
+  },
   "stages": [
-    {"stage": 1, "min": 4000, "max": 4050, "budget_pct": 10, "label_zh": "第一阶段观察及试仓"},
-    {"stage": 2, "min": 3950, "max": 4000, "budget_pct": 25, "label_zh": "止跌确认后考虑第二阶段"},
-    {"stage": 3, "min": 3850, "max": 3950, "budget_pct": 25, "label_zh": "跌破历史低点后风险复核"},
-    {"stage": 4, "min": 3650, "max": 3850, "budget_pct": 20, "label_zh": "深度调整下有条件建仓"}
+    {
+      "stage": 1,
+      "min": 3040,
+      "max": 3275,
+      "budget_pct": 30,
+      "label_zh": "第一档：约 700–650 元/克",
+      "cny_per_gram_ref": [
+        700,
+        650
+      ]
+    },
+    {
+      "stage": 2,
+      "min": 2805,
+      "max": 3040,
+      "budget_pct": 30,
+      "label_zh": "第二档：约 650–600 元/克",
+      "cny_per_gram_ref": [
+        650,
+        600
+      ]
+    },
+    {
+      "stage": 3,
+      "min": 2500,
+      "max": 2805,
+      "budget_pct": 40,
+      "label_zh": "第三档：约 600 元/克以下",
+      "cny_per_gram_ref": [
+        600,
+        535
+      ]
+    }
   ],
-  "reserved_pct": 20,
+  "reserved_pct": 0,
   "rules": {
     "buy_confirmation": {
       "stabilization": "最近两个完整交易日未创新低，或最新收盘高于前一日最高价（反转）",
@@ -35,13 +80,20 @@
     },
     "pause": {
       "min_conditions": 2,
-      "close_below": 4000,
+      "close_below": 3040,
       "close_below_sessions": 2,
       "real_yield_rise_bp_5d": 20,
       "dxy_rise_pct_5d": 1.5
     },
-    "deep_review": {"weekly_close_below": 3650, "weeks": 2, "requires_real_yield_worsening": true},
-    "breakout_review": {"above": 4275, "rearm_below": 4225},
+    "deep_review": {
+      "weekly_close_below": 2500,
+      "weeks": 2,
+      "requires_real_yield_worsening": true
+    },
+    "breakout_review": {
+      "above": 4050,
+      "rearm_below": 4000
+    },
     "rearm_hysteresis_usd": 20
   },
   "freshness": {
@@ -63,13 +115,66 @@
       "date": "2026-10-08",
       "change": "按用户确认的初始资金规划改为五档：4050–4000 10% / 4000–3950 25% / 3950–3850 25% / 3850–3650 20% / 预留 20%",
       "previous_bands": [
-        {"min": 3980, "max": 4050, "pct": 25},
-        {"min": 3850, "max": 3900, "pct": 25},
-        {"min": 3650, "max": 3750, "pct": 20},
-        {"initial_probe_pct": 10, "reserved_pct": 20}
+        {
+          "min": 3980,
+          "max": 4050,
+          "pct": 25
+        },
+        {
+          "min": 3850,
+          "max": 3900,
+          "pct": 25
+        },
+        {
+          "min": 3650,
+          "max": 3750,
+          "pct": 20
+        },
+        {
+          "initial_probe_pct": 10,
+          "reserved_pct": 20
+        }
       ],
       "authority": "user_confirmed_plan_not_backtested"
+    },
+    {
+      "date": "2026-12-03",
+      "change": "Owner 2026-12-03：资金有限，黄金只观察、暂不加仓（observe_only，不发 BUY 提醒）；档位改为 700 / 650 / 600 元/克以下三档（3275–3040 / 3040–2805 / 2805–2500 美元），预算比例 30/30/40 仅作记录；暂停线 3040，深度复核 2500，突破复核 4050",
+      "previous_bands": [
+        {
+          "min": 4000,
+          "max": 4050,
+          "pct": 10
+        },
+        {
+          "min": 3950,
+          "max": 4000,
+          "pct": 25
+        },
+        {
+          "min": 3850,
+          "max": 3950,
+          "pct": 25
+        },
+        {
+          "min": 3650,
+          "max": 3850,
+          "pct": 20
+        },
+        {
+          "reserved_pct": 20
+        }
+      ],
+      "previous_rules": {
+        "pause_close_below": 4000,
+        "deep_review_weekly_close_below": 3650,
+        "breakout_above": 4275,
+        "breakout_rearm_below": 4225
+      },
+      "authority": "owner_chat_2026-12-03"
     }
   ],
-  "disclaimer": "档位为用户确认的资金规划情景，不代表已被回测验证的支撑位；仅研究与购买提醒，绝不自动连接 IBKR 下单。阈值为初始假设，需样本成熟后经影子策略验证才可调整。"
+  "disclaimer": "档位为 Owner 确认的观察价位，不代表已被回测验证的支撑位；当前只观察、不发买入提醒（observe_only）。仅研究与提醒，绝不自动连接 IBKR 下单。",
+  "observe_only": true,
+  "band_fx_note": "档位按 Owner 的元/克价位（700 / 650 / 600 以下）以 2026-12-02 USD/CNY 6.6528 换算成美元/盎司并取整；汇率变化时页面实时显示元/克，档位本身按美元判断"
 }

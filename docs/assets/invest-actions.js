@@ -42,7 +42,7 @@ function zoneFor(price,status){
  const g=status?.gold||{},stages=g.stages||[],core=g.core_watch_zone||{min:3950,max:4050};
  if(!Number.isFinite(price)||!stages.length)return'unknown';
  const lo=Math.min(...stages.map(s=>s.min)),hi=Math.max(...stages.map(s=>s.max));
- if(price>4275)return'breakout';
+ if(price>(Number(g.breakout_above)||4275))return'breakout';
  if(price>hi)return'above_plan';
  if(price<lo)return'below_plan';
  return price>=core.min&&price<=core.max?'core_watch':'deep_plan';

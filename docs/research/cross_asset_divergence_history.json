@@ -2744,6 +2744,10 @@
         "5": {
           "date": "2026-11-11",
           "return": -0.009128728107353878
+        },
+        "20": {
+          "date": "2026-12-03",
+          "return": -0.03622800954604133
         }
       }
     },
@@ -4330,7 +4334,12 @@
           "reason": "NFCI=-0.444，尚未进入系统性紧缩"
         }
       ],
-      "outcomes": {}
+      "outcomes": {
+        "5": {
+          "date": "2026-12-03",
+          "return": 0.031156675998930128
+        }
+      }
     },
     {
       "as_of": "2026-11-27",
@@ -4718,6 +4727,107 @@
             "w200": 0.6149193548387096
           },
           "reason": "20/50/200日宽度=63%/65%/61%"
+        },
+        {
+          "key": "financial_conditions_cushion",
+          "label": "金融条件仍有缓冲",
+          "hit": true,
+          "severity": "offset",
+          "value": {
+            "latest": -0.407,
+            "date": "2026-11-27",
+            "chg3": 0.039000000000000035,
+            "chg20": 0.11300000000000004,
+            "chg60": 0.11700000000000005
+          },
+          "reason": "NFCI=-0.407，尚未进入系统性紧缩"
+        }
+      ],
+      "outcomes": {}
+    },
+    {
+      "as_of": "2026-12-03",
+      "anchor_spy": 739.03,
+      "level": "low",
+      "label": "跨资产背离有限",
+      "risk_hits": 2,
+      "high_hits": 2,
+      "signals": [
+        {
+          "key": "equity_near_high",
+          "label": "指数接近高位",
+          "hit": false,
+          "severity": "context",
+          "value": -0.05590399896623694,
+          "reason": "距52周高点 -5.6%"
+        },
+        {
+          "key": "rates_pressure",
+          "label": "10年期美债收益率压力",
+          "hit": true,
+          "severity": "high",
+          "value": {
+            "latest": 5.07,
+            "date": "2026-12-02",
+            "chg3": 0.1299999999999999,
+            "chg20": 0.16000000000000014,
+            "chg60": 0.3000000000000007
+          },
+          "reason": "10Y=5.07，20日变化=+0.16"
+        },
+        {
+          "key": "real_yield_pressure",
+          "label": "实际利率压力",
+          "hit": true,
+          "severity": "high",
+          "value": {
+            "latest": 2.91,
+            "date": "2026-12-02",
+            "chg3": 0.1200000000000001,
+            "chg20": 0.29000000000000004,
+            "chg60": 0.4900000000000002
+          },
+          "reason": "10Y real=2.91，20日变化=+0.29"
+        },
+        {
+          "key": "credit_widening",
+          "label": "高收益信用利差走阔",
+          "hit": false,
+          "severity": "medium",
+          "value": {
+            "latest": 3.48,
+            "date": "2026-12-02",
+            "chg3": -0.20000000000000018,
+            "chg20": 0.16000000000000014,
+            "chg60": 0.77
+          },
+          "reason": "HY OAS=3.48，20日变化=+0.16"
+        },
+        {
+          "key": "vix_disconnect",
+          "label": "VIX未同步确认风险",
+          "hit": true,
+          "severity": "context",
+          "value": {
+            "latest": 18.38,
+            "date": "2026-12-02",
+            "chg3": -5.43,
+            "chg20": 1.7699999999999996,
+            "chg60": 1.9199999999999982
+          },
+          "reason": "VIX=18.38：股票波动仍低，不足以否定债券/信用压力"
+        },
+        {
+          "key": "breadth_divergence",
+          "label": "市场宽度弱于指数",
+          "hit": false,
+          "severity": "high",
+          "value": {
+            "w20": 0.6088709677419355,
+            "w50": 0.6491935483870968,
+            "w200": 0.625
+          },
+          "reason": "20/50/200日宽度=61%/65%/62%"
         },
         {
           "key": "financial_conditions_cushion",

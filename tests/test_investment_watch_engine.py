@@ -7,7 +7,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import investment_watch_engine as e  # noqa: E402
 
-CFG = json.loads((ROOT / "config/gold_etf_long_term_watch.json").read_text(encoding="utf-8"))
+# Rule tests run on the frozen 2026-10-08 plan (fixture) so they do not move when the Owner re-sets the bands.
+CFG = json.loads((ROOT / "tests/fixtures/gold_cfg_2026-10-08.json").read_text(encoding="utf-8"))
+LIVE_CFG = json.loads((ROOT / "config/gold_etf_long_term_watch.json").read_text(encoding="utf-8"))
 DCA = json.loads((ROOT / "config/monthly_dca_plan.json").read_text(encoding="utf-8"))
 
 
@@ -251,3 +253,21 @@ assert e.build_status(d3, CFG, DCA, {}, wed)[0]["gold"]["state"] == "PAUSE"
 # Implausible basis (contract roll / reversal) leaves raw futures_proxy → still no BUY.
 assert e.basis_adjust(fut, {"basis": "spot", "price": 4000.0}, futures_now=3700.0)["basis"] == "futures_proxy"
 print("PASS gold BUY source-quality gate")
+
+
+# Owner 2026-12-03: bands 700 / 650 / 600 CNY per gram and below, observe only (never a BUY alert).
+st = LIVE_CFG["stages"]
+assert [(x["min"], x["max"]) for x in st] == [(3040, 3275), (2805, 3040), (2500, 2805)] and LIVE_CFG["observe_only"] is True
+for usd, cny in ((3275, 700), (3040, 650), (2805, 600)):
+    assert abs(e.cny_per_gram(usd, 6.6528) - cny) < 1.5, (usd, cny)
+assert e.decide(3660, "LIVE", STABLE, RY, DXY, LIVE_CFG)["state"] == "WAIT"
+assert e.decide(4100, "LIVE", STABLE, RY, DXY, LIVE_CFG)["review_kind"] == "BREAKOUT_REVIEW"
+assert e.decide(2400, "LIVE", STABLE, RY, DXY, LIVE_CFG)["review_kind"] == "BELOW_PLAN"
+ob = dict(CFG, observe_only=True)
+buy = e.decide(4040, "LIVE", STABLE, RY, DXY, CFG)
+assert buy["state"] == "BUY", buy
+held = e.decide(4040, "LIVE", STABLE, RY, DXY, ob)
+assert held["state"] == "WATCH" and held["observe_only"] and "暂不加仓" in held["reasons"][0]
+ev, _ = e.alert_events({}, held, 4040, ob)
+assert "BUY_CONDITIONAL" not in ev
+print("PASS gold bands 2026-12-03: 700/650/600 CNY per gram, observe only, no BUY alert")

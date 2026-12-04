@@ -1,0 +1,32 @@
+{
+  "contract_id": "svc-1.0",
+  "frozen_at": "2026-12-04",
+  "approval": "Owner 2026-12-04 (chat): topics, 20/60 sessions, quota order",
+  "purpose": "Pre-registered scoring of MyAlpha's own falsifiable views (daily learning loop v0). Changing any field under rules needs a new contract_id; outcomes record the contract_hash they were scored under.",
+  "rules": {
+    "unit": "one system view (view_id) per horizon",
+    "topics": {
+      "nasdaq": "QQQ vs CASH",
+      "ai_semis": "SMH vs QQQ",
+      "rates_tech": "QQQ vs SPY",
+      "gold": "GLD vs CASH"
+    },
+    "horizons_sessions": [
+      20,
+      60
+    ],
+    "calendar": "NYSE sessions (scripts/trading_calendar.add_sessions) after the view's session",
+    "metric": "relative_return = (close_h/close_0 - 1) - (bench_h/bench_0 - 1); CASH benchmark = 0; closes from data/history/stooq_watchlist.zip, start closes recorded in the view",
+    "hit_if": {
+      "outperform": "relative_return > 0",
+      "underperform": "relative_return < 0"
+    },
+    "abstain": "counted, never scored",
+    "restated": "counted, reported separately, excluded from hit rates",
+    "attested_forward": "captured before the next session opens (09:30 ET); others are reported separately",
+    "missing_close": "unavailable (counted, never scored, never filled)",
+    "min_n_for_rate": 20,
+    "below_min_n": "report n and 'insufficient_sample' only"
+  },
+  "rules_hash": "4c502a6e24d1ee02"
+}

@@ -376,6 +376,21 @@ jobs:
         if: steps.sim_tqqq_ma200.outcome == 'failure'
         run: python scripts/module_failure_marker.py sim_tqqq_ma200
 
+      # Owner 2026-12-04: daily learning loop v0 (look -> think -> check), back end only, production_use=false.
+      # Dry run unless the repository variable LEARNING_LOOP_LIVE is 1 (Owner); live it makes at most 3 Gemini calls,
+      # only after the same quota day's wxc-bot understanding run finished cleanly (quota order: new content first).
+      - name: Learning loop v0 (system views, shadow)
+        id: learning_loop
+        continue-on-error: true
+        env:
+          LEARNING_LOOP_LIVE: ${{ vars.LEARNING_LOOP_LIVE || '0' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/learning_loop.py
+
+      - name: Record learning_loop failure (visible in system status)
+        if: steps.learning_loop.outcome == 'failure'
+        run: python scripts/module_failure_marker.py learning_loop
+
       - name: Macro event outcomes + tranche Shadow + homepage event row (Shadow)
         id: macro_event_watch
         continue-on-error: true
@@ -635,6 +650,7 @@ jobs:
           python tests/test_outlook_claims.py
           python tests/test_drawdown_regime.py
           python tests/test_sim_tqqq_ma200.py
+          python tests/test_learning_loop.py
           python tests/test_event_calendar.py
           python tests/test_thesis_revision_memory.py
           python tests/test_v610a_playbook_engine.py
@@ -673,6 +689,7 @@ jobs:
           if [ -d research/outlook ]; then git add research/outlook/; fi
           if [ -d research/regime ]; then git add research/regime/; fi
           if [ -d research/sim ]; then git add research/sim/; fi
+          if [ -d research/learning_loop ]; then git add research/learning_loop/; fi
           if [ -f docs/research/operational_incident_memory.json ]; then git add docs/research/operational_incident_memory.json; fi
           if [ -f research/store/operational_incident_state.json ]; then git add research/store/operational_incident_state.json; fi
           if [ -f research/archive/operational_incidents.jsonl ]; then git add research/archive/operational_incidents.jsonl; fi

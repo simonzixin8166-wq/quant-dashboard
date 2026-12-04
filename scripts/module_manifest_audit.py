@@ -43,6 +43,7 @@ ROLES = {  # reader → (role, reason)
     "drawdown_regime.py": (V, "Owner 2026-11-23: back-end drawdown type check (2022-type rates/valuation vs systemic) from five FRED series; one Telegram only when the type changes; never published, never a decision input"),
     "today_referee.py": (V, "S4-1 Owner 2026-11-21: shadow Today's Action referee (<=3 cards, watch, hold, page mode) from published files; reminder only, never orders, quantities or threshold changes"),
     "threshold_ledger.py": (V, "Owner 2026-11-15: append-only record of every core-ETF threshold crossing with values, dates and counts, plus a descriptive review; never changes a threshold or an alert"),
+    "learning_loop.py": (V, "Owner 2026-12-04: daily learning loop v0 writes the system's own falsifiable views to a back-end append-only ledger (production_use=false); reads macro context only as an input fact, never publishes or decides"),
     "learning_progress.py": (V, "four-measures learning progress panel with denominators; report only, never upgrades the learning state"),
     "macro_event_watch.py": (V, "H-01/H-02 homepage macro-event reminder artifact (Shadow, no decisions)"),
     "option_chain_snapshot.py": (M, "OFI-A1: closing option-chain/OI archive to the private ledger; public status is aggregate only (no signals)"),

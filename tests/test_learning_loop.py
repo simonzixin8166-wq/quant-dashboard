@@ -101,3 +101,8 @@ src = (ROOT / "scripts" / "learning_loop.py").read_text(encoding="utf-8")
 for w in ("broker", "place_order", "下单"):
     assert w not in src.replace("never an order", ""), w
 print("PASS learning loop v0: plan, validation, restatement, quota gate, attested append-only views, frozen scoring, dry run")
+
+# one attempt only; a busy answer returns no view (stdlib POST injected)
+assert ll.call_gemini("p", "k", post=lambda *a: (200, {"outputs": [{"text": '{"decision":"abstain"}'}]})) == ({"decision": "abstain"}, 200)
+assert ll.call_gemini("p", "k", post=lambda *a: (503, None)) == (None, 503)
+print("PASS learning loop Gemini call: one attempt, busy -> no view")

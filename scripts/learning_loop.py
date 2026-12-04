@@ -30,6 +30,8 @@ import io
 import json
 import os
 import sys
+import urllib.error
+import urllib.request
 import zipfile
 from datetime import date, datetime, time, timezone
 from pathlib import Path
@@ -238,15 +240,14 @@ def restated(view: dict, ctx: dict) -> bool:
 
 def call_gemini(prompt: str, key: str, post=None):
     """One attempt only (Owner 2026-12-04: no quota spent on retries). Returns (answer|None, status)."""
-    import requests
-    post = post or requests.post
+    post = post or _post
     try:
-        r = post(ENDPOINT, json={"model": MODEL, "input": [{"type": "text", "text": prompt}]}, timeout=180,
-                 headers={"x-goog-api-key": key, "Content-Type": "application/json"})
+        code, body = post(ENDPOINT, {"model": MODEL, "input": [{"type": "text", "text": prompt}]},
+                          {"x-goog-api-key": key, "Content-Type": "application/json"})
     except Exception as e:  # noqa: BLE001
         return None, type(e).__name__
-    if r.status_code != 200:
-        return None, r.status_code
+    if code != 200:
+        return None, code
     texts = []
 
     def walk(x):
@@ -258,7 +259,7 @@ def call_gemini(prompt: str, key: str, post=None):
         elif isinstance(x, list):
             for v in x:
                 walk(v)
-    walk(r.json())
+    walk(body)
     joined = "\n".join(texts)
     s, e = joined.find("{"), joined.rfind("}")
     try:
@@ -366,11 +367,20 @@ def load_contract() -> tuple[dict, str]:
     return c, h
 
 
+def _post(url: str, payload: dict, headers: dict, timeout: int = 180):
+    """Standard-library POST; returns (status, parsed JSON body or None)."""
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        return e.code, None
+
+
 def fetch_json(url: str, lines=False):
-    import requests
-    r = requests.get(url, timeout=30)
-    r.raise_for_status()
-    return [json.loads(x) for x in r.text.splitlines() if x.strip()] if lines else r.json()
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "MyAlpha-Research"}), timeout=30) as r:
+        text = r.read().decode("utf-8")
+    return [json.loads(x) for x in text.splitlines() if x.strip()] if lines else json.loads(text)
 
 
 def build_context(topic, closes, day, claims, regime, macro) -> dict:

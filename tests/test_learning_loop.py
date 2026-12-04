@@ -1,0 +1,108 @@
+"""Daily learning loop v0 (Owner 2026-12-04): plan, validation, restatement, quota gate, append-only views, scoring.
+Fixtures are labelled as fixtures; no network and no Gemini call."""
+import json
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import learning_loop as ll  # noqa: E402
+
+contract, chash = ll.load_contract()
+assert contract["contract_id"] == "svc-1.0" and contract["rules"]["horizons_sessions"] == [20, 60]
+assert set(contract["rules"]["topics"]) == set(ll.TOPICS)
+
+# plan: nothing changed -> nothing to do; a large move / regime change / matured view -> at most 3 topics
+calm = {"price": {"ret_5": 0.01, "ret_20": 0.02}, "authors": {}, "regime": {"changed": False}}
+assert ll.plan({k: calm for k in ll.TOPICS}, set()) == []
+busy = {"price": {"ret_5": -0.05, "ret_20": -0.10}, "authors": {"bull_authors": 2, "bear_authors": 3}, "regime": {"changed": True}}
+picks = ll.plan({k: busy for k in ll.TOPICS}, {"gold"})
+assert len(picks) == 3 and picks[0]["topic"] == "gold" and "有观点今天到期" in picks[0]["why_zh"]
+assert ll.plan({"nasdaq": {"price": None}}, set()) == []
+
+# validate: a view needs direction, allowed horizon, citable evidence, invalidation and confidence
+ids = {"price:ret_20", "author:bullish", "regime:type"}
+good = {"decision": "view", "direction": "underperform", "horizon": 20, "evidence": ["price:ret_20", "made:up"],
+        "invalidation_zh": "QQQ 收盘重新站上 200 日均线", "confidence": "medium", "reason_zh": "FIXTURE"}
+v = ll.validate(good, contract, ids)
+assert v["decision"] == "view" and v["evidence"] == ["price:ret_20"]
+for bad in ({**good, "horizon": 10}, {**good, "evidence": ["made:up"]}, {**good, "invalidation_zh": " "},
+            {**good, "direction": "up"}, {**good, "confidence": "sure"}, None, {"decision": "abstain"}):
+    assert ll.validate(bad, contract, ids)["decision"] == "abstain", bad
+
+# restated: only author evidence, same direction as the crowd
+ctx = {"authors": {"bullish": 5, "bearish": 1}}
+assert ll.restated({"direction": "outperform", "evidence": ["author:bullish"]}, ctx)
+assert not ll.restated({"direction": "outperform", "evidence": ["author:bullish", "price:ret_20"]}, ctx)
+assert not ll.restated({"direction": "underperform", "evidence": ["author:bullish"]}, ctx)
+
+# author signal: window, ticker set, stance mapping
+claims = [{"symbol": "NVDA", "stance": "buy", "published_at": "2026-12-02 10:00", "author": "a"},
+          {"symbol": "SMH", "stance": "bearish", "published_at": "2026-12-03", "author": "b"},
+          {"symbol": "NVDA", "stance": "sell", "published_at": "2026-11-01", "author": "c"},
+          {"symbol": "AAPL", "stance": "buy", "published_at": "2026-12-03", "author": "d"}]
+assert ll.author_signal(claims, ll.TOPICS["ai_semis"]["authors"], "2026-12-03") == \
+    {"bullish": 1, "bearish": 1, "bull_authors": 1, "bear_authors": 1}
+
+# quota gate (Owner 2026-12-04): after today's understanding run, no quota stop, no busy answer, room left
+now = datetime(2026, 12, 4, 9, 0, tzinfo=timezone.utc)          # 01:00 PT on 12-04
+row = {"run_at": "2026-12-04T08:07:00+00:00", "calls": 10, "errors": {}, "quota_stop": False}
+assert ll.quota_gate([], now) == (False, "当天的每日理解还没跑完")
+assert ll.quota_gate([{**row, "run_at": "2026-12-03T08:07:00+00:00"}], now)[0] is False
+assert ll.quota_gate([row], now)[0] is True
+assert ll.quota_gate([{**row, "quota_stop": "http_429"}], now)[0] is False
+assert ll.quota_gate([{**row, "errors": {"503": 2}}], now) == (False, "Gemini 服务器繁忙")
+assert ll.quota_gate([{**row, "calls": 19}], now)[0] is False
+
+# view rows: maturity on the NYSE calendar, attested only before the next open, hashes present, never production
+pctx = {"price": {"close": 600.0}, "bench_price": {"close": 650.0}, "authors": {}}
+r = ll.view_row("2026-12-03", "rates_tech", v, pctx, chash, "FIXTURE prompt",
+                datetime(2026, 12, 3, 22, 0, tzinfo=timezone.utc), "fixture-model")
+assert r["matures"] == {"20": "2027-01-04"} and r["attested_forward"] and r["production_use"] is False
+assert r["start_close"] == {"QQQ": 600.0, "SPY": 650.0} and len(r["row_sha"]) == 16
+late = ll.view_row("2026-12-03", "rates_tech", v, pctx, chash, "p", datetime(2026, 12, 4, 15, 0, tzinfo=timezone.utc), "m")
+assert late["attested_forward"] is False and late["view_id"] == r["view_id"]
+ab = ll.view_row("2026-12-03", "gold", {"decision": "abstain", "abstain_reason_zh": "证据不足"},
+                 {"price": {"close": 300.0}, "authors": {}}, chash, "p", datetime(2026, 12, 3, 22, 0, tzinfo=timezone.utc), "m")
+assert ab["matures"] == {} and ab["restated"] is False
+
+# scoring: relative return vs benchmark; missing close -> unavailable; never re-scored; other contracts ignored
+closes = {"QQQ": {"2027-01-04": 630.0}, "SPY": {"2027-01-04": 650.0}}
+out = ll.score([r, ab], [], closes, "2027-01-04", chash)
+assert len(out) == 1 and out[0]["status"] == "matured" and out[0]["hit"] is False and out[0]["relative_return"] == 0.05
+assert ll.score([r], out, closes, "2027-01-04", chash) == []
+assert ll.score([r], [], closes, "2027-01-01", chash) == []
+assert ll.score([r], [], {"QQQ": {}, "SPY": {}}, "2027-01-04", chash)[0]["status"] == "unavailable"
+assert ll.score([{**r, "contract_hash": "other"}], [], closes, "2027-01-04", chash) == []
+
+# summary: no rate below n=20; restated rows excluded from rates
+s = ll.summary([r, ab], out, 20)
+assert s["views"] == 1 and s["abstentions"] == 1 and s["by_horizon"]["20"] == {"n": 1, "status": "insufficient_sample"}
+many = [{**out[0], "view_id": str(i), "hit": i % 2 == 0} for i in range(20)]
+assert ll.summary([], many, 20)["by_horizon"]["20"] == {"n": 20, "hits": 10, "hit_rate": 0.5}
+
+# dry run end to end on the real archive: no Gemini, no ledger line, status written
+with tempfile.TemporaryDirectory() as d:
+    d = Path(d)
+    ll.VIEWS, ll.OUTCOMES, ll.STATUS = d / "v.jsonl", d / "o.jsonl", d / "s.json"
+    ll.fetch_json = lambda *a, **k: (_ for _ in ()).throw(OSError("no network in tests"))
+    latest = max(ll.load_closes()["QQQ"])
+    import os
+    os.environ.pop("LEARNING_LOOP_LIVE", None)
+    assert ll.main(["--now", f"{latest}T23:00:00+00:00"]) == 0
+    st = json.loads(ll.STATUS.read_text(encoding="utf-8"))
+    assert not ll.VIEWS.exists() and st["live"] is False and st["production_use"] is False and st["final"] == "NO"
+    assert st["skipped_reason_zh"] in ("演练模式（LEARNING_LOOP_LIVE 未开启），不调用 Gemini", "今天没有值得研究的变化") \
+        or st["skipped_reason_zh"].startswith("价格数据未到"), st
+
+src = (ROOT / "scripts" / "learning_loop.py").read_text(encoding="utf-8")
+for w in ("broker", "place_order", "下单"):
+    assert w not in src.replace("never an order", ""), w
+print("PASS learning loop v0: plan, validation, restatement, quota gate, attested append-only views, frozen scoring, dry run")
+
+# one attempt only; a busy answer returns no view (stdlib POST injected)
+assert ll.call_gemini("p", "k", post=lambda *a: (200, {"outputs": [{"text": '{"decision":"abstain"}'}]})) == ({"decision": "abstain"}, 200)
+assert ll.call_gemini("p", "k", post=lambda *a: (503, None)) == (None, 503)
+print("PASS learning loop Gemini call: one attempt, busy -> no view")

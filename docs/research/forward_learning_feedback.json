@@ -1,48 +1,48 @@
 {
   "version": "6.12.1",
-  "generated_at": "2026-12-04T17:04:42.429332+00:00",
+  "generated_at": "2026-12-04T21:29:34.900702+00:00",
   "mode": "shadow_research_only",
   "playbooks": {
     "CP-01": {
-      "state": "forward_early",
+      "state": "forward_supportive",
       "forward_provenance": "forward_out_of_sample",
       "replay_provenance": "historical_replay_post_rule_design",
-      "trigger_records": 37,
-      "mature5": 29,
-      "mature20": 0,
+      "trigger_records": 40,
+      "mature5": 32,
+      "mature20": 3,
       "mature60": 0,
-      "aligned_rate5": 0.6551724137931034,
-      "aligned_rate20": null,
+      "aligned_rate5": 0.6875,
+      "aligned_rate20": 0.6666666666666666,
       "aligned_rate60": null,
       "baseline_mismatch": 0,
       "timing_uncertain": 0,
-      "replay_effective_n20": 149,
-      "replay_aligned_rate20": 0.6198069385405248,
+      "replay_effective_n20": 150,
+      "replay_aligned_rate20": 0.6201671292013567,
       "attribution": [],
       "by_state_detail": {
         "tier1": {
-          "trigger_records": 32,
+          "trigger_records": 35,
           "late_detected": 0,
           "timing_uncertain": 0,
           "baseline_mismatch": 0,
           "horizons": {
             "5": {
-              "mature": 24,
-              "aligned": 14,
+              "mature": 27,
+              "aligned": 17,
               "not_aligned": 10,
               "pending": 8
             },
             "20": {
-              "mature": 0,
-              "aligned": 0,
-              "not_aligned": 0,
+              "mature": 3,
+              "aligned": 2,
+              "not_aligned": 1,
               "pending": 32
             },
             "60": {
               "mature": 0,
               "aligned": 0,
               "not_aligned": 0,
-              "pending": 32
+              "pending": 35
             }
           }
         },
@@ -87,8 +87,8 @@
       "aligned_rate60": null,
       "baseline_mismatch": 0,
       "timing_uncertain": 2,
-      "replay_effective_n20": 564,
-      "replay_aligned_rate20": 0.531357029828259,
+      "replay_effective_n20": 565,
+      "replay_aligned_rate20": 0.5306422046523629,
       "attribution": [
         {
           "tag": "late_detection_timing",
@@ -248,26 +248,26 @@
       "replay_provenance": "historical_replay_post_rule_design",
       "trigger_records": 38,
       "mature5": 38,
-      "mature20": 19,
+      "mature20": 22,
       "mature60": 0,
       "aligned_rate5": 0.34210526315789475,
-      "aligned_rate20": 0.0,
+      "aligned_rate20": 0.045454545454545456,
       "aligned_rate60": null,
       "baseline_mismatch": 0,
       "timing_uncertain": 0,
       "replay_effective_n20": 228,
-      "replay_aligned_rate20": 0.5942236543740304,
+      "replay_aligned_rate20": 0.5932948695759783,
       "attribution": [
         {
           "tag": "forward_direction_challenging",
           "severity": "review",
-          "evidence_n": 19,
+          "evidence_n": 22,
           "hypothesis": "20日 Forward 方向一致率偏低；需要检查触发条件是否过宽、状态持续时间或环境依赖。"
         },
         {
           "tag": "replay_forward_divergence",
           "severity": "review",
-          "evidence_n": 19,
+          "evidence_n": 22,
           "hypothesis": "Forward 与历史 Replay 的20日方向一致率出现明显偏离；优先检查市场环境差异、样本聚类与状态定义，不自动改阈值。"
         }
       ],
@@ -285,10 +285,10 @@
               "pending": 0
             },
             "20": {
-              "mature": 12,
-              "aligned": 0,
-              "not_aligned": 12,
-              "pending": 16
+              "mature": 15,
+              "aligned": 1,
+              "not_aligned": 14,
+              "pending": 13
             },
             "60": {
               "mature": 0,
@@ -379,12 +379,12 @@
   "counts": {
     "playbooks": 3,
     "challenger_candidates": 2,
-    "forward_mature20": 27,
+    "forward_mature20": 33,
     "forward_mature60": 0,
     "attribution_reviews": 5
   },
   "change_log": {
-    "previous_generated_at": "2026-12-03T21:28:31.227981+00:00",
+    "previous_generated_at": "2026-12-04T17:04:42.429332+00:00",
     "stateless_recompute": true,
     "automatic_promotion": false
   },

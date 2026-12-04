@@ -1,6 +1,6 @@
 {
   "version": "6.14.3",
-  "generated_at": "2026-12-04T11:31:04.847234+00:00",
+  "generated_at": "2026-12-04T17:05:48.146195+00:00",
   "mode": "autonomous_research_planner",
   "queue": [
     {
@@ -9,7 +9,7 @@
       "key": "NBIS",
       "title": "NBIS · 异动/趋势专项研究",
       "priority": 88.0,
-      "why_now": "单日涨跌 +12.3%，达到重大异动阈值",
+      "why_now": "单日涨跌 +12.2%，达到重大异动阈值",
       "questions": [
         "这次变化由公司事件、行业共振还是市场因素驱动？",
         "支持原 Thesis 的证据是什么？",
@@ -29,7 +29,36 @@
       "base_priority": 88.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-12-03T21:29:33.578812+00:00",
-      "run_count": 4,
+      "run_count": 5,
+      "carry_forward": false
+    },
+    {
+      "task_id": "eb054a47feca22",
+      "kind": "market_anomaly",
+      "key": "BTC/USD",
+      "title": "BTC/USD · 异动/趋势专项研究",
+      "priority": 88.0,
+      "why_now": "单日涨跌 -10.4%，达到重大异动阈值",
+      "questions": [
+        "这次变化由公司事件、行业共振还是市场因素驱动？",
+        "支持原 Thesis 的证据是什么？",
+        "最强反证是什么？",
+        "明日需要验证什么？"
+      ],
+      "evidence_sources": [
+        "market_data",
+        "trend_pulse",
+        "SEC/IR",
+        "company_news",
+        "industry_peers"
+      ],
+      "status": "open",
+      "review_window_days": 2,
+      "guardrail": "研究任务不是交易指令；结论必须同时记录支持证据、反证与未知项。",
+      "base_priority": 88.0,
+      "controlled_learning_delta": 0.0,
+      "first_seen_at": "2026-12-03T21:29:33.578812+00:00",
+      "run_count": 5,
       "carry_forward": false
     },
     {
@@ -60,7 +89,7 @@
       "base_priority": 82.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-12-03T21:29:33.578812+00:00",
-      "run_count": 4,
+      "run_count": 5,
       "carry_forward": false
     },
     {
@@ -99,7 +128,7 @@
       "base_priority": 78.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-10-30T23:26:42.310122+00:00",
-      "run_count": 105,
+      "run_count": 106,
       "carry_forward": false
     },
     {
@@ -108,7 +137,7 @@
       "key": "US_BREADTH",
       "title": "美股 · 市场宽度走弱",
       "priority": 78.0,
-      "why_now": "市场参与度评分 69.9，风险信号 2 项。",
+      "why_now": "市场参与度评分 70.0，风险信号 2 项。",
       "questions": [
         "20/50日宽度是否连续修复？",
         "RSP是否开始追上SPY？",
@@ -127,12 +156,12 @@
       "review_window_days": 5,
       "guardrail": "研究任务不是交易指令；结论必须同时记录支持证据、反证与未知项。",
       "breadth_level": "weakening",
-      "participation_score": 69.9,
+      "participation_score": 70.0,
       "combination_key": "B20_OK|B50_OK|B200_OK|SLOPE_UP|SPY_RSP_OK|QQQ_QQQE_OK|AD_NEG|NH52_THIN",
       "base_priority": 78.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-12-03T21:29:33.578812+00:00",
-      "run_count": 4,
+      "run_count": 5,
       "carry_forward": false
     },
     {
@@ -161,7 +190,7 @@
       "base_priority": 74.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-11-27T21:29:52.698306+00:00",
-      "run_count": 17,
+      "run_count": 18,
       "carry_forward": false
     },
     {
@@ -190,7 +219,7 @@
       "base_priority": 74.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-11-30T21:29:20.568952+00:00",
-      "run_count": 12,
+      "run_count": 13,
       "carry_forward": false
     },
     {
@@ -199,7 +228,7 @@
       "key": "AMD",
       "title": "AMD · 异动/趋势专项研究",
       "priority": 72.0,
-      "why_now": "单日涨跌 +7.2%，达到重点复查阈值",
+      "why_now": "单日涨跌 +7.1%，达到重点复查阈值",
       "questions": [
         "这次变化由公司事件、行业共振还是市场因素驱动？",
         "支持原 Thesis 的证据是什么？",
@@ -219,7 +248,7 @@
       "base_priority": 72.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-12-01T21:29:50.439569+00:00",
-      "run_count": 9,
+      "run_count": 10,
       "carry_forward": false
     },
     {
@@ -248,8 +277,10 @@
       "base_priority": 72.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-12-02T21:30:38.699644+00:00",
-      "run_count": 6,
-      "carry_forward": false
+      "run_count": 7,
+      "carry_forward": true,
+      "last_carried_at": "2026-12-04T17:05:48.146195+00:00",
+      "carry_reason": "persistent_backlog_not_regenerated_this_snapshot"
     },
     {
       "task_id": "715d52b0b1f0df",
@@ -257,7 +288,7 @@
       "key": "DRAM",
       "title": "DRAM · 异动/趋势专项研究",
       "priority": 72.0,
-      "why_now": "单日涨跌 +5.9%，达到重点复查阈值",
+      "why_now": "单日涨跌 +6.2%，达到重点复查阈值",
       "questions": [
         "这次变化由公司事件、行业共振还是市场因素驱动？",
         "支持原 Thesis 的证据是什么？",
@@ -277,7 +308,7 @@
       "base_priority": 72.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-12-03T21:29:33.578812+00:00",
-      "run_count": 4,
+      "run_count": 5,
       "carry_forward": false
     },
     {
@@ -306,37 +337,10 @@
       "base_priority": 72.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-12-03T21:29:33.578812+00:00",
-      "run_count": 4,
-      "carry_forward": false
-    },
-    {
-      "task_id": "eb054a47feca22",
-      "kind": "market_anomaly",
-      "key": "BTC/USD",
-      "title": "BTC/USD · 异动/趋势专项研究",
-      "priority": 72.0,
-      "why_now": "单日涨跌 -7.8%，达到重点复查阈值",
-      "questions": [
-        "这次变化由公司事件、行业共振还是市场因素驱动？",
-        "支持原 Thesis 的证据是什么？",
-        "最强反证是什么？",
-        "明日需要验证什么？"
-      ],
-      "evidence_sources": [
-        "market_data",
-        "trend_pulse",
-        "SEC/IR",
-        "company_news",
-        "industry_peers"
-      ],
-      "status": "open",
-      "review_window_days": 2,
-      "guardrail": "研究任务不是交易指令；结论必须同时记录支持证据、反证与未知项。",
-      "base_priority": 72.0,
-      "controlled_learning_delta": 0.0,
-      "first_seen_at": "2026-12-03T21:29:33.578812+00:00",
-      "run_count": 4,
-      "carry_forward": false
+      "run_count": 5,
+      "carry_forward": true,
+      "last_carried_at": "2026-12-04T17:05:48.146195+00:00",
+      "carry_reason": "persistent_backlog_not_regenerated_this_snapshot"
     },
     {
       "task_id": "f53d7e0ebf3c87",
@@ -406,7 +410,7 @@
       "base_priority": 70.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-10-07T04:39:21.812896+00:00",
-      "run_count": 325,
+      "run_count": 326,
       "carry_forward": false
     },
     {
@@ -460,7 +464,7 @@
       "base_priority": 70.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-10-08T06:30:16.979713+00:00",
-      "run_count": 246,
+      "run_count": 247,
       "carry_forward": false
     },
     {
@@ -514,7 +518,7 @@
       "base_priority": 70.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-10-08T06:30:16.979713+00:00",
-      "run_count": 246,
+      "run_count": 247,
       "carry_forward": false
     },
     {
@@ -544,7 +548,7 @@
       "base_priority": 68.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-10-04T09:04:25.868710+00:00",
-      "run_count": 451,
+      "run_count": 452,
       "carry_forward": false
     },
     {
@@ -574,7 +578,7 @@
       "base_priority": 68.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-10-04T13:28:51.827833+00:00",
-      "run_count": 442,
+      "run_count": 443,
       "carry_forward": false
     },
     {
@@ -604,7 +608,7 @@
       "base_priority": 68.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-10-07T10:59:08.076671+00:00",
-      "run_count": 277,
+      "run_count": 278,
       "carry_forward": false
     },
     {
@@ -635,7 +639,7 @@
       "base_priority": 67.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-10-04T05:19:17.255245+00:00",
-      "run_count": 465,
+      "run_count": 466,
       "carry_forward": false
     },
     {
@@ -666,7 +670,7 @@
       "base_priority": 67.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-10-04T05:19:17.255248+00:00",
-      "run_count": 465,
+      "run_count": 466,
       "carry_forward": false
     },
     {
@@ -728,7 +732,7 @@
       "base_priority": 64.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-10-07T04:05:09.798011+00:00",
-      "run_count": 339,
+      "run_count": 340,
       "carry_forward": false
     },
     {
@@ -780,7 +784,7 @@
       "base_priority": 64.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-10-07T04:39:21.812876+00:00",
-      "run_count": 325,
+      "run_count": 326,
       "carry_forward": false
     },
     {
@@ -839,7 +843,7 @@
       "base_priority": 64.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-10-14T00:07:18.103260+00:00",
-      "run_count": 183,
+      "run_count": 184,
       "carry_forward": false
     },
     {
@@ -870,7 +874,7 @@
       "base_priority": 62.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-10-04T05:19:17.255231+00:00",
-      "run_count": 465,
+      "run_count": 466,
       "carry_forward": false
     },
     {
@@ -898,7 +902,35 @@
       "base_priority": 60.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-12-01T21:29:50.439569+00:00",
-      "run_count": 9,
+      "run_count": 10,
+      "carry_forward": false
+    },
+    {
+      "task_id": "124004c1b31e32",
+      "kind": "discovery",
+      "key": "BTC/USD",
+      "title": "BTC/USD · 新机会核验",
+      "priority": 60.0,
+      "why_now": "核对官方公司事件、新闻、成交量和行业联动；确认事件真实性后再决定是否升级。",
+      "questions": [
+        "是否存在官方公告或可靠新闻？",
+        "是否有行业联动？",
+        "异常是否持续？",
+        "有什么反证？"
+      ],
+      "evidence_sources": [
+        "SEC/IR",
+        "reliable_news",
+        "market_data",
+        "industry_peers"
+      ],
+      "status": "open",
+      "review_window_days": 2,
+      "guardrail": "研究任务不是交易指令；结论必须同时记录支持证据、反证与未知项。",
+      "base_priority": 60.0,
+      "controlled_learning_delta": 0.0,
+      "first_seen_at": "2026-12-04T17:05:48.146195+00:00",
+      "run_count": 1,
       "carry_forward": false
     },
     {
@@ -926,7 +958,7 @@
       "base_priority": 58.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-10-02T12:50:25.083840+00:00",
-      "run_count": 504,
+      "run_count": 505,
       "carry_forward": false
     },
     {
@@ -954,7 +986,7 @@
       "base_priority": 58.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-10-02T12:50:25.083849+00:00",
-      "run_count": 504,
+      "run_count": 505,
       "carry_forward": false
     },
     {
@@ -982,7 +1014,7 @@
       "base_priority": 58.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-10-02T12:50:25.083852+00:00",
-      "run_count": 504,
+      "run_count": 505,
       "carry_forward": false
     }
   ],
@@ -993,7 +1025,7 @@
       "key": "NBIS",
       "title": "NBIS · 异动/趋势专项研究",
       "priority": 88.0,
-      "why_now": "单日涨跌 +12.3%，达到重大异动阈值",
+      "why_now": "单日涨跌 +12.2%，达到重大异动阈值",
       "questions": [
         "这次变化由公司事件、行业共振还是市场因素驱动？",
         "支持原 Thesis 的证据是什么？",
@@ -1013,7 +1045,36 @@
       "base_priority": 88.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-12-03T21:29:33.578812+00:00",
-      "run_count": 4,
+      "run_count": 5,
+      "carry_forward": false
+    },
+    {
+      "task_id": "eb054a47feca22",
+      "kind": "market_anomaly",
+      "key": "BTC/USD",
+      "title": "BTC/USD · 异动/趋势专项研究",
+      "priority": 88.0,
+      "why_now": "单日涨跌 -10.4%，达到重大异动阈值",
+      "questions": [
+        "这次变化由公司事件、行业共振还是市场因素驱动？",
+        "支持原 Thesis 的证据是什么？",
+        "最强反证是什么？",
+        "明日需要验证什么？"
+      ],
+      "evidence_sources": [
+        "market_data",
+        "trend_pulse",
+        "SEC/IR",
+        "company_news",
+        "industry_peers"
+      ],
+      "status": "open",
+      "review_window_days": 2,
+      "guardrail": "研究任务不是交易指令；结论必须同时记录支持证据、反证与未知项。",
+      "base_priority": 88.0,
+      "controlled_learning_delta": 0.0,
+      "first_seen_at": "2026-12-03T21:29:33.578812+00:00",
+      "run_count": 5,
       "carry_forward": false
     },
     {
@@ -1044,7 +1105,7 @@
       "base_priority": 82.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-12-03T21:29:33.578812+00:00",
-      "run_count": 4,
+      "run_count": 5,
       "carry_forward": false
     },
     {
@@ -1083,7 +1144,7 @@
       "base_priority": 78.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-10-30T23:26:42.310122+00:00",
-      "run_count": 105,
+      "run_count": 106,
       "carry_forward": false
     },
     {
@@ -1092,7 +1153,7 @@
       "key": "US_BREADTH",
       "title": "美股 · 市场宽度走弱",
       "priority": 78.0,
-      "why_now": "市场参与度评分 69.9，风险信号 2 项。",
+      "why_now": "市场参与度评分 70.0，风险信号 2 项。",
       "questions": [
         "20/50日宽度是否连续修复？",
         "RSP是否开始追上SPY？",
@@ -1111,12 +1172,12 @@
       "review_window_days": 5,
       "guardrail": "研究任务不是交易指令；结论必须同时记录支持证据、反证与未知项。",
       "breadth_level": "weakening",
-      "participation_score": 69.9,
+      "participation_score": 70.0,
       "combination_key": "B20_OK|B50_OK|B200_OK|SLOPE_UP|SPY_RSP_OK|QQQ_QQQE_OK|AD_NEG|NH52_THIN",
       "base_priority": 78.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-12-03T21:29:33.578812+00:00",
-      "run_count": 4,
+      "run_count": 5,
       "carry_forward": false
     },
     {
@@ -1145,7 +1206,7 @@
       "base_priority": 74.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-11-27T21:29:52.698306+00:00",
-      "run_count": 17,
+      "run_count": 18,
       "carry_forward": false
     },
     {
@@ -1174,7 +1235,7 @@
       "base_priority": 74.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-11-30T21:29:20.568952+00:00",
-      "run_count": 12,
+      "run_count": 13,
       "carry_forward": false
     },
     {
@@ -1183,7 +1244,7 @@
       "key": "AMD",
       "title": "AMD · 异动/趋势专项研究",
       "priority": 72.0,
-      "why_now": "单日涨跌 +7.2%，达到重点复查阈值",
+      "why_now": "单日涨跌 +7.1%，达到重点复查阈值",
       "questions": [
         "这次变化由公司事件、行业共振还是市场因素驱动？",
         "支持原 Thesis 的证据是什么？",
@@ -1203,7 +1264,7 @@
       "base_priority": 72.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-12-01T21:29:50.439569+00:00",
-      "run_count": 9,
+      "run_count": 10,
       "carry_forward": false
     },
     {
@@ -1232,8 +1293,10 @@
       "base_priority": 72.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-12-02T21:30:38.699644+00:00",
-      "run_count": 6,
-      "carry_forward": false
+      "run_count": 7,
+      "carry_forward": true,
+      "last_carried_at": "2026-12-04T17:05:48.146195+00:00",
+      "carry_reason": "persistent_backlog_not_regenerated_this_snapshot"
     },
     {
       "task_id": "715d52b0b1f0df",
@@ -1241,7 +1304,7 @@
       "key": "DRAM",
       "title": "DRAM · 异动/趋势专项研究",
       "priority": 72.0,
-      "why_now": "单日涨跌 +5.9%，达到重点复查阈值",
+      "why_now": "单日涨跌 +6.2%，达到重点复查阈值",
       "questions": [
         "这次变化由公司事件、行业共振还是市场因素驱动？",
         "支持原 Thesis 的证据是什么？",
@@ -1261,44 +1324,15 @@
       "base_priority": 72.0,
       "controlled_learning_delta": 0.0,
       "first_seen_at": "2026-12-03T21:29:33.578812+00:00",
-      "run_count": 4,
-      "carry_forward": false
-    },
-    {
-      "task_id": "64ea749d2c36e3",
-      "kind": "market_anomaly",
-      "key": "ORCL",
-      "title": "ORCL · 异动/趋势专项研究",
-      "priority": 72.0,
-      "why_now": "Trend Pulse 阶段从 趋势恶化 变为 修复中",
-      "questions": [
-        "这次变化由公司事件、行业共振还是市场因素驱动？",
-        "支持原 Thesis 的证据是什么？",
-        "最强反证是什么？",
-        "明日需要验证什么？"
-      ],
-      "evidence_sources": [
-        "market_data",
-        "trend_pulse",
-        "SEC/IR",
-        "company_news",
-        "industry_peers"
-      ],
-      "status": "open",
-      "review_window_days": 2,
-      "guardrail": "研究任务不是交易指令；结论必须同时记录支持证据、反证与未知项。",
-      "base_priority": 72.0,
-      "controlled_learning_delta": 0.0,
-      "first_seen_at": "2026-12-03T21:29:33.578812+00:00",
-      "run_count": 4,
+      "run_count": 5,
       "carry_forward": false
     }
   ],
   "counts": {
-    "open": 27,
+    "open": 28,
     "high_priority": 14,
     "persistent": 27,
-    "carried_backlog": 0,
+    "carried_backlog": 2,
     "expired_backlog": 0
   },
   "planner_policy": {

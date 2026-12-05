@@ -14,7 +14,8 @@ def data(session="2026-10-08", ixic=-0.0125, vix=15.4):
           "OLD": {"available": True, "date": "2026-10-01", "state": "修复中", "score": 10}}
     px = {k: {"date": session, "close": 100.0} for k in ("QQQ", "LITE", "SOFI")}
     return {"trend_pulse": tp, "stocks": px, "index": {},
-            "market_indicators": {"spx": {"day_chg": -0.004}, "ixic": {"day_chg": ixic}, "vix": {"day_chg": 0.02, "close": vix}}}
+            "market_indicators": {"spx": {"date": session, "day_chg": -0.004}, "ixic": {"date": session, "day_chg": ixic},
+                                  "vix": {"date": session, "day_chg": 0.02, "close": vix}}}
 
 before_open = datetime(2026, 10, 9, 4, 0, tzinfo=timezone.utc)     # 00:00 ET 10/09
 after_open = datetime(2026, 10, 9, 14, 0, tzinfo=timezone.utc)      # 10:00 ET 10/09
@@ -57,3 +58,28 @@ txt = json.dumps(rows, ensure_ascii=False)
 for k in ("user_id", "hasThesis", "position", "account", "strike"):
     assert k not in txt
 print("PASS forward observation engine")
+
+
+# audit 2026-12-05 P0-1: index values dated after the session (e.g. next-day intraday) are ignored, never used
+d_bad = data(ixic=-0.05)
+d_bad["market_indicators"]["ixic"]["date"] = "2026-10-09"
+rb, _ = foe.build_observations(d_bad, before_open)
+qb = next(r for r in rb if r["symbol"] == "QQQ")
+assert qb["market"]["ixic_chg"] is None and qb["market"]["mode"] == "normal" and qb["market"]["input_dates"]["ixic"] == "2026-10-09"
+# audit 2026-12-05 P0-2: an unreadable committed baseline fails closed
+assert foe.check_append_only(None, ['{"a":1}']) == (False, "baseline_unreadable")
+import subprocess as _sp, tempfile as _tf
+with _tf.TemporaryDirectory() as _d:
+    _saved = foe.ROOT
+    try:
+        foe.ROOT = Path(_d)                       # not a git repository -> None, not []
+        assert foe.committed_lines(Path(_d) / "x.jsonl") is None
+        _sp.run(["git", "init", "-q"], cwd=_d, check=True)
+        assert foe.committed_lines(Path(_d) / "x.jsonl") is None          # no HEAD yet
+        (Path(_d) / "y").write_text("y")
+        _sp.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "add", "y"], cwd=_d, check=True)
+        _sp.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "y"], cwd=_d, check=True)
+        assert foe.committed_lines(Path(_d) / "x.jsonl") == []            # new ledger, HEAD exists
+    finally:
+        foe.ROOT = _saved
+print("PASS audit 2026-12-05: dated market inputs, fail-closed baseline")

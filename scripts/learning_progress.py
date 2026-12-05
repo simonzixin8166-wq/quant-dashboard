@@ -100,21 +100,25 @@ def experience(obs, card):
     if not card:
         return {"status": "unavailable"}
     cells = genuine_cells(card, 20)
-    scored, hits = total(cells, "scored"), total(cells, "hits")
+    scored = total(cells, "scored")
+    # audit 2026-12-05 (P0-3): no hit count or rate for a category below the contract minimum, and no rate pooled
+    # across decision classes / eligibility (rows of one episode are correlated; pooling them overstates certainty)
     cats = [{"decision": c.get("decision"), "eligible": c.get("eligible"), "scored": c.get("scored"),
-             "hits": c.get("hits"), "abstain": c.get("abstain"), "status": c.get("status")} for c in cells]
+             "hits": c.get("hits") if c.get("status") not in (None, "INSUFFICIENT") else None,
+             "episode_scored": c.get("episode_scored"), "abstain": c.get("abstain"), "status": c.get("status")}
+            for c in cells]
     horizons = {}
     for h, row in ((obs or {}).get("horizons") or {}).items():
         horizons[h] = {"matured": row.get("matured_attested"), "earliest_maturity": row.get("earliest_maturity")}
     promoted = [c for c in card.get("cells") or [] if c.get("group") == "promoted" and c.get("h") == 20]
     return {
         "status": "ok", "as_of_session": card.get("as_of_session"),
-        "h20": {"matured": total(cells, "matured"), "scored": scored, "hits": hits, "hit_rate": ratio(hits, scored),
-                "episode_scored": total(cells, "episode_scored")},
+        "h20": {"matured": total(cells, "matured"), "scored": scored, "episode_scored": total(cells, "episode_scored"),
+                "pooled_rate": None, "pooled_note_zh": "不同判断类别不合并计算命中率；只看各类别自己的结果（每类至少 20 个才报告）。"},
         "horizons": horizons, "categories": cats,
         "categories_reportable": sum(1 for c in cells if c.get("status") != "INSUFFICIENT"),
         "categories_total": len(cells),
-        "promoted_separate": {"scored": total(promoted, "scored"), "hits": total(promoted, "hits"),
+        "promoted_separate": {"scored": total(promoted, "scored"),
                               "note_zh": "Owner 批准的历史重建样本，不是真实前瞻，不合并进上面的分母。"},
         "note_zh": "n≥20 只是最低报告门槛，不代表已证明有预测能力；命中率需要按类别、独立样本和到期周数看。",
     }

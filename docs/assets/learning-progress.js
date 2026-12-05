@@ -4,6 +4,7 @@
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const frac=r=>r&&r.n?`${r.k}/${r.n} = ${Number(r.value).toFixed(2)}`:'不可用';
 const ci=r=>r&&r.ci95?`<small>95% 区间 [${r.ci95[0].toFixed(2)}, ${r.ci95[1].toFixed(2)}]</small>`:'';
+const h20n=e=>(e.h20&&e.h20.pooled_note_zh)?' '+e.h20.pooled_note_zh:'';
 const ROLE={production:'生产',shadow:'影子',challenger:'对照',former_production:'原生产（11/24 前）',forum_shadow:'论坛影子'};
 const STATUS={complete:'已测完',partial:'进行中'};
 const CAT_STATUS={INSUFFICIENT:'样本不足',reportable_minimum_only:'达到最低报告门槛'};
@@ -19,10 +20,10 @@ function understanding(u){
 
 function experience(e){
   if(!e||e.status!=='ok')return `<p class="lp-unavailable">不可用</p>`;
-  const cats=(e.categories||[]).map(c=>`<tr><td>${esc(c.decision)}<small>${c.eligible?'符合入选条件':'不符合入选条件'}</small></td><td>${c.scored?`${c.hits}/${c.scored}`:(c.abstain?`弃权 ${c.abstain}，不计分`:'—')}</td><td>${esc(CAT_STATUS[c.status]||c.status)}</td></tr>`).join('');
+  const cats=(e.categories||[]).map(c=>`<tr><td>${esc(c.decision)}<small>${c.eligible?'符合入选条件':'不符合入选条件'}</small></td><td>${c.scored?(c.hits==null?`已计分 ${c.scored}（不足 20，不报命中）`:`${c.hits}/${c.scored}`):(c.abstain?`弃权 ${c.abstain}，不计分`:'—')}${c.episode_scored?`<small>独立判断 ${c.episode_scored}</small>`:''}</td><td>${esc(CAT_STATUS[c.status]||c.status)}</td></tr>`).join('');
   const hz=Object.entries(e.horizons||{}).map(([h,v])=>`<li>${h} 日：已到期 ${v.matured??'—'}${v.matured?'':`，最早 ${esc(v.earliest_maturity||'—')} 到期`}</li>`).join('');
   const p=e.promoted_separate||{};
-  return `<ul class="lp-list">${hz}</ul><div class="journal-table-wrap"><table class="journal-table lp-table"><thead><tr><th>判断类别（20 日）</th><th>命中 / 已计分</th><th>状态</th></tr></thead><tbody>${cats}</tbody></table></div><p class="lp-note">${esc(e.note_zh||'')} 历史重建样本单独统计：命中 ${p.hits??'—'}/${p.scored??'—'}，不并入真实前瞻。</p>`;
+  return `<ul class="lp-list">${hz}</ul><div class="journal-table-wrap"><table class="journal-table lp-table"><thead><tr><th>判断类别（20 日）</th><th>命中 / 已计分</th><th>状态</th></tr></thead><tbody>${cats}</tbody></table></div><p class="lp-note">${esc(e.note_zh||'')} 历史重建样本单独统计：已计分 ${p.scored??'—'}，不并入真实前瞻。${esc(h20n(e))}</p>`;
 }
 
 function reliability(r){
@@ -40,7 +41,7 @@ function render(root,d){
   const tiles=[
     tile('1 · 理解是否正确',prod?frac(prod.recall).split(' = ')[1]:'不可用',prod?`生产 ${esc(prod.extractor)} 召回率（${prod.recall.k}/${prod.recall.n}），精确率 ${prod.precision.value.toFixed(2)}`:'没有冻结测试成绩'),
     tile('2 · 独立判断',j.observations??'不可用',j.status==='ok'?`${j.sessions} 个交易日；20 日到期 ${j.matured_20}，其中弃权 ${j.abstain_20}`:'不可用'),
-    tile('3 · 已验证经验',h.scored??'不可用',e.status==='ok'?`20 日已计分（命中 ${h.hits}）；可报告类别 ${e.categories_reportable}/${e.categories_total}`:'不可用'),
+    tile('3 · 已验证经验',h.scored??'不可用',e.status==='ok'?`20 日已计分（独立判断 ${h.episode_scored??'—'}）；可报告类别 ${e.categories_reportable}/${e.categories_total}，不合并算总命中率`:'不可用'),
     tile('4 · 是否更可靠',r.trend_state==='INSUFFICIENT'?'样本不足':'只描述',`已记录 ${r.weeks_recorded??0}/${r.min_weeks??4} 周`),
   ].join('');
   root.innerHTML=`<section class="hero compact-hero"><div><h1>学习进度 · 四项衡量</h1><p>每天收盘后自动更新，全部带分母。学习状态：<b>${esc(d.learning_state||'UNPROVEN')} / FINAL=${esc(d.final||'NO')}</b>。更新于 ${esc(String(d.generated_at||'').slice(0,16).replace('T',' '))} UTC。</p></div></section>

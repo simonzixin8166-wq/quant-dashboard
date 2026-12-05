@@ -21,6 +21,10 @@ busy = {"price": {"ret_5": -0.05, "ret_20": -0.10}, "authors": {"bull_authors": 
 picks = ll.plan({k: busy for k in ll.TOPICS}, {"gold"})
 assert len(picks) == 3 and picks[0]["topic"] == "gold" and "有观点今天到期" in picks[0]["why_zh"]
 assert ll.plan({"nasdaq": {"price": None}}, set()) == []
+# one-day shock (2026-12-04: SMH -6.1% while the 5-day change was +0.2%) is a reason to look
+shock = {"price": {"ret_1": -0.061, "ret_5": 0.002, "ret_20": -0.016}, "authors": {}, "regime": {"changed": False}}
+_p = ll.plan({"ai_semis": shock, "nasdaq": calm}, set())
+assert [x["topic"] for x in _p] == ["ai_semis"] and "单日涨跌 -6.1%" in _p[0]["why_zh"]
 
 # validate: a view needs direction, allowed horizon, citable evidence, invalidation and confidence
 ids = {"price:ret_20", "author:bullish", "regime:type"}

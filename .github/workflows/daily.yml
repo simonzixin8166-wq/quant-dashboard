@@ -391,6 +391,21 @@ jobs:
         if: steps.learning_loop.outcome == 'failure'
         run: python scripts/module_failure_marker.py learning_loop
 
+      # Audit 2026-12-05 (P0-2): external checkpoint of the public learning ledgers in the private hash chain.
+      # A rewritten or shortened past line fails this step (TAMPER_SUSPECTED) and marks the module failed.
+      - name: Forward ledger checkpoint (private hash chain)
+        id: forward_checkpoint
+        continue-on-error: true
+        env:
+          MYALPHA_LEDGER_REPO: ${{ vars.MYALPHA_LEDGER_REPO || 'simonzixin8166-wq/myalpha-ledger-private' }}
+          MYALPHA_LEDGER_TOKEN: ${{ secrets.MYALPHA_LEDGER_TOKEN }}
+          MYALPHA_LEDGER_BRANCH: main
+        run: python scripts/forward_checkpoint.py
+
+      - name: Record forward_checkpoint failure (visible in system status)
+        if: steps.forward_checkpoint.outcome == 'failure'
+        run: python scripts/module_failure_marker.py forward_checkpoint
+
       - name: Macro event outcomes + tranche Shadow + homepage event row (Shadow)
         id: macro_event_watch
         continue-on-error: true
@@ -651,6 +666,8 @@ jobs:
           python tests/test_drawdown_regime.py
           python tests/test_sim_tqqq_ma200.py
           python tests/test_learning_loop.py
+          python tests/test_forward_checkpoint.py
+          python tests/test_shadow_isolation.py
           python tests/test_event_calendar.py
           python tests/test_thesis_revision_memory.py
           python tests/test_v610a_playbook_engine.py
@@ -686,6 +703,7 @@ jobs:
           git config user.email "actions@github.com"
           git add docs/ research/archive/ research/knowledge/ research/store/source_store.json data/history/stooq_watchlist.zip
           if [ -f research/audit/sec_fact_reconciliation.json ]; then git add research/audit/sec_fact_reconciliation.json; fi
+          if [ -f research/audit/forward_checkpoint_status.json ]; then git add research/audit/forward_checkpoint_status.json; fi
           if [ -d research/outlook ]; then git add research/outlook/; fi
           if [ -d research/regime ]; then git add research/regime/; fi
           if [ -d research/sim ]; then git add research/sim/; fi

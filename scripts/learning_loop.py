@@ -108,7 +108,7 @@ def price_facts(closes: dict, sym: str, day: str) -> dict | None:
     last = s[day]
     sma200 = sum(s[d] for d in ds[-200:]) / 200
     hi = max(s[d] for d in ds[-252:])
-    return {"close": round(last, 4), "ret_5": round(ret(s, day, 5), 4), "ret_20": round(ret(s, day, 20), 4),
+    return {"close": round(last, 4), "ret_1": round(ret(s, day, 1), 4), "ret_5": round(ret(s, day, 5), 4), "ret_20": round(ret(s, day, 20), 4),
             "ret_60": round(ret(s, day, 60), 4), "vs_sma200": round(last / sma200 - 1, 4),
             "from_52w_high": round(last / hi - 1, 4)}
 
@@ -164,6 +164,9 @@ def plan(topic_ctx: dict, matured_topics: set) -> list:
         if not p:
             continue
         score, why = 0, []
+        if abs(p.get("ret_1") or 0) >= 0.03:
+            # 2026-12-04: SMH -6.1% in one day left the 5-day change near zero and the topic was not picked
+            score += 2; why.append(f"单日涨跌 {p['ret_1']:+.1%}")
         if abs(p["ret_5"]) >= 0.03:
             score += 2; why.append(f"5 日涨跌 {p['ret_5']:+.1%}")
         if abs(p["ret_20"]) >= 0.08:

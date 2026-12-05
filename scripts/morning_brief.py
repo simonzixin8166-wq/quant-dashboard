@@ -145,7 +145,7 @@ def learning_line(learn):
     prod = u.get("production") or {}
     gem = next((r for r in u.get("rows") or [] if str(r.get("extractor", "")).startswith("gemini")), None)
     h = e.get("h20") or {}
-    parts = [f"判断 {j.get('observations', '—')} 条", f"20 日已计分 {h.get('scored', '—')}（命中 {h.get('hits', '—')}）"]
+    parts = [f"判断 {j.get('observations', '—')} 条", f"20 日已计分 {h.get('scored', '—')}（独立判断 {h.get('episode_scored', '—')}，不合并算命中率）"]
     if prod.get("recall"):
         parts.append(f"生产召回率 {prod['recall']['k']}/{prod['recall']['n']}")
     if gem:

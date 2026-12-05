@@ -121,8 +121,14 @@ def build_observations(data, now_utc=None, source_sha=None, run_id=None):
         return [], "not_a_session"
     if session > tc.expected_latest_completed_session(now_utc):
         return [], "session_not_completed"
-    spx, ixic, vix = (num((mi.get(k) or {}).get("day_chg")) for k in ("spx", "ixic", "vix"))
-    vix_level = num((mi.get("vix") or {}).get("close"))
+    # audit 2026-12-05 (P0-1): an index value counts only when its own date is the observation session;
+    # anything else (a later intraday print, a stale day) is treated as missing, never as that session's data
+    def dated(k, field):
+        v = mi.get(k) or {}
+        return num(v.get(field)) if str(v.get("date") or "")[:10] == session.isoformat() else None
+    spx, ixic, vix = (dated(k, "day_chg") for k in ("spx", "ixic", "vix"))
+    vix_level = dated("vix", "close")
+    market_dates = {k: str((mi.get(k) or {}).get("date") or "")[:10] or None for k in ("spx", "ixic", "vix")}
     mode, level = market_mode(spx, ixic, vix_level)
     captured = now_utc.replace(microsecond=0)
     attested = captured < next_open_utc(session)
@@ -139,7 +145,8 @@ def build_observations(data, now_utc=None, source_sha=None, run_id=None):
         rows.append({
             "event_id": event_id(session.isoformat(), symbol),
             "session": session.isoformat(), "symbol": symbol,
-            "market": {"mode": mode, "level": level, "spx_chg": spx, "ixic_chg": ixic, "vix": vix_level},
+            "market": {"mode": mode, "level": level, "spx_chg": spx, "ixic_chg": ixic, "vix": vix_level,
+                       "input_dates": market_dates},
             "payload": payload,
             "payload_sha": hashlib.sha256(json.dumps(payload, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16],
             "rule_hash": RULE_HASH, "engine": ENGINE_VERSION,
@@ -152,7 +159,10 @@ def build_observations(data, now_utc=None, source_sha=None, run_id=None):
 
 
 def check_append_only(old_lines, new_lines):
-    """Every previously committed line must still be present, unchanged and in order."""
+    """Every previously committed line must still be present, unchanged and in order.
+    old_lines None = the committed baseline could not be read: fail closed (audit 2026-12-05, P0-2)."""
+    if old_lines is None:
+        return False, "baseline_unreadable"
     if len(new_lines) < len(old_lines):
         return False, "ledger_shrank"
     if new_lines[:len(old_lines)] != old_lines:
@@ -161,12 +171,18 @@ def check_append_only(old_lines, new_lines):
 
 
 def committed_lines(path=LEDGER):
+    """Lines of `path` at HEAD; [] only when HEAD exists and the file is not in it yet (a new ledger);
+    None when the baseline cannot be read (no git, no HEAD, read error) so the caller fails closed."""
+    rel = path.relative_to(ROOT).as_posix()
     try:
-        rel = path.relative_to(ROOT).as_posix()
+        if subprocess.run(["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT, capture_output=True).returncode != 0:
+            return None
+        if subprocess.run(["git", "cat-file", "-e", f"HEAD:{rel}"], cwd=ROOT, capture_output=True).returncode != 0:
+            return []
         out = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
         return [x for x in out.splitlines() if x.strip()]
     except Exception:
-        return []
+        return None
 
 
 def outcomes(rows):

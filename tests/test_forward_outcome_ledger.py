@@ -23,7 +23,8 @@ def obs(sym, i, close, decision="修复候选", eligible=True, mode="normal", ei
     s = SESS[i]
     return {"event_id": eid or f"{group_tag}-{sym}-{i}", "symbol": sym, "session": s, "rule_hash": "ff28762ad7a5ed6f",
             "matures": {str(h): tc.add_sessions(date.fromisoformat(s), h).isoformat() for h in (20, 60, 120)},
-            "payload": {"close": close, "decision": decision, "eligible": eligible}, "market": {"mode": mode}}
+            "payload": {"close": close, "decision": decision, "eligible": eligible}, "market": {"mode": mode},
+            "attested_forward": True}
 
 
 def series(sym, closes, upto, **kw):
@@ -204,3 +205,19 @@ src = (ROOT / "scripts" / "forward_outcome_ledger.py").read_text(encoding="utf-8
 assert "GENUINE.write" not in src and "PROMOTED.write" not in src
 print("PASS FWD-01 L1 forward outcome ledger: fsc-1.0 pinned, append-only + supersedes, late-data grace, "
       "splits (2:1, 1:10, multiple, start/end day), split_unverified, MAE coverage, idempotent, scorecard UNPROVEN")
+
+
+# audit 2026-12-05 P0-1: a genuine row captured after the next open is scored in its own group, never genuine_forward
+late = [dict(r, attested_forward=False) if r["symbol"] == "X" else r for r in g]
+add_l, _, _, _ = run(late)
+assert {o["group"] for o in add_l if o["symbol"] == "X"} == {"genuine_late"}
+assert not [o for o in add_l if o["symbol"] == "X" and o["group"] == "genuine_forward"]
+# P1-2: a genuine row never takes a close from the promoted ledger (missing benchmark -> unavailable after grace)
+gx = [r for r in g if not (r["symbol"] == "QQQ" and r["session"] == M20)]
+gx += [obs("X", i, 110.0) for i in range(21, 25)] + [obs("QQQ", i, 105.0) for i in range(21, 25)]
+pq = [obs("QQQ", 20, 105.0, group_tag="p")]
+og = one(run(gx, promoted=pq)[0], group="genuine_forward")
+assert og["status"] == "unavailable" and og["reason"] == "missing_benchmark", og
+# P0-2: an unreadable baseline fails closed
+assert fol.check_append_only(None, ["{}"]) == (False, "baseline_unreadable")
+print("PASS audit 2026-12-05: late captures isolated, genuine priced from genuine only, fail-closed baseline")

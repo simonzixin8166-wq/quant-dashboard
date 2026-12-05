@@ -96,3 +96,9 @@ sa = (ROOT / ".github/workflows/server-action-watch.yml").read_text(encoding="ut
 for t in (wf, sw, sa):
     assert "for attempt in 1 2 3 4 5" in t and 'test "$pushed" -eq 1' in t and "&& git push)" not in t
 print("PASS event chain: brief and shock watch follow every Daily; Guardian chains its own dispatch; morning window")
+
+# audit 2026-12-05 P0-3: the brief never shows a hit count pooled across decision classes
+_ll = mb.learning_line({"learning_state": "UNPROVEN", "measures": {"judgments": {"observations": 1062},
+                        "experience": {"h20": {"scored": 482, "episode_scored": 122, "pooled_rate": None}}}})
+assert "命中" not in _ll.replace("不合并算命中率", "") and "独立判断 122" in _ll, _ll
+print("PASS morning brief: no pooled hit count")

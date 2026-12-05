@@ -71,15 +71,22 @@ def lines_of(path):
 
 
 def committed_lines(path):
+    """Lines at HEAD; [] only for a file not yet committed; None when the baseline is unreadable (fail closed)."""
+    rel = path.relative_to(ROOT).as_posix()
     try:
-        rel = path.relative_to(ROOT).as_posix()
+        if subprocess.run(["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT, capture_output=True).returncode != 0:
+            return None
+        if subprocess.run(["git", "cat-file", "-e", f"HEAD:{rel}"], cwd=ROOT, capture_output=True).returncode != 0:
+            return []
         out = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
         return [x for x in out.splitlines() if x.strip()]
     except Exception:
-        return []
+        return None
 
 
 def check_append_only(old_lines, new_lines):
+    if old_lines is None:
+        return False, "baseline_unreadable"
     if len(new_lines) < len(old_lines):
         return False, "ledger_shrank"
     if new_lines[:len(old_lines)] != old_lines:
@@ -259,7 +266,9 @@ def plan(genuine, promoted, actions, existing, contract, contract_hash, scored_a
     """Pure: outcomes to append (new keys, or a changed result -> supersedes), plus the current view."""
     rules = contract["rules"]
     cid = contract["contract_id"]
-    px, ev = price_index(genuine, promoted), split_events(actions)
+    # audit 2026-12-05 (P1-2): genuine rows are priced only from the genuine ledger; promoted rows may use genuine
+    # capture-time closes for later sessions (their maturity lies inside the genuine period), never the reverse
+    px_g, px_p, ev = price_index(genuine, []), price_index(genuine, promoted), split_events(actions)
     as_of = max((r["session"] for r in genuine), default="0000-00-00")
     latest = {}
     counts = Counter()
@@ -267,7 +276,11 @@ def plan(genuine, promoted, actions, existing, contract, contract_hash, scored_a
         k = (o["event_id"], o["h"], o["contract_id"])
         latest[k] = o
         counts[k] += 1
-    groups = (("genuine_forward", genuine), ("promoted", promoted))
+    # audit 2026-12-05 (P0-1): a genuine row captured after the next open (attested_forward false) is never
+    # genuine forward evidence; it is scored in its own group and never pooled (no such row exists as of 12-05)
+    groups = (("genuine_forward", [r for r in genuine if r.get("attested_forward") is True]),
+              ("genuine_late", [r for r in genuine if r.get("attested_forward") is not True]),
+              ("promoted", promoted))
     seen_ids = set()
     add, current, pending = [], [], Counter()
     for group, rows in groups:
@@ -278,6 +291,7 @@ def plan(genuine, promoted, actions, existing, contract, contract_hash, scored_a
             for h in rules["horizons_sessions"]:
                 k = (r["event_id"], h, cid)
                 # hold: split lookup failed this run -> no new result for this symbol (treated as pending)
+                px = px_p if group == "promoted" else px_g
                 o = None if r["symbol"] in hold else score_one(r, group, h, cid, contract_hash, rules, px, ev, as_of)
                 if o is None:
                     pending[(group, h)] += 1

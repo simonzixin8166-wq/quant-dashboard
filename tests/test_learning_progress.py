@@ -43,7 +43,10 @@ print("PASS 1 understanding: denominators, Wilson intervals, partial runs labell
 assert j["observations"] == 646 and j["matured_20"] == 77 and j["abstain_20"] == 32 and j["independent_episodes_20"] == 38
 print("PASS 2 judgments: abstentions counted, not scored")
 
-assert e["h20"]["scored"] == 45 and e["h20"]["hits"] == 34, "only genuine forward h=20"
+assert e["h20"]["scored"] == 45 and "hits" not in e["h20"] and e["h20"]["pooled_rate"] is None, "only genuine forward h=20, no pooled rate"
+# audit 2026-12-05 P0-3: no hit count for a category below the minimum; no pooled hits for promoted either
+assert all(c["hits"] is None for c in e["categories"] if c["status"] in (None, "INSUFFICIENT"))
+assert "hits" not in e["promoted_separate"]
 assert e["promoted_separate"]["scored"] == 20 and e["categories_total"] == 2 and e["categories_reportable"] == 1
 assert e["horizons"]["60"] == {"matured": 0, "earliest_maturity": "2027-01-05"}
 print("PASS 3 experience: promoted kept separate, horizons reported")

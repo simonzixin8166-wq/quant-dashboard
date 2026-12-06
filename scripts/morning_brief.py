@@ -205,17 +205,53 @@ def window(now):
     return "open" if SEND_FROM <= h < SEND_UNTIL else ("early" if h < SEND_FROM else "late")
 
 
-def run(now=None, send=notify, state_path=STATE, out_path=OUT, force=False, **inputs):
+def remote_state(rel=None):
+    """Send state as last committed on origin/main, or None when git is unavailable.
+
+    A run chained after Daily checks out the commit that triggered it and may then wait until 07:00 Shanghai. When
+    two Dailies finish before the morning, the second brief run starts from a commit older than the first run's
+    push, sees no send for the day and sends again (2026-11-30, 12-02, 12-03: two briefs; the second push then failed
+    on a rebase conflict). Reading the committed state right before sending closes that gap."""
+    import subprocess
+    rel = rel or STATE.relative_to(ROOT).as_posix()
+    try:
+        subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", "main"], cwd=ROOT, check=True, timeout=60,
+                       capture_output=True)
+        out = subprocess.run(["git", "show", f"FETCH_HEAD:{rel}"], cwd=ROOT, check=True, timeout=30, capture_output=True)
+        doc = json.loads(out.stdout.decode("utf-8"))
+        return doc if isinstance(doc, dict) else None
+    except Exception:
+        return None
+
+
+def merge_state(local, remote):
+    """Per Shanghai date keep the further-along record: sent beats not sent, a fresh send beats a stale one."""
+    rank = lambda e: (2 if (e or {}).get("status") == "sent" and (e or {}).get("fresh") else
+                      1 if (e or {}).get("status") == "sent" else 0)
+    out = dict(local or {})
+    for k, v in (remote or {}).items():
+        if isinstance(v, dict) and rank(v) > rank(out.get(k)):
+            out[k] = v
+    return out
+
+
+def run(now=None, send=notify, state_path=STATE, out_path=OUT, force=False, remote=None, **inputs):
     now = now or datetime.now(timezone.utc)
     brief = build(now=now, **inputs)
     if not force and window(now) != "open":
         brief["delivery"] = f"outside_window_{window(now)}"
         return brief
-    state = load(state_path, {}) or {}
+    local = load(state_path, {}) or {}
+    state = merge_state(local, remote)
     day = brief["local_date"]
     prev = state.get(day) or {}
     update = prev.get("status") == "sent" and not prev.get("fresh") and brief["fresh"]
     if prev.get("status") == "sent" and not update and not force:
+        if state.get(day) != local.get(day):
+            # another run already sent today's brief and committed it; this checkout is older: write nothing, so the
+            # save step has no diff to push (no duplicate message, no rebase conflict)
+            brief["delivery"] = "already_sent_elsewhere"
+            return brief
         brief["delivery"] = "already_sent"
     else:
         if update:
@@ -239,7 +275,8 @@ def main():
         if window(now) == "early" and 0 < gap <= MAX_WAIT_H * 3600:
             print(f"waiting {gap / 60:.0f} min until {SEND_FROM:02d}:00 Shanghai")
             time.sleep(gap)
-    b = run(force="--force" in sys.argv, send=(lambda t: "dry_run") if "--dry-run" in sys.argv else notify)
+    b = run(force="--force" in sys.argv, send=(lambda t: "dry_run") if "--dry-run" in sys.argv else notify,
+            remote=None if "--dry-run" in sys.argv else remote_state())
     print(b["text"])
     print(f"\ndelivery={b['delivery']} fresh={b['fresh']}")
     return 0

@@ -141,6 +141,32 @@ after = [x for x in r6 if x["date"] > on_rows[-1]["date"]]
 assert after and after[0]["next_open_target"]["tqqq"] == 0.0 and after[0]["next_open_target"]["qqq"] > 0
 print("PASS sim hybrid: below the average 50% TQQQ only while 530 is on (one buy, no drift trades), then back to the QQQ ladder")
 
+# Niujing #8 (Owner 2026-12-06, fifth book from the 12/07 open, never backfilled): weekly closes vs the 50-week
+# average; 2 weeks above -> half TQQQ at the next week's first open; 1 week below -> all QQQ; no trades in between.
+wd = [date(2024, 1, 1) + timedelta(days=i) for i in range(7 * 70)]
+wd = [d.isoformat() for d in wd if d.weekday() < 5]                        # Mon-Fri sessions, 70 weeks
+q8, o8 = {}, {}
+for i, d in enumerate(wd):
+    wk = i // 5
+    q8[d] = 100.0 if wk < 55 else (110.0 if wk < 60 else 80.0)            # weeks 55-59 above, from week 60 below
+    o8[d] = q8[d] + 0.5
+t8 = {d: q8[d] / 2 for d in wd}
+we = sim.week_ends(q8)
+assert all(datetime.strptime(d, "%Y-%m-%d").weekday() == 4 for d in we[:-1]) and len(we) >= 69
+assert not sim.niujing8_on(q8, we, we[55]) and sim.niujing8_on(q8, we, we[56]) and not sim.niujing8_on(q8, we, we[60])
+st8, rows8 = sim.run(q8, t8, o8, t8, None, NOW, kind="niujing8", signal_from=we[50])
+assert rows8[0]["kind"] == "first_signal" and rows8[0]["date"] == we[50]                 # starts at that Friday, no backfill
+fills8 = [(r["date"], f["side"], f["symbol"]) for r in rows8 if r.get("filled_at_open") for f in r["filled_at_open"]["fills"]]
+mon = lambda fri: wd[wd.index(fri) + 1]  # noqa: E731
+assert fills8[0] == (mon(we[50]), "BUY", "QQQ")                                          # opens all QQQ
+assert (mon(we[56]), "SELL", "QQQ") in fills8 and (mon(we[56]), "BUY", "TQQQ") in fills8 # 2nd week above -> half TQQQ
+assert (mon(we[60]), "SELL", "TQQQ") in fills8 and (mon(we[60]), "BUY", "QQQ") in fills8 # 1 week below -> back to QQQ
+assert {d for d, _, _ in fills8} == {mon(we[50]), mon(we[56]), mon(we[60])}                # no drift trades in between
+half = next(r for r in rows8 if r["date"] == mon(we[56]))["holding_at_close"]
+assert abs(half["tqqq_usd"] - half["qqq_usd"]) < 0.05 * (half["tqqq_usd"] + half["qqq_usd"])
+assert sim.SIGNAL_FROM_BY == {"niujing8": "2026-12-04"} and sim.ACCOUNTS["niujing8"] == (0.0, "niujing8")
+print("PASS sim niujing8: weekly 50-week rule, starts from its own Friday signal, trades only when the state flips")
+
 with tempfile.TemporaryDirectory() as tmp:
     tmp = Path(tmp)
     zp = tmp / "a.zip"
@@ -156,17 +182,19 @@ with tempfile.TemporaryDirectory() as tmp:
     sim.load_bars = lambda archive=zp: orig(zp)
     sim.PUBLIC = tmp / "docs" / "sim_tqqq_ma200.json"
     sim.SIGNAL_FROM = days[222]
+    sim.SIGNAL_FROM_BY = {"niujing8": days[222]}
     sent = []
     sim.notify = lambda text: (sent.append(text), "sent")[1]
     assert sim.main() == 0 and sim.main() == 0
     doc = json.loads(sim.STATE.read_text())
-    assert doc["paper_only"] is True and doc["orders_placed"] is False and set(doc["accounts"]) == {"band2", "ema530", "hybrid"}
-    assert len(sim.LEDGER.read_text().splitlines()) == 6                                  # 2 rows x 3 books, once
+    assert doc["paper_only"] is True and doc["orders_placed"] is False and set(doc["accounts"]) == {"band2", "ema530", "hybrid", "niujing8"}
+    assert len(sim.LEDGER.read_text().splitlines()) == 8                                  # 2 rows x 4 books, once
     assert all(a["summary"]["status"] == "running" for a in doc["accounts"].values())
     assert doc["rehearsal"]["signal_day"] == days[223] and len(sent) <= 1               # once per signal day
     card = json.loads(sim.PUBLIC.read_text())
     assert card["paper_only"] and card["orders_placed"] is False and card["benchmark"]["value"] is not None
-    assert set(card["accounts"]) == {"band2", "ema530", "hybrid"} and card["order"] == ["band2", "ema530", "hybrid"]
+    assert set(card["accounts"]) == {"band2", "ema530", "hybrid", "niujing8"} and card["order"] == ["band2", "ema530", "hybrid", "niujing8"]
+    assert card["accounts"]["niujing8"]["label_zh"].startswith("牛经沧海 8 号")
     assert card["benchmark"]["qqq_shares"] == int((5000 - 1.0) // 93.0) and card["benchmark"]["buy_price"] == 93.0
     import privacy_canary_scan as pcs
     # owner-approved exception (2026-11-26): only the three paper-sim files, only with paper_only=true, only the

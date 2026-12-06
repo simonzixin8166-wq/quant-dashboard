@@ -56,6 +56,7 @@ COST = 0.0005
 STEP_PER_PCT = 0.08
 TAKE_PROFIT = 1.15
 REENTRY_ABOVE_TP = 1.10
+NJ_WEEKS = 50          # niujing8: 50-week simple average of weekly closes (Owner 2026-12-06)
 HYBRID_TQQQ = 0.5      # hybrid book: TQQQ weight below the average while the 530 signal is on (pre-registered 2026-11-26)
 
 
@@ -228,15 +229,62 @@ def ema530_step(st: dict, e5: dict, e30: dict, d: str, prev: str | None) -> bool
     return bool(st.get("e530_on"))
 
 
+def _iso_week(day: str) -> tuple[int, int]:
+    y, w, _ = datetime.strptime(day, "%Y-%m-%d").isocalendar()
+    return y, w
+
+
+def week_ends(closes: dict) -> list[str]:
+    """Sessions that close an ISO week: the next session (in the data, else on the NYSE calendar) is in a later week.
+    The latest session counts only once the calendar says the week is over (a Friday, or a Thursday before a
+    Friday holiday), so a weekly signal is never taken mid-week."""
+    ds = sorted(closes)
+    out = []
+    for i, d in enumerate(ds):
+        if i + 1 < len(ds):
+            nxt = ds[i + 1]
+        else:
+            try:
+                import trading_calendar as tc
+                nxt = tc.next_session(datetime.strptime(d, "%Y-%m-%d").date()).isoformat()
+            except Exception:  # noqa: BLE001
+                continue
+        if _iso_week(nxt) != _iso_week(d):
+            out.append(d)
+    return out
+
+
+def niujing8_on(qqq: dict, wends: list[str], day: str) -> bool:
+    """Niujing #8 (Owner 2026-12-06: fifth paper book): base QQQ; after 2 consecutive weekly closes above the 50-week
+    simple average of weekly closes, half the book goes to TQQQ; 1 weekly close below it, TQQQ goes back to QQQ.
+    State after the weekly closes up to `day` (stateless: recomputed from the full history each session)."""
+    on, prev_above, closes = False, None, []
+    for d in wends:
+        if d > day:
+            break
+        closes.append(qqq[d])
+        if len(closes) < NJ_WEEKS:
+            continue
+        sma = sum(closes[-NJ_WEEKS:]) / NJ_WEEKS
+        above, below = qqq[d] > sma, qqq[d] < sma
+        if below:
+            on = False
+        elif above and prev_above:
+            on = True
+        prev_above = above
+    return on
+
+
 def run(qqq: dict, tqqq: dict, qopen: dict, topen: dict, state: dict | None, now: datetime, band: float = 0.0,
-        kind: str = "ma200") -> tuple[dict, list[dict]]:
+        kind: str = "ma200", signal_from: str | None = None) -> tuple[dict, list[dict]]:
     """Signal at each close, filled at the next session's open (Owner 2026-11-25). The first signal is the
     SIGNAL_FROM close; the account opens with 5,000 USD at the open of the session after it."""
-    days = [d for d in sorted(qqq) if d >= SIGNAL_FROM and d in tqqq]
+    days = [d for d in sorted(qqq) if d >= (signal_from or SIGNAL_FROM) and d in tqqq]
+    wends = week_ends(qqq) if kind == "niujing8" else []
     rows = []
     tdays = sorted(tqqq)
     prev_of = dict(zip(tdays[1:], tdays[:-1]))
-    e5, e30 = (ema_series(tqqq, 5), ema_series(tqqq, 30)) if kind != "ma200" else ({}, {})
+    e5, e30 = (ema_series(tqqq, 5), ema_series(tqqq, 30)) if kind in ("ema530", "hybrid") else ({}, {})
     if not days:
         return state or {}, rows
     st = state
@@ -273,6 +321,33 @@ def run(qqq: dict, tqqq: dict, qopen: dict, topen: dict, state: dict | None, now
             filled = None
         q, t = qqq[d], tqqq[d]
         v = value(st, q, t)
+        if kind == "niujing8":
+            on = niujing8_on(qqq, wends, d)
+            reason, w_q, w_t = (("niujing8: 2 weekly closes above the 50-week average: half QQQ, half TQQQ", 0.5, 0.5) if on else
+                                ("niujing8: base QQQ (weekly close not 2 weeks above the 50-week average)", 1.0, 0.0))
+            # weekly rule: trade only when the state flips (or to open the book), never daily drift rebalancing
+            st["pending"] = ({"signal_date": d, "w_q": w_q, "w_t": w_t, "reason": reason}
+                             if st["started"] is None or on != (st["tqqq_sh"] > 0) else None)
+            st["last_day"] = d
+            if st["started"] is None:
+                rows.append({"date": d, "kind": "first_signal", "qqq": q, "sma200": round(s, 2), "dev": round(q / s - 1, 4),
+                             "next_open_target": {"qqq": w_q, "tqqq": w_t}, "reason": reason,
+                             "recorded_at": now.isoformat(timespec="seconds")})
+                continue
+            b = st["bench_qqq_sh"] * q + (st.get("bench_cash") or 0.0)
+            rows.append({"date": d, "qqq": q, "tqqq": t, "qqq_open": qopen.get(d), "tqqq_open": topen.get(d),
+                         "sma200": round(s, 2), "dev": round(q / s - 1, 4),
+                         "filled_at_open": ({"signal_date": filled["signal_date"], "reason": filled["reason"], "fills": fills}
+                                            if filled else None),
+                         "positions": positions(st, q, t), "cash_usd": round(st["cash"], 2),
+                         "holding_at_close": {"qqq_usd": round(st["qqq_sh"] * q, 2), "tqqq_usd": round(st["tqqq_sh"] * t, 2),
+                                              "cash_usd": round(st["cash"], 2)},
+                         "realized_pnl": st.get("realized_pnl", 0.0),
+                         "value": round(v, 2), "return": round(v / START_CASH - 1, 4),
+                         "benchmark_qqq_value": round(b, 2), "benchmark_return": round(b / START_CASH - 1, 4),
+                         "next_open_target": {"qqq": w_q, "tqqq": w_t}, "reason": reason,
+                         "recorded_at": now.isoformat(timespec="seconds")})
+            continue
         if kind == "ema530":
             on = ema530_step(st, e5, e30, d, prev_of.get(d))
             reason, w_q, w_t = (("530: EMA5 above EMA30 after a golden cross: hold TQQQ", 0.0, 1.0) if on else
@@ -337,10 +412,13 @@ def summary(st: dict, rows_all: list[dict]) -> dict:
 # band2 (our MA200 rule v0.2 with the +/-2% band), ema530 (YIFAN's 530 rule), hybrid (band2 + the 530 signal below the
 # average, pre-registered here before any forward data) and the QQQ buy-and-hold benchmark. The "original" book
 # (no band) was retired the same day; its ledger rows stay as written.
-ACCOUNTS = {"band2": (0.02, "ma200"), "ema530": (0.0, "ema530"), "hybrid": (0.02, "hybrid")}
+ACCOUNTS = {"band2": (0.02, "ma200"), "ema530": (0.0, "ema530"), "hybrid": (0.02, "hybrid"), "niujing8": (0.0, "niujing8")}
+# Owner 2026-12-06 ("同意你的建议", after the first monthly review): Niujing #8 joins as a fifth paper book from the
+# next Monday open (2026-12-07), first signal = the Friday 2026-12-04 weekly close; never backfilled.
+SIGNAL_FROM_BY = {"niujing8": "2026-12-04"}
 RETIRED = {"original": "2026-11-26"}
 LABEL_ZH = {"band2": "均线策略（加 2% 缓冲）", "ema530": "530 策略（5/30 日均线交叉）",
-            "hybrid": "均线 + 530 组合"}
+            "hybrid": "均线 + 530 组合", "niujing8": "牛经沧海 8 号（周线 50 周均线）"}
 PUBLIC = ROOT / "docs" / "research" / "sim_tqqq_ma200.json"
 
 
@@ -372,6 +450,8 @@ def public_card(doc: dict) -> dict:
                          "（避免买回第二天就卖）；这条是看过回测后定的，评估时单独标出。缓冲：高于均线 2% 才换 TQQQ，低于 2% 才转防守。"
                          "【530 策略】TQQQ 收盘价的 5 日线上穿 30 日线（金叉）第二天开盘满仓 TQQQ，下穿（死叉）第二天开盘全部卖出持有现金。"
                          "【组合】与均线策略相同；只在跌破均线期间，530 金叉时用一半资金买 TQQQ（其余现金），死叉后回到按跌幅分批买 QQQ。"
+                         "【牛经沧海 8 号】2026-12-07 开盘起（不回填）：底仓 QQQ；QQQ 周线连续 2 周收在 50 周均线之上，下周一开盘一半换成 TQQQ；"
+                         "周线 1 周收在均线之下，下周一开盘清掉 TQQQ、全部换回 QQQ；只在状态切换时买卖。"
                          "【对比】开始那天开盘一次性买入 QQQ，一直持有。"),
             "paper_only": True, "orders_placed": False,
             "note_zh": "纸面模拟，不是买卖建议；不下单、不连券商，不影响系统任何提醒和阈值。"}
@@ -429,7 +509,7 @@ def main() -> int:
     accounts = {}
     for name, (band, kind) in ACCOUNTS.items():
         st, rows = run(qqq, tqqq, qopen, topen, ((prev.get("accounts") or {}).get(name) or {}).get("book"), now, band,
-                       kind)
+                       kind, SIGNAL_FROM_BY.get(name))
         if st.get("started") and not st.get("bench_px") and st["started"] in qopen:
             st["bench_px"] = round(qopen[st["started"]], 2)
         for r in rows:
@@ -459,7 +539,7 @@ def main() -> int:
     doc = {"version": VERSION, "generated_at": now.isoformat(timespec="seconds"), "accounts": accounts,
            "retired_accounts": retired, "rehearsal": rehearsal,
            "paper_only": True, "orders_placed": False,
-           "policy_zh": "四个 5,000 美元纸面账户（均线策略加 2% 缓冲、530 策略、两者组合、一直持有 QQQ），同一天开始，不下单、不连券商，不影响系统任何提醒和阈值。"}
+           "policy_zh": "五个 5,000 美元纸面账户（均线策略加 2% 缓冲、530 策略、两者组合、一直持有 QQQ 自 11/25 起；牛经沧海 8 号自 12/7 起），不下单、不连券商，不影响系统任何提醒和阈值。"}
     STATE.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     PUBLIC.parent.mkdir(parents=True, exist_ok=True)
     PUBLIC.write_text(json.dumps(public_card(doc), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

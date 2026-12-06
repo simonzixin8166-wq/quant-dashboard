@@ -43,7 +43,9 @@ SERIES = {"headline_sa": "CUSR0000SA0", "core_sa": "CUSR0000SA0L1E", "headline_n
 # FRED_API_KEY secret). GitHub runners get HTTP 403 from www.bls.gov (Daily 38490415299: "CPI refresh failed
 # (HTTP Error 403: Forbidden)"), so a second official-data path is needed for the 12:35Z run.
 FRED_SERIES = {"headline_sa": "CPIAUCSL", "core_sa": "CPILFESL", "headline_nsa": "CPIAUCNS", "core_nsa": "CPILFENS"}
-CPI_EVENTS = {"cpi_2026_09": {"reference": "2026-09"}}
+# cpi_2026_11 (released 2026-12-10 13:30Z) added in the W49 weekly review so the 12/9 T-1 baseline and the official
+# November values are captured; same fail-closed path as September (BLS API, FRED mirror, release-text cross-check).
+CPI_EVENTS = {"cpi_2026_09": {"reference": "2026-09"}, "cpi_2026_11": {"reference": "2026-11"}}
 STALE_AFTER = timedelta(hours=24)
 CHECKPOINTS = ("T-1", "T", "T+1", "T+3", "T+5", "T+10")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]

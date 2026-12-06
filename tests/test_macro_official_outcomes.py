@@ -152,3 +152,28 @@ assert mo.step("cpi_2026_09", EV, T("2026-10-14T12:40:00Z"), fetch_api=api({}, 4
 evc, _ = mo.step("cpi_2026_09", EV, T("2026-10-14T12:40:00Z"), fetch_api=api({}, 403), fetch_text=text(TEXT.replace("rose 0.3", "rose 0.6")), expectations=EXP, fetch_mirror=mirror)
 assert evc["outcome_status"] == "conflict" and "fred_mirror" in evc["outcome_status_detail"]
 print("PASS macro official outcomes (CPI)")
+
+# 11) November CPI (2026-12-10 13:30Z), enabled in the W49 review: same fail-closed path, its own reference month,
+# T-1 baseline from the 12/9 session only, nothing fetched before the release
+NOV = {k: v for k, v in CAL["events"]["cpi_2026_11"].items() if k not in ("official_outcome", "surprise", "summary",
+                                                                           "outcome_status_detail", "outcome_last_attempt_at")}
+NOV.update(outcome_status="pending", official_outcome_recorded_at=None)
+assert mo.CPI_EVENTS["cpi_2026_11"]["reference"] == "2026-11" and NOV["checkpoints"]["T-1"] == "2026-12-09"
+ev, log = mo.step("cpi_2026_11", NOV, T("2026-12-10T13:29:59Z"), fetch_api=boom, fetch_text=boom, expectations={})
+assert ev["outcome_status"] == "pending" and log is None
+ev, log = mo.step("cpi_2026_11", NOV, T("2026-12-10T13:36:00Z"), fetch_api=api(GOOD), fetch_text=boom, expectations={},
+                  fetch_mirror=lambda ref: (None, {"status": "test"}))
+assert ev["outcome_status"] == "official_result_unavailable" and "reference 2026-11 not available" in ev["outcome_status_detail"]
+shift = lambda pts: {("2026-11" if k == "2026-09" else "2026-10" if k == "2026-08" else "2025-11" if k == "2025-09" else k): v
+                     for k, v in pts.items()}
+NOVAPI = {"status": "REQUEST_SUCCEEDED", "Results": {"series": [series("CUSR0000SA0", shift(SA_H)), series("CUSR0000SA0L1E", shift(SA_C)),
+                                                                series("CUUR0000SA0", shift(NSA_H)), series("CUUR0000SA0L1E", shift(NSA_C))]}}
+ev, log = mo.step("cpi_2026_11", NOV, T("2026-12-10T13:36:00Z"), fetch_api=api(NOVAPI), fetch_text=text(TEXT.replace("SEPTEMBER", "NOVEMBER").replace("September", "November")),
+                  expectations={})
+assert ev["outcome_status"] == "recorded" and ev["official_outcome"]["values"]["reference_month"] == "2026-11"
+assert ev["official_outcome"]["values"]["headline_mom_sa"] == 0.3 and ev["official_outcome"]["cross_check"]["result"] == "match"
+assert ev["surprise"] == "unknown"
+r = mo.checkpoint_records("cpi_2026_11", NOV, T("2026-12-09T21:45:00Z"), market=mk("2026-12-09", 660.0), existing=[])
+assert [x["checkpoint"] for x in r] == ["T-1"]
+assert mo.checkpoint_records("cpi_2026_11", NOV, T("2026-12-10T13:31:00Z"), market=mk("2026-12-09", 660.0), existing=[]) == []
+print("PASS November CPI: pending before 12/10 13:30Z, own reference month, T-1 from the 12/9 session only")

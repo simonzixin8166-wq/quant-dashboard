@@ -74,6 +74,30 @@ mb.run(now=NOW.replace(hour=3), data=data("2026-11-12"), **kw)
 assert len(sent) == 2
 print("PASS one brief per day; one update when the close arrives late")
 
+# 2026-11-30 / 12-02 / 12-03: a second chained run started from a commit older than the first run's push, saw no send
+# for the day and sent the brief again; its push then failed. The committed state on main is read before sending.
+sent.clear()
+d2 = Path(tempfile.mkdtemp())
+kw2 = dict(kw, state_path=d2 / "s.json", out_path=d2 / "o.json")
+day = mb.build(now=NOW, data=data("2026-11-12"), **common)["local_date"]
+committed = {day: {"status": "sent", "fresh": True, "at": "2026-11-12T23:00:00+00:00"}}
+r = mb.run(now=NOW, data=data("2026-11-12"), remote=committed, **kw2)
+assert not sent and r["delivery"] == "already_sent_elsewhere"
+assert not (d2 / "s.json").exists() and not (d2 / "o.json").exists(), "nothing to commit, so no rebase conflict"
+# the committed send was stale and this run has the close: exactly one update, marked as such
+r = mb.run(now=NOW, data=data("2026-11-12"), remote={day: {"status": "sent", "fresh": False, "at": "x"}}, **kw2)
+assert len(sent) == 1 and sent[0].startswith("MyAlpha 早报（收盘数据已更新）") and r["delivery"] == "sent"
+# git unavailable (remote None) or an older committed state: behaviour is unchanged
+sent.clear()
+d4 = Path(tempfile.mkdtemp())
+kw4 = dict(kw, state_path=d4 / "s.json", out_path=d4 / "o.json")
+assert mb.run(now=NOW, data=data("2026-11-12"), remote=None, **kw4)["delivery"] == "sent"
+assert mb.run(now=NOW.replace(hour=1), data=data("2026-11-12"), remote={"2026-11-01": {"status": "sent", "fresh": True}},
+              **kw4)["delivery"] == "already_sent" and len(sent) == 1
+assert mb.merge_state({"a": {"status": "sent", "fresh": True}}, {"a": {"status": "sent", "fresh": False}})["a"]["fresh"]
+assert mb.remote_state(rel="no/such/file.json") is None
+print("PASS a run started from an older commit never re-sends the day's brief (committed state wins)")
+
 wf = (ROOT / ".github/workflows/morning-brief.yml").read_text(encoding="utf-8")
 assert "privacy_canary_scan.py --staged" in wf and "37 0 * * *" in wf
 print("PASS workflow wiring")

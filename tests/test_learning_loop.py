@@ -110,3 +110,12 @@ print("PASS learning loop v0: plan, validation, restatement, quota gate, atteste
 assert ll.call_gemini("p", "k", post=lambda *a: (200, {"outputs": [{"text": '{"decision":"abstain"}'}]})) == ({"decision": "abstain"}, 200)
 assert ll.call_gemini("p", "k", post=lambda *a: (503, None)) == (None, 503)
 print("PASS learning loop Gemini call: one attempt, busy -> no view")
+
+
+# 2026-12-07 first live run: the model was never shown the evidence ids, so a gold view was dropped as
+# "no citable evidence". The prompt now lists every id validate() accepts, and nothing else.
+_ctx = {"price": {"close": 1.0, "ret_60": -0.1}, "bench_price": None, "authors": {"bullish": 1}, "regime": {}}
+_pr = ll.prompt_for("gold", _ctx, contract)
+_listed = set(json.loads(_pr.split("Evidence ids you may cite")[1].split(": ", 1)[1].split("\n")[0]))
+assert _listed == ll.evidence_ids(_ctx) and "price:ret_60" in _listed and "in brackets" not in _pr
+print("PASS learning loop prompt lists the citable evidence ids")

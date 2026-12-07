@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import trading_calendar as tc  # noqa: E402
 import brightline_tranche_shadow as bl  # noqa: E402
+import macro_official_outcomes as mo  # noqa: E402  (which events have an automatic official-outcome fetch)
 
 ET = ZoneInfo("America/New_York")
 OUT = ROOT / "docs" / "research" / "macro_event_watch.json"
@@ -98,6 +99,9 @@ def build(now=None):
                        "checkpoints": ev["checkpoints"], "windows": windows(ev),
                        "outcome_status": ev.get("outcome_status") or ("recorded" if ev.get("official_outcome_recorded_at") else "pending"),
                        "outcome_status_detail": ev.get("outcome_status_detail"),
+                       # "auto": the official result is fetched after release; "calendar_only": only the date is kept,
+                       # so the page says so instead of showing "待核实官方结果" until the event is archived (W49 gap 3)
+                       "outcome_tracking": "auto" if key in mo.OUTCOME_EVENTS else "calendar_only",
                        "official_outcome": (outcome_public(ev) if ev.get("official_outcome_recorded_at") else None)})
     freshness = {
         "market_as_of": market_as_of, "expected_session": expected,

@@ -28,6 +28,8 @@
     if (now < ms(w.event_day_start)) return { key: 't_minus_1', label: '明天 ' + hm(ev) + '｜事件前观察', order: 0 };
     if (now < rel) return { key: 'pre_event', label: '今天 ' + hm(ev) + ' 发布｜事件前', order: 0 };
     if (!ev.official_outcome) {
+      // date-only events (no automatic official-outcome fetch): say so plainly; planned and active events take the row first
+      if (ev.outcome_tracking === 'calendar_only') return { key: 'released_calendar_only', label: '已发布｜只登记日期，不自动记录结果', order: 4 };
       var os = ev.outcome_status;
       if (os === 'conflict') return { key: 'released_conflict', label: '已发布｜官方数据冲突·不判断', order: 0 };
       if (os === 'stale') return { key: 'released_stale', label: '已发布｜官方结果未取得（过期）', order: 0 };

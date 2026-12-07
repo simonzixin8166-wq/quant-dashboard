@@ -1,7 +1,7 @@
-# Cohort report · genuine_forward · sessions 2026-10-08,2026-10-09,2026-10-12,2026-10-13,2026-10-14,2026-10-15,2026-10-16,2026-10-19,2026-10-20,2026-10-21,2026-10-22,2026-10-23,2026-10-26,2026-10-27,2026-10-28,2026-10-29 · h=20
+# Cohort report · genuine_forward · sessions 2026-10-08,2026-10-09,2026-10-12,2026-10-13,2026-10-14,2026-10-15,2026-10-16,2026-10-19,2026-10-20,2026-10-21,2026-10-22,2026-10-23,2026-10-26,2026-10-27,2026-10-28,2026-10-29,2026-10-30,2026-11-02,2026-11-03,2026-11-04,2026-11-05 · h=20
 - contract `fsc-1.0` hash `3eb0efc58e3eba8b`; attribution `fea-0.2`; independence `rfi-0.1`
-- script sha256 `dfd1a19da512bfa2`; inputs sha256: forward_observations.jsonl `5104e5a61fa8d505`, forward_observations_promoted.jsonl `5a4294db2c199f15`, forward_outcomes.jsonl `9cdc7e57638fd566`
-- ledger rows in cohort: **412**; outcomes found: 412; cohort sha `0d44ef90b9af4441`; outcomes sha `42eab4f999243f99`
+- script sha256 `dfd1a19da512bfa2`; inputs sha256: forward_observations.jsonl `5eabd99a7013f395`, forward_observations_promoted.jsonl `5a4294db2c199f15`, forward_outcomes.jsonl `fdffb58c12c9b97b`
+- ledger rows in cohort: **542**; outcomes found: 542; cohort sha `390d67c08cb46e20`; outcomes sha `e4a9f968a12789f9`
 
 ## 1. Row-by-row reconciliation
 | symbol | session | decision | matures | status | reason | start_ref | end | bench | excess | hit | contract | episode_start |
@@ -418,18 +418,148 @@
 | TSM | 2026-10-29 | 修复候选 | 2026-11-27 | matured |  | 44b81289 | 2026-11-27 | 3a15991d | -0.0907 | False | 3eb0efc58e3eba8b | False |
 | VGT | 2026-10-29 | 修复候选 | 2026-11-27 | matured |  | 8f0c81fd | 2026-11-27 | 3a15991d | -0.0500 | False | 3eb0efc58e3eba8b | True |
 | VOO | 2026-10-29 | 修复候选 | 2026-11-27 | matured |  | 54412422 | 2026-11-27 | 3a15991d | +0.0376 | True | 3eb0efc58e3eba8b | True |
+| AMD | 2026-10-30 | 修复候选 | 2026-11-30 | matured |  | 105b0e5d | 2026-11-30 | b1b99553 | -0.1070 | False | 3eb0efc58e3eba8b | True |
+| AMZN | 2026-10-30 | 等待修复 | 2026-11-30 | matured |  | 0a6f5d2c | 2026-11-30 | b1b99553 | +0.1205 | False | 3eb0efc58e3eba8b | False |
+| AVGO | 2026-10-30 | 修复候选 | 2026-11-30 | matured |  | 7e7b8d9f | 2026-11-30 | b1b99553 | +0.0408 | True | 3eb0efc58e3eba8b | False |
+| DRAM | 2026-10-30 | 修复候选 | 2026-11-30 | matured |  | bade6d75 | 2026-11-30 | b1b99553 | -0.1012 | False | 3eb0efc58e3eba8b | False |
+| GOOG | 2026-10-30 | 等待修复 | 2026-11-30 | matured |  | 3a5990f4 | 2026-11-30 | b1b99553 | +0.0941 | False | 3eb0efc58e3eba8b | False |
+| HOOD | 2026-10-30 | 等待修复 | 2026-11-30 | matured |  | 389af339 | 2026-11-30 | b1b99553 | -0.1366 | True | 3eb0efc58e3eba8b | False |
+| INTC | 2026-10-30 | 等待修复 | 2026-11-30 | matured |  | 8fcaaf5a | 2026-11-30 | b1b99553 | -0.0557 | True | 3eb0efc58e3eba8b | True |
+| IREN | 2026-10-30 | 等待修复 | 2026-11-30 | matured |  | f64d120f | 2026-11-30 | b1b99553 | -0.3314 | True | 3eb0efc58e3eba8b | False |
+| LITE | 2026-10-30 | 修复候选 | 2026-11-30 | matured |  | 3157f092 | 2026-11-30 | b1b99553 | -0.2985 | False | 3eb0efc58e3eba8b | False |
+| MRVL | 2026-10-30 | 等待修复 | 2026-11-30 | matured |  | 0e873626 | 2026-11-30 | b1b99553 | -0.2153 | True | 3eb0efc58e3eba8b | True |
+| MSFT | 2026-10-30 | 大跌机会候选 | 2026-11-30 | matured |  | 15c1b5c7 | 2026-11-30 | b1b99553 | -0.0214 | False | 3eb0efc58e3eba8b | True |
+| NBIS | 2026-10-30 | 等待修复 | 2026-11-30 | matured |  | 7957c5eb | 2026-11-30 | b1b99553 | -0.3349 | True | 3eb0efc58e3eba8b | True |
+| NVDA | 2026-10-30 | 等待修复 | 2026-11-30 | matured |  | c109b094 | 2026-11-30 | b1b99553 | -0.2091 | True | 3eb0efc58e3eba8b | False |
+| ORCL | 2026-10-30 | 修复候选 | 2026-11-30 | matured |  | 2c689455 | 2026-11-30 | b1b99553 | -0.1082 | False | 3eb0efc58e3eba8b | True |
+| QLD | 2026-10-30 | 等待修复 | 2026-11-30 | matured |  | 88194db6 | 2026-11-30 | b1b99553 | -0.0646 | True | 3eb0efc58e3eba8b | False |
+| QQQ | 2026-10-30 | 等待修复 | 2026-11-30 | matured |  | d00f399e | 2026-11-30 | b1b99553 | +0.0000 | False | 3eb0efc58e3eba8b | False |
+| QQQM | 2026-10-30 | 等待修复 | 2026-11-30 | matured |  | 2af4a65a | 2026-11-30 | b1b99553 | -0.0001 | True | 3eb0efc58e3eba8b | False |
+| SMH | 2026-10-30 | 修复候选 | 2026-11-30 | matured |  | 934d49b5 | 2026-11-30 | b1b99553 | -0.0952 | False | 3eb0efc58e3eba8b | False |
+| SOFI | 2026-10-30 | 修复候选 | 2026-11-30 | matured |  | 304f1de1 | 2026-11-30 | b1b99553 | -0.1484 | False | 3eb0efc58e3eba8b | False |
+| SPCX | 2026-10-30 | 等待修复 | 2026-11-30 | matured |  | 998888c2 | 2026-11-30 | b1b99553 | +0.0711 | False | 3eb0efc58e3eba8b | False |
+| SPY | 2026-10-30 | 等待修复 | 2026-11-30 | matured |  | 0d9e01df | 2026-11-30 | b1b99553 | +0.0159 | False | 3eb0efc58e3eba8b | True |
+| TQQQ | 2026-10-30 | 等待修复 | 2026-11-30 | matured |  | 5083c23a | 2026-11-30 | b1b99553 | -0.1396 | True | 3eb0efc58e3eba8b | False |
+| TSLA | 2026-10-30 | 修复候选 | 2026-11-30 | matured |  | 0e8b49d4 | 2026-11-30 | b1b99553 | +0.0812 | True | 3eb0efc58e3eba8b | False |
+| TSM | 2026-10-30 | 等待修复 | 2026-11-30 | matured |  | 51ef91c3 | 2026-11-30 | b1b99553 | -0.0537 | True | 3eb0efc58e3eba8b | True |
+| VGT | 2026-10-30 | 等待修复 | 2026-11-30 | matured |  | 2852a859 | 2026-11-30 | b1b99553 | -0.0461 | True | 3eb0efc58e3eba8b | True |
+| VOO | 2026-10-30 | 等待修复 | 2026-11-30 | matured |  | c2a4ef27 | 2026-11-30 | b1b99553 | +0.0156 | False | 3eb0efc58e3eba8b | True |
+| AMD | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | f94022f0 | 2026-12-01 | 93383698 | +0.0094 | False | 3eb0efc58e3eba8b | True |
+| AMZN | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | d7d4519f | 2026-12-01 | 93383698 | +0.0850 | False | 3eb0efc58e3eba8b | False |
+| AVGO | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | 3ba3ddd0 | 2026-12-01 | 93383698 | +0.0775 | False | 3eb0efc58e3eba8b | True |
+| DRAM | 2026-11-02 | 修复候选 | 2026-12-01 | matured |  | ac500421 | 2026-12-01 | 93383698 | -0.0590 | False | 3eb0efc58e3eba8b | False |
+| GOOG | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | 3cebbb5c | 2026-12-01 | 93383698 | +0.0832 | False | 3eb0efc58e3eba8b | False |
+| HOOD | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | 67c701ea | 2026-12-01 | 93383698 | -0.1032 | True | 3eb0efc58e3eba8b | False |
+| INTC | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | 1a116c03 | 2026-12-01 | 93383698 | +0.0584 | False | 3eb0efc58e3eba8b | False |
+| IREN | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | c801b24a | 2026-12-01 | 93383698 | -0.2664 | True | 3eb0efc58e3eba8b | False |
+| LITE | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | d0457f94 | 2026-12-01 | 93383698 | -0.1355 | True | 3eb0efc58e3eba8b | True |
+| MRVL | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | 3dbdc77b | 2026-12-01 | 93383698 | -0.0870 | True | 3eb0efc58e3eba8b | False |
+| MSFT | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | ca1e592d | 2026-12-01 | 93383698 | -0.0467 | True | 3eb0efc58e3eba8b | True |
+| NBIS | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | 09fb602b | 2026-12-01 | 93383698 | -0.2514 | True | 3eb0efc58e3eba8b | False |
+| NVDA | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | 85d88b22 | 2026-12-01 | 93383698 | -0.2082 | True | 3eb0efc58e3eba8b | False |
+| ORCL | 2026-11-02 | 修复候选 | 2026-12-01 | matured |  | 72de3e70 | 2026-12-01 | 93383698 | -0.0680 | False | 3eb0efc58e3eba8b | False |
+| QLD | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | 4b4e654e | 2026-12-01 | 93383698 | -0.0374 | True | 3eb0efc58e3eba8b | False |
+| QQQ | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | bcb519ba | 2026-12-01 | 93383698 | +0.0000 | False | 3eb0efc58e3eba8b | False |
+| QQQM | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | 94dce8bc | 2026-12-01 | 93383698 | -0.0002 | True | 3eb0efc58e3eba8b | False |
+| SMH | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | 53aa0bd8 | 2026-12-01 | 93383698 | -0.0651 | True | 3eb0efc58e3eba8b | True |
+| SOFI | 2026-11-02 | 修复候选 | 2026-12-01 | matured |  | b954ebfa | 2026-12-01 | 93383698 | -0.1508 | False | 3eb0efc58e3eba8b | False |
+| SPCX | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | 4101e636 | 2026-12-01 | 93383698 | +0.0242 | False | 3eb0efc58e3eba8b | False |
+| SPY | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | 16aae1c7 | 2026-12-01 | 93383698 | -0.0012 | True | 3eb0efc58e3eba8b | False |
+| TQQQ | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | fdaabc9e | 2026-12-01 | 93383698 | -0.0892 | True | 3eb0efc58e3eba8b | False |
+| TSLA | 2026-11-02 | 修复候选 | 2026-12-01 | matured |  | c4eaffad | 2026-12-01 | 93383698 | +0.0683 | True | 3eb0efc58e3eba8b | False |
+| TSM | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | 09f2758e | 2026-12-01 | 93383698 | -0.0355 | True | 3eb0efc58e3eba8b | False |
+| VGT | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | 697ee7af | 2026-12-01 | 93383698 | -0.0333 | True | 3eb0efc58e3eba8b | False |
+| VOO | 2026-11-02 | 等待修复 | 2026-12-01 | matured |  | 694aad54 | 2026-12-01 | 93383698 | -0.0009 | True | 3eb0efc58e3eba8b | False |
+| AMD | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | f1504009 | 2026-12-02 | cfdf92f3 | -0.0265 | True | 3eb0efc58e3eba8b | False |
+| AMZN | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | 2723b998 | 2026-12-02 | cfdf92f3 | +0.0753 | False | 3eb0efc58e3eba8b | False |
+| AVGO | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | b77da25c | 2026-12-02 | cfdf92f3 | +0.0519 | False | 3eb0efc58e3eba8b | False |
+| DRAM | 2026-11-03 | 修复候选 | 2026-12-02 | matured |  | c2949278 | 2026-12-02 | cfdf92f3 | -0.0910 | False | 3eb0efc58e3eba8b | False |
+| GOOG | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | 656d4fc0 | 2026-12-02 | cfdf92f3 | +0.0648 | False | 3eb0efc58e3eba8b | False |
+| HOOD | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | 851f4d9b | 2026-12-02 | cfdf92f3 | -0.0919 | True | 3eb0efc58e3eba8b | False |
+| INTC | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | 645f866b | 2026-12-02 | cfdf92f3 | +0.0270 | False | 3eb0efc58e3eba8b | False |
+| IREN | 2026-11-03 | 修复候选 | 2026-12-02 | matured |  | c2f00d93 | 2026-12-02 | cfdf92f3 | -0.3074 | False | 3eb0efc58e3eba8b | True |
+| LITE | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | 23bc270f | 2026-12-02 | cfdf92f3 | -0.1089 | True | 3eb0efc58e3eba8b | False |
+| MRVL | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | 9245c7d0 | 2026-12-02 | cfdf92f3 | -0.0773 | True | 3eb0efc58e3eba8b | False |
+| MSFT | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | 6c6f7f43 | 2026-12-02 | cfdf92f3 | -0.0572 | True | 3eb0efc58e3eba8b | False |
+| NBIS | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | 018ad7b5 | 2026-12-02 | cfdf92f3 | -0.2974 | True | 3eb0efc58e3eba8b | False |
+| NVDA | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | e3df9ada | 2026-12-02 | cfdf92f3 | -0.2376 | True | 3eb0efc58e3eba8b | False |
+| ORCL | 2026-11-03 | 修复候选 | 2026-12-02 | matured |  | 317792a7 | 2026-12-02 | cfdf92f3 | -0.1230 | False | 3eb0efc58e3eba8b | False |
+| QLD | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | bd28581f | 2026-12-02 | cfdf92f3 | -0.0479 | True | 3eb0efc58e3eba8b | False |
+| QQQ | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | 3ced4ee3 | 2026-12-02 | cfdf92f3 | +0.0000 | False | 3eb0efc58e3eba8b | False |
+| QQQM | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | e2643bba | 2026-12-02 | cfdf92f3 | -0.0002 | True | 3eb0efc58e3eba8b | False |
+| SMH | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | 3056f960 | 2026-12-02 | cfdf92f3 | -0.0946 | True | 3eb0efc58e3eba8b | False |
+| SOFI | 2026-11-03 | 修复候选 | 2026-12-02 | matured |  | ad79070a | 2026-12-02 | cfdf92f3 | -0.1510 | False | 3eb0efc58e3eba8b | False |
+| SPCX | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | 37141698 | 2026-12-02 | cfdf92f3 | +0.0175 | False | 3eb0efc58e3eba8b | False |
+| SPY | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | eef6afd0 | 2026-12-02 | cfdf92f3 | +0.0073 | False | 3eb0efc58e3eba8b | False |
+| TQQQ | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | 246e77fd | 2026-12-02 | cfdf92f3 | -0.1090 | True | 3eb0efc58e3eba8b | False |
+| TSLA | 2026-11-03 | 高位观察 | 2026-12-02 | matured |  | f243c8f0 | 2026-12-02 | cfdf92f3 | +0.0934 | False | 3eb0efc58e3eba8b | True |
+| TSM | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | a6c674a3 | 2026-12-02 | cfdf92f3 | -0.0562 | True | 3eb0efc58e3eba8b | False |
+| VGT | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | 8c307850 | 2026-12-02 | cfdf92f3 | -0.0408 | True | 3eb0efc58e3eba8b | False |
+| VOO | 2026-11-03 | 等待修复 | 2026-12-02 | matured |  | 57823ca5 | 2026-12-02 | cfdf92f3 | +0.0071 | False | 3eb0efc58e3eba8b | False |
+| AMD | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | a24e6ba7 | 2026-12-03 | cdc6d81f | +0.0322 | False | 3eb0efc58e3eba8b | False |
+| AMZN | 2026-11-04 | 修复候选 | 2026-12-03 | matured |  | f5f18479 | 2026-12-03 | cdc6d81f | +0.0006 | True | 3eb0efc58e3eba8b | True |
+| AVGO | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | 3674769d | 2026-12-03 | cdc6d81f | +0.0854 | False | 3eb0efc58e3eba8b | False |
+| DRAM | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | e872ea11 | 2026-12-03 | cdc6d81f | +0.0138 | False | 3eb0efc58e3eba8b | True |
+| GOOG | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | b1cd7e25 | 2026-12-03 | cdc6d81f | +0.0303 | False | 3eb0efc58e3eba8b | False |
+| HOOD | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | f4342d6c | 2026-12-03 | cdc6d81f | -0.1336 | True | 3eb0efc58e3eba8b | False |
+| INTC | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | cdfccedc | 2026-12-03 | cdc6d81f | +0.1114 | False | 3eb0efc58e3eba8b | False |
+| IREN | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | 41629621 | 2026-12-03 | cdc6d81f | -0.2210 | True | 3eb0efc58e3eba8b | True |
+| LITE | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | c4fa50a9 | 2026-12-03 | cdc6d81f | +0.0071 | False | 3eb0efc58e3eba8b | False |
+| MRVL | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | 5226f47c | 2026-12-03 | cdc6d81f | +0.0383 | False | 3eb0efc58e3eba8b | False |
+| MSFT | 2026-11-04 | 继续观察 | 2026-12-03 | matured |  | 442ee6ff | 2026-12-03 | cdc6d81f | -0.1308 | abstain | 3eb0efc58e3eba8b | True |
+| NBIS | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | 87012452 | 2026-12-03 | cdc6d81f | -0.1595 | True | 3eb0efc58e3eba8b | False |
+| NVDA | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | 7715c3e0 | 2026-12-03 | cdc6d81f | -0.2199 | True | 3eb0efc58e3eba8b | False |
+| ORCL | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | f91a98a5 | 2026-12-03 | cdc6d81f | -0.1011 | True | 3eb0efc58e3eba8b | True |
+| QLD | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | 4f973493 | 2026-12-03 | cdc6d81f | -0.0480 | True | 3eb0efc58e3eba8b | False |
+| QQQ | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | dcddc9f1 | 2026-12-03 | cdc6d81f | +0.0000 | False | 3eb0efc58e3eba8b | False |
+| QQQM | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | dab5270e | 2026-12-03 | cdc6d81f | +0.0003 | False | 3eb0efc58e3eba8b | False |
+| SMH | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | 5ce77c1d | 2026-12-03 | cdc6d81f | -0.0404 | True | 3eb0efc58e3eba8b | False |
+| SOFI | 2026-11-04 | 继续观察 | 2026-12-03 | matured |  | 14ca9646 | 2026-12-03 | cdc6d81f | -0.1951 | abstain | 3eb0efc58e3eba8b | True |
+| SPCX | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | d5720bc4 | 2026-12-03 | cdc6d81f | +0.0500 | False | 3eb0efc58e3eba8b | False |
+| SPY | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | d8d5e83b | 2026-12-03 | cdc6d81f | -0.0075 | True | 3eb0efc58e3eba8b | False |
+| TQQQ | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | f9f0ee25 | 2026-12-03 | cdc6d81f | -0.1096 | True | 3eb0efc58e3eba8b | False |
+| TSLA | 2026-11-04 | 继续观察 | 2026-12-03 | matured |  | 3f8ba673 | 2026-12-03 | cdc6d81f | +0.1313 | abstain | 3eb0efc58e3eba8b | True |
+| TSM | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | e161c907 | 2026-12-03 | cdc6d81f | -0.0216 | True | 3eb0efc58e3eba8b | False |
+| VGT | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | 349b3019 | 2026-12-03 | cdc6d81f | -0.0276 | True | 3eb0efc58e3eba8b | False |
+| VOO | 2026-11-04 | 等待修复 | 2026-12-03 | matured |  | dd2dd10b | 2026-12-03 | cdc6d81f | -0.0073 | True | 3eb0efc58e3eba8b | False |
+| AMD | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | f4ba9032 | 2026-12-04 | 3eb08f94 | +0.1028 | False | 3eb0efc58e3eba8b | False |
+| AMZN | 2026-11-05 | 修复候选 | 2026-12-04 | matured |  | 478c2a1e | 2026-12-04 | 3eb08f94 | -0.0339 | False | 3eb0efc58e3eba8b | False |
+| AVGO | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 7f661025 | 2026-12-04 | 3eb08f94 | +0.0759 | False | 3eb0efc58e3eba8b | False |
+| DRAM | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 93bb952e | 2026-12-04 | 3eb08f94 | +0.1305 | False | 3eb0efc58e3eba8b | False |
+| GOOG | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 234d2e76 | 2026-12-04 | 3eb08f94 | -0.0119 | True | 3eb0efc58e3eba8b | False |
+| HOOD | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | e01fb888 | 2026-12-04 | 3eb08f94 | -0.1306 | True | 3eb0efc58e3eba8b | False |
+| INTC | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 2f35c0ae | 2026-12-04 | 3eb08f94 | +0.1070 | False | 3eb0efc58e3eba8b | False |
+| IREN | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | f56d1eda | 2026-12-04 | 3eb08f94 | -0.2085 | True | 3eb0efc58e3eba8b | False |
+| LITE | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 941b9d79 | 2026-12-04 | 3eb08f94 | +0.1221 | False | 3eb0efc58e3eba8b | False |
+| MRVL | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 88f702cc | 2026-12-04 | 3eb08f94 | +0.1254 | False | 3eb0efc58e3eba8b | False |
+| MSFT | 2026-11-05 | 修复候选 | 2026-12-04 | matured |  | 958b933b | 2026-12-04 | 3eb08f94 | -0.1716 | False | 3eb0efc58e3eba8b | True |
+| NBIS | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 18a3857c | 2026-12-04 | 3eb08f94 | -0.1662 | True | 3eb0efc58e3eba8b | False |
+| NVDA | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | ce83c156 | 2026-12-04 | 3eb08f94 | -0.2481 | True | 3eb0efc58e3eba8b | False |
+| ORCL | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 4bd8168d | 2026-12-04 | 3eb08f94 | -0.1651 | True | 3eb0efc58e3eba8b | False |
+| QLD | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 22eeb7db | 2026-12-04 | 3eb08f94 | -0.0086 | True | 3eb0efc58e3eba8b | False |
+| QQQ | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 8d4012b5 | 2026-12-04 | 3eb08f94 | +0.0000 | False | 3eb0efc58e3eba8b | False |
+| QQQM | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | fbb35270 | 2026-12-04 | 3eb08f94 | -0.0012 | True | 3eb0efc58e3eba8b | False |
+| SMH | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 18420f3c | 2026-12-04 | 3eb08f94 | -0.0273 | True | 3eb0efc58e3eba8b | False |
+| SOFI | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 9c6eed1f | 2026-12-04 | 3eb08f94 | -0.2058 | True | 3eb0efc58e3eba8b | True |
+| SPCX | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 0ea32971 | 2026-12-04 | 3eb08f94 | +0.0564 | False | 3eb0efc58e3eba8b | False |
+| SPY | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 614d9d37 | 2026-12-04 | 3eb08f94 | -0.0182 | True | 3eb0efc58e3eba8b | False |
+| TQQQ | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 9f70c121 | 2026-12-04 | 3eb08f94 | -0.0313 | True | 3eb0efc58e3eba8b | False |
+| TSLA | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 4c089fc9 | 2026-12-04 | 3eb08f94 | +0.1831 | False | 3eb0efc58e3eba8b | True |
+| TSM | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 4598d2c7 | 2026-12-04 | 3eb08f94 | +0.0034 | False | 3eb0efc58e3eba8b | False |
+| VGT | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 9c396c1c | 2026-12-04 | 3eb08f94 | -0.0281 | True | 3eb0efc58e3eba8b | False |
+| VOO | 2026-11-05 | 等待修复 | 2026-12-04 | matured |  | 7daa67d1 | 2026-12-04 | 3eb08f94 | -0.0186 | True | 3eb0efc58e3eba8b | False |
 
 ## 2. Denominators (mutually exclusive; scored = hit + miss; abstain/unavailable/invalid/pending never in a rate)
-- including QQQ/QQQM: rows 412 = pending 0 + invalid 0 + unavailable 0 + abstain 57 + scored 355 (hit 234 + miss 121) -> consistent
-- excluding QQQ/QQQM: rows 380 = pending 0 + invalid 0 + unavailable 0 + abstain 53 + scored 327 (hit 226 + miss 101) -> consistent
-  - 修复候选: {'rows': 74, 'scored': 74, 'hit': 29, 'miss': 45}; independent scored episodes 34, entry weeks 4 -> reportable (rfi-0.1)
-  - 大跌机会候选: {'rows': 12, 'scored': 12, 'hit': 11, 'miss': 1}; independent scored episodes 9, entry weeks 2 -> INSUFFICIENT (rfi-0.1: need >=20 independent episodes and >=4 weeks)
-  - 等待修复: {'rows': 247, 'scored': 247, 'hit': 179, 'miss': 68}; independent scored episodes 33, entry weeks 4 -> reportable (rfi-0.1)
-  - 继续观察: {'rows': 57, 'abstain': 57}; independent scored episodes 0, entry weeks 0 -> INSUFFICIENT (rfi-0.1: need >=20 independent episodes and >=4 weeks)
-  - 高位观察: {'rows': 22, 'scored': 22, 'hit': 15, 'miss': 7}; independent scored episodes 11, entry weeks 2 -> INSUFFICIENT (rfi-0.1: need >=20 independent episodes and >=4 weeks)
+- including QQQ/QQQM: rows 542 = pending 0 + invalid 0 + unavailable 0 + abstain 60 + scored 482 (hit 303 + miss 179) -> consistent
+- excluding QQQ/QQQM: rows 500 = pending 0 + invalid 0 + unavailable 0 + abstain 56 + scored 444 (hit 291 + miss 153) -> consistent
+  - 修复候选: {'rows': 93, 'scored': 93, 'hit': 33, 'miss': 60}; independent scored episodes 39, entry weeks 5 -> reportable (rfi-0.1)
+  - 大跌机会候选: {'rows': 13, 'scored': 13, 'hit': 11, 'miss': 2}; independent scored episodes 10, entry weeks 3 -> INSUFFICIENT (rfi-0.1: need >=20 independent episodes and >=4 weeks)
+  - 等待修复: {'rows': 353, 'scored': 353, 'hit': 244, 'miss': 109}; independent scored episodes 49, entry weeks 5 -> reportable (rfi-0.1)
+  - 继续观察: {'rows': 60, 'abstain': 60}; independent scored episodes 0, entry weeks 0 -> INSUFFICIENT (rfi-0.1: need >=20 independent episodes and >=4 weeks)
+  - 高位观察: {'rows': 23, 'scored': 23, 'hit': 15, 'miss': 8}; independent scored episodes 12, entry weeks 3 -> INSUFFICIENT (rfi-0.1: need >=20 independent episodes and >=4 weeks)
 
 ## 3. Independence (rfi-0.1)
-- rows 412 -> episode starts 130 -> after same-index collapse 114; distinct entry sessions 16; regimes at entry {'normal': 334, 'fear': 78}
+- rows 542 -> episode starts 157 -> after same-index collapse 140; distinct entry sessions 21; regimes at entry {'normal': 412, 'fear': 130}
 
 ## 4. Attribution (fea-0.2; explains, never re-scores)
 | symbol | session | decision | hit | excess | primary | secondary | path 5/10/15 | event | mode_share | process_ok | informative | flags |
@@ -789,11 +919,138 @@
 | TSM | 2026-10-29 | 修复候选 | False | -0.0907 | R3(CONFIRMED) |  | ['-0.087', '-0.023', '-0.086'] | unknown(no_filing_history) | 0.55 | True | True |  |
 | VGT | 2026-10-29 | 修复候选 | False | -0.0500 | R3(CONFIRMED) |  | ['-0.029', '-0.037', '-0.043'] | n/a | 0.55 | True | True |  |
 | VOO | 2026-10-29 | 修复候选 | True | +0.0376 | E2(CONFIRMED) |  | ['+0.048', '+0.022', '+0.028'] | n/a | 0.55 | True | True | broad_index_vs_broad_index |
+| AMD | 2026-10-30 | 修复候选 | False | -0.1070 | E2(CONFIRMED) | R3 | ['-0.061', '+0.073', '-0.043'] | 2026-11-03:+0.0312 | 0.55 | True | True |  |
+| AMZN | 2026-10-30 | 等待修复 | False | +0.1205 | R3(CONFIRMED) |  | ['+0.128', '+0.124', '+0.145'] | unknown(no_filing_history) | 0.55 | True | True |  |
+| AVGO | 2026-10-30 | 修复候选 | True | +0.0408 | - |  | ['-0.050', '+0.079', '+0.050'] | none_in_window | 0.55 | True | True |  |
+| DRAM | 2026-10-30 | 修复候选 | False | -0.1012 | E2(CONFIRMED) | R3 | ['-0.132', '-0.101', '-0.182'] | unknown(no_filing_history) | 0.55 | True | True |  |
+| GOOG | 2026-10-30 | 等待修复 | False | +0.0941 | R3(CONFIRMED) |  | ['+0.070', '+0.067', '+0.066'] | none_in_window | 0.55 | True | True |  |
+| HOOD | 2026-10-30 | 等待修复 | True | -0.1366 | - |  | ['+0.003', '-0.068', '-0.151'] | none_in_window | 0.55 | True | True |  |
+| INTC | 2026-10-30 | 等待修复 | True | -0.0557 | E2(CONFIRMED) |  | ['-0.096', '-0.079', '-0.104'] | none_in_window | 0.55 | True | True |  |
+| IREN | 2026-10-30 | 等待修复 | True | -0.3314 | - |  | ['-0.047', '-0.226', '-0.390'] | 2026-11-05:+0.0486 | 0.55 | True | True |  |
+| LITE | 2026-10-30 | 修复候选 | False | -0.2985 | E1(CONFIRMED) | R3 | ['-0.310', '-0.275', '-0.335'] | 2026-11-02:-0.1836 | 0.55 | True | True |  |
+| MRVL | 2026-10-30 | 等待修复 | True | -0.2153 | E1(CONFIRMED) |  | ['-0.231', '-0.186', '-0.260'] | 2026-11-02:-0.1167 | 0.55 | True | True |  |
+| MSFT | 2026-10-30 | 大跌机会候选 | False | -0.0214 | R4(CONFIRMED) | R3 | ['+0.067', '+0.019', '+0.047'] | none_in_window | 0.55 | True | True |  |
+| NBIS | 2026-10-30 | 等待修复 | True | -0.3349 | - |  | ['-0.110', '-0.233', '-0.355'] | unknown(no_filing_history) | 0.55 | True | True |  |
+| NVDA | 2026-10-30 | 等待修复 | True | -0.2091 | - |  | ['-0.039', '-0.189', '-0.268'] | 2026-11-17:-0.0303 | 0.55 | True | True |  |
+| ORCL | 2026-10-30 | 修复候选 | False | -0.1082 | R3(CONFIRMED) |  | ['-0.062', '-0.025', '-0.109'] | none_in_window | 0.55 | True | True |  |
+| QLD | 2026-10-30 | 等待修复 | True | -0.0646 | E2(CONFIRMED) |  | ['-0.052', '-0.024', '-0.112'] | n/a | 0.55 | True | True | broad_index_vs_broad_index |
+| QQQ | 2026-10-30 | 等待修复 | False | +0.0000 | M2(CONFIRMED) | M1,R3 | ['+0.000', '+0.000', '+0.000'] | n/a | 0.55 | True | False |  |
+| QQQM | 2026-10-30 | 等待修复 | True | -0.0001 | M2(CONFIRMED) | M1 | ['+0.000', '+0.000', '+0.000'] | n/a | 0.55 | True | False |  |
+| SMH | 2026-10-30 | 修复候选 | False | -0.0952 | E2(CONFIRMED) | R3 | ['-0.063', '-0.054', '-0.117'] | n/a | 0.55 | True | True |  |
+| SOFI | 2026-10-30 | 修复候选 | False | -0.1484 | R3(CONFIRMED) |  | ['+0.017', '-0.064', '-0.137'] | none_in_window | 0.55 | True | True |  |
+| SPCX | 2026-10-30 | 等待修复 | False | +0.0711 | R3(CONFIRMED) |  | ['+0.047', '+0.048', '+0.067'] | none_in_window | 0.55 | True | True |  |
+| SPY | 2026-10-30 | 等待修复 | False | +0.0159 | E2(CONFIRMED) | R3 | ['+0.023', '+0.014', '+0.031'] | n/a | 0.55 | True | True | broad_index_vs_broad_index |
+| TQQQ | 2026-10-30 | 等待修复 | True | -0.1396 | E2(CONFIRMED) |  | ['-0.108', '-0.055', '-0.222'] | n/a | 0.55 | True | True | broad_index_vs_broad_index |
+| TSLA | 2026-10-30 | 修复候选 | True | +0.0812 | - |  | ['-0.054', '-0.009', '-0.017'] | none_in_window | 0.55 | True | True |  |
+| TSM | 2026-10-30 | 等待修复 | True | -0.0537 | E2(CONFIRMED) |  | ['-0.025', '-0.002', '-0.097'] | unknown(no_filing_history) | 0.55 | True | True |  |
+| VGT | 2026-10-30 | 等待修复 | True | -0.0461 | - |  | ['-0.022', '-0.034', '-0.047'] | n/a | 0.55 | True | True |  |
+| VOO | 2026-10-30 | 等待修复 | False | +0.0156 | E2(CONFIRMED) | R3 | ['+0.023', '+0.014', '+0.031'] | n/a | 0.55 | True | True | broad_index_vs_broad_index |
+| AMD | 2026-11-02 | 等待修复 | False | +0.0094 | M1(CONFIRMED) | R3 | ['+0.092', '+0.108', '+0.016'] | n/a | 0.5 | True | False |  |
+| AMZN | 2026-11-02 | 等待修复 | False | +0.0850 | E2(CONFIRMED) | R3 | ['+0.089', '+0.078', '+0.083'] | unknown(no_filing_history) | 0.5 | True | True |  |
+| AVGO | 2026-11-02 | 等待修复 | False | +0.0775 | R3(CONFIRMED) |  | ['-0.006', '+0.064', '+0.017'] | none_in_window | 0.5 | True | True |  |
+| DRAM | 2026-11-02 | 修复候选 | False | -0.0590 | E2(CONFIRMED) | R3 | ['-0.095', '-0.124', '-0.102'] | unknown(no_filing_history) | 0.5 | True | True |  |
+| GOOG | 2026-11-02 | 等待修复 | False | +0.0832 | E2(CONFIRMED) | R3 | ['+0.031', '+0.040', '+0.049'] | none_in_window | 0.5 | True | True |  |
+| HOOD | 2026-11-02 | 等待修复 | True | -0.1032 | - |  | ['-0.004', '-0.112', '-0.153'] | none_in_window | 0.5 | True | True |  |
+| INTC | 2026-11-02 | 等待修复 | False | +0.0584 | R4(CONFIRMED) | R3 | ['-0.007', '-0.047', '+0.038'] | none_in_window | 0.5 | True | True |  |
+| IREN | 2026-11-02 | 等待修复 | True | -0.2664 | - |  | ['-0.025', '-0.228', '-0.292'] | 2026-11-05:+0.0486 | 0.5 | True | True |  |
+| LITE | 2026-11-02 | 等待修复 | True | -0.1355 | E2(CONFIRMED) |  | ['-0.126', '-0.174', '-0.161'] | 2026-11-02:-0.0123 | 0.5 | True | True |  |
+| MRVL | 2026-11-02 | 等待修复 | True | -0.0870 | E2(CONFIRMED) |  | ['-0.096', '-0.123', '-0.113'] | 2026-11-02:-0.0029; 2026-12-01:+0.0429 | 0.5 | True | True |  |
+| MSFT | 2026-11-02 | 等待修复 | True | -0.0467 | - |  | ['+0.078', '+0.050', '+0.016'] | none_in_window | 0.5 | True | True |  |
+| NBIS | 2026-11-02 | 等待修复 | True | -0.2514 | - |  | ['+0.003', '-0.214', '-0.265'] | unknown(no_filing_history) | 0.5 | True | True |  |
+| NVDA | 2026-11-02 | 等待修复 | True | -0.2082 | - |  | ['-0.113', '-0.199', '-0.139'] | 2026-11-17:-0.0303 | 0.5 | True | True |  |
+| ORCL | 2026-11-02 | 修复候选 | False | -0.0680 | R4(CONFIRMED) | R3 | ['+0.007', '+0.027', '-0.002'] | none_in_window | 0.5 | True | True |  |
+| QLD | 2026-11-02 | 等待修复 | True | -0.0374 | E2(CONFIRMED) |  | ['-0.012', '-0.037', '-0.060'] | n/a | 0.5 | True | True | broad_index_vs_broad_index |
+| QQQ | 2026-11-02 | 等待修复 | False | +0.0000 | M2(CONFIRMED) | M1,R3 | ['+0.000', '+0.000', '+0.000'] | n/a | 0.5 | True | False |  |
+| QQQM | 2026-11-02 | 等待修复 | True | -0.0002 | M2(CONFIRMED) | M1 | ['-0.001', '+0.000', '-0.000'] | n/a | 0.5 | True | False |  |
+| SMH | 2026-11-02 | 等待修复 | True | -0.0651 | E2(CONFIRMED) |  | ['-0.039', '-0.063', '-0.052'] | n/a | 0.5 | True | True |  |
+| SOFI | 2026-11-02 | 修复候选 | False | -0.1508 | R3(CONFIRMED) |  | ['+0.012', '-0.077', '-0.168'] | none_in_window | 0.5 | True | True |  |
+| SPCX | 2026-11-02 | 等待修复 | False | +0.0242 | R3(CONFIRMED) |  | ['+0.045', '+0.035', '+0.021'] | none_in_window | 0.5 | True | True |  |
+| SPY | 2026-11-02 | 等待修复 | True | -0.0012 | M1(CONFIRMED) |  | ['+0.003', '+0.012', '+0.005'] | n/a | 0.5 | True | False | broad_index_vs_broad_index |
+| TQQQ | 2026-11-02 | 等待修复 | True | -0.0892 | E2(CONFIRMED) |  | ['-0.029', '-0.080', '-0.130'] | n/a | 0.5 | True | True | broad_index_vs_broad_index |
+| TSLA | 2026-11-02 | 修复候选 | True | +0.0683 | - |  | ['-0.061', '-0.031', '-0.001'] | none_in_window | 0.5 | True | True |  |
+| TSM | 2026-11-02 | 等待修复 | True | -0.0355 | E2(CONFIRMED) |  | ['-0.023', '-0.035', '-0.045'] | unknown(no_filing_history) | 0.5 | True | True |  |
+| VGT | 2026-11-02 | 等待修复 | True | -0.0333 | - |  | ['-0.014', '-0.025', '-0.021'] | n/a | 0.5 | True | True |  |
+| VOO | 2026-11-02 | 等待修复 | True | -0.0009 | M1(CONFIRMED) |  | ['+0.003', '+0.012', '+0.004'] | n/a | 0.5 | True | False | broad_index_vs_broad_index |
+| AMD | 2026-11-03 | 等待修复 | True | -0.0265 | E2(CONFIRMED) |  | ['+0.080', '+0.081', '-0.077'] | 2026-11-03:+0.0005 | 0.5 | True | True |  |
+| AMZN | 2026-11-03 | 等待修复 | False | +0.0753 | E2(CONFIRMED) | R3 | ['+0.096', '+0.070', '+0.075'] | unknown(no_filing_history) | 0.5 | True | True |  |
+| AVGO | 2026-11-03 | 等待修复 | False | +0.0519 | R3(CONFIRMED) |  | ['+0.015', '+0.070', '-0.024'] | none_in_window | 0.5 | True | True |  |
+| DRAM | 2026-11-03 | 修复候选 | False | -0.0910 | E2(CONFIRMED) | R3 | ['-0.132', '-0.142', '-0.176'] | unknown(no_filing_history) | 0.5 | True | True |  |
+| GOOG | 2026-11-03 | 等待修复 | False | +0.0648 | E2(CONFIRMED) | R3 | ['+0.039', '+0.039', '+0.063'] | none_in_window | 0.5 | True | True |  |
+| HOOD | 2026-11-03 | 等待修复 | True | -0.0919 | - |  | ['-0.035', '-0.151', '-0.165'] | none_in_window | 0.5 | True | True |  |
+| INTC | 2026-11-03 | 等待修复 | False | +0.0270 | R4(CONFIRMED) | R3 | ['-0.025', '-0.048', '-0.024'] | none_in_window | 0.5 | True | True |  |
+| IREN | 2026-11-03 | 修复候选 | False | -0.3074 | R3(CONFIRMED) |  | ['-0.178', '-0.313', '-0.402'] | 2026-11-05:+0.0486 | 0.5 | True | True |  |
+| LITE | 2026-11-03 | 等待修复 | True | -0.1089 | E2(CONFIRMED) |  | ['-0.124', '-0.136', '-0.215'] | none_in_window | 0.5 | True | True |  |
+| MRVL | 2026-11-03 | 等待修复 | True | -0.0773 | E2(CONFIRMED) |  | ['-0.087', '-0.093', '-0.167'] | 2026-12-01:+0.0500 | 0.5 | True | True |  |
+| MSFT | 2026-11-03 | 等待修复 | True | -0.0572 | - |  | ['+0.039', '+0.013', '+0.021'] | none_in_window | 0.5 | True | True |  |
+| NBIS | 2026-11-03 | 等待修复 | True | -0.2974 | - |  | ['-0.101', '-0.260', '-0.356'] | unknown(no_filing_history) | 0.5 | True | True |  |
+| NVDA | 2026-11-03 | 等待修复 | True | -0.2376 | - |  | ['-0.168', '-0.207', '-0.179'] | 2026-11-17:-0.0303 | 0.5 | True | True |  |
+| ORCL | 2026-11-03 | 修复候选 | False | -0.1230 | R3(CONFIRMED) |  | ['-0.050', '-0.047', '-0.063'] | none_in_window | 0.5 | True | True |  |
+| QLD | 2026-11-03 | 等待修复 | True | -0.0479 | E2(CONFIRMED) |  | ['-0.023', '-0.049', '-0.081'] | n/a | 0.5 | True | True | broad_index_vs_broad_index |
+| QQQ | 2026-11-03 | 等待修复 | False | +0.0000 | M2(CONFIRMED) | M1,R3 | ['+0.000', '+0.000', '+0.000'] | n/a | 0.5 | True | False |  |
+| QQQM | 2026-11-03 | 等待修复 | True | -0.0002 | M2(CONFIRMED) | M1 | ['-0.000', '-0.001', '-0.000'] | n/a | 0.5 | True | False |  |
+| SMH | 2026-11-03 | 等待修复 | True | -0.0946 | E2(CONFIRMED) |  | ['-0.052', '-0.071', '-0.107'] | n/a | 0.5 | True | True |  |
+| SOFI | 2026-11-03 | 修复候选 | False | -0.1510 | R3(CONFIRMED) |  | ['-0.009', '-0.107', '-0.164'] | none_in_window | 0.5 | True | True |  |
+| SPCX | 2026-11-03 | 等待修复 | False | +0.0175 | R3(CONFIRMED) |  | ['+0.028', '+0.044', '-0.040'] | none_in_window | 0.5 | True | True |  |
+| SPY | 2026-11-03 | 等待修复 | False | +0.0073 | M1(CONFIRMED) | R3 | ['+0.009', '+0.012', '+0.022'] | n/a | 0.5 | True | False | broad_index_vs_broad_index |
+| TQQQ | 2026-11-03 | 等待修复 | True | -0.1090 | E2(CONFIRMED) |  | ['-0.051', '-0.103', '-0.168'] | n/a | 0.5 | True | True | broad_index_vs_broad_index |
+| TSLA | 2026-11-03 | 高位观察 | False | +0.0934 | R4(CONFIRMED) | R3 | ['-0.032', '-0.005', '+0.035'] | none_in_window | 0.5 | True | True |  |
+| TSM | 2026-11-03 | 等待修复 | True | -0.0562 | E2(CONFIRMED) |  | ['-0.005', '-0.070', '-0.068'] | unknown(no_filing_history) | 0.5 | True | True |  |
+| VGT | 2026-11-03 | 等待修复 | True | -0.0408 | - |  | ['-0.026', '-0.033', '-0.035'] | n/a | 0.5 | True | True |  |
+| VOO | 2026-11-03 | 等待修复 | False | +0.0071 | M1(CONFIRMED) | R3 | ['+0.009', '+0.012', '+0.021'] | n/a | 0.5 | True | False | broad_index_vs_broad_index |
+| AMD | 2026-11-04 | 等待修复 | False | +0.0322 | R3(CONFIRMED) |  | ['+0.133', '+0.129', '-0.086'] | none_in_window | 0.5 | True | True |  |
+| AMZN | 2026-11-04 | 修复候选 | True | +0.0006 | M1(CONFIRMED) |  | ['+0.002', '+0.053', '+0.002'] | n/a | 0.5 | True | False |  |
+| AVGO | 2026-11-04 | 等待修复 | False | +0.0854 | R3(CONFIRMED) |  | ['+0.063', '+0.135', '+0.007'] | none_in_window | 0.5 | True | True |  |
+| DRAM | 2026-11-04 | 等待修复 | False | +0.0138 | R4(CONFIRMED) | R3 | ['-0.003', '-0.086', '-0.144'] | unknown(no_filing_history) | 0.5 | True | True |  |
+| GOOG | 2026-11-04 | 等待修复 | False | +0.0303 | E2(CONFIRMED) | R3 | ['+0.014', '+0.018', '+0.027'] | none_in_window | 0.5 | True | True |  |
+| HOOD | 2026-11-04 | 等待修复 | True | -0.1336 | - |  | ['-0.030', '-0.162', '-0.164'] | none_in_window | 0.5 | True | True |  |
+| INTC | 2026-11-04 | 等待修复 | False | +0.1114 | R3(CONFIRMED) |  | ['+0.075', '-0.015', '+0.019'] | none_in_window | 0.5 | True | True |  |
+| IREN | 2026-11-04 | 等待修复 | True | -0.2210 | E2(CONFIRMED) |  | ['-0.038', '-0.252', '-0.324'] | 2026-11-05:+0.0486 | 0.5 | True | True |  |
+| LITE | 2026-11-04 | 等待修复 | False | +0.0071 | M1(CONFIRMED) | R3 | ['+0.036', '-0.074', '-0.157'] | n/a | 0.5 | True | False |  |
+| MRVL | 2026-11-04 | 等待修复 | False | +0.0383 | E1(CONFIRMED) | R4,R3 | ['+0.058', '-0.043', '-0.097'] | 2026-12-01:+0.0500 | 0.5 | True | True |  |
+| NBIS | 2026-11-04 | 等待修复 | True | -0.1595 | E2(CONFIRMED) |  | ['+0.095', '-0.197', '-0.316'] | unknown(no_filing_history) | 0.5 | True | True |  |
+| NVDA | 2026-11-04 | 等待修复 | True | -0.2199 | - |  | ['-0.130', '-0.200', '-0.171'] | 2026-11-17:-0.0303 | 0.5 | True | True |  |
+| ORCL | 2026-11-04 | 等待修复 | True | -0.1011 | - |  | ['+0.040', '-0.033', '-0.076'] | none_in_window | 0.5 | True | True |  |
+| QLD | 2026-11-04 | 等待修复 | True | -0.0480 | E2(CONFIRMED) |  | ['-0.010', '-0.053', '-0.094'] | n/a | 0.5 | True | True | broad_index_vs_broad_index |
+| QQQ | 2026-11-04 | 等待修复 | False | +0.0000 | M2(CONFIRMED) | M1,R3 | ['+0.000', '+0.000', '+0.000'] | n/a | 0.5 | True | False |  |
+| QQQM | 2026-11-04 | 等待修复 | False | +0.0003 | M2(CONFIRMED) | M1,R3 | ['-0.000', '+0.000', '-0.000'] | n/a | 0.5 | True | False |  |
+| SMH | 2026-11-04 | 等待修复 | True | -0.0404 | E2(CONFIRMED) |  | ['+0.008', '-0.042', '-0.078'] | n/a | 0.5 | True | True |  |
+| SPCX | 2026-11-04 | 等待修复 | False | +0.0500 | R3(CONFIRMED) |  | ['+0.031', '+0.102', '+0.021'] | none_in_window | 0.5 | True | True |  |
+| SPY | 2026-11-04 | 等待修复 | True | -0.0075 | M1(CONFIRMED) |  | ['-0.007', '-0.001', '+0.019'] | n/a | 0.5 | True | False | broad_index_vs_broad_index |
+| TQQQ | 2026-11-04 | 等待修复 | True | -0.1096 | E2(CONFIRMED) |  | ['-0.027', '-0.110', '-0.188'] | n/a | 0.5 | True | True | broad_index_vs_broad_index |
+| TSM | 2026-11-04 | 等待修复 | True | -0.0216 | E2(CONFIRMED) |  | ['+0.047', '-0.037', '-0.052'] | unknown(no_filing_history) | 0.5 | True | True |  |
+| VGT | 2026-11-04 | 等待修复 | True | -0.0276 | E2(CONFIRMED) |  | ['-0.014', '-0.027', '-0.029'] | n/a | 0.5 | True | True |  |
+| VOO | 2026-11-04 | 等待修复 | True | -0.0073 | M1(CONFIRMED) |  | ['-0.007', '-0.001', '+0.018'] | n/a | 0.5 | True | False | broad_index_vs_broad_index |
+| AMD | 2026-11-05 | 等待修复 | False | +0.1028 | R3(CONFIRMED) |  | ['+0.384', '+0.213', '+0.047'] | none_in_window | 0.55 | True | True |  |
+| AMZN | 2026-11-05 | 修复候选 | False | -0.0339 | R3(CONFIRMED) |  | ['-0.036', '-0.008', '-0.029'] | unknown(no_filing_history) | 0.55 | True | True |  |
+| AVGO | 2026-11-05 | 等待修复 | False | +0.0759 | R3(CONFIRMED) |  | ['+0.186', '+0.192', '+0.065'] | none_in_window | 0.55 | True | True |  |
+| DRAM | 2026-11-05 | 等待修复 | False | +0.1305 | R3(CONFIRMED) |  | ['+0.116', '+0.041', '+0.008'] | unknown(no_filing_history) | 0.55 | True | True |  |
+| GOOG | 2026-11-05 | 等待修复 | True | -0.0119 | - |  | ['-0.015', '-0.035', '-0.039'] | none_in_window | 0.55 | True | True |  |
+| HOOD | 2026-11-05 | 等待修复 | True | -0.1306 | - |  | ['-0.026', '-0.121', '-0.139'] | none_in_window | 0.55 | True | True |  |
+| INTC | 2026-11-05 | 等待修复 | False | +0.1070 | R3(CONFIRMED) |  | ['+0.108', '+0.069', '+0.101'] | none_in_window | 0.55 | True | True |  |
+| IREN | 2026-11-05 | 等待修复 | True | -0.2085 | E2(CONFIRMED) |  | ['+0.017', '-0.198', '-0.251'] | 2026-11-05:+0.1862 | 0.55 | True | True |  |
+| LITE | 2026-11-05 | 等待修复 | False | +0.1221 | R3(CONFIRMED) |  | ['+0.162', '+0.053', '+0.004'] | none_in_window | 0.55 | True | True |  |
+| MRVL | 2026-11-05 | 等待修复 | False | +0.1254 | R3(CONFIRMED) |  | ['+0.168', '+0.040', '+0.050'] | 2026-12-01:+0.0500 | 0.55 | True | True |  |
+| MSFT | 2026-11-05 | 修复候选 | False | -0.1716 | R3(CONFIRMED) |  | ['-0.088', '-0.067', '-0.085'] | none_in_window | 0.55 | True | True |  |
+| NBIS | 2026-11-05 | 等待修复 | True | -0.1662 | E2(CONFIRMED) |  | ['+0.005', '-0.192', '-0.263'] | unknown(no_filing_history) | 0.55 | True | True |  |
+| NVDA | 2026-11-05 | 等待修复 | True | -0.2481 | - |  | ['-0.148', '-0.193', '-0.176'] | 2026-11-17:-0.0303 | 0.55 | True | True |  |
+| ORCL | 2026-11-05 | 等待修复 | True | -0.1651 | - |  | ['+0.040', '-0.037', '-0.073'] | none_in_window | 0.55 | True | True |  |
+| QLD | 2026-11-05 | 等待修复 | True | -0.0086 | M1(CONFIRMED) |  | ['+0.061', '-0.010', '-0.013'] | n/a | 0.55 | True | False | broad_index_vs_broad_index |
+| QQQ | 2026-11-05 | 等待修复 | False | +0.0000 | M2(CONFIRMED) | M1,R3 | ['+0.000', '+0.000', '+0.000'] | n/a | 0.55 | True | False |  |
+| QQQM | 2026-11-05 | 等待修复 | True | -0.0012 | M2(CONFIRMED) | M1 | ['-0.002', '-0.001', '-0.001'] | n/a | 0.55 | True | False |  |
+| SMH | 2026-11-05 | 等待修复 | True | -0.0273 | E2(CONFIRMED) |  | ['+0.057', '+0.002', '-0.024'] | n/a | 0.55 | True | True |  |
+| SOFI | 2026-11-05 | 等待修复 | True | -0.2058 | - |  | ['-0.089', '-0.153', '-0.172'] | none_in_window | 0.55 | True | True |  |
+| SPCX | 2026-11-05 | 等待修复 | False | +0.0564 | R3(CONFIRMED) |  | ['+0.068', '+0.121', '+0.072'] | none_in_window | 0.55 | True | True |  |
+| SPY | 2026-11-05 | 等待修复 | True | -0.0182 | - |  | ['-0.031', '-0.020', '-0.011'] | n/a | 0.55 | True | True | broad_index_vs_broad_index |
+| TQQQ | 2026-11-05 | 等待修复 | True | -0.0313 | E2(CONFIRMED) |  | ['+0.123', '-0.026', '-0.038'] | n/a | 0.55 | True | True | broad_index_vs_broad_index |
+| TSLA | 2026-11-05 | 等待修复 | False | +0.1831 | R3(CONFIRMED) |  | ['+0.093', '+0.092', '+0.159'] | none_in_window | 0.55 | True | True |  |
+| TSM | 2026-11-05 | 等待修复 | False | +0.0034 | M1(CONFIRMED) | R3 | ['+0.085', '+0.000', '-0.004'] | n/a | 0.55 | True | False |  |
+| VGT | 2026-11-05 | 等待修复 | True | -0.0281 | - |  | ['-0.007', '-0.016', '-0.024'] | n/a | 0.55 | True | True |  |
+| VOO | 2026-11-05 | 等待修复 | True | -0.0186 | - |  | ['-0.031', '-0.021', '-0.012'] | n/a | 0.55 | True | True | broad_index_vs_broad_index |
 
-- misses by primary: {'E1': 26, 'M2': 20, 'R3': 41, 'E2': 14, 'M1': 10, 'R4': 10}
-- hits by primary: {'-': 103, 'E2': 83, 'M2': 8, 'E1': 34, 'M1': 6}
-- unattributed_rate (R0 / misses): 0/121; attribution_coverage: 121/121
-- informative_hit 220, uninformative_hit 14; informative_miss 91, uninformative_miss 30
+- misses by primary: {'E1': 28, 'M2': 26, 'R3': 68, 'E2': 26, 'M1': 15, 'R4': 16}
+- hits by primary: {'-': 133, 'E2': 111, 'M2': 12, 'E1': 35, 'M1': 12}
+- unattributed_rate (R0 / misses): 0/179; attribution_coverage: 179/179
+- informative_hit 279, uninformative_hit 24; informative_miss 138, uninformative_miss 41
 
 ## 5. Verdict
 - engineering acceptance: **PASS**

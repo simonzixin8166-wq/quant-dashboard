@@ -4,6 +4,10 @@
 CPI handler (cpi_2026_09). Source of truth: BLS Public Data API v1 (official, free, no key, no account):
   CUSR0000SA0 / CUSR0000SA0L1E  seasonally adjusted index  → headline / core month-over-month
   CUUR0000SA0 / CUUR0000SA0L1E  not seasonally adjusted    → headline / core 12-month (BLS convention)
+PPI handler (ppi_2026_11, added 2026-12-07): the same fail-closed path with the BLS final-demand series
+  WPSFD4 / WPSFD49116  seasonally adjusted → final demand / final demand less foods, energy and trade services m/m
+  WPUFD4 / WPUFD49116  not seasonally adjusted → the same two measures, 12-month (BLS convention)
+  release text ppi.nr0.htm, FRED mirror of the same BLS series ids.
 Cross-check (optional): the BLS news-release text cpi.nr0.htm — only a hash, the HTTP status and the parsed
 one-decimal percents are kept; the release text is never stored.
 
@@ -46,6 +50,16 @@ FRED_SERIES = {"headline_sa": "CPIAUCSL", "core_sa": "CPILFESL", "headline_nsa":
 # cpi_2026_11 (released 2026-12-10 13:30Z) added in the W49 weekly review so the 12/9 T-1 baseline and the official
 # November values are captured; same fail-closed path as September (BLS API, FRED mirror, release-text cross-check).
 CPI_EVENTS = {"cpi_2026_09": {"reference": "2026-09"}, "cpi_2026_11": {"reference": "2026-11"}}
+PPI_RELEASE_TEXT = "https://www.bls.gov/news.release/ppi.nr0.htm"
+# BLS PPI headline = final demand; the release's core line = final demand less foods, energy, and trade services.
+PPI_SERIES = {"headline_sa": "WPSFD4", "core_sa": "WPSFD49116", "headline_nsa": "WPUFD4", "core_nsa": "WPUFD49116"}
+PPI_FRED_SERIES = dict(PPI_SERIES)  # FRED republishes the BLS PPI commodity series under the same ids
+# ppi_2026_11 (released 2026-12-15 13:30Z) added after the W49 review (gap 3): outcomes for released events instead of
+# a date-only calendar row. Shadow only, read by no decision path.
+PPI_EVENTS = {"ppi_2026_11": {"reference": "2026-11"}}
+# every event whose official outcome is fetched automatically; anything else in the calendar is date-only
+OUTCOME_EVENTS = {**{k: {**v, "kind": "cpi"} for k, v in CPI_EVENTS.items()},
+                  **{k: {**v, "kind": "ppi"} for k, v in PPI_EVENTS.items()}}
 STALE_AFTER = timedelta(hours=24)
 CHECKPOINTS = ("T-1", "T", "T+1", "T+3", "T+5", "T+10")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -94,27 +108,28 @@ def http_get(url, timeout=30):
         return None, str(e).encode()[:200]
 
 
-def fetch_fred(ref):
-    """(points, meta) from FRED for the four CPI series, or (None, meta) when unavailable (no key / error)."""
+def fetch_fred(ref, fred_series=None):
+    """(points, meta) from FRED for the four index series, or (None, meta) when unavailable (no key / error)."""
+    fred_series = fred_series or FRED_SERIES
     try:
         import fred_client
     except Exception as e:  # pragma: no cover
         return None, {"status": f"fred_client_unavailable: {type(e).__name__}"}
     pts = {}
     try:
-        for k, sid in FRED_SERIES.items():
+        for k, sid in fred_series.items():
             obs = fred_client.series_observations(sid, observation_start=f"{int(ref[:4]) - 1}-01-01")
             pts[k] = {o["date"][:7]: float(o["value"]) for o in obs if o.get("value") not in (None, ".", "")}
     except Exception as e:
         return None, {"status": f"fred_error: {str(e)[:120]}"}
-    return pts, {"status": "ok", "series": FRED_SERIES}
+    return pts, {"status": "ok", "series": fred_series}
 
 
 # ---------------------------------------------------------------- pure computation ------------------------
-def series_points(api_json):
+def series_points(api_json, series=None):
     """{key: {'YYYY-MM': float}} from a BLS API v1 response."""
     out = {}
-    rev = {v: k for k, v in SERIES.items()}
+    rev = {v: k for k, v in (series or SERIES).items()}
     for s in ((api_json.get("Results") or {}).get("series") or []):
         k = rev.get(s.get("seriesID"))
         if not k:
@@ -144,7 +159,7 @@ def pct(a, b):
     return round((a / b - 1) * 100, 1)
 
 
-def compute(points, ref):
+def compute(points, ref, series=None):
     """One-decimal percents as BLS publishes them; None when any index is missing."""
     try:
         return {
@@ -153,7 +168,7 @@ def compute(points, ref):
             "core_mom_sa": pct(points["core_sa"][ref], points["core_sa"][prev_month(ref)]),
             "headline_yoy_nsa": pct(points["headline_nsa"][ref], points["headline_nsa"][prev_month(ref, 12)]),
             "core_yoy_nsa": pct(points["core_nsa"][ref], points["core_nsa"][prev_month(ref, 12)]),
-            "index": {k: points[k][ref] for k in SERIES},
+            "index": {k: points[k][ref] for k in (series or SERIES)},
         }
     except (KeyError, ZeroDivisionError):
         return None
@@ -183,6 +198,48 @@ def parse_release_text(html):
     return out
 
 
+_UP = r"rose|increased|advanced|climbed|jumped|moved up|edged up|inched up|went up|rebounded"
+_DOWN = r"fell|declined|decreased|moved down|edged down|dropped|slipped|moved lower|went down"
+
+
+def parse_ppi_release_text(html):
+    """Final-demand and core (less foods, energy, trade services) percents and the reference month from ppi.nr0."""
+    txt = re.sub(r"<[^>]+>", " ", html)
+    txt = re.sub(r"\s+", " ", txt)
+    out = {}
+    m = re.search(r"PRODUCER PRICE INDEXES\s*[–-]\s*([A-Z]+)\s+(\d{4})", txt, re.I)
+    if m and m.group(1).capitalize() in MONTHS:
+        out["reference_month"] = f"{m.group(2)}-{MONTHS.index(m.group(1).capitalize()) + 1:02d}"
+    verb = rf"(?:({_UP}|{_DOWN})\s+([\d.]+)\s+percent|((?:was|were) unchanged))"
+
+    def val(m):
+        if not m:
+            return None
+        if m.group(3):
+            return 0.0
+        v = float(m.group(2))
+        return -v if re.fullmatch(_DOWN, m.group(1)) else v
+    core = r"final demand less foods, energy, and trade services"
+    pats = {"headline_mom_sa": rf"Producer Price Index for final demand {verb}",
+            "headline_yoy_nsa": rf"index for final demand {verb} for the 12 months ended",
+            "core_mom_sa": rf"(?:index for|[Pp]rices for) {core} {verb} in (?:{'|'.join(MONTHS)})",
+            "core_yoy_nsa": rf"12 months ended in [A-Z][a-z]+, (?:the index for|prices for) {core} {verb}"}
+    for k, pat in pats.items():
+        v = val(re.search(pat, txt))
+        if v is not None:
+            out[k] = v
+    return out
+
+
+# per-indicator wiring used by step(); CPI keeps its original constants so its behaviour is unchanged
+KINDS = {
+    "cpi": {"label": "CPI", "series": SERIES, "fred_series": FRED_SERIES, "release_text": RELEASE_TEXT,
+            "parse": parse_release_text, "mirror_label": "FRED (St. Louis Fed republication of BLS CPI series)"},
+    "ppi": {"label": "PPI", "series": PPI_SERIES, "fred_series": PPI_FRED_SERIES, "release_text": PPI_RELEASE_TEXT,
+            "parse": parse_ppi_release_text, "mirror_label": "FRED (St. Louis Fed republication of BLS PPI series)"},
+}
+
+
 def surprise(values, expectations):
     """Label from a survey consensus of the same measure only; otherwise unknown + consensus_unavailable."""
     cons = (expectations or {}).get("survey_consensus") or {}
@@ -207,9 +264,13 @@ def reference_diffs(values, expectations):
     return out
 
 
-def summary_zh(v, s):
-    t = (f"{v['reference_month'][:4]}年{int(v['reference_month'][5:])}月 CPI：整体环比 {v['headline_mom_sa']:+.1f}%（季调）、同比 {v['headline_yoy_nsa']:.1f}%；"
-         f"核心环比 {v['core_mom_sa']:+.1f}%、同比 {v['core_yoy_nsa']:.1f}%（BLS 官方）")
+def summary_zh(v, s, kind="cpi"):
+    if kind == "ppi":
+        t = (f"{v['reference_month'][:4]}年{int(v['reference_month'][5:])}月 PPI：最终需求环比 {v['headline_mom_sa']:+.1f}%（季调）、同比 {v['headline_yoy_nsa']:.1f}%；"
+             f"核心（除食品、能源和贸易服务）环比 {v['core_mom_sa']:+.1f}%、同比 {v['core_yoy_nsa']:.1f}%（BLS 官方）")
+    else:
+        t = (f"{v['reference_month'][:4]}年{int(v['reference_month'][5:])}月 CPI：整体环比 {v['headline_mom_sa']:+.1f}%（季调）、同比 {v['headline_yoy_nsa']:.1f}%；"
+             f"核心环比 {v['core_mom_sa']:+.1f}%、同比 {v['core_yoy_nsa']:.1f}%（BLS 官方）")
     return t + ("｜无可靠共识预期，不判定偏软/偏热" if s["surprise"] == "unknown" else f"｜相对共识（{s['surprise_measure']}）{s['surprise_diff_pp']:+.1f}pp → {s['surprise']}")
 
 
@@ -218,14 +279,17 @@ def step(ev_key, ev, now, fetch_api=http_post_json, fetch_text=http_get, expecta
     """Return (new_event_dict, log_entry_or_None). Pure apart from the injected fetchers."""
     ev = json.loads(json.dumps(ev))
     rel = ts(ev["release"]["utc"])
-    ref = CPI_EVENTS[ev_key]["reference"]
+    ref = OUTCOME_EVENTS[ev_key]["reference"]
+    kind = OUTCOME_EVENTS[ev_key]["kind"]
+    K = KINDS[kind]
+    ser, rtext = K["series"], K["release_text"]
     if now < rel:
         ev["outcome_status"] = "pending"
         return ev, None
     if ev.get("outcome_status") == "recorded" and ev.get("official_outcome_recorded_at"):
         return ev, None  # official values are immutable; re-verification is an explicit --recheck
-    log = {"event": ev_key, "attempted_at": iso(now), "source": API, "series": list(SERIES.values())}
-    status, body = fetch_api(API, {"seriesid": list(SERIES.values()), "startyear": str(int(ref[:4]) - 1), "endyear": ref[:4]})
+    log = {"event": ev_key, "attempted_at": iso(now), "source": API, "series": list(ser.values())}
+    status, body = fetch_api(API, {"seriesid": list(ser.values()), "startyear": str(int(ref[:4]) - 1), "endyear": ref[:4]})
     log["http_status"] = status
     values, api = None, {}
     if status == 200:
@@ -235,17 +299,17 @@ def step(ev_key, ev, now, fetch_api=http_post_json, fetch_text=http_get, expecta
             api = {}
         log["api_status"] = api.get("status")
         if api.get("status") == "REQUEST_SUCCEEDED":
-            pts = series_points(api)
+            pts = series_points(api, ser)
             log["latest_period_per_series"] = {k: (max(v) if v else None) for k, v in pts.items()}
-            values = compute(pts, ref)
+            values = compute(pts, ref, ser)
             log["data_sha256"] = sha(json.dumps(pts, sort_keys=True)) if pts else None
     source_used = "bls_api" if values else None
     if not values and fetch_mirror is not None:
-        mpts, mmeta = fetch_mirror(ref)
-        log["mirror"] = {"source": "FRED (St. Louis Fed republication of BLS CPI series)", **(mmeta or {})}
+        mpts, mmeta = fetch_mirror(ref) if kind == "cpi" else fetch_mirror(ref, K["fred_series"])
+        log["mirror"] = {"source": K["mirror_label"], **(mmeta or {})}
         if mpts:
             log["mirror"]["latest_period_per_series"] = {k: (max(v) if v else None) for k, v in mpts.items()}
-            values = compute(mpts, ref)
+            values = compute(mpts, ref, ser)
             if values:
                 source_used = "fred_mirror"
                 log["data_sha256"] = sha(json.dumps(mpts, sort_keys=True))
@@ -260,15 +324,15 @@ def step(ev_key, ev, now, fetch_api=http_post_json, fetch_text=http_get, expecta
         log["result"] = ev["outcome_status"]
         return ev, log
     # optional cross-check against the release text (hash + parsed percents only; text not stored)
-    tstat, tbody = fetch_text(RELEASE_TEXT)
-    cross = {"url": RELEASE_TEXT, "http_status": tstat}
+    tstat, tbody = fetch_text(rtext)
+    cross = {"url": rtext, "http_status": tstat}
     if tstat == 200 and tbody:
-        parsed = parse_release_text(tbody.decode("utf-8", "replace"))
+        parsed = K["parse"](tbody.decode("utf-8", "replace"))
         cross.update({"sha256": sha(tbody), "parsed": parsed})
         if parsed.get("reference_month") != ref:
             cross["result"] = "release_text_not_for_reference_month"
         else:
-            diffs = {k: (parsed[k], values[k]) for k in ("headline_mom_sa", "headline_yoy_nsa", "core_mom_sa") if k in parsed and parsed[k] != values[k]}
+            diffs = {k: (parsed[k], values[k]) for k in ("headline_mom_sa", "headline_yoy_nsa", "core_mom_sa", "core_yoy_nsa") if k in parsed and parsed[k] != values[k]}
             cross["result"] = "conflict" if diffs else ("match" if any(k in parsed for k in ("headline_mom_sa", "core_mom_sa")) else "unparsed")
             if diffs:
                 cross["diffs"] = {k: {"release_text": a, "api_computed": b} for k, (a, b) in diffs.items()}
@@ -277,11 +341,11 @@ def step(ev_key, ev, now, fetch_api=http_post_json, fetch_text=http_get, expecta
     log["cross_check"] = {k: v for k, v in cross.items() if k != "parsed"}
     exp = expectations if expectations is not None else _load(EXPECT / f"{ev_key}.json")
     s = surprise(values, exp)
-    outcome = {"values": values, "official_source": {"api": API, "series": SERIES, "release_text": RELEASE_TEXT,
+    outcome = {"values": values, "official_source": {"api": API, "series": ser, "release_text": rtext,
                                                      "published_at": ev["release"]["utc"], "captured_at": iso(now),
                                                      "http_status": status, "api_status": api.get("status"),
                                                      "data_sha256": log.get("data_sha256"), "source_used": source_used,
-                                                     "mirror": FRED_SERIES if source_used == "fred_mirror" else None},
+                                                     "mirror": K["fred_series"] if source_used == "fred_mirror" else None},
                "cross_check": cross, **s, "reference_expectation_diffs": reference_diffs(values, exp),
                "expectations_file": f"research/macro_events/expectations/{ev_key}.json",
                "expectations_preregistered_at": (exp or {}).get("preregistered_at")}
@@ -293,7 +357,7 @@ def step(ev_key, ev, now, fetch_api=http_post_json, fetch_text=http_get, expecta
         log["result"] = "conflict"
         return ev, log
     ev.update({"outcome_status": "recorded", "official_outcome_recorded_at": iso(now), "official_outcome": outcome,
-               "surprise": s["surprise"], "summary": summary_zh(values, s)})
+               "surprise": s["surprise"], "summary": summary_zh(values, s, kind)})
     ev.pop("outcome_status_detail", None)
     ev.pop("official_outcome_candidate", None)
     log["result"] = "recorded"
@@ -341,10 +405,12 @@ def checkpoint_records(ev_key, ev, now, market=None, tranche_state=None, existin
             else:
                 rec["vs_baseline"] = None
                 rec["baseline_status"] = "baseline_unavailable (no T-1 snapshot captured before release; not reconstructed)"
-            rec["author_forecast_check"] = {"forecast": "约三周内见底", "status": "pending",
-                                            "note": "evaluated only when the preregistered window closes; never rewritten"}
+            if OUTCOME_EVENTS.get(ev_key, {}).get("kind", "cpi") == "cpi":
+                rec["author_forecast_check"] = {"forecast": "约三周内见底", "status": "pending",
+                                                "note": "evaluated only when the preregistered window closes; never rewritten"}
+            label = KINDS[OUTCOME_EVENTS.get(ev_key, {}).get("kind", "cpi")]["label"]
             rec["risk_note_zh"] = ("Shadow 记录：事件后市场与基线的差异只是观察，不代表因果，也不是买卖依据；"
-                                   "惊喜方向未知时（无共识）不归因于 CPI。")
+                                   f"惊喜方向未知时（无共识）不归因于 {label}。")
         new.append(rec)
     return new
 
@@ -370,7 +436,7 @@ def run(now=None, recheck=False):
     cal = _load(EVENTS)
     changed = False
     notes = []
-    for key in CPI_EVENTS:
+    for key in OUTCOME_EVENTS:
         ev = cal["events"][key]
         if recheck and ev.get("outcome_status") == "recorded":
             ev = {**ev, "outcome_status": "recheck"}
@@ -392,7 +458,7 @@ def run(now=None, recheck=False):
     # checkpoint records use the tranche state evaluated on the (possibly updated) calendar
     st = bl.evaluate(bl.gather(now))
     tstate = {"overall": st["overall"], **{k: v["state"] for k, v in st["tranches"].items()}, "rules_version": st["rules_version"]}
-    for key in CPI_EVENTS:
+    for key in OUTCOME_EVENTS:
         rows = checkpoint_records(key, cal["events"][key], now, tranche_state=tstate)
         append_jsonl(RECORDS / f"{key}.jsonl", rows)
         if rows:

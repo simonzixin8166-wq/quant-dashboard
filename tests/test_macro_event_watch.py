@@ -26,4 +26,9 @@ data_asof = date.fromisoformat(mew.build(datetime(2026, 10, 13, 12, 0, tzinfo=ti
 late_day = data_asof + timedelta(days=7)
 late = mew.build(datetime(late_day.year, late_day.month, late_day.day, 12, 0, tzinfo=timezone.utc))
 assert late["freshness"]["data_stale"] and late["judgment"]["key"] == "data_insufficient"
+# W49 gap 3: events without an automatic official-outcome fetch are marked date-only for the page
+import macro_official_outcomes as mo  # noqa: E402
+assert ev["cpi_2026_09"]["outcome_tracking"] == "auto" and ev["ppi_2026_11"]["outcome_tracking"] == "auto"
+assert ev["empsit_2026_11"]["outcome_tracking"] == "calendar_only" and ev["fomc_2026_12"]["outcome_tracking"] == "calendar_only"
+assert all((e["outcome_tracking"] == "auto") == (e["key"] in mo.OUTCOME_EVENTS) for e in out["events"])
 print("PASS macro event watch")

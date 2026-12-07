@@ -177,3 +177,79 @@ r = mo.checkpoint_records("cpi_2026_11", NOV, T("2026-12-09T21:45:00Z"), market=
 assert [x["checkpoint"] for x in r] == ["T-1"]
 assert mo.checkpoint_records("cpi_2026_11", NOV, T("2026-12-10T13:31:00Z"), market=mk("2026-12-09", 660.0), existing=[]) == []
 print("PASS November CPI: pending before 12/10 13:30Z, own reference month, T-1 from the 12/9 session only")
+
+# 12) November PPI (2026-12-15 13:30Z), added 2026-12-07 (W49 gap 3): BLS final-demand series, own release text and
+# parser, FRED mirror of the same ids, fail-closed on conflict, T-1 from the 12/14 session only, no CPI-only fields
+PPI = {k: v for k, v in CAL["events"]["ppi_2026_11"].items() if k not in ("official_outcome", "surprise", "summary",
+                                                                          "outcome_status_detail", "outcome_last_attempt_at")}
+PPI.update(outcome_status="pending", official_outcome_recorded_at=None)
+assert mo.OUTCOME_EVENTS["ppi_2026_11"] == {"reference": "2026-11", "kind": "ppi"} and PPI["checkpoints"]["T-1"] == "2026-12-14"
+assert set(mo.OUTCOME_EVENTS) >= set(mo.CPI_EVENTS) and mo.OUTCOME_EVENTS["cpi_2026_09"]["kind"] == "cpi"
+assert mo.PPI_SERIES == {"headline_sa": "WPSFD4", "core_sa": "WPSFD49116", "headline_nsa": "WPUFD4", "core_nsa": "WPUFD49116"}
+# synthetic indices: final demand +0.4 % m/m SA, 3.0 % y/y NSA; core +0.2 % m/m, 2.5 % y/y
+P_SA_H = {"2026-10": 150.000, "2026-11": 150.600}
+P_SA_C = {"2026-10": 140.000, "2026-11": 140.280}
+P_NSA_H = {"2025-11": 146.000, "2026-10": 150.000, "2026-11": 150.380}
+P_NSA_C = {"2025-11": 136.000, "2026-10": 139.000, "2026-11": 139.400}
+PAPI = {"status": "REQUEST_SUCCEEDED", "Results": {"series": [series("WPSFD4", P_SA_H), series("WPSFD49116", P_SA_C),
+                                                              series("WPUFD4", P_NSA_H), series("WPUFD49116", P_NSA_C)]}}
+PTEXT = ("<h2>PRODUCER PRICE INDEXES – NOVEMBER 2026</h2><p>The Producer Price Index for final demand rose 0.4 percent in November, "
+         "seasonally adjusted ... Final demand prices edged down 0.1 percent in October ... On an unadjusted basis, the index for final "
+         "demand increased 3.0 percent for the 12 months ended in November.</p><p>The index for final demand less foods, energy, and trade "
+         "services moved up 0.2 percent in November after edging down 0.1 percent in October. For the 12 months ended in November, prices "
+         "for final demand less foods, energy, and trade services advanced 2.5 percent.</p>")
+assert mo.parse_ppi_release_text(PTEXT) == {"reference_month": "2026-11", "headline_mom_sa": 0.4, "headline_yoy_nsa": 3.0,
+                                            "core_mom_sa": 0.2, "core_yoy_nsa": 2.5}, mo.parse_ppi_release_text(PTEXT)
+pu = mo.parse_ppi_release_text("PRODUCER PRICE INDEXES - JULY 2026 The Producer Price Index for final demand was unchanged in July ... "
+                               "the index for final demand fell 1.2 percent for the 12 months ended in July. Prices for final demand less "
+                               "foods, energy, and trade services declined 0.3 percent in July")
+assert pu == {"reference_month": "2026-07", "headline_mom_sa": 0.0, "headline_yoy_nsa": -1.2, "core_mom_sa": -0.3}, pu
+assert mo.parse_release_text(PTEXT) == {} or "reference_month" not in mo.parse_release_text(PTEXT)  # CPI parser ignores PPI text
+ppi_calls = []
+def papi(body, status=200):
+    def f(url, payload, timeout=30):
+        ppi_calls.append(payload["seriesid"])
+        return status, json.dumps(body).encode()
+    return f
+ev, log = mo.step("ppi_2026_11", PPI, T("2026-12-15T13:29:59Z"), fetch_api=boom, fetch_text=boom, expectations={}, fetch_mirror=boom)
+assert ev["outcome_status"] == "pending" and log is None
+ev, log = mo.step("ppi_2026_11", PPI, T("2026-12-15T13:36:00Z"), fetch_api=papi(PAPI), fetch_text=text(PTEXT), expectations={}, fetch_mirror=boom)
+assert ppi_calls[-1] == ["WPSFD4", "WPSFD49116", "WPUFD4", "WPUFD49116"]
+assert ev["outcome_status"] == "recorded", ev.get("outcome_status_detail")
+pv = ev["official_outcome"]["values"]
+assert (pv["headline_mom_sa"], pv["headline_yoy_nsa"], pv["core_mom_sa"], pv["core_yoy_nsa"]) == (0.4, 3.0, 0.2, 2.5), pv
+src = ev["official_outcome"]["official_source"]
+assert src["release_text"].endswith("ppi.nr0.htm") and src["series"]["core_sa"] == "WPSFD49116" and src["source_used"] == "bls_api"
+assert ev["official_outcome"]["cross_check"]["result"] == "match" and ev["surprise"] == "unknown"
+assert ev["summary"].startswith("2026年11月 PPI：最终需求环比 +0.4%") and "CPI" not in ev["summary"]
+# core 12-month disagreement in the release text → conflict, outcome withheld
+evx, _ = mo.step("ppi_2026_11", PPI, T("2026-12-15T13:36:00Z"), fetch_api=papi(PAPI), fetch_text=text(PTEXT.replace("advanced 2.5", "advanced 2.7")),
+                 expectations={}, fetch_mirror=boom)
+assert evx["outcome_status"] == "conflict" and evx["official_outcome_recorded_at"] is None and "official_outcome" not in evx
+# BLS blocked → FRED mirror asked for the PPI ids (never the CPI ids); old data → still unavailable
+asked = []
+def pmirror(ref, fred_series=None):
+    asked.append(fred_series)
+    return mo.series_points(PAPI, mo.PPI_SERIES), {"status": "ok"}
+evm, logm = mo.step("ppi_2026_11", PPI, T("2026-12-15T13:40:00Z"), fetch_api=papi({}, 403), fetch_text=text("", 403), expectations={}, fetch_mirror=pmirror)
+assert asked[-1] == mo.PPI_FRED_SERIES and evm["outcome_status"] == "recorded" and evm["official_outcome"]["official_source"]["source_used"] == "fred_mirror"
+assert "PPI" in logm["mirror"]["source"] and evm["official_outcome"]["cross_check"]["result"] == "unavailable"
+OLDP = copy.deepcopy(PAPI)
+for s in OLDP["Results"]["series"]:
+    s["data"] = [d for d in s["data"] if d["period"] != "M11"]
+evo, _ = mo.step("ppi_2026_11", PPI, T("2026-12-15T13:40:00Z"), fetch_api=papi(OLDP), fetch_text=boom, expectations={},
+                 fetch_mirror=lambda ref, fred_series=None: (None, {"status": "test"}))
+assert evo["outcome_status"] == "official_result_unavailable" and "reference 2026-11 not available" in evo["outcome_status_detail"]
+evs, _ = mo.step("ppi_2026_11", PPI, T("2026-12-16T14:00:00Z"), fetch_api=papi(OLDP), fetch_text=boom, expectations={},
+                 fetch_mirror=lambda ref, fred_series=None: (None, {"status": "test"}))
+assert evs["outcome_status"] == "stale"
+# checkpoints: T-1 from the 12/14 session before release only; no CPI author-forecast field on PPI records
+r = mo.checkpoint_records("ppi_2026_11", PPI, T("2026-12-14T21:45:00Z"), market=mk("2026-12-14", 660.0), existing=[])
+assert [x["checkpoint"] for x in r] == ["T-1"]
+assert mo.checkpoint_records("ppi_2026_11", PPI, T("2026-12-15T13:31:00Z"), market=mk("2026-12-14", 660.0), existing=[]) == []
+rt = mo.checkpoint_records("ppi_2026_11", ev, T("2026-12-15T21:45:00Z"), market=mk("2026-12-15", 663.3), existing=r)
+assert [x["checkpoint"] for x in rt] == ["T"] and "author_forecast_check" not in rt[0] and "PPI" in rt[0]["risk_note_zh"]
+assert rt[0]["production_use"] is False and rt[0]["used_in_decision"] is False
+# committed calendar: PPI is pending (no outcome before the release)
+assert CAL["events"]["ppi_2026_11"].get("official_outcome_recorded_at") is None and CAL["events"]["ppi_2026_11"]["outcome_status"] == "pending"
+print("PASS November PPI: BLS final-demand series, own parser and mirror, fail-closed, T-1 from the 12/14 session only")

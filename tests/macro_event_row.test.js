@@ -58,4 +58,14 @@ const el4 = fakeEl(); T.render(el4, rec, real.freshness.market_as_of, at('2026-1
 assert(el4.innerHTML.includes('已公布｜T') && el4.innerHTML.includes('同比 3.0%') && el4.innerHTML.includes('环比 +0.3%') && el4.innerHTML.includes('不判定偏软/偏热'));
 // the artifact itself is inert
 assert(real.production_use === false && real.used_in_decision === false && real.automatic_orders === false);
+// W49 gap 3: a released date-only event says so plainly and never holds the row ahead of upcoming events (FIXTURES)
+const dateOnly = { ...cpi, key: 'fixture_date_only', outcome_tracking: 'calendar_only' };
+const pDO = T.phase(dateOnly, at('2026-10-14T12:31:00Z'));
+assert.strictEqual(pDO.key, 'released_calendar_only'); assert.strictEqual(pDO.label, '已发布｜只登记日期，不自动记录结果');
+assert(!pDO.label.includes('待核实'));
+assert.strictEqual(T.phase({ ...cpi, outcome_tracking: 'auto' }, at('2026-10-14T12:31:00Z')).key, 'released_pending', 'auto events keep the pending wording');
+assert.strictEqual(T.phase({ ...dateOnly, official_outcome: { recorded_at: '2026-10-14T13:00:00Z' } }, at('2026-10-15T21:00:00Z')).label, '已公布｜T+1');
+const upcoming = { ...cpi, key: 'fixture_upcoming', release: { ...cpi.release, utc: '2026-10-29T18:00:00Z' },
+  windows: { ...cpi.windows, t_minus_1_start: '2026-10-28T04:00:00Z', event_day_start: '2026-10-29T04:00:00Z', release: '2026-10-29T18:00:00Z' } };
+assert.strictEqual(T.pick([dateOnly, upcoming], at('2026-10-15T12:00:00Z')).current.ev.key, 'fixture_upcoming');
 console.log('macro_event_row.test.js OK');

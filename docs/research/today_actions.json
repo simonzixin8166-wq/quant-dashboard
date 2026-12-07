@@ -1,74 +1,122 @@
 {
  "version": "today-referee-0.1",
- "generated_at": "2026-12-04T21:29:30+00:00",
- "session": "2026-12-04",
- "local_date": "2026-12-05",
- "mode": "NO_ACTION",
- "headline_zh": "今天无需操作：核心未到新档位，非定投日，无硬风险变化。",
- "actions": [],
+ "generated_at": "2026-12-07T21:28:55+00:00",
+ "session": "2026-12-07",
+ "local_date": "2026-12-08",
+ "mode": "ACTION",
+ "headline_zh": "今天有 2 条需要你看的提醒",
+ "actions": [
+  {
+   "level": "ACTION",
+   "action": "DCA_REMINDER",
+   "symbol": "DCA",
+   "title_zh": "本月定投提醒（2026-12）",
+   "reason_zh": "按定投日历，QQQM、QLD、VGT 本月定投窗口 2026-12-07–2026-12-10。",
+   "evidence": [
+    {
+     "source": "docs/research/investment_actions_status.json::dca_calendar",
+     "as_of": "2026-12-08"
+    }
+   ],
+   "counter_evidence_zh": "定投不择时；是否调整金额由你决定，本提醒不给金额。",
+   "invalidation_zh": "窗口结束（2026-12-10）→ 本提醒结束。",
+   "as_of": "2026-12-08",
+   "source_module": "dca_calendar",
+   "category": "formal_trigger",
+   "priority": 4,
+   "dedup_key": "DCA|dca_calendar|DCA_REMINDER|2026-12-08",
+   "status": "NEW",
+   "first_seen": "2026-12-07T21:28:55+00:00",
+   "valid_until": "2026-12-10",
+   "verification": "OK",
+   "certainty_zh": "规则提醒，方法未经前瞻验证（已验证方法 0 个）",
+   "position_zh": null
+  },
+  {
+   "level": "ACTION",
+   "action": "TIER_REMINDER",
+   "symbol": "VGT",
+   "title_zh": "VGT 再次跌破二级（回撤 21.1%）",
+   "reason_zh": "按你的分档计划，VGT 已到二级加仓线 20.0%；是否加仓、加多少由你决定。",
+   "evidence": [
+    {
+     "source": "docs/research/core_tier_alert_status.json",
+     "as_of": "2026-12-07",
+     "key": "VGT@130.6600|reenter:t2|2026-12-07"
+    },
+    {
+     "source": "docs/research/threshold_review.json",
+     "as_of": "2026-12-07"
+    }
+   ],
+   "counter_evidence_zh": "历史回放：VGT 进入二级 5 次，最深回撤中位 21.5%、最深 27.4%；本轮 21.1%，仍浅于历史中位。60 日后为正 4/5。回放不是前瞻证据，下跌可能继续。",
+   "invalidation_zh": "收盘回撤回到 18.0% 以内 → 本提醒结束（离开二级）；跌破三级会另发提醒。",
+   "as_of": "2026-12-07",
+   "source_module": "core_tier_alert",
+   "category": "formal_trigger",
+   "priority": 4,
+   "dedup_key": "VGT|core_tier_alert|TIER_REMINDER|2026-12-07",
+   "status": "NEW",
+   "first_seen": "2026-12-07T21:28:55+00:00",
+   "valid_until": "2026-12-07",
+   "verification": "OK",
+   "certainty_zh": "规则提醒，方法未经前瞻验证（已验证方法 0 个）",
+   "position_zh": "回撤 21.1%，距三级（30.0%）还差 8.9 个百分点"
+  }
+ ],
  "overflow": {
   "count": 0,
   "items": []
  },
  "watch": {
-  "count": 3,
+  "count": 2,
   "items": [
    {
     "level": "WATCH",
-    "symbol": "NVDA",
+    "symbol": "TSLA",
     "category": "media",
     "priority": 9,
-    "title_zh": "突发：NVDA -8.0%（原因未核实）",
+    "title_zh": "突发：TSLA -8.1%（原因未核实）",
     "source_module": "shock_event_watch",
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-07",
     "severity": "medium"
    },
    {
     "level": "WATCH",
-    "symbol": "AVGO",
+    "symbol": "MARKET",
     "category": "media",
     "priority": 9,
-    "title_zh": "突发：AVGO -7.7%（原因未核实）",
+    "title_zh": "突发：MARKET -1.0%（原因未核实）",
     "source_module": "shock_event_watch",
-    "as_of": "2026-12-04",
-    "severity": "medium"
-   },
-   {
-    "level": "WATCH",
-    "symbol": "AMD",
-    "category": "media",
-    "priority": 9,
-    "title_zh": "突发：AMD -6.2%（原因未核实）",
-    "source_module": "shock_event_watch",
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-07",
     "severity": "medium"
    }
   ],
   "folded": 0
  },
- "hold_zh": "TQQQ X2 维持「防守 · 空仓」（目标仓位 0%）；QQQM 仍在一级（回撤 14.2%），距二级（18.0%）还差 3.8 个百分点；VGT 仍在一级（回撤 19.4%），距二级（20.0%）还差 0.6 个百分点；QLD 仍在一级（回撤 28.7%），距二级（35.0%）还差 6.3 个百分点；定投按日历执行，下次 2026-12-07",
+ "hold_zh": "TQQQ X2 维持「防守 · 空仓」（目标仓位 0%）；QQQM 仍在一级（回撤 15.6%），距二级（18.0%）还差 2.4 个百分点；QLD 仍在一级（回撤 31.0%），距二级（35.0%）还差 4.0 个百分点",
  "data_trust": {
   "blocked": [],
   "inputs": [
    {
     "module": "tqqq_x2",
     "ok": true,
-    "as_of": "2026-12-04"
+    "as_of": "2026-12-07"
    },
    {
     "module": "core_tier_alert",
     "ok": true,
-    "as_of": "2026-12-04"
+    "as_of": "2026-12-07"
    },
    {
     "module": "dca_calendar",
     "ok": true,
-    "as_of": "2026-12-05"
+    "as_of": "2026-12-08"
    }
   ]
  },
  "shadow": true,
  "production_use": false,
  "policy_zh": "提醒和研究提示，不是买卖指令；不下单、不给数量、不改阈值。私有期权行动不在公开文件中。",
- "content_sha": "6284f32622de48f1"
+ "content_sha": "6f3064b234d41ed5"
 }

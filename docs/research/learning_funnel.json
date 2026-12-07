@@ -1,6 +1,6 @@
 {
  "version": "p3-12.1",
- "generated_at": "2026-12-04T21:31:24.304163+00:00",
+ "generated_at": "2026-12-07T21:31:45.929216+00:00",
  "layers": [
   "discovered",
   "canonical_persisted",
@@ -23,12 +23,12 @@
   "market": {
    "learning_maturity": "forward_collecting",
    "funnel_issues": [],
-   "discovered": 58,
-   "canonical_persisted": 58,
-   "interpretable": 58,
+   "discovered": 59,
+   "canonical_persisted": 59,
+   "interpretable": 59,
    "candidate_claim_or_state": 15,
-   "effective_forward_eligible": 193,
-   "independently_matured": 106,
+   "effective_forward_eligible": 197,
+   "independently_matured": 111,
    "benchmark_evaluated": 30,
    "downstream_consumer_count": 1,
    "validated_learning_applied": null
@@ -36,7 +36,7 @@
   "fundamental": {
    "learning_maturity": "unproven_no_forward_samples",
    "funnel_issues": [],
-   "discovered": 15446,
+   "discovered": 7836,
    "canonical_persisted": 873,
    "interpretable": 873,
    "candidate_claim_or_state": 427,
@@ -49,9 +49,9 @@
   "event": {
    "learning_maturity": "context_only",
    "funnel_issues": [],
-   "discovered": 4885,
-   "canonical_persisted": 4885,
-   "interpretable": 4885,
+   "discovered": 5037,
+   "canonical_persisted": 5037,
+   "interpretable": 5037,
    "candidate_claim_or_state": 0,
    "effective_forward_eligible": 0,
    "independently_matured": 0,
@@ -63,11 +63,11 @@
    "learning_maturity": "forward_collecting",
    "funnel_issues": [],
    "discovered": 6,
-   "canonical_persisted": 266,
-   "interpretable": 252,
+   "canonical_persisted": 272,
+   "interpretable": 258,
    "candidate_claim_or_state": 10,
-   "effective_forward_eligible": 252,
-   "independently_matured": 132,
+   "effective_forward_eligible": 258,
+   "independently_matured": 138,
    "benchmark_evaluated": null,
    "downstream_consumer_count": 1,
    "validated_learning_applied": null
@@ -88,11 +88,11 @@
   "external_research": {
    "learning_maturity": "forward_collecting",
    "funnel_issues": [],
-   "discovered": 5223,
-   "canonical_persisted": 5223,
-   "interpretable": 3084,
+   "discovered": 5266,
+   "canonical_persisted": 5266,
+   "interpretable": 3127,
    "candidate_claim_or_state": 59,
-   "effective_forward_eligible": 43,
+   "effective_forward_eligible": 46,
    "independently_matured": 4,
    "benchmark_evaluated": null,
    "downstream_consumer_count": 12,
@@ -102,19 +102,19 @@
  "engines": {
   "market": {
    "discovered": {
-    "count": 58,
+    "count": 59,
     "definition": "macro/regime observations captured",
     "evidence": "research/archive/macro_regime_observations.jsonl",
     "dedup_key": "observation_id"
    },
    "canonical_persisted": {
-    "count": 58,
+    "count": 59,
     "definition": "append-only archived observations",
     "evidence": "research/archive/macro_regime_observations.jsonl",
     "dedup_key": "observation_id"
    },
    "interpretable": {
-    "count": 58,
+    "count": 59,
     "definition": "observations with a regime and acceptable input quality",
     "evidence": "research/archive/macro_regime_observations.jsonl",
     "dedup_key": "observation_id"
@@ -126,13 +126,13 @@
     "dedup_key": "regime_key"
    },
    "effective_forward_eligible": {
-    "count": 193,
+    "count": 197,
     "definition": "point-in-time capable live macro observations (observed_at recorded) + live market-state snapshots tracked for outcomes",
     "evidence": "research/archive/macro_regime_observations.jsonl + research/archive/market_state_outcomes.jsonl",
     "dedup_key": "observation_id / kind|as_of|state"
    },
    "independently_matured": {
-    "count": 106,
+    "count": 111,
     "definition": "distinct live macro observations and market-state snapshots with a matured (>= 20 sessions) SPY outcome",
     "evidence": "research/archive/macro_regime_outcomes.jsonl + research/archive/market_state_outcomes.jsonl",
     "dedup_key": "observation_id / kind|as_of|state"
@@ -144,8 +144,8 @@
     "dedup_key": "scorecard_id"
    },
    "early_reads": {
-    "market_state_outcomes_below_maturity": 120,
-    "macro_outcomes_below_maturity": 51,
+    "market_state_outcomes_below_maturity": 123,
+    "macro_outcomes_below_maturity": 52,
     "note": "horizons below 20 sessions; visible for monitoring, not matured learning"
    },
    "downstream_consumer_count": {
@@ -164,13 +164,13 @@
     "reason": "no forward-validated method exists yet (genuine forward matured = 0); not provable"
    },
    "historical": {
-    "market_price_history_mature_60": 7722,
+    "market_price_history_mature_60": 7725,
     "note": "historical price-event replay; descriptive, not forward learning"
    }
   },
   "fundamental": {
    "discovered": {
-    "count": 15446,
+    "count": 7836,
     "definition": "XBRL facts captured (company_fundamental_memory archive)",
     "evidence": "docs/research/company_fundamental_memory.json",
     "dedup_key": "fact"
@@ -229,26 +229,26 @@
     "reason": "no forward-validated method exists yet (genuine forward matured = 0); not provable"
    },
    "historical": {
-    "descriptive_outcome_rows": 1730,
+    "descriptive_outcome_rows": 1731,
     "descriptive_matured_observations": 872,
     "note": "historical XBRL filings → descriptive/history outcomes, not Forward Edge"
    }
   },
   "event": {
    "discovered": {
-    "count": 4885,
+    "count": 5037,
     "definition": "news/event items archived",
     "evidence": "research/archive/events",
     "dedup_key": "uuid"
    },
    "canonical_persisted": {
-    "count": 4885,
+    "count": 5037,
     "definition": "append-only monthly event shards",
     "evidence": "research/archive/events",
     "dedup_key": "uuid"
    },
    "interpretable": {
-    "count": 4885,
+    "count": 5037,
     "definition": "items with title, url and event date",
     "evidence": "research/archive/events",
     "dedup_key": "uuid"
@@ -278,8 +278,8 @@
     "dedup_key": "uuid"
    },
    "historical": {
-    "matured_outcome_rows_all_events": 8435,
-    "outcome_rows_not_forward_or_below_maturity": 8435,
+    "matured_outcome_rows_all_events": 8762,
+    "outcome_rows_not_forward_or_below_maturity": 8762,
     "note": "outcomes of backfilled/non-live events or horizons below the maturity floor are descriptive, never forward learning"
    },
    "downstream_consumer_count": {
@@ -306,13 +306,13 @@
     "dedup_key": "symbol"
    },
    "canonical_persisted": {
-    "count": 266,
+    "count": 272,
     "definition": "opportunity observations persisted (incl. superseded)",
     "evidence": "research/archive/options_opportunity_observations",
     "dedup_key": "observation_id"
    },
    "interpretable": {
-    "count": 252,
+    "count": 258,
     "definition": "observations with aligned price/support inputs (not superseded)",
     "evidence": "research/archive/options_opportunity_observations",
     "dedup_key": "observation_id"
@@ -324,19 +324,19 @@
     "dedup_key": "symbol×state"
    },
    "effective_forward_eligible": {
-    "count": 252,
+    "count": 258,
     "definition": "aligned forward observations eligible for outcome tracking",
     "evidence": "docs/research/options_opportunity_outcome_memory.json",
     "dedup_key": "observation_id"
    },
    "independently_matured": {
-    "count": 132,
+    "count": 138,
     "definition": "observations with a matured 20-session outcome (one per observation)",
     "evidence": "docs/research/options_opportunity_outcome_memory.json",
     "dedup_key": "observation_id"
    },
    "early_reads": {
-    "outcomes_all_horizons": 354,
+    "outcomes_all_horizons": 366,
     "note": "includes horizons below 20 sessions; monitoring only, not matured learning"
    },
    "benchmark_evaluated": {
@@ -432,29 +432,29 @@
   },
   "external_research": {
    "discovered": {
-    "count": 5223,
+    "count": 5266,
     "definition": "distinct canonical source keys (forum/blog/YouTube)",
     "evidence": "research/store/source_store.json",
     "dedup_key": "source_key"
    },
    "canonical_persisted": {
-    "count": 5223,
+    "count": 5266,
     "definition": "Source Store records (append-only)",
     "evidence": "research/store/source_store.json",
     "dedup_key": "source_key"
    },
    "interpretable": {
-    "count": 3084,
+    "count": 3127,
     "definition": "records with body text available (excerpt ≤360 chars or full text ≥1000); title-only excluded",
     "evidence": "docs/data/source_intelligence.json",
     "dedup_key": "feed id",
     "text_depth": {
      "title_only": 2145,
-     "excerpt": 3084,
+     "excerpt": 3127,
      "full_text": 0,
-     "original_length_known": 3084
+     "original_length_known": 3127
     },
-    "records_processed_by_source_reading": 5223,
+    "records_processed_by_source_reading": 5266,
     "note": "processed ≠ understood: most forum rows reach Source Reading as title/excerpt only"
    },
    "candidate_claim_or_state": {
@@ -464,7 +464,7 @@
     "dedup_key": "source_key"
    },
    "effective_forward_eligible": {
-    "count": 43,
+    "count": 46,
     "definition": "genuine forward sources (timestamp-verified live capture)",
     "evidence": "research/store/source_store.json",
     "dedup_key": "source_key"
@@ -510,13 +510,13 @@
    },
    "historical": {
     "lifecycle_rules_mature_60": 36,
-    "lifecycle_rules_mature_20": 22,
+    "lifecycle_rules_mature_20": 24,
     "note": "author-rule outcomes on backfill/legacy sources: historical/descriptive, not Genuine Forward"
    }
   }
  },
  "tracks": {
   "learning_maturity": "COLLECTING",
-  "genuine_forward_matured_total": 242
+  "genuine_forward_matured_total": 253
  }
 }

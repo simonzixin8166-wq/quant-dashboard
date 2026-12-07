@@ -1,7 +1,7 @@
 {
   "version": "5.4.0",
-  "generated_at": "2026-12-04T21:30:15.787510+00:00",
-  "as_of": "2026-12-04",
+  "generated_at": "2026-12-07T21:30:49.944083+00:00",
+  "as_of": "2026-12-07",
   "architecture": [
     "market_context",
     "macro_regime",
@@ -16,9 +16,9 @@
     "real_yield_regime": "RISING",
     "yield_curve": "NORMALIZING",
     "inflation_regime": "UNKNOWN",
-    "credit_regime": "EASY",
+    "credit_regime": "NEUTRAL",
     "financial_conditions": "NEUTRAL",
-    "macro_risk_score": 29.0,
+    "macro_risk_score": 35.0,
     "components": [
       {
         "name": "policy_rate",
@@ -36,7 +36,7 @@
         "name": "real_yield",
         "score": 15,
         "max": 15,
-        "reason": "DFII10=2.95"
+        "reason": "DFII10=2.9"
       },
       {
         "name": "inflation",
@@ -52,9 +52,9 @@
       },
       {
         "name": "credit",
-        "score": 2,
+        "score": 8,
         "max": 15,
-        "reason": "HY_OAS=3.48"
+        "reason": "HY_OAS=3.55"
       },
       {
         "name": "financial_conditions",
@@ -66,13 +66,13 @@
   },
   "situation_memory": [
     {
-      "timestamp": "2026-12-04",
-      "symbol": "TSLA",
-      "price": 410.61,
-      "drawdown": -0.17685382147933804,
-      "rsi": 56.6,
-      "score": 83.3,
-      "stage": "二次启动",
+      "timestamp": "2026-12-07",
+      "symbol": "AMZN",
+      "price": 255.28,
+      "drawdown": -0.11114209223042859,
+      "rsi": 48.6,
+      "score": 21.3,
+      "stage": "震荡观察",
       "weekly": "多头",
       "zone": null,
       "structure": "HH/HL",
@@ -83,9 +83,9 @@
         "real_yield_regime": "RISING",
         "yield_curve": "NORMALIZING",
         "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
+        "credit_regime": "NEUTRAL",
         "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
+        "macro_risk_score": 35.0,
         "components": [
           {
             "name": "policy_rate",
@@ -103,7 +103,7 @@
             "name": "real_yield",
             "score": 15,
             "max": 15,
-            "reason": "DFII10=2.95"
+            "reason": "DFII10=2.9"
           },
           {
             "name": "inflation",
@@ -119,9 +119,9 @@
           },
           {
             "name": "credit",
-            "score": 2,
+            "score": 8,
             "max": 15,
-            "reason": "HY_OAS=3.48"
+            "reason": "HY_OAS=3.55"
           },
           {
             "name": "financial_conditions",
@@ -133,350 +133,120 @@
       },
       "market_regime": "正常",
       "historical_stage_evidence": {
-        "n60": 1560,
-        "median60": 0.028174318094135065,
-        "positive_rate60": 0.5980769230769231,
+        "n60": null,
+        "median60": null,
+        "positive_rate60": null,
+        "label": null
+      },
+      "similarity": {
+        "method": "technical-v1-stage+pulse+weekly+zone",
+        "n": 0,
+        "median_return_60": null,
+        "positive_rate_60": null,
+        "median_mae_60": null,
+        "matches": []
+      },
+      "contradictions": [],
+      "research_priority": 55.0
+    },
+    {
+      "timestamp": "2026-12-07",
+      "symbol": "IREN",
+      "price": 13.265,
+      "drawdown": -0.8123948123948124,
+      "rsi": 35.2,
+      "score": -72.4,
+      "stage": "修复中",
+      "weekly": "空头",
+      "zone": null,
+      "structure": "LH/LL",
+      "supertrend": "空头",
+      "data_confidence": "高（双源校验）",
+      "macro": {
+        "rates_regime": "STABLE",
+        "real_yield_regime": "RISING",
+        "yield_curve": "NORMALIZING",
+        "inflation_regime": "UNKNOWN",
+        "credit_regime": "NEUTRAL",
+        "financial_conditions": "NEUTRAL",
+        "macro_risk_score": 35.0,
+        "components": [
+          {
+            "name": "policy_rate",
+            "score": 2,
+            "max": 15,
+            "reason": "DFF=3.89"
+          },
+          {
+            "name": "yield_curve",
+            "score": 2,
+            "max": 15,
+            "reason": "T10Y2Y=0.22"
+          },
+          {
+            "name": "real_yield",
+            "score": 15,
+            "max": 15,
+            "reason": "DFII10=2.9"
+          },
+          {
+            "name": "inflation",
+            "score": 3,
+            "max": 15,
+            "reason": "inflation=None"
+          },
+          {
+            "name": "unemployment",
+            "score": 4,
+            "max": 15,
+            "reason": "UNRATE=4.0"
+          },
+          {
+            "name": "credit",
+            "score": 8,
+            "max": 15,
+            "reason": "HY_OAS=3.55"
+          },
+          {
+            "name": "financial_conditions",
+            "score": 1,
+            "max": 10,
+            "reason": "NFCI=-0.407"
+          }
+        ]
+      },
+      "market_regime": "正常",
+      "historical_stage_evidence": {
+        "n60": 1250,
+        "median60": 0.023364651587787,
+        "positive_rate60": 0.5552,
         "label": "历史表现偏正"
       },
       "similarity": {
         "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 14,
-        "median_return_60": -0.0714773493573867,
-        "positive_rate_60": 0.07142857142857142,
-        "median_mae_60": -0.10421340868321377,
+        "n": 4,
+        "median_return_60": 0.06782172978872197,
+        "positive_rate_60": 0.5,
+        "median_mae_60": -0.06714114620214989,
         "matches": [
           {
             "similarity": 100.0,
-            "symbol": "SMH",
-            "date": "2026-10-06",
-            "stage": "二次启动",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.7,
-            "symbol": "MSFT",
-            "date": "2026-08-31",
-            "stage": "二次启动",
-            "return_60": -0.03410278144650991,
-            "mae_60": -0.04301287232155171
-          },
-          {
-            "similarity": 99.6,
-            "symbol": "DRAM",
-            "date": "2026-09-21",
-            "stage": "二次启动",
+            "symbol": "TLT",
+            "date": "2026-09-17",
+            "stage": "修复中",
             "return_60": null,
             "mae_60": null
           },
           {
             "similarity": 99.2,
-            "symbol": "TSM",
-            "date": "2026-09-21",
-            "stage": "二次启动",
+            "symbol": "GLD",
+            "date": "2026-12-03",
+            "stage": "修复中",
             "return_60": null,
             "mae_60": null
           },
           {
-            "similarity": 99.1,
-            "symbol": "NVDA",
-            "date": "2026-08-05",
-            "stage": "二次启动",
-            "return_60": -0.06573305355350789,
-            "mae_60": -0.06573305355350789
-          },
-          {
-            "similarity": 98.6,
-            "symbol": "XLK",
-            "date": "2026-09-21",
-            "stage": "二次启动",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.3,
-            "symbol": "XLE",
-            "date": "2026-08-11",
-            "stage": "二次启动",
-            "return_60": 0.04250780334422566,
-            "mae_60": 0.001641227638273346
-          },
-          {
-            "similarity": 98.0,
-            "symbol": "AAPL",
-            "date": "2026-10-27",
-            "stage": "二次启动",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.0,
-            "symbol": "NOW",
-            "date": "2026-08-21",
-            "stage": "二次启动",
-            "return_60": -0.22657220776321574,
-            "mae_60": -0.22657220776321574
-          },
-          {
-            "similarity": 97.9,
-            "symbol": "HOOD",
-            "date": "2026-09-22",
-            "stage": "二次启动",
-            "return_60": null,
-            "mae_60": null
-          }
-        ]
-      },
-      "contradictions": [],
-      "research_priority": 74.0
-    },
-    {
-      "timestamp": "2026-12-04",
-      "symbol": "AMZN",
-      "price": 254.42,
-      "drawdown": -0.11413652109552519,
-      "rsi": 48.0,
-      "score": 21.0,
-      "stage": "趋势延续",
-      "weekly": "多头",
-      "zone": null,
-      "structure": "HH/HL",
-      "supertrend": "多头",
-      "data_confidence": "高（双源校验）",
-      "macro": {
-        "rates_regime": "STABLE",
-        "real_yield_regime": "RISING",
-        "yield_curve": "NORMALIZING",
-        "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
-        "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
-        "components": [
-          {
-            "name": "policy_rate",
-            "score": 2,
-            "max": 15,
-            "reason": "DFF=3.89"
-          },
-          {
-            "name": "yield_curve",
-            "score": 2,
-            "max": 15,
-            "reason": "T10Y2Y=0.22"
-          },
-          {
-            "name": "real_yield",
-            "score": 15,
-            "max": 15,
-            "reason": "DFII10=2.95"
-          },
-          {
-            "name": "inflation",
-            "score": 3,
-            "max": 15,
-            "reason": "inflation=None"
-          },
-          {
-            "name": "unemployment",
-            "score": 4,
-            "max": 15,
-            "reason": "UNRATE=4.0"
-          },
-          {
-            "name": "credit",
-            "score": 2,
-            "max": 15,
-            "reason": "HY_OAS=3.48"
-          },
-          {
-            "name": "financial_conditions",
-            "score": 1,
-            "max": 10,
-            "reason": "NFCI=-0.407"
-          }
-        ]
-      },
-      "market_regime": "正常",
-      "historical_stage_evidence": {
-        "n60": 1118,
-        "median60": 0.02395042742167741,
-        "positive_rate60": 0.5661896243291592,
-        "label": "历史表现偏正"
-      },
-      "similarity": {
-        "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 23,
-        "median_return_60": -0.10906468434483518,
-        "positive_rate_60": 0.08695652173913043,
-        "median_mae_60": -0.1718071772018296,
-        "matches": [
-          {
-            "similarity": 99.8,
-            "symbol": "QQQM",
-            "date": "2026-09-01",
-            "stage": "趋势延续",
-            "return_60": -0.0801304461221688,
-            "mae_60": -0.1383321894303362
-          },
-          {
-            "similarity": 99.8,
-            "symbol": "QQQ",
-            "date": "2026-09-01",
-            "stage": "趋势延续",
-            "return_60": -0.08037984003165455,
-            "mae_60": -0.13833305070374768
-          },
-          {
-            "similarity": 99.7,
-            "symbol": "XLK",
-            "date": "2026-09-01",
-            "stage": "趋势延续",
-            "return_60": -0.15149200977881305,
-            "mae_60": -0.18710521248476975
-          },
-          {
-            "similarity": 99.7,
-            "symbol": "NBIS",
-            "date": "2026-08-27",
-            "stage": "趋势延续",
-            "return_60": -0.5530483339436103,
-            "mae_60": -0.6277233614060784
-          },
-          {
-            "similarity": 99.6,
-            "symbol": "MU",
-            "date": "2026-08-21",
-            "stage": "趋势延续",
-            "return_60": -0.2562733822263079,
-            "mae_60": -0.3210554473112419
-          },
-          {
-            "similarity": 99.6,
-            "symbol": "TSM",
-            "date": "2026-08-14",
-            "stage": "趋势延续",
-            "return_60": -0.07005978656033784,
-            "mae_60": -0.1718071772018296
-          },
-          {
-            "similarity": 99.4,
-            "symbol": "SMH",
-            "date": "2026-08-14",
-            "stage": "趋势延续",
-            "return_60": -0.17081760755522646,
-            "mae_60": -0.23832124728437587
-          },
-          {
-            "similarity": 98.9,
-            "symbol": "SPY",
-            "date": "2026-09-22",
-            "stage": "趋势延续",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 96.5,
-            "symbol": "MU",
-            "date": "2026-09-10",
-            "stage": "趋势延续",
-            "return_60": -0.25611563510722857,
-            "mae_60": -0.3917496140149732
-          },
-          {
-            "similarity": 91.7,
-            "symbol": "MSFT",
-            "date": "2026-10-29",
-            "stage": "趋势延续",
-            "return_60": null,
-            "mae_60": null
-          }
-        ]
-      },
-      "contradictions": [],
-      "research_priority": 67.0
-    },
-    {
-      "timestamp": "2026-12-04",
-      "symbol": "IREN",
-      "price": 14.48,
-      "drawdown": -0.7952112237826523,
-      "rsi": 37.7,
-      "score": -71.1,
-      "stage": "修复中",
-      "weekly": "空头",
-      "zone": null,
-      "structure": "LH/LL",
-      "supertrend": "空头",
-      "data_confidence": "高（双源校验）",
-      "macro": {
-        "rates_regime": "STABLE",
-        "real_yield_regime": "RISING",
-        "yield_curve": "NORMALIZING",
-        "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
-        "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
-        "components": [
-          {
-            "name": "policy_rate",
-            "score": 2,
-            "max": 15,
-            "reason": "DFF=3.89"
-          },
-          {
-            "name": "yield_curve",
-            "score": 2,
-            "max": 15,
-            "reason": "T10Y2Y=0.22"
-          },
-          {
-            "name": "real_yield",
-            "score": 15,
-            "max": 15,
-            "reason": "DFII10=2.95"
-          },
-          {
-            "name": "inflation",
-            "score": 3,
-            "max": 15,
-            "reason": "inflation=None"
-          },
-          {
-            "name": "unemployment",
-            "score": 4,
-            "max": 15,
-            "reason": "UNRATE=4.0"
-          },
-          {
-            "name": "credit",
-            "score": 2,
-            "max": 15,
-            "reason": "HY_OAS=3.48"
-          },
-          {
-            "name": "financial_conditions",
-            "score": 1,
-            "max": 10,
-            "reason": "NFCI=-0.407"
-          }
-        ]
-      },
-      "market_regime": "正常",
-      "historical_stage_evidence": {
-        "n60": 1250,
-        "median60": 0.023364651587787,
-        "positive_rate60": 0.5552,
-        "label": "历史表现偏正"
-      },
-      "similarity": {
-        "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 4,
-        "median_return_60": 0.06782172978872197,
-        "positive_rate_60": 0.5,
-        "median_mae_60": -0.06714114620214989,
-        "matches": [
-          {
-            "similarity": 99.7,
+            "similarity": 99.2,
             "symbol": "AVGO",
             "date": "2026-09-11",
             "stage": "修复中",
@@ -484,15 +254,15 @@
             "mae_60": null
           },
           {
-            "similarity": 99.6,
-            "symbol": "TLT",
-            "date": "2026-09-17",
+            "similarity": 98.8,
+            "symbol": "NBIS",
+            "date": "2026-11-11",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
           },
           {
-            "similarity": 99.1,
+            "similarity": 98.7,
             "symbol": "SMH",
             "date": "2026-11-30",
             "stage": "修复中",
@@ -501,14 +271,6 @@
           },
           {
             "similarity": 98.7,
-            "symbol": "GLD",
-            "date": "2026-12-03",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.3,
             "symbol": "ORCL",
             "date": "2026-11-24",
             "stage": "修复中",
@@ -517,30 +279,6 @@
           },
           {
             "similarity": 98.3,
-            "symbol": "NBIS",
-            "date": "2026-11-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.3,
-            "symbol": "GLD",
-            "date": "2026-10-13",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.3,
-            "symbol": "TSLA",
-            "date": "2026-08-07",
-            "stage": "修复中",
-            "return_60": 0.21279444884046517,
-            "mae_60": -0.0032564367886055434
-          },
-          {
-            "similarity": 97.9,
             "symbol": "MU",
             "date": "2026-11-30",
             "stage": "修复中",
@@ -548,174 +286,25 @@
             "mae_60": null
           },
           {
-            "similarity": 97.8,
+            "similarity": 98.2,
             "symbol": "VGT",
             "date": "2026-11-30",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
-          }
-        ]
-      },
-      "contradictions": [],
-      "research_priority": 52.0
-    },
-    {
-      "timestamp": "2026-12-04",
-      "symbol": "NVDA",
-      "price": 138.66,
-      "drawdown": -0.4302502362657682,
-      "rsi": 34.5,
-      "score": -82.7,
-      "stage": "修复中",
-      "weekly": "空头",
-      "zone": null,
-      "structure": "LH/LL",
-      "supertrend": "空头",
-      "data_confidence": "高（双源校验）",
-      "macro": {
-        "rates_regime": "STABLE",
-        "real_yield_regime": "RISING",
-        "yield_curve": "NORMALIZING",
-        "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
-        "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
-        "components": [
-          {
-            "name": "policy_rate",
-            "score": 2,
-            "max": 15,
-            "reason": "DFF=3.89"
           },
           {
-            "name": "yield_curve",
-            "score": 2,
-            "max": 15,
-            "reason": "T10Y2Y=0.22"
-          },
-          {
-            "name": "real_yield",
-            "score": 15,
-            "max": 15,
-            "reason": "DFII10=2.95"
-          },
-          {
-            "name": "inflation",
-            "score": 3,
-            "max": 15,
-            "reason": "inflation=None"
-          },
-          {
-            "name": "unemployment",
-            "score": 4,
-            "max": 15,
-            "reason": "UNRATE=4.0"
-          },
-          {
-            "name": "credit",
-            "score": 2,
-            "max": 15,
-            "reason": "HY_OAS=3.48"
-          },
-          {
-            "name": "financial_conditions",
-            "score": 1,
-            "max": 10,
-            "reason": "NFCI=-0.407"
-          }
-        ]
-      },
-      "market_regime": "正常",
-      "historical_stage_evidence": {
-        "n60": 1250,
-        "median60": 0.023364651587787,
-        "positive_rate60": 0.5552,
-        "label": "历史表现偏正"
-      },
-      "similarity": {
-        "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 2,
-        "median_return_60": 0.10017443174825086,
-        "positive_rate_60": 0.5,
-        "median_mae_60": -0.03576306614684027,
-        "matches": [
-          {
-            "similarity": 99.8,
-            "symbol": "IREN",
-            "date": "2026-11-27",
+            "similarity": 98.2,
+            "symbol": "IWM",
+            "date": "2026-10-21",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
           },
           {
-            "similarity": 99.8,
+            "similarity": 98.1,
             "symbol": "HYG",
-            "date": "2026-10-12",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.7,
-            "symbol": "IREN",
-            "date": "2026-11-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.6,
-            "symbol": "VOO",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.6,
-            "symbol": "SPY",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.6,
-            "symbol": "MRVL",
-            "date": "2026-11-25",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.6,
-            "symbol": "TLT",
-            "date": "2026-10-12",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.6,
-            "symbol": "TLT",
-            "date": "2026-08-07",
-            "stage": "修复中",
-            "return_60": -0.01244558534396345,
-            "mae_60": -0.068269695505075
-          },
-          {
-            "similarity": 99.5,
-            "symbol": "AAOI",
-            "date": "2026-11-25",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.4,
-            "symbol": "NBIS",
-            "date": "2026-11-30",
+            "date": "2026-12-04",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
@@ -726,12 +315,12 @@
       "research_priority": 52.0
     },
     {
-      "timestamp": "2026-12-04",
+      "timestamp": "2026-12-07",
       "symbol": "TSM",
-      "price": 358.41,
-      "drawdown": -0.2647547541387162,
-      "rsi": 44.2,
-      "score": -71.1,
+      "price": 340.74,
+      "drawdown": -0.3010031386546864,
+      "rsi": 40.2,
+      "score": -63.1,
       "stage": "修复中",
       "weekly": "空头",
       "zone": null,
@@ -743,9 +332,9 @@
         "real_yield_regime": "RISING",
         "yield_curve": "NORMALIZING",
         "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
+        "credit_regime": "NEUTRAL",
         "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
+        "macro_risk_score": 35.0,
         "components": [
           {
             "name": "policy_rate",
@@ -763,7 +352,7 @@
             "name": "real_yield",
             "score": 15,
             "max": 15,
-            "reason": "DFII10=2.95"
+            "reason": "DFII10=2.9"
           },
           {
             "name": "inflation",
@@ -779,9 +368,9 @@
           },
           {
             "name": "credit",
-            "score": 2,
+            "score": 8,
             "max": 15,
-            "reason": "HY_OAS=3.48"
+            "reason": "HY_OAS=3.55"
           },
           {
             "name": "financial_conditions",
@@ -800,61 +389,13 @@
       },
       "similarity": {
         "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 4,
-        "median_return_60": 0.06782172978872197,
-        "positive_rate_60": 0.5,
-        "median_mae_60": -0.06714114620214989,
+        "n": 5,
+        "median_return_60": -0.01244558534396345,
+        "positive_rate_60": 0.4,
+        "median_mae_60": -0.068269695505075,
         "matches": [
           {
-            "similarity": 99.7,
-            "symbol": "AVGO",
-            "date": "2026-09-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.6,
-            "symbol": "TLT",
-            "date": "2026-09-17",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.1,
-            "symbol": "SMH",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.7,
-            "symbol": "GLD",
-            "date": "2026-12-03",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.3,
-            "symbol": "ORCL",
-            "date": "2026-11-24",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.3,
-            "symbol": "NBIS",
-            "date": "2026-11-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.3,
+            "similarity": 99.0,
             "symbol": "GLD",
             "date": "2026-10-13",
             "stage": "修复中",
@@ -862,7 +403,7 @@
             "mae_60": null
           },
           {
-            "similarity": 98.3,
+            "similarity": 99.0,
             "symbol": "TSLA",
             "date": "2026-08-07",
             "stage": "修复中",
@@ -870,17 +411,65 @@
             "mae_60": -0.0032564367886055434
           },
           {
-            "similarity": 97.9,
-            "symbol": "MU",
+            "similarity": 98.7,
+            "symbol": "GLD",
+            "date": "2026-11-04",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.2,
+            "symbol": "SMH",
             "date": "2026-11-30",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
           },
           {
+            "similarity": 98.0,
+            "symbol": "IWM",
+            "date": "2026-11-12",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.0,
+            "symbol": "AVGO",
+            "date": "2026-09-30",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
             "similarity": 97.8,
-            "symbol": "VGT",
-            "date": "2026-11-30",
+            "symbol": "TLT",
+            "date": "2026-08-24",
+            "stage": "修复中",
+            "return_60": -0.036458296369212606,
+            "mae_60": -0.06601259689922478
+          },
+          {
+            "similarity": 97.7,
+            "symbol": "AVGO",
+            "date": "2026-09-11",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.4,
+            "symbol": "SPCX",
+            "date": "2026-11-10",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.9,
+            "symbol": "TLT",
+            "date": "2026-09-17",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
@@ -891,12 +480,12 @@
       "research_priority": 52.0
     },
     {
-      "timestamp": "2026-12-04",
+      "timestamp": "2026-12-07",
       "symbol": "LITE",
-      "price": 577.835,
-      "drawdown": -0.4944575678040245,
-      "rsi": 45.9,
-      "score": -56.4,
+      "price": 552.7,
+      "drawdown": -0.5164479440069991,
+      "rsi": 43.7,
+      "score": -57.2,
       "stage": "修复中",
       "weekly": "空头",
       "zone": null,
@@ -908,9 +497,9 @@
         "real_yield_regime": "RISING",
         "yield_curve": "NORMALIZING",
         "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
+        "credit_regime": "NEUTRAL",
         "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
+        "macro_risk_score": 35.0,
         "components": [
           {
             "name": "policy_rate",
@@ -928,7 +517,7 @@
             "name": "real_yield",
             "score": 15,
             "max": 15,
-            "reason": "DFII10=2.95"
+            "reason": "DFII10=2.9"
           },
           {
             "name": "inflation",
@@ -944,9 +533,9 @@
           },
           {
             "name": "credit",
-            "score": 2,
+            "score": 8,
             "max": 15,
-            "reason": "HY_OAS=3.48"
+            "reason": "HY_OAS=3.55"
           },
           {
             "name": "financial_conditions",
@@ -971,15 +560,7 @@
         "median_mae_60": -0.09255241020162908,
         "matches": [
           {
-            "similarity": 99.9,
-            "symbol": "TLT",
-            "date": "2026-08-24",
-            "stage": "修复中",
-            "return_60": -0.036458296369212606,
-            "mae_60": -0.06601259689922478
-          },
-          {
-            "similarity": 99.8,
+            "similarity": 100.0,
             "symbol": "IWM",
             "date": "2026-11-12",
             "stage": "修复中",
@@ -987,7 +568,7 @@
             "mae_60": null
           },
           {
-            "similarity": 99.8,
+            "similarity": 99.9,
             "symbol": "AVGO",
             "date": "2026-09-30",
             "stage": "修复中",
@@ -995,7 +576,15 @@
             "mae_60": null
           },
           {
-            "similarity": 99.7,
+            "similarity": 99.8,
+            "symbol": "TLT",
+            "date": "2026-08-24",
+            "stage": "修复中",
+            "return_60": -0.036458296369212606,
+            "mae_60": -0.06601259689922478
+          },
+          {
+            "similarity": 99.4,
             "symbol": "SPCX",
             "date": "2026-11-10",
             "stage": "修复中",
@@ -1003,7 +592,7 @@
             "mae_60": null
           },
           {
-            "similarity": 99.0,
+            "similarity": 99.3,
             "symbol": "GLD",
             "date": "2026-11-04",
             "stage": "修复中",
@@ -1011,7 +600,7 @@
             "mae_60": null
           },
           {
-            "similarity": 98.0,
+            "similarity": 97.7,
             "symbol": "SPCX",
             "date": "2026-08-04",
             "stage": "修复中",
@@ -1019,7 +608,7 @@
             "mae_60": -0.1361206415064231
           },
           {
-            "similarity": 97.7,
+            "similarity": 97.4,
             "symbol": "IWM",
             "date": "2026-11-27",
             "stage": "修复中",
@@ -1027,15 +616,15 @@
             "mae_60": null
           },
           {
-            "similarity": 96.9,
-            "symbol": "CRWV",
-            "date": "2026-11-11",
+            "similarity": 97.1,
+            "symbol": "TSLA",
+            "date": "2026-08-07",
             "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
+            "return_60": 0.21279444884046517,
+            "mae_60": -0.0032564367886055434
           },
           {
-            "similarity": 96.8,
+            "similarity": 97.0,
             "symbol": "GLD",
             "date": "2026-10-13",
             "stage": "修复中",
@@ -1043,12 +632,12 @@
             "mae_60": null
           },
           {
-            "similarity": 96.8,
-            "symbol": "TSLA",
-            "date": "2026-08-07",
+            "similarity": 96.6,
+            "symbol": "CRWV",
+            "date": "2026-11-11",
             "stage": "修复中",
-            "return_60": 0.21279444884046517,
-            "mae_60": -0.0032564367886055434
+            "return_60": null,
+            "mae_60": null
           }
         ]
       },
@@ -1056,12 +645,12 @@
       "research_priority": 52.0
     },
     {
-      "timestamp": "2026-12-04",
+      "timestamp": "2026-12-07",
       "symbol": "AVGO",
-      "price": 317.05,
-      "drawdown": -0.3594949494949494,
-      "rsi": 45.8,
-      "score": -52.2,
+      "price": 310.31,
+      "drawdown": -0.37311111111111106,
+      "rsi": 44.0,
+      "score": -43.3,
       "stage": "修复中",
       "weekly": "空头",
       "zone": null,
@@ -1073,9 +662,9 @@
         "real_yield_regime": "RISING",
         "yield_curve": "NORMALIZING",
         "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
+        "credit_regime": "NEUTRAL",
         "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
+        "macro_risk_score": 35.0,
         "components": [
           {
             "name": "policy_rate",
@@ -1093,7 +682,7 @@
             "name": "real_yield",
             "score": 15,
             "max": 15,
-            "reason": "DFII10=2.95"
+            "reason": "DFII10=2.9"
           },
           {
             "name": "inflation",
@@ -1109,9 +698,9 @@
           },
           {
             "name": "credit",
-            "score": 2,
+            "score": 8,
             "max": 15,
-            "reason": "HY_OAS=3.48"
+            "reason": "HY_OAS=3.55"
           },
           {
             "name": "financial_conditions",
@@ -1130,69 +719,13 @@
       },
       "similarity": {
         "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 9,
-        "median_return_60": 0.03485258913306666,
-        "positive_rate_60": 0.5555555555555556,
-        "median_mae_60": -0.09255241020162908,
+        "n": 10,
+        "median_return_60": 0.043197425558655134,
+        "positive_rate_60": 0.6,
+        "median_mae_60": -0.08670311315112733,
         "matches": [
           {
-            "similarity": 99.4,
-            "symbol": "SPCX",
-            "date": "2026-08-04",
-            "stage": "修复中",
-            "return_60": 0.1480890449214074,
-            "mae_60": -0.1361206415064231
-          },
-          {
-            "similarity": 99.1,
-            "symbol": "IWM",
-            "date": "2026-11-27",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.9,
-            "symbol": "SPCX",
-            "date": "2026-11-10",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.5,
-            "symbol": "TLT",
-            "date": "2026-08-24",
-            "stage": "修复中",
-            "return_60": -0.036458296369212606,
-            "mae_60": -0.06601259689922478
-          },
-          {
-            "similarity": 98.4,
-            "symbol": "IWM",
-            "date": "2026-11-12",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.3,
-            "symbol": "CRWV",
-            "date": "2026-11-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.6,
-            "symbol": "GLD",
-            "date": "2026-11-04",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 96.9,
+            "similarity": 99.9,
             "symbol": "TSM",
             "date": "2026-12-01",
             "stage": "修复中",
@@ -1200,7 +733,7 @@
             "mae_60": null
           },
           {
-            "similarity": 96.1,
+            "similarity": 99.1,
             "symbol": "META",
             "date": "2026-11-27",
             "stage": "修复中",
@@ -1208,12 +741,68 @@
             "mae_60": null
           },
           {
-            "similarity": 95.4,
-            "symbol": "GLD",
-            "date": "2026-10-13",
+            "similarity": 98.7,
+            "symbol": "CRWV",
+            "date": "2026-11-11",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
+          },
+          {
+            "similarity": 98.1,
+            "symbol": "IREN",
+            "date": "2026-08-11",
+            "stage": "修复中",
+            "return_60": -0.5464150691823899,
+            "mae_60": -0.5464150691823899
+          },
+          {
+            "similarity": 97.9,
+            "symbol": "IWM",
+            "date": "2026-11-27",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.7,
+            "symbol": "SPCX",
+            "date": "2026-08-04",
+            "stage": "修复中",
+            "return_60": 0.1480890449214074,
+            "mae_60": -0.1361206415064231
+          },
+          {
+            "similarity": 96.2,
+            "symbol": "META",
+            "date": "2026-08-11",
+            "stage": "修复中",
+            "return_60": 0.05154226198424361,
+            "mae_60": -0.09255241020162908
+          },
+          {
+            "similarity": 96.0,
+            "symbol": "SPCX",
+            "date": "2026-11-10",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 95.9,
+            "symbol": "CRWV",
+            "date": "2026-09-04",
+            "stage": "修复中",
+            "return_60": -0.42893913631046465,
+            "mae_60": -0.557855882704418
+          },
+          {
+            "similarity": 95.6,
+            "symbol": "TLT",
+            "date": "2026-08-24",
+            "stage": "修复中",
+            "return_60": -0.036458296369212606,
+            "mae_60": -0.06601259689922478
           }
         ]
       },
@@ -1221,12 +810,12 @@
       "research_priority": 52.0
     },
     {
-      "timestamp": "2026-12-04",
+      "timestamp": "2026-12-07",
       "symbol": "MRVL",
-      "price": 151.85,
-      "drawdown": -0.539681096156178,
-      "rsi": 44.9,
-      "score": -62.6,
+      "price": 146.71,
+      "drawdown": -0.5552625197041348,
+      "rsi": 43.0,
+      "score": -63.1,
       "stage": "修复中",
       "weekly": "空头",
       "zone": null,
@@ -1238,9 +827,9 @@
         "real_yield_regime": "RISING",
         "yield_curve": "NORMALIZING",
         "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
+        "credit_regime": "NEUTRAL",
         "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
+        "macro_risk_score": 35.0,
         "components": [
           {
             "name": "policy_rate",
@@ -1258,7 +847,7 @@
             "name": "real_yield",
             "score": 15,
             "max": 15,
-            "reason": "DFII10=2.95"
+            "reason": "DFII10=2.9"
           },
           {
             "name": "inflation",
@@ -1274,9 +863,999 @@
           },
           {
             "name": "credit",
+            "score": 8,
+            "max": 15,
+            "reason": "HY_OAS=3.55"
+          },
+          {
+            "name": "financial_conditions",
+            "score": 1,
+            "max": 10,
+            "reason": "NFCI=-0.407"
+          }
+        ]
+      },
+      "market_regime": "正常",
+      "historical_stage_evidence": {
+        "n60": 1250,
+        "median60": 0.023364651587787,
+        "positive_rate60": 0.5552,
+        "label": "历史表现偏正"
+      },
+      "similarity": {
+        "method": "technical-v1-stage+pulse+weekly+zone",
+        "n": 5,
+        "median_return_60": -0.01244558534396345,
+        "positive_rate_60": 0.4,
+        "median_mae_60": -0.068269695505075,
+        "matches": [
+          {
+            "similarity": 99.0,
+            "symbol": "GLD",
+            "date": "2026-10-13",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.0,
+            "symbol": "TSLA",
+            "date": "2026-08-07",
+            "stage": "修复中",
+            "return_60": 0.21279444884046517,
+            "mae_60": -0.0032564367886055434
+          },
+          {
+            "similarity": 98.7,
+            "symbol": "GLD",
+            "date": "2026-11-04",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.2,
+            "symbol": "SMH",
+            "date": "2026-11-30",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.0,
+            "symbol": "IWM",
+            "date": "2026-11-12",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.0,
+            "symbol": "AVGO",
+            "date": "2026-09-30",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.8,
+            "symbol": "TLT",
+            "date": "2026-08-24",
+            "stage": "修复中",
+            "return_60": -0.036458296369212606,
+            "mae_60": -0.06601259689922478
+          },
+          {
+            "similarity": 97.7,
+            "symbol": "AVGO",
+            "date": "2026-09-11",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.4,
+            "symbol": "SPCX",
+            "date": "2026-11-10",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.9,
+            "symbol": "TLT",
+            "date": "2026-09-17",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          }
+        ]
+      },
+      "contradictions": [],
+      "research_priority": 52.0
+    },
+    {
+      "timestamp": "2026-12-07",
+      "symbol": "NBIS",
+      "price": 93.71,
+      "drawdown": -0.6874874837419958,
+      "rsi": 39.8,
+      "score": -65.8,
+      "stage": "修复中",
+      "weekly": "空头",
+      "zone": null,
+      "structure": "LH/LL",
+      "supertrend": "空头",
+      "data_confidence": "高（双源校验）",
+      "macro": {
+        "rates_regime": "STABLE",
+        "real_yield_regime": "RISING",
+        "yield_curve": "NORMALIZING",
+        "inflation_regime": "UNKNOWN",
+        "credit_regime": "NEUTRAL",
+        "financial_conditions": "NEUTRAL",
+        "macro_risk_score": 35.0,
+        "components": [
+          {
+            "name": "policy_rate",
             "score": 2,
             "max": 15,
-            "reason": "HY_OAS=3.48"
+            "reason": "DFF=3.89"
+          },
+          {
+            "name": "yield_curve",
+            "score": 2,
+            "max": 15,
+            "reason": "T10Y2Y=0.22"
+          },
+          {
+            "name": "real_yield",
+            "score": 15,
+            "max": 15,
+            "reason": "DFII10=2.9"
+          },
+          {
+            "name": "inflation",
+            "score": 3,
+            "max": 15,
+            "reason": "inflation=None"
+          },
+          {
+            "name": "unemployment",
+            "score": 4,
+            "max": 15,
+            "reason": "UNRATE=4.0"
+          },
+          {
+            "name": "credit",
+            "score": 8,
+            "max": 15,
+            "reason": "HY_OAS=3.55"
+          },
+          {
+            "name": "financial_conditions",
+            "score": 1,
+            "max": 10,
+            "reason": "NFCI=-0.407"
+          }
+        ]
+      },
+      "market_regime": "正常",
+      "historical_stage_evidence": {
+        "n60": 1250,
+        "median60": 0.023364651587787,
+        "positive_rate60": 0.5552,
+        "label": "历史表现偏正"
+      },
+      "similarity": {
+        "method": "technical-v1-stage+pulse+weekly+zone",
+        "n": 4,
+        "median_return_60": 0.06782172978872197,
+        "positive_rate_60": 0.5,
+        "median_mae_60": -0.06714114620214989,
+        "matches": [
+          {
+            "similarity": 99.9,
+            "symbol": "GLD",
+            "date": "2026-10-13",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.9,
+            "symbol": "TSLA",
+            "date": "2026-08-07",
+            "stage": "修复中",
+            "return_60": 0.21279444884046517,
+            "mae_60": -0.0032564367886055434
+          },
+          {
+            "similarity": 99.1,
+            "symbol": "SMH",
+            "date": "2026-11-30",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.6,
+            "symbol": "AVGO",
+            "date": "2026-09-11",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.8,
+            "symbol": "GLD",
+            "date": "2026-11-04",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.8,
+            "symbol": "TLT",
+            "date": "2026-09-17",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.1,
+            "symbol": "IWM",
+            "date": "2026-11-12",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.0,
+            "symbol": "GLD",
+            "date": "2026-12-03",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.0,
+            "symbol": "AVGO",
+            "date": "2026-09-30",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.9,
+            "symbol": "TLT",
+            "date": "2026-08-24",
+            "stage": "修复中",
+            "return_60": -0.036458296369212606,
+            "mae_60": -0.06601259689922478
+          }
+        ]
+      },
+      "contradictions": [],
+      "research_priority": 52.0
+    },
+    {
+      "timestamp": "2026-12-07",
+      "symbol": "AMD",
+      "price": 428.62,
+      "drawdown": -0.349116219731634,
+      "rsi": 42.9,
+      "score": -56.6,
+      "stage": "修复中",
+      "weekly": "空头",
+      "zone": null,
+      "structure": "LH/LL",
+      "supertrend": "空头",
+      "data_confidence": "高（双源校验）",
+      "macro": {
+        "rates_regime": "STABLE",
+        "real_yield_regime": "RISING",
+        "yield_curve": "NORMALIZING",
+        "inflation_regime": "UNKNOWN",
+        "credit_regime": "NEUTRAL",
+        "financial_conditions": "NEUTRAL",
+        "macro_risk_score": 35.0,
+        "components": [
+          {
+            "name": "policy_rate",
+            "score": 2,
+            "max": 15,
+            "reason": "DFF=3.89"
+          },
+          {
+            "name": "yield_curve",
+            "score": 2,
+            "max": 15,
+            "reason": "T10Y2Y=0.22"
+          },
+          {
+            "name": "real_yield",
+            "score": 15,
+            "max": 15,
+            "reason": "DFII10=2.9"
+          },
+          {
+            "name": "inflation",
+            "score": 3,
+            "max": 15,
+            "reason": "inflation=None"
+          },
+          {
+            "name": "unemployment",
+            "score": 4,
+            "max": 15,
+            "reason": "UNRATE=4.0"
+          },
+          {
+            "name": "credit",
+            "score": 8,
+            "max": 15,
+            "reason": "HY_OAS=3.55"
+          },
+          {
+            "name": "financial_conditions",
+            "score": 1,
+            "max": 10,
+            "reason": "NFCI=-0.407"
+          }
+        ]
+      },
+      "market_regime": "正常",
+      "historical_stage_evidence": {
+        "n60": 1250,
+        "median60": 0.023364651587787,
+        "positive_rate60": 0.5552,
+        "label": "历史表现偏正"
+      },
+      "similarity": {
+        "method": "technical-v1-stage+pulse+weekly+zone",
+        "n": 7,
+        "median_return_60": -0.01244558534396345,
+        "positive_rate_60": 0.42857142857142855,
+        "median_mae_60": -0.09255241020162908,
+        "matches": [
+          {
+            "similarity": 100.0,
+            "symbol": "TLT",
+            "date": "2026-08-24",
+            "stage": "修复中",
+            "return_60": -0.036458296369212606,
+            "mae_60": -0.06601259689922478
+          },
+          {
+            "similarity": 99.9,
+            "symbol": "AVGO",
+            "date": "2026-09-30",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.8,
+            "symbol": "IWM",
+            "date": "2026-11-12",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.6,
+            "symbol": "SPCX",
+            "date": "2026-11-10",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.1,
+            "symbol": "GLD",
+            "date": "2026-11-04",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.9,
+            "symbol": "SPCX",
+            "date": "2026-08-04",
+            "stage": "修复中",
+            "return_60": 0.1480890449214074,
+            "mae_60": -0.1361206415064231
+          },
+          {
+            "similarity": 97.6,
+            "symbol": "IWM",
+            "date": "2026-11-27",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.9,
+            "symbol": "TSLA",
+            "date": "2026-08-07",
+            "stage": "修复中",
+            "return_60": 0.21279444884046517,
+            "mae_60": -0.0032564367886055434
+          },
+          {
+            "similarity": 96.8,
+            "symbol": "CRWV",
+            "date": "2026-11-11",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.8,
+            "symbol": "GLD",
+            "date": "2026-10-13",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          }
+        ]
+      },
+      "contradictions": [],
+      "research_priority": 52.0
+    },
+    {
+      "timestamp": "2026-12-07",
+      "symbol": "HOOD",
+      "price": 69.07,
+      "drawdown": -0.5057602862254025,
+      "rsi": 38.9,
+      "score": -67.0,
+      "stage": "修复中",
+      "weekly": "空头",
+      "zone": null,
+      "structure": "LH/LL",
+      "supertrend": "空头",
+      "data_confidence": "高（双源校验）",
+      "macro": {
+        "rates_regime": "STABLE",
+        "real_yield_regime": "RISING",
+        "yield_curve": "NORMALIZING",
+        "inflation_regime": "UNKNOWN",
+        "credit_regime": "NEUTRAL",
+        "financial_conditions": "NEUTRAL",
+        "macro_risk_score": 35.0,
+        "components": [
+          {
+            "name": "policy_rate",
+            "score": 2,
+            "max": 15,
+            "reason": "DFF=3.89"
+          },
+          {
+            "name": "yield_curve",
+            "score": 2,
+            "max": 15,
+            "reason": "T10Y2Y=0.22"
+          },
+          {
+            "name": "real_yield",
+            "score": 15,
+            "max": 15,
+            "reason": "DFII10=2.9"
+          },
+          {
+            "name": "inflation",
+            "score": 3,
+            "max": 15,
+            "reason": "inflation=None"
+          },
+          {
+            "name": "unemployment",
+            "score": 4,
+            "max": 15,
+            "reason": "UNRATE=4.0"
+          },
+          {
+            "name": "credit",
+            "score": 8,
+            "max": 15,
+            "reason": "HY_OAS=3.55"
+          },
+          {
+            "name": "financial_conditions",
+            "score": 1,
+            "max": 10,
+            "reason": "NFCI=-0.407"
+          }
+        ]
+      },
+      "market_regime": "正常",
+      "historical_stage_evidence": {
+        "n60": 1250,
+        "median60": 0.023364651587787,
+        "positive_rate60": 0.5552,
+        "label": "历史表现偏正"
+      },
+      "similarity": {
+        "method": "technical-v1-stage+pulse+weekly+zone",
+        "n": 4,
+        "median_return_60": 0.06782172978872197,
+        "positive_rate_60": 0.5,
+        "median_mae_60": -0.06714114620214989,
+        "matches": [
+          {
+            "similarity": 99.7,
+            "symbol": "GLD",
+            "date": "2026-10-13",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.7,
+            "symbol": "TSLA",
+            "date": "2026-08-07",
+            "stage": "修复中",
+            "return_60": 0.21279444884046517,
+            "mae_60": -0.0032564367886055434
+          },
+          {
+            "similarity": 99.5,
+            "symbol": "SMH",
+            "date": "2026-11-30",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.0,
+            "symbol": "AVGO",
+            "date": "2026-09-11",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.2,
+            "symbol": "TLT",
+            "date": "2026-09-17",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.4,
+            "symbol": "GLD",
+            "date": "2026-12-03",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.4,
+            "symbol": "GLD",
+            "date": "2026-11-04",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.0,
+            "symbol": "NBIS",
+            "date": "2026-11-11",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.9,
+            "symbol": "ORCL",
+            "date": "2026-11-24",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.7,
+            "symbol": "IWM",
+            "date": "2026-11-12",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          }
+        ]
+      },
+      "contradictions": [],
+      "research_priority": 52.0
+    },
+    {
+      "timestamp": "2026-12-07",
+      "symbol": "QQQM",
+      "price": 265.21,
+      "drawdown": -0.1556913600334705,
+      "rsi": 42.4,
+      "score": -63.2,
+      "stage": "修复中",
+      "weekly": "空头",
+      "zone": null,
+      "structure": "LH/LL",
+      "supertrend": "空头",
+      "data_confidence": "高（双源校验）",
+      "macro": {
+        "rates_regime": "STABLE",
+        "real_yield_regime": "RISING",
+        "yield_curve": "NORMALIZING",
+        "inflation_regime": "UNKNOWN",
+        "credit_regime": "NEUTRAL",
+        "financial_conditions": "NEUTRAL",
+        "macro_risk_score": 35.0,
+        "components": [
+          {
+            "name": "policy_rate",
+            "score": 2,
+            "max": 15,
+            "reason": "DFF=3.89"
+          },
+          {
+            "name": "yield_curve",
+            "score": 2,
+            "max": 15,
+            "reason": "T10Y2Y=0.22"
+          },
+          {
+            "name": "real_yield",
+            "score": 15,
+            "max": 15,
+            "reason": "DFII10=2.9"
+          },
+          {
+            "name": "inflation",
+            "score": 3,
+            "max": 15,
+            "reason": "inflation=None"
+          },
+          {
+            "name": "unemployment",
+            "score": 4,
+            "max": 15,
+            "reason": "UNRATE=4.0"
+          },
+          {
+            "name": "credit",
+            "score": 8,
+            "max": 15,
+            "reason": "HY_OAS=3.55"
+          },
+          {
+            "name": "financial_conditions",
+            "score": 1,
+            "max": 10,
+            "reason": "NFCI=-0.407"
+          }
+        ]
+      },
+      "market_regime": "正常",
+      "historical_stage_evidence": {
+        "n60": 1250,
+        "median60": 0.023364651587787,
+        "positive_rate60": 0.5552,
+        "label": "历史表现偏正"
+      },
+      "similarity": {
+        "method": "technical-v1-stage+pulse+weekly+zone",
+        "n": 5,
+        "median_return_60": -0.01244558534396345,
+        "positive_rate_60": 0.4,
+        "median_mae_60": -0.068269695505075,
+        "matches": [
+          {
+            "similarity": 99.1,
+            "symbol": "TSLA",
+            "date": "2026-08-07",
+            "stage": "修复中",
+            "return_60": 0.21279444884046517,
+            "mae_60": -0.0032564367886055434
+          },
+          {
+            "similarity": 99.0,
+            "symbol": "GLD",
+            "date": "2026-10-13",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.7,
+            "symbol": "GLD",
+            "date": "2026-11-04",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.2,
+            "symbol": "SMH",
+            "date": "2026-11-30",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.0,
+            "symbol": "IWM",
+            "date": "2026-11-12",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.9,
+            "symbol": "AVGO",
+            "date": "2026-09-30",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.8,
+            "symbol": "TLT",
+            "date": "2026-08-24",
+            "stage": "修复中",
+            "return_60": -0.036458296369212606,
+            "mae_60": -0.06601259689922478
+          },
+          {
+            "similarity": 97.7,
+            "symbol": "AVGO",
+            "date": "2026-09-11",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.4,
+            "symbol": "SPCX",
+            "date": "2026-11-10",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.9,
+            "symbol": "TLT",
+            "date": "2026-09-17",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          }
+        ]
+      },
+      "contradictions": [],
+      "research_priority": 52.0
+    },
+    {
+      "timestamp": "2026-12-07",
+      "symbol": "VGT",
+      "price": 103.045,
+      "drawdown": -0.21135006888106533,
+      "rsi": 40.2,
+      "score": -66.4,
+      "stage": "修复中",
+      "weekly": "空头",
+      "zone": null,
+      "structure": "LH/LL",
+      "supertrend": "空头",
+      "data_confidence": "高（双源校验）",
+      "macro": {
+        "rates_regime": "STABLE",
+        "real_yield_regime": "RISING",
+        "yield_curve": "NORMALIZING",
+        "inflation_regime": "UNKNOWN",
+        "credit_regime": "NEUTRAL",
+        "financial_conditions": "NEUTRAL",
+        "macro_risk_score": 35.0,
+        "components": [
+          {
+            "name": "policy_rate",
+            "score": 2,
+            "max": 15,
+            "reason": "DFF=3.89"
+          },
+          {
+            "name": "yield_curve",
+            "score": 2,
+            "max": 15,
+            "reason": "T10Y2Y=0.22"
+          },
+          {
+            "name": "real_yield",
+            "score": 15,
+            "max": 15,
+            "reason": "DFII10=2.9"
+          },
+          {
+            "name": "inflation",
+            "score": 3,
+            "max": 15,
+            "reason": "inflation=None"
+          },
+          {
+            "name": "unemployment",
+            "score": 4,
+            "max": 15,
+            "reason": "UNRATE=4.0"
+          },
+          {
+            "name": "credit",
+            "score": 8,
+            "max": 15,
+            "reason": "HY_OAS=3.55"
+          },
+          {
+            "name": "financial_conditions",
+            "score": 1,
+            "max": 10,
+            "reason": "NFCI=-0.407"
+          }
+        ]
+      },
+      "market_regime": "正常",
+      "historical_stage_evidence": {
+        "n60": 1250,
+        "median60": 0.023364651587787,
+        "positive_rate60": 0.5552,
+        "label": "历史表现偏正"
+      },
+      "similarity": {
+        "method": "technical-v1-stage+pulse+weekly+zone",
+        "n": 4,
+        "median_return_60": 0.06782172978872197,
+        "positive_rate_60": 0.5,
+        "median_mae_60": -0.06714114620214989,
+        "matches": [
+          {
+            "similarity": 99.9,
+            "symbol": "GLD",
+            "date": "2026-10-13",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.9,
+            "symbol": "TSLA",
+            "date": "2026-08-07",
+            "stage": "修复中",
+            "return_60": 0.21279444884046517,
+            "mae_60": -0.0032564367886055434
+          },
+          {
+            "similarity": 99.3,
+            "symbol": "SMH",
+            "date": "2026-11-30",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.8,
+            "symbol": "AVGO",
+            "date": "2026-09-11",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.0,
+            "symbol": "TLT",
+            "date": "2026-09-17",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.6,
+            "symbol": "GLD",
+            "date": "2026-11-04",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.2,
+            "symbol": "GLD",
+            "date": "2026-12-03",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.9,
+            "symbol": "IWM",
+            "date": "2026-11-12",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.8,
+            "symbol": "NBIS",
+            "date": "2026-11-11",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.8,
+            "symbol": "AVGO",
+            "date": "2026-09-30",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          }
+        ]
+      },
+      "contradictions": [],
+      "research_priority": 52.0
+    },
+    {
+      "timestamp": "2026-12-07",
+      "symbol": "QQQ",
+      "price": 644.13,
+      "drawdown": -0.15563798279681706,
+      "rsi": 42.5,
+      "score": -62.7,
+      "stage": "修复中",
+      "weekly": "空头",
+      "zone": null,
+      "structure": "LH/LL",
+      "supertrend": "空头",
+      "data_confidence": "高（双源校验）",
+      "macro": {
+        "rates_regime": "STABLE",
+        "real_yield_regime": "RISING",
+        "yield_curve": "NORMALIZING",
+        "inflation_regime": "UNKNOWN",
+        "credit_regime": "NEUTRAL",
+        "financial_conditions": "NEUTRAL",
+        "macro_risk_score": 35.0,
+        "components": [
+          {
+            "name": "policy_rate",
+            "score": 2,
+            "max": 15,
+            "reason": "DFF=3.89"
+          },
+          {
+            "name": "yield_curve",
+            "score": 2,
+            "max": 15,
+            "reason": "T10Y2Y=0.22"
+          },
+          {
+            "name": "real_yield",
+            "score": 15,
+            "max": 15,
+            "reason": "DFII10=2.9"
+          },
+          {
+            "name": "inflation",
+            "score": 3,
+            "max": 15,
+            "reason": "inflation=None"
+          },
+          {
+            "name": "unemployment",
+            "score": 4,
+            "max": 15,
+            "reason": "UNRATE=4.0"
+          },
+          {
+            "name": "credit",
+            "score": 8,
+            "max": 15,
+            "reason": "HY_OAS=3.55"
           },
           {
             "name": "financial_conditions",
@@ -1310,14 +1889,6 @@
           },
           {
             "similarity": 98.9,
-            "symbol": "TSLA",
-            "date": "2026-08-07",
-            "stage": "修复中",
-            "return_60": 0.21279444884046517,
-            "mae_60": -0.0032564367886055434
-          },
-          {
-            "similarity": 98.8,
             "symbol": "GLD",
             "date": "2026-10-13",
             "stage": "修复中",
@@ -1325,7 +1896,23 @@
             "mae_60": null
           },
           {
-            "similarity": 98.2,
+            "similarity": 98.9,
+            "symbol": "TSLA",
+            "date": "2026-08-07",
+            "stage": "修复中",
+            "return_60": 0.21279444884046517,
+            "mae_60": -0.0032564367886055434
+          },
+          {
+            "similarity": 98.1,
+            "symbol": "SMH",
+            "date": "2026-11-30",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.1,
             "symbol": "IWM",
             "date": "2026-11-12",
             "stage": "修复中",
@@ -1336,14 +1923,6 @@
             "similarity": 98.1,
             "symbol": "AVGO",
             "date": "2026-09-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.0,
-            "symbol": "SMH",
-            "date": "2026-11-30",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
@@ -1373,7 +1952,7 @@
             "mae_60": null
           },
           {
-            "similarity": 96.7,
+            "similarity": 96.8,
             "symbol": "TLT",
             "date": "2026-09-17",
             "stage": "修复中",
@@ -1386,12 +1965,12 @@
       "research_priority": 52.0
     },
     {
-      "timestamp": "2026-12-04",
-      "symbol": "NBIS",
-      "price": 101.76,
-      "drawdown": -0.6606416214447282,
-      "rsi": 42.4,
-      "score": -65.4,
+      "timestamp": "2026-12-07",
+      "symbol": "VOO",
+      "price": 662.8,
+      "drawdown": -0.07748405963300042,
+      "rsi": 41.8,
+      "score": -73.9,
       "stage": "修复中",
       "weekly": "空头",
       "zone": null,
@@ -1403,9 +1982,9 @@
         "real_yield_regime": "RISING",
         "yield_curve": "NORMALIZING",
         "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
+        "credit_regime": "NEUTRAL",
         "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
+        "macro_risk_score": 35.0,
         "components": [
           {
             "name": "policy_rate",
@@ -1423,7 +2002,7 @@
             "name": "real_yield",
             "score": 15,
             "max": 15,
-            "reason": "DFII10=2.95"
+            "reason": "DFII10=2.9"
           },
           {
             "name": "inflation",
@@ -1439,9 +2018,9 @@
           },
           {
             "name": "credit",
-            "score": 2,
+            "score": 8,
             "max": 15,
-            "reason": "HY_OAS=3.48"
+            "reason": "HY_OAS=3.55"
           },
           {
             "name": "financial_conditions",
@@ -1460,218 +2039,21 @@
       },
       "similarity": {
         "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 4,
-        "median_return_60": 0.06782172978872197,
-        "positive_rate_60": 0.5,
-        "median_mae_60": -0.06714114620214989,
+        "n": 3,
+        "median_return_60": -0.01244558534396345,
+        "positive_rate_60": 0.3333333333333333,
+        "median_mae_60": -0.06601259689922478,
         "matches": [
           {
-            "similarity": 99.8,
-            "symbol": "GLD",
-            "date": "2026-10-13",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.8,
-            "symbol": "TSLA",
-            "date": "2026-08-07",
-            "stage": "修复中",
-            "return_60": 0.21279444884046517,
-            "mae_60": -0.0032564367886055434
-          },
-          {
-            "similarity": 99.0,
-            "symbol": "SMH",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.4,
-            "symbol": "AVGO",
-            "date": "2026-09-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.0,
-            "symbol": "GLD",
-            "date": "2026-11-04",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.7,
-            "symbol": "TLT",
-            "date": "2026-09-17",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.2,
-            "symbol": "IWM",
-            "date": "2026-11-12",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.2,
-            "symbol": "AVGO",
-            "date": "2026-09-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.1,
-            "symbol": "TLT",
-            "date": "2026-08-24",
-            "stage": "修复中",
-            "return_60": -0.036458296369212606,
-            "mae_60": -0.06601259689922478
-          },
-          {
-            "similarity": 96.8,
+            "similarity": 99.7,
             "symbol": "GLD",
             "date": "2026-12-03",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
-          }
-        ]
-      },
-      "contradictions": [],
-      "research_priority": 52.0
-    },
-    {
-      "timestamp": "2026-12-04",
-      "symbol": "GOOG",
-      "price": 281.67,
-      "drawdown": -0.30360718965559874,
-      "rsi": 44.7,
-      "score": -64.9,
-      "stage": "修复中",
-      "weekly": "空头",
-      "zone": null,
-      "structure": "LH/LL",
-      "supertrend": "空头",
-      "data_confidence": "高（双源校验）",
-      "macro": {
-        "rates_regime": "STABLE",
-        "real_yield_regime": "RISING",
-        "yield_curve": "NORMALIZING",
-        "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
-        "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
-        "components": [
-          {
-            "name": "policy_rate",
-            "score": 2,
-            "max": 15,
-            "reason": "DFF=3.89"
           },
           {
-            "name": "yield_curve",
-            "score": 2,
-            "max": 15,
-            "reason": "T10Y2Y=0.22"
-          },
-          {
-            "name": "real_yield",
-            "score": 15,
-            "max": 15,
-            "reason": "DFII10=2.95"
-          },
-          {
-            "name": "inflation",
-            "score": 3,
-            "max": 15,
-            "reason": "inflation=None"
-          },
-          {
-            "name": "unemployment",
-            "score": 4,
-            "max": 15,
-            "reason": "UNRATE=4.0"
-          },
-          {
-            "name": "credit",
-            "score": 2,
-            "max": 15,
-            "reason": "HY_OAS=3.48"
-          },
-          {
-            "name": "financial_conditions",
-            "score": 1,
-            "max": 10,
-            "reason": "NFCI=-0.407"
-          }
-        ]
-      },
-      "market_regime": "正常",
-      "historical_stage_evidence": {
-        "n60": 1250,
-        "median60": 0.023364651587787,
-        "positive_rate60": 0.5552,
-        "label": "历史表现偏正"
-      },
-      "similarity": {
-        "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 4,
-        "median_return_60": 0.06782172978872197,
-        "positive_rate_60": 0.5,
-        "median_mae_60": -0.06714114620214989,
-        "matches": [
-          {
-            "similarity": 99.6,
-            "symbol": "GLD",
-            "date": "2026-10-13",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.6,
-            "symbol": "TSLA",
-            "date": "2026-08-07",
-            "stage": "修复中",
-            "return_60": 0.21279444884046517,
-            "mae_60": -0.0032564367886055434
-          },
-          {
-            "similarity": 98.8,
-            "symbol": "SMH",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.3,
-            "symbol": "AVGO",
-            "date": "2026-09-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.1,
-            "symbol": "GLD",
-            "date": "2026-11-04",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.5,
+            "similarity": 99.5,
             "symbol": "TLT",
             "date": "2026-09-17",
             "stage": "修复中",
@@ -1679,33 +2061,65 @@
             "mae_60": null
           },
           {
-            "similarity": 97.4,
+            "similarity": 99.3,
+            "symbol": "NBIS",
+            "date": "2026-11-11",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.2,
+            "symbol": "ORCL",
+            "date": "2026-11-24",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.8,
+            "symbol": "MU",
+            "date": "2026-11-30",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.7,
+            "symbol": "VGT",
+            "date": "2026-11-30",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.7,
             "symbol": "IWM",
-            "date": "2026-11-12",
+            "date": "2026-10-21",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
           },
           {
-            "similarity": 97.3,
+            "similarity": 98.7,
             "symbol": "AVGO",
-            "date": "2026-09-30",
+            "date": "2026-09-11",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
           },
           {
-            "similarity": 97.2,
-            "symbol": "TLT",
-            "date": "2026-08-24",
+            "similarity": 98.6,
+            "symbol": "HYG",
+            "date": "2026-12-04",
             "stage": "修复中",
-            "return_60": -0.036458296369212606,
-            "mae_60": -0.06601259689922478
+            "return_60": null,
+            "mae_60": null
           },
           {
-            "similarity": 96.8,
-            "symbol": "SPCX",
-            "date": "2026-11-10",
+            "similarity": 98.5,
+            "symbol": "XLK",
+            "date": "2026-11-30",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
@@ -1716,12 +2130,12 @@
       "research_priority": 52.0
     },
     {
-      "timestamp": "2026-12-04",
-      "symbol": "AMD",
-      "price": 450.66,
-      "drawdown": -0.315647229677239,
-      "rsi": 45.5,
-      "score": -65.3,
+      "timestamp": "2026-12-07",
+      "symbol": "SMH",
+      "price": 423.36,
+      "drawdown": -0.36984060343120717,
+      "rsi": 39.8,
+      "score": -67.1,
       "stage": "修复中",
       "weekly": "空头",
       "zone": null,
@@ -1733,9 +2147,9 @@
         "real_yield_regime": "RISING",
         "yield_curve": "NORMALIZING",
         "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
+        "credit_regime": "NEUTRAL",
         "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
+        "macro_risk_score": 35.0,
         "components": [
           {
             "name": "policy_rate",
@@ -1753,7 +2167,7 @@
             "name": "real_yield",
             "score": 15,
             "max": 15,
-            "reason": "DFII10=2.95"
+            "reason": "DFII10=2.9"
           },
           {
             "name": "inflation",
@@ -1769,9 +2183,9 @@
           },
           {
             "name": "credit",
-            "score": 2,
+            "score": 8,
             "max": 15,
-            "reason": "HY_OAS=3.48"
+            "reason": "HY_OAS=3.55"
           },
           {
             "name": "financial_conditions",
@@ -1795,14 +2209,6 @@
         "positive_rate_60": 0.5,
         "median_mae_60": -0.06714114620214989,
         "matches": [
-          {
-            "similarity": 99.8,
-            "symbol": "TSLA",
-            "date": "2026-08-07",
-            "stage": "修复中",
-            "return_60": 0.21279444884046517,
-            "mae_60": -0.0032564367886055434
-          },
           {
             "similarity": 99.7,
             "symbol": "GLD",
@@ -1812,171 +2218,6 @@
             "mae_60": null
           },
           {
-            "similarity": 98.9,
-            "symbol": "SMH",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.4,
-            "symbol": "AVGO",
-            "date": "2026-09-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.0,
-            "symbol": "GLD",
-            "date": "2026-11-04",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.6,
-            "symbol": "TLT",
-            "date": "2026-09-17",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.3,
-            "symbol": "IWM",
-            "date": "2026-11-12",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.2,
-            "symbol": "AVGO",
-            "date": "2026-09-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.1,
-            "symbol": "TLT",
-            "date": "2026-08-24",
-            "stage": "修复中",
-            "return_60": -0.036458296369212606,
-            "mae_60": -0.06601259689922478
-          },
-          {
-            "similarity": 96.8,
-            "symbol": "GLD",
-            "date": "2026-12-03",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          }
-        ]
-      },
-      "contradictions": [],
-      "research_priority": 52.0
-    },
-    {
-      "timestamp": "2026-12-04",
-      "symbol": "HOOD",
-      "price": 69.06,
-      "drawdown": -0.5058318425760286,
-      "rsi": 38.9,
-      "score": -67.3,
-      "stage": "修复中",
-      "weekly": "空头",
-      "zone": null,
-      "structure": "LH/LL",
-      "supertrend": "空头",
-      "data_confidence": "高（双源校验）",
-      "macro": {
-        "rates_regime": "STABLE",
-        "real_yield_regime": "RISING",
-        "yield_curve": "NORMALIZING",
-        "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
-        "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
-        "components": [
-          {
-            "name": "policy_rate",
-            "score": 2,
-            "max": 15,
-            "reason": "DFF=3.89"
-          },
-          {
-            "name": "yield_curve",
-            "score": 2,
-            "max": 15,
-            "reason": "T10Y2Y=0.22"
-          },
-          {
-            "name": "real_yield",
-            "score": 15,
-            "max": 15,
-            "reason": "DFII10=2.95"
-          },
-          {
-            "name": "inflation",
-            "score": 3,
-            "max": 15,
-            "reason": "inflation=None"
-          },
-          {
-            "name": "unemployment",
-            "score": 4,
-            "max": 15,
-            "reason": "UNRATE=4.0"
-          },
-          {
-            "name": "credit",
-            "score": 2,
-            "max": 15,
-            "reason": "HY_OAS=3.48"
-          },
-          {
-            "name": "financial_conditions",
-            "score": 1,
-            "max": 10,
-            "reason": "NFCI=-0.407"
-          }
-        ]
-      },
-      "market_regime": "正常",
-      "historical_stage_evidence": {
-        "n60": 1250,
-        "median60": 0.023364651587787,
-        "positive_rate60": 0.5552,
-        "label": "历史表现偏正"
-      },
-      "similarity": {
-        "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 4,
-        "median_return_60": 0.06782172978872197,
-        "positive_rate_60": 0.5,
-        "median_mae_60": -0.06714114620214989,
-        "matches": [
-          {
-            "similarity": 99.6,
-            "symbol": "SMH",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.6,
-            "symbol": "GLD",
-            "date": "2026-10-13",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
             "similarity": 99.6,
             "symbol": "TSLA",
             "date": "2026-08-07",
@@ -1985,7 +2226,7 @@
             "mae_60": -0.0032564367886055434
           },
           {
-            "similarity": 99.1,
+            "similarity": 99.0,
             "symbol": "AVGO",
             "date": "2026-09-11",
             "stage": "修复中",
@@ -1993,7 +2234,7 @@
             "mae_60": null
           },
           {
-            "similarity": 98.3,
+            "similarity": 98.2,
             "symbol": "TLT",
             "date": "2026-09-17",
             "stage": "修复中",
@@ -2001,7 +2242,7 @@
             "mae_60": null
           },
           {
-            "similarity": 97.5,
+            "similarity": 97.4,
             "symbol": "GLD",
             "date": "2026-12-03",
             "stage": "修复中",
@@ -2009,7 +2250,7 @@
             "mae_60": null
           },
           {
-            "similarity": 97.3,
+            "similarity": 97.4,
             "symbol": "GLD",
             "date": "2026-11-04",
             "stage": "修复中",
@@ -2017,7 +2258,7 @@
             "mae_60": null
           },
           {
-            "similarity": 97.1,
+            "similarity": 97.0,
             "symbol": "NBIS",
             "date": "2026-11-11",
             "stage": "修复中",
@@ -2025,9 +2266,17 @@
             "mae_60": null
           },
           {
-            "similarity": 97.0,
+            "similarity": 96.9,
             "symbol": "ORCL",
             "date": "2026-11-24",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.7,
+            "symbol": "IWM",
+            "date": "2026-11-12",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
@@ -2046,26 +2295,26 @@
       "research_priority": 52.0
     },
     {
-      "timestamp": "2026-12-04",
-      "symbol": "DRAM",
-      "price": 42.27,
-      "drawdown": -0.48032948119006635,
-      "rsi": 49.6,
-      "score": -29.4,
+      "timestamp": "2026-12-07",
+      "symbol": "INTC",
+      "price": 55.615,
+      "drawdown": -0.6093080710004868,
+      "rsi": 40.0,
+      "score": -69.1,
       "stage": "修复中",
       "weekly": "空头",
       "zone": null,
       "structure": "LH/LL",
       "supertrend": "空头",
-      "data_confidence": "有限校验（未完成双源确认）",
+      "data_confidence": "高（双源校验）",
       "macro": {
         "rates_regime": "STABLE",
         "real_yield_regime": "RISING",
         "yield_curve": "NORMALIZING",
         "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
+        "credit_regime": "NEUTRAL",
         "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
+        "macro_risk_score": 35.0,
         "components": [
           {
             "name": "policy_rate",
@@ -2083,7 +2332,7 @@
             "name": "real_yield",
             "score": 15,
             "max": 15,
-            "reason": "DFII10=2.95"
+            "reason": "DFII10=2.9"
           },
           {
             "name": "inflation",
@@ -2099,9 +2348,9 @@
           },
           {
             "name": "credit",
-            "score": 2,
+            "score": 8,
             "max": 15,
-            "reason": "HY_OAS=3.48"
+            "reason": "HY_OAS=3.55"
           },
           {
             "name": "financial_conditions",
@@ -2120,90 +2369,90 @@
       },
       "similarity": {
         "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 9,
-        "median_return_60": 0.05154226198424361,
-        "positive_rate_60": 0.6666666666666666,
-        "median_mae_60": -0.09255241020162908,
+        "n": 4,
+        "median_return_60": 0.06782172978872197,
+        "positive_rate_60": 0.5,
+        "median_mae_60": -0.06714114620214989,
         "matches": [
+          {
+            "similarity": 99.8,
+            "symbol": "SMH",
+            "date": "2026-11-30",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
           {
             "similarity": 99.7,
             "symbol": "AVGO",
-            "date": "2026-10-28",
+            "date": "2026-09-11",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
           },
           {
-            "similarity": 99.5,
-            "symbol": "CRWV",
-            "date": "2026-09-04",
-            "stage": "修复中",
-            "return_60": -0.42893913631046465,
-            "mae_60": -0.557855882704418
-          },
-          {
-            "similarity": 99.2,
-            "symbol": "GOOG",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.1,
-            "symbol": "META",
-            "date": "2026-08-11",
-            "stage": "修复中",
-            "return_60": 0.05154226198424361,
-            "mae_60": -0.09255241020162908
-          },
-          {
-            "similarity": 97.8,
-            "symbol": "SPCX",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.8,
-            "symbol": "META",
-            "date": "2026-08-26",
-            "stage": "修复中",
-            "return_60": 0.03485258913306666,
-            "mae_60": -0.008747873780678206
-          },
-          {
-            "similarity": 97.5,
-            "symbol": "ORCL",
+            "similarity": 99.0,
+            "symbol": "GLD",
             "date": "2026-10-13",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
           },
           {
-            "similarity": 97.4,
-            "symbol": "ORCL",
-            "date": "2026-10-30",
+            "similarity": 99.0,
+            "symbol": "TSLA",
+            "date": "2026-08-07",
+            "stage": "修复中",
+            "return_60": 0.21279444884046517,
+            "mae_60": -0.0032564367886055434
+          },
+          {
+            "similarity": 98.9,
+            "symbol": "TLT",
+            "date": "2026-09-17",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
           },
           {
-            "similarity": 97.3,
-            "symbol": "IREN",
-            "date": "2026-08-11",
+            "similarity": 98.1,
+            "symbol": "GLD",
+            "date": "2026-12-03",
             "stage": "修复中",
-            "return_60": -0.5464150691823899,
-            "mae_60": -0.5464150691823899
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.7,
+            "symbol": "NBIS",
+            "date": "2026-11-11",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.6,
+            "symbol": "ORCL",
+            "date": "2026-11-24",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
           },
           {
             "similarity": 97.2,
-            "symbol": "VIX",
-            "date": "2026-09-01",
+            "symbol": "MU",
+            "date": "2026-11-30",
             "stage": "修复中",
-            "return_60": 0.6132191165357319,
-            "mae_60": -0.13035496294677662
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.1,
+            "symbol": "VGT",
+            "date": "2026-11-30",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
           }
         ]
       },
@@ -2211,26 +2460,26 @@
       "research_priority": 52.0
     },
     {
-      "timestamp": "2026-12-04",
-      "symbol": "SPCX",
-      "price": 132.025,
-      "drawdown": -0.4148865449388406,
-      "rsi": 44.5,
-      "score": -54.1,
+      "timestamp": "2026-12-07",
+      "symbol": "SPY",
+      "price": 721.1,
+      "drawdown": -0.07742892965891357,
+      "rsi": 41.9,
+      "score": -62.0,
       "stage": "修复中",
       "weekly": "空头",
       "zone": null,
       "structure": "LH/LL",
       "supertrend": "空头",
-      "data_confidence": "有限校验（未完成双源确认）",
+      "data_confidence": "高（双源校验）",
       "macro": {
         "rates_regime": "STABLE",
         "real_yield_regime": "RISING",
         "yield_curve": "NORMALIZING",
         "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
+        "credit_regime": "NEUTRAL",
         "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
+        "macro_risk_score": 35.0,
         "components": [
           {
             "name": "policy_rate",
@@ -2248,7 +2497,7 @@
             "name": "real_yield",
             "score": 15,
             "max": 15,
-            "reason": "DFII10=2.95"
+            "reason": "DFII10=2.9"
           },
           {
             "name": "inflation",
@@ -2264,9 +2513,9 @@
           },
           {
             "name": "credit",
-            "score": 2,
+            "score": 8,
             "max": 15,
-            "reason": "HY_OAS=3.48"
+            "reason": "HY_OAS=3.55"
           },
           {
             "name": "financial_conditions",
@@ -2285,21 +2534,37 @@
       },
       "similarity": {
         "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 7,
+        "n": 5,
         "median_return_60": -0.01244558534396345,
-        "positive_rate_60": 0.42857142857142855,
+        "positive_rate_60": 0.4,
         "median_mae_60": -0.068269695505075,
         "matches": [
           {
-            "similarity": 99.2,
-            "symbol": "TLT",
-            "date": "2026-08-24",
+            "similarity": 99.1,
+            "symbol": "GLD",
+            "date": "2026-11-04",
             "stage": "修复中",
-            "return_60": -0.036458296369212606,
-            "mae_60": -0.06601259689922478
+            "return_60": null,
+            "mae_60": null
           },
           {
-            "similarity": 99.0,
+            "similarity": 98.7,
+            "symbol": "TSLA",
+            "date": "2026-08-07",
+            "stage": "修复中",
+            "return_60": 0.21279444884046517,
+            "mae_60": -0.0032564367886055434
+          },
+          {
+            "similarity": 98.6,
+            "symbol": "GLD",
+            "date": "2026-10-13",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.4,
             "symbol": "IWM",
             "date": "2026-11-12",
             "stage": "修复中",
@@ -2307,7 +2572,7 @@
             "mae_60": null
           },
           {
-            "similarity": 99.0,
+            "similarity": 98.3,
             "symbol": "AVGO",
             "date": "2026-09-30",
             "stage": "修复中",
@@ -2315,172 +2580,15 @@
             "mae_60": null
           },
           {
-            "similarity": 98.5,
-            "symbol": "IWM",
-            "date": "2026-11-27",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.3,
-            "symbol": "GLD",
-            "date": "2026-11-04",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.7,
-            "symbol": "CRWV",
-            "date": "2026-11-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 96.3,
-            "symbol": "TSM",
-            "date": "2026-12-01",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 96.0,
-            "symbol": "GLD",
-            "date": "2026-10-13",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 96.0,
-            "symbol": "TSLA",
-            "date": "2026-08-07",
-            "stage": "修复中",
-            "return_60": 0.21279444884046517,
-            "mae_60": -0.0032564367886055434
-          },
-          {
-            "similarity": 95.5,
-            "symbol": "META",
-            "date": "2026-11-27",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          }
-        ]
-      },
-      "contradictions": [],
-      "research_priority": 52.0
-    },
-    {
-      "timestamp": "2026-12-04",
-      "symbol": "QQQM",
-      "price": 269.63,
-      "drawdown": -0.14162007995861636,
-      "rsi": 45.2,
-      "score": -72.0,
-      "stage": "修复中",
-      "weekly": "空头",
-      "zone": null,
-      "structure": "LH/LL",
-      "supertrend": "空头",
-      "data_confidence": "高（双源校验）",
-      "macro": {
-        "rates_regime": "STABLE",
-        "real_yield_regime": "RISING",
-        "yield_curve": "NORMALIZING",
-        "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
-        "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
-        "components": [
-          {
-            "name": "policy_rate",
-            "score": 2,
-            "max": 15,
-            "reason": "DFF=3.89"
-          },
-          {
-            "name": "yield_curve",
-            "score": 2,
-            "max": 15,
-            "reason": "T10Y2Y=0.22"
-          },
-          {
-            "name": "real_yield",
-            "score": 15,
-            "max": 15,
-            "reason": "DFII10=2.95"
-          },
-          {
-            "name": "inflation",
-            "score": 3,
-            "max": 15,
-            "reason": "inflation=None"
-          },
-          {
-            "name": "unemployment",
-            "score": 4,
-            "max": 15,
-            "reason": "UNRATE=4.0"
-          },
-          {
-            "name": "credit",
-            "score": 2,
-            "max": 15,
-            "reason": "HY_OAS=3.48"
-          },
-          {
-            "name": "financial_conditions",
-            "score": 1,
-            "max": 10,
-            "reason": "NFCI=-0.407"
-          }
-        ]
-      },
-      "market_regime": "正常",
-      "historical_stage_evidence": {
-        "n60": 1250,
-        "median60": 0.023364651587787,
-        "positive_rate60": 0.5552,
-        "label": "历史表现偏正"
-      },
-      "similarity": {
-        "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 4,
-        "median_return_60": 0.06782172978872197,
-        "positive_rate_60": 0.5,
-        "median_mae_60": -0.06714114620214989,
-        "matches": [
-          {
-            "similarity": 99.9,
+            "similarity": 98.2,
             "symbol": "TLT",
-            "date": "2026-09-17",
+            "date": "2026-08-24",
             "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
+            "return_60": -0.036458296369212606,
+            "mae_60": -0.06601259689922478
           },
           {
-            "similarity": 99.4,
-            "symbol": "AVGO",
-            "date": "2026-09-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.0,
-            "symbol": "GLD",
-            "date": "2026-12-03",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.8,
+            "similarity": 97.8,
             "symbol": "SMH",
             "date": "2026-11-30",
             "stage": "修复中",
@@ -2488,217 +2596,28 @@
             "mae_60": null
           },
           {
-            "similarity": 98.6,
-            "symbol": "ORCL",
-            "date": "2026-11-24",
+            "similarity": 97.8,
+            "symbol": "SPCX",
+            "date": "2026-11-10",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
           },
           {
-            "similarity": 98.6,
-            "symbol": "NBIS",
-            "date": "2026-11-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.2,
-            "symbol": "MU",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.1,
-            "symbol": "VGT",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.0,
-            "symbol": "HYG",
-            "date": "2026-12-04",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.0,
-            "symbol": "IWM",
-            "date": "2026-10-21",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          }
-        ]
-      },
-      "contradictions": [],
-      "research_priority": 52.0
-    },
-    {
-      "timestamp": "2026-12-04",
-      "symbol": "QLD",
-      "price": 72.49,
-      "drawdown": -0.2866561700452668,
-      "rsi": 43.8,
-      "score": -74.2,
-      "stage": "修复中",
-      "weekly": "空头",
-      "zone": null,
-      "structure": "LH/LL",
-      "supertrend": "空头",
-      "data_confidence": "高（双源校验）",
-      "macro": {
-        "rates_regime": "STABLE",
-        "real_yield_regime": "RISING",
-        "yield_curve": "NORMALIZING",
-        "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
-        "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
-        "components": [
-          {
-            "name": "policy_rate",
-            "score": 2,
-            "max": 15,
-            "reason": "DFF=3.89"
-          },
-          {
-            "name": "yield_curve",
-            "score": 2,
-            "max": 15,
-            "reason": "T10Y2Y=0.22"
-          },
-          {
-            "name": "real_yield",
-            "score": 15,
-            "max": 15,
-            "reason": "DFII10=2.95"
-          },
-          {
-            "name": "inflation",
-            "score": 3,
-            "max": 15,
-            "reason": "inflation=None"
-          },
-          {
-            "name": "unemployment",
-            "score": 4,
-            "max": 15,
-            "reason": "UNRATE=4.0"
-          },
-          {
-            "name": "credit",
-            "score": 2,
-            "max": 15,
-            "reason": "HY_OAS=3.48"
-          },
-          {
-            "name": "financial_conditions",
-            "score": 1,
-            "max": 10,
-            "reason": "NFCI=-0.407"
-          }
-        ]
-      },
-      "market_regime": "正常",
-      "historical_stage_evidence": {
-        "n60": 1250,
-        "median60": 0.023364651587787,
-        "positive_rate60": 0.5552,
-        "label": "历史表现偏正"
-      },
-      "similarity": {
-        "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 3,
-        "median_return_60": -0.01244558534396345,
-        "positive_rate_60": 0.3333333333333333,
-        "median_mae_60": -0.06601259689922478,
-        "matches": [
-          {
-            "similarity": 99.8,
-            "symbol": "GLD",
-            "date": "2026-12-03",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.4,
-            "symbol": "NBIS",
-            "date": "2026-11-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.4,
-            "symbol": "TLT",
-            "date": "2026-09-17",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.3,
-            "symbol": "ORCL",
-            "date": "2026-11-24",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.9,
-            "symbol": "MU",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.8,
-            "symbol": "VGT",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.8,
-            "symbol": "IWM",
-            "date": "2026-10-21",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.7,
-            "symbol": "HYG",
-            "date": "2026-12-04",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.6,
-            "symbol": "XLK",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.6,
+            "similarity": 97.3,
             "symbol": "AVGO",
             "date": "2026-09-11",
             "stage": "修复中",
             "return_60": null,
             "mae_60": null
+          },
+          {
+            "similarity": 96.5,
+            "symbol": "TLT",
+            "date": "2026-09-17",
+            "stage": "修复中",
+            "return_60": null,
+            "mae_60": null
           }
         ]
       },
@@ -2706,16 +2625,16 @@
       "research_priority": 52.0
     },
     {
-      "timestamp": "2026-12-04",
-      "symbol": "VGT",
-      "price": 105.3,
-      "drawdown": -0.1940915352824124,
+      "timestamp": "2026-12-07",
+      "symbol": "TSLA",
+      "price": 368.07,
+      "drawdown": -0.26213337734565645,
       "rsi": 43.1,
-      "score": -75.2,
-      "stage": "修复中",
-      "weekly": "空头",
+      "score": 0.5,
+      "stage": "震荡观察",
+      "weekly": "过渡",
       "zone": null,
-      "structure": "LH/LL",
+      "structure": "HH/HL",
       "supertrend": "空头",
       "data_confidence": "高（双源校验）",
       "macro": {
@@ -2723,9 +2642,9 @@
         "real_yield_regime": "RISING",
         "yield_curve": "NORMALIZING",
         "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
+        "credit_regime": "NEUTRAL",
         "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
+        "macro_risk_score": 35.0,
         "components": [
           {
             "name": "policy_rate",
@@ -2743,7 +2662,7 @@
             "name": "real_yield",
             "score": 15,
             "max": 15,
-            "reason": "DFII10=2.95"
+            "reason": "DFII10=2.9"
           },
           {
             "name": "inflation",
@@ -2759,9 +2678,9 @@
           },
           {
             "name": "credit",
-            "score": 2,
+            "score": 8,
             "max": 15,
-            "reason": "HY_OAS=3.48"
+            "reason": "HY_OAS=3.55"
           },
           {
             "name": "financial_conditions",
@@ -2773,1100 +2692,29 @@
       },
       "market_regime": "正常",
       "historical_stage_evidence": {
-        "n60": 1250,
-        "median60": 0.023364651587787,
-        "positive_rate60": 0.5552,
-        "label": "历史表现偏正"
+        "n60": null,
+        "median60": null,
+        "positive_rate60": null,
+        "label": null
       },
       "similarity": {
         "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 3,
-        "median_return_60": -0.01244558534396345,
-        "positive_rate_60": 0.3333333333333333,
-        "median_mae_60": -0.06601259689922478,
-        "matches": [
-          {
-            "similarity": 99.9,
-            "symbol": "GLD",
-            "date": "2026-12-03",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.7,
-            "symbol": "NBIS",
-            "date": "2026-11-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.6,
-            "symbol": "ORCL",
-            "date": "2026-11-24",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.3,
-            "symbol": "MU",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.1,
-            "symbol": "HYG",
-            "date": "2026-12-04",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.1,
-            "symbol": "IWM",
-            "date": "2026-10-21",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.1,
-            "symbol": "TLT",
-            "date": "2026-09-17",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.9,
-            "symbol": "XLK",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.3,
-            "symbol": "AVGO",
-            "date": "2026-09-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.0,
-            "symbol": "NBIS",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          }
-        ]
+        "n": 0,
+        "median_return_60": null,
+        "positive_rate_60": null,
+        "median_mae_60": null,
+        "matches": []
       },
       "contradictions": [],
-      "research_priority": 52.0
+      "research_priority": 50.0
     },
     {
-      "timestamp": "2026-12-04",
-      "symbol": "QQQ",
-      "price": 654.57,
-      "drawdown": -0.14195264061495738,
-      "rsi": 45.3,
-      "score": -71.5,
-      "stage": "修复中",
-      "weekly": "空头",
-      "zone": null,
-      "structure": "LH/LL",
-      "supertrend": "空头",
-      "data_confidence": "高（双源校验）",
-      "macro": {
-        "rates_regime": "STABLE",
-        "real_yield_regime": "RISING",
-        "yield_curve": "NORMALIZING",
-        "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
-        "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
-        "components": [
-          {
-            "name": "policy_rate",
-            "score": 2,
-            "max": 15,
-            "reason": "DFF=3.89"
-          },
-          {
-            "name": "yield_curve",
-            "score": 2,
-            "max": 15,
-            "reason": "T10Y2Y=0.22"
-          },
-          {
-            "name": "real_yield",
-            "score": 15,
-            "max": 15,
-            "reason": "DFII10=2.95"
-          },
-          {
-            "name": "inflation",
-            "score": 3,
-            "max": 15,
-            "reason": "inflation=None"
-          },
-          {
-            "name": "unemployment",
-            "score": 4,
-            "max": 15,
-            "reason": "UNRATE=4.0"
-          },
-          {
-            "name": "credit",
-            "score": 2,
-            "max": 15,
-            "reason": "HY_OAS=3.48"
-          },
-          {
-            "name": "financial_conditions",
-            "score": 1,
-            "max": 10,
-            "reason": "NFCI=-0.407"
-          }
-        ]
-      },
-      "market_regime": "正常",
-      "historical_stage_evidence": {
-        "n60": 1250,
-        "median60": 0.023364651587787,
-        "positive_rate60": 0.5552,
-        "label": "历史表现偏正"
-      },
-      "similarity": {
-        "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 4,
-        "median_return_60": 0.06782172978872197,
-        "positive_rate_60": 0.5,
-        "median_mae_60": -0.06714114620214989,
-        "matches": [
-          {
-            "similarity": 99.7,
-            "symbol": "TLT",
-            "date": "2026-09-17",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.5,
-            "symbol": "AVGO",
-            "date": "2026-09-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.0,
-            "symbol": "SMH",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.9,
-            "symbol": "GLD",
-            "date": "2026-12-03",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.5,
-            "symbol": "NBIS",
-            "date": "2026-11-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.4,
-            "symbol": "ORCL",
-            "date": "2026-11-24",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.2,
-            "symbol": "GLD",
-            "date": "2026-10-13",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.2,
-            "symbol": "TSLA",
-            "date": "2026-08-07",
-            "stage": "修复中",
-            "return_60": 0.21279444884046517,
-            "mae_60": -0.0032564367886055434
-          },
-          {
-            "similarity": 98.0,
-            "symbol": "MU",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.9,
-            "symbol": "VGT",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          }
-        ]
-      },
-      "contradictions": [],
-      "research_priority": 52.0
-    },
-    {
-      "timestamp": "2026-12-04",
-      "symbol": "VOO",
-      "price": 669.26,
-      "drawdown": -0.06849273046165028,
-      "rsi": 44.6,
-      "score": -72.1,
-      "stage": "修复中",
-      "weekly": "空头",
-      "zone": null,
-      "structure": "LH/LL",
-      "supertrend": "空头",
-      "data_confidence": "高（双源校验）",
-      "macro": {
-        "rates_regime": "STABLE",
-        "real_yield_regime": "RISING",
-        "yield_curve": "NORMALIZING",
-        "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
-        "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
-        "components": [
-          {
-            "name": "policy_rate",
-            "score": 2,
-            "max": 15,
-            "reason": "DFF=3.89"
-          },
-          {
-            "name": "yield_curve",
-            "score": 2,
-            "max": 15,
-            "reason": "T10Y2Y=0.22"
-          },
-          {
-            "name": "real_yield",
-            "score": 15,
-            "max": 15,
-            "reason": "DFII10=2.95"
-          },
-          {
-            "name": "inflation",
-            "score": 3,
-            "max": 15,
-            "reason": "inflation=None"
-          },
-          {
-            "name": "unemployment",
-            "score": 4,
-            "max": 15,
-            "reason": "UNRATE=4.0"
-          },
-          {
-            "name": "credit",
-            "score": 2,
-            "max": 15,
-            "reason": "HY_OAS=3.48"
-          },
-          {
-            "name": "financial_conditions",
-            "score": 1,
-            "max": 10,
-            "reason": "NFCI=-0.407"
-          }
-        ]
-      },
-      "market_regime": "正常",
-      "historical_stage_evidence": {
-        "n60": 1250,
-        "median60": 0.023364651587787,
-        "positive_rate60": 0.5552,
-        "label": "历史表现偏正"
-      },
-      "similarity": {
-        "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 4,
-        "median_return_60": 0.06782172978872197,
-        "positive_rate_60": 0.5,
-        "median_mae_60": -0.06714114620214989,
-        "matches": [
-          {
-            "similarity": 99.9,
-            "symbol": "TLT",
-            "date": "2026-09-17",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.3,
-            "symbol": "AVGO",
-            "date": "2026-09-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.1,
-            "symbol": "GLD",
-            "date": "2026-12-03",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.8,
-            "symbol": "SMH",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.7,
-            "symbol": "NBIS",
-            "date": "2026-11-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.6,
-            "symbol": "ORCL",
-            "date": "2026-11-24",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.2,
-            "symbol": "MU",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.1,
-            "symbol": "VGT",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.1,
-            "symbol": "IWM",
-            "date": "2026-10-21",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.0,
-            "symbol": "HYG",
-            "date": "2026-12-04",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          }
-        ]
-      },
-      "contradictions": [],
-      "research_priority": 52.0
-    },
-    {
-      "timestamp": "2026-12-04",
-      "symbol": "SMH",
-      "price": 440.72,
-      "drawdown": -0.34400073399518527,
-      "rsi": 42.7,
-      "score": -75.9,
-      "stage": "修复中",
-      "weekly": "空头",
-      "zone": null,
-      "structure": "LH/LL",
-      "supertrend": "空头",
-      "data_confidence": "高（双源校验）",
-      "macro": {
-        "rates_regime": "STABLE",
-        "real_yield_regime": "RISING",
-        "yield_curve": "NORMALIZING",
-        "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
-        "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
-        "components": [
-          {
-            "name": "policy_rate",
-            "score": 2,
-            "max": 15,
-            "reason": "DFF=3.89"
-          },
-          {
-            "name": "yield_curve",
-            "score": 2,
-            "max": 15,
-            "reason": "T10Y2Y=0.22"
-          },
-          {
-            "name": "real_yield",
-            "score": 15,
-            "max": 15,
-            "reason": "DFII10=2.95"
-          },
-          {
-            "name": "inflation",
-            "score": 3,
-            "max": 15,
-            "reason": "inflation=None"
-          },
-          {
-            "name": "unemployment",
-            "score": 4,
-            "max": 15,
-            "reason": "UNRATE=4.0"
-          },
-          {
-            "name": "credit",
-            "score": 2,
-            "max": 15,
-            "reason": "HY_OAS=3.48"
-          },
-          {
-            "name": "financial_conditions",
-            "score": 1,
-            "max": 10,
-            "reason": "NFCI=-0.407"
-          }
-        ]
-      },
-      "market_regime": "正常",
-      "historical_stage_evidence": {
-        "n60": 1250,
-        "median60": 0.023364651587787,
-        "positive_rate60": 0.5552,
-        "label": "历史表现偏正"
-      },
-      "similarity": {
-        "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 3,
-        "median_return_60": -0.01244558534396345,
-        "positive_rate_60": 0.3333333333333333,
-        "median_mae_60": -0.06601259689922478,
-        "matches": [
-          {
-            "similarity": 99.9,
-            "symbol": "ORCL",
-            "date": "2026-11-24",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.9,
-            "symbol": "NBIS",
-            "date": "2026-11-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.7,
-            "symbol": "GLD",
-            "date": "2026-12-03",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.5,
-            "symbol": "MU",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.4,
-            "symbol": "VGT",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.3,
-            "symbol": "HYG",
-            "date": "2026-12-04",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.3,
-            "symbol": "IWM",
-            "date": "2026-10-21",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.2,
-            "symbol": "XLK",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.8,
-            "symbol": "TLT",
-            "date": "2026-09-17",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.3,
-            "symbol": "NBIS",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          }
-        ]
-      },
-      "contradictions": [],
-      "research_priority": 52.0
-    },
-    {
-      "timestamp": "2026-12-04",
-      "symbol": "INTC",
-      "price": 58.45,
-      "drawdown": -0.5893923716619338,
-      "rsi": 42.7,
-      "score": -68.1,
-      "stage": "修复中",
-      "weekly": "空头",
-      "zone": null,
-      "structure": "LH/LL",
-      "supertrend": "空头",
-      "data_confidence": "高（双源校验）",
-      "macro": {
-        "rates_regime": "STABLE",
-        "real_yield_regime": "RISING",
-        "yield_curve": "NORMALIZING",
-        "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
-        "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
-        "components": [
-          {
-            "name": "policy_rate",
-            "score": 2,
-            "max": 15,
-            "reason": "DFF=3.89"
-          },
-          {
-            "name": "yield_curve",
-            "score": 2,
-            "max": 15,
-            "reason": "T10Y2Y=0.22"
-          },
-          {
-            "name": "real_yield",
-            "score": 15,
-            "max": 15,
-            "reason": "DFII10=2.95"
-          },
-          {
-            "name": "inflation",
-            "score": 3,
-            "max": 15,
-            "reason": "inflation=None"
-          },
-          {
-            "name": "unemployment",
-            "score": 4,
-            "max": 15,
-            "reason": "UNRATE=4.0"
-          },
-          {
-            "name": "credit",
-            "score": 2,
-            "max": 15,
-            "reason": "HY_OAS=3.48"
-          },
-          {
-            "name": "financial_conditions",
-            "score": 1,
-            "max": 10,
-            "reason": "NFCI=-0.407"
-          }
-        ]
-      },
-      "market_regime": "正常",
-      "historical_stage_evidence": {
-        "n60": 1250,
-        "median60": 0.023364651587787,
-        "positive_rate60": 0.5552,
-        "label": "历史表现偏正"
-      },
-      "similarity": {
-        "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 4,
-        "median_return_60": 0.06782172978872197,
-        "positive_rate_60": 0.5,
-        "median_mae_60": -0.06714114620214989,
-        "matches": [
-          {
-            "similarity": 99.9,
-            "symbol": "SMH",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.3,
-            "symbol": "GLD",
-            "date": "2026-10-13",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.3,
-            "symbol": "AVGO",
-            "date": "2026-09-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.3,
-            "symbol": "TSLA",
-            "date": "2026-08-07",
-            "stage": "修复中",
-            "return_60": 0.21279444884046517,
-            "mae_60": -0.0032564367886055434
-          },
-          {
-            "similarity": 98.6,
-            "symbol": "TLT",
-            "date": "2026-09-17",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.7,
-            "symbol": "GLD",
-            "date": "2026-12-03",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.3,
-            "symbol": "ORCL",
-            "date": "2026-11-24",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.3,
-            "symbol": "NBIS",
-            "date": "2026-11-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.0,
-            "symbol": "GLD",
-            "date": "2026-11-04",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 96.9,
-            "symbol": "MU",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          }
-        ]
-      },
-      "contradictions": [],
-      "research_priority": 52.0
-    },
-    {
-      "timestamp": "2026-12-04",
-      "symbol": "SPY",
-      "price": 728.16,
-      "drawdown": -0.06839640746142628,
-      "rsi": 44.8,
-      "score": -70.1,
-      "stage": "修复中",
-      "weekly": "空头",
-      "zone": null,
-      "structure": "LH/LL",
-      "supertrend": "空头",
-      "data_confidence": "高（双源校验）",
-      "macro": {
-        "rates_regime": "STABLE",
-        "real_yield_regime": "RISING",
-        "yield_curve": "NORMALIZING",
-        "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
-        "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
-        "components": [
-          {
-            "name": "policy_rate",
-            "score": 2,
-            "max": 15,
-            "reason": "DFF=3.89"
-          },
-          {
-            "name": "yield_curve",
-            "score": 2,
-            "max": 15,
-            "reason": "T10Y2Y=0.22"
-          },
-          {
-            "name": "real_yield",
-            "score": 15,
-            "max": 15,
-            "reason": "DFII10=2.95"
-          },
-          {
-            "name": "inflation",
-            "score": 3,
-            "max": 15,
-            "reason": "inflation=None"
-          },
-          {
-            "name": "unemployment",
-            "score": 4,
-            "max": 15,
-            "reason": "UNRATE=4.0"
-          },
-          {
-            "name": "credit",
-            "score": 2,
-            "max": 15,
-            "reason": "HY_OAS=3.48"
-          },
-          {
-            "name": "financial_conditions",
-            "score": 1,
-            "max": 10,
-            "reason": "NFCI=-0.407"
-          }
-        ]
-      },
-      "market_regime": "正常",
-      "historical_stage_evidence": {
-        "n60": 1250,
-        "median60": 0.023364651587787,
-        "positive_rate60": 0.5552,
-        "label": "历史表现偏正"
-      },
-      "similarity": {
-        "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 4,
-        "median_return_60": 0.06782172978872197,
-        "positive_rate_60": 0.5,
-        "median_mae_60": -0.06714114620214989,
-        "matches": [
-          {
-            "similarity": 100.0,
-            "symbol": "AVGO",
-            "date": "2026-09-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.5,
-            "symbol": "SMH",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.2,
-            "symbol": "TLT",
-            "date": "2026-09-17",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.7,
-            "symbol": "GLD",
-            "date": "2026-10-13",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.6,
-            "symbol": "TSLA",
-            "date": "2026-08-07",
-            "stage": "修复中",
-            "return_60": 0.21279444884046517,
-            "mae_60": -0.0032564367886055434
-          },
-          {
-            "similarity": 98.4,
-            "symbol": "GLD",
-            "date": "2026-12-03",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.0,
-            "symbol": "NBIS",
-            "date": "2026-11-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.9,
-            "symbol": "ORCL",
-            "date": "2026-11-24",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.6,
-            "symbol": "MU",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 97.5,
-            "symbol": "VGT",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          }
-        ]
-      },
-      "contradictions": [],
-      "research_priority": 52.0
-    },
-    {
-      "timestamp": "2026-12-04",
-      "symbol": "TQQQ",
-      "price": 49.47,
-      "drawdown": -0.4384152316228962,
-      "rsi": 42.5,
-      "score": -76.0,
-      "stage": "修复中",
-      "weekly": "空头",
-      "zone": null,
-      "structure": "LH/LL",
-      "supertrend": "空头",
-      "data_confidence": "高（双源校验）",
-      "macro": {
-        "rates_regime": "STABLE",
-        "real_yield_regime": "RISING",
-        "yield_curve": "NORMALIZING",
-        "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
-        "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
-        "components": [
-          {
-            "name": "policy_rate",
-            "score": 2,
-            "max": 15,
-            "reason": "DFF=3.89"
-          },
-          {
-            "name": "yield_curve",
-            "score": 2,
-            "max": 15,
-            "reason": "T10Y2Y=0.22"
-          },
-          {
-            "name": "real_yield",
-            "score": 15,
-            "max": 15,
-            "reason": "DFII10=2.95"
-          },
-          {
-            "name": "inflation",
-            "score": 3,
-            "max": 15,
-            "reason": "inflation=None"
-          },
-          {
-            "name": "unemployment",
-            "score": 4,
-            "max": 15,
-            "reason": "UNRATE=4.0"
-          },
-          {
-            "name": "credit",
-            "score": 2,
-            "max": 15,
-            "reason": "HY_OAS=3.48"
-          },
-          {
-            "name": "financial_conditions",
-            "score": 1,
-            "max": 10,
-            "reason": "NFCI=-0.407"
-          }
-        ]
-      },
-      "market_regime": "正常",
-      "historical_stage_evidence": {
-        "n60": 1250,
-        "median60": 0.023364651587787,
-        "positive_rate60": 0.5552,
-        "label": "历史表现偏正"
-      },
-      "similarity": {
-        "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 3,
-        "median_return_60": -0.01244558534396345,
-        "positive_rate_60": 0.3333333333333333,
-        "median_mae_60": -0.06601259689922478,
-        "matches": [
-          {
-            "similarity": 100.0,
-            "symbol": "NBIS",
-            "date": "2026-11-11",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.9,
-            "symbol": "ORCL",
-            "date": "2026-11-24",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.6,
-            "symbol": "GLD",
-            "date": "2026-12-03",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.5,
-            "symbol": "MU",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.4,
-            "symbol": "VGT",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.4,
-            "symbol": "IWM",
-            "date": "2026-10-21",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.3,
-            "symbol": "HYG",
-            "date": "2026-12-04",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.2,
-            "symbol": "XLK",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.8,
-            "symbol": "TLT",
-            "date": "2026-09-17",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 98.3,
-            "symbol": "NBIS",
-            "date": "2026-11-30",
-            "stage": "修复中",
-            "return_60": null,
-            "mae_60": null
-          }
-        ]
-      },
-      "contradictions": [],
-      "research_priority": 52.0
-    },
-    {
-      "timestamp": "2026-12-04",
+      "timestamp": "2026-12-07",
       "symbol": "MSFT",
-      "price": 450.2,
-      "drawdown": -0.19484935366719658,
-      "rsi": 27.1,
-      "score": -88.8,
+      "price": 458.79,
+      "drawdown": -0.1794867502642672,
+      "rsi": 32.6,
+      "score": -88.6,
       "stage": "趋势恶化",
       "weekly": "过渡",
       "zone": null,
@@ -3878,9 +2726,9 @@
         "real_yield_regime": "RISING",
         "yield_curve": "NORMALIZING",
         "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
+        "credit_regime": "NEUTRAL",
         "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
+        "macro_risk_score": 35.0,
         "components": [
           {
             "name": "policy_rate",
@@ -3898,7 +2746,7 @@
             "name": "real_yield",
             "score": 15,
             "max": 15,
-            "reason": "DFII10=2.95"
+            "reason": "DFII10=2.9"
           },
           {
             "name": "inflation",
@@ -3914,9 +2762,9 @@
           },
           {
             "name": "credit",
-            "score": 2,
+            "score": 8,
             "max": 15,
-            "reason": "HY_OAS=3.48"
+            "reason": "HY_OAS=3.55"
           },
           {
             "name": "financial_conditions",
@@ -3935,13 +2783,13 @@
       },
       "similarity": {
         "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 7,
-        "median_return_60": -0.11269813995446532,
-        "positive_rate_60": 0.14285714285714285,
-        "median_mae_60": -0.16275027432144262,
+        "n": 6,
+        "median_return_60": -0.16879906932794625,
+        "positive_rate_60": 0.16666666666666666,
+        "median_mae_60": -0.19739273533572543,
         "matches": [
           {
-            "similarity": 99.8,
+            "similarity": 99.7,
             "symbol": "VGT",
             "date": "2026-11-13",
             "stage": "趋势恶化",
@@ -3949,7 +2797,7 @@
             "mae_60": null
           },
           {
-            "similarity": 99.2,
+            "similarity": 99.1,
             "symbol": "INTC",
             "date": "2026-10-30",
             "stage": "趋势恶化",
@@ -3981,12 +2829,20 @@
             "mae_60": null
           },
           {
-            "similarity": 95.7,
+            "similarity": 95.8,
             "symbol": "HYG",
             "date": "2026-09-10",
             "stage": "趋势恶化",
             "return_60": -0.02887307969828179,
             "mae_60": -0.03027222254172568
+          },
+          {
+            "similarity": 95.3,
+            "symbol": "VOO",
+            "date": "2026-11-13",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
           },
           {
             "similarity": 95.3,
@@ -3997,15 +2853,7 @@
             "mae_60": null
           },
           {
-            "similarity": 95.2,
-            "symbol": "VOO",
-            "date": "2026-11-13",
-            "stage": "趋势恶化",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 95.0,
+            "similarity": 95.1,
             "symbol": "MU",
             "date": "2026-11-02",
             "stage": "趋势恶化",
@@ -4013,7 +2861,7 @@
             "mae_60": null
           },
           {
-            "similarity": 94.9,
+            "similarity": 95.0,
             "symbol": "IWM",
             "date": "2026-10-12",
             "stage": "趋势恶化",
@@ -4026,12 +2874,12 @@
       "research_priority": 32.0
     },
     {
-      "timestamp": "2026-12-04",
+      "timestamp": "2026-12-07",
       "symbol": "SOFI",
-      "price": 12.925,
-      "drawdown": -0.5751150558842866,
-      "rsi": 36.1,
-      "score": -87.0,
+      "price": 12.695,
+      "drawdown": -0.5826758711374096,
+      "rsi": 34.6,
+      "score": -88.4,
       "stage": "趋势恶化",
       "weekly": "空头",
       "zone": null,
@@ -4043,9 +2891,9 @@
         "real_yield_regime": "RISING",
         "yield_curve": "NORMALIZING",
         "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
+        "credit_regime": "NEUTRAL",
         "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
+        "macro_risk_score": 35.0,
         "components": [
           {
             "name": "policy_rate",
@@ -4063,7 +2911,7 @@
             "name": "real_yield",
             "score": 15,
             "max": 15,
-            "reason": "DFII10=2.95"
+            "reason": "DFII10=2.9"
           },
           {
             "name": "inflation",
@@ -4079,9 +2927,9 @@
           },
           {
             "name": "credit",
-            "score": 2,
+            "score": 8,
             "max": 15,
-            "reason": "HY_OAS=3.48"
+            "reason": "HY_OAS=3.55"
           },
           {
             "name": "financial_conditions",
@@ -4100,37 +2948,13 @@
       },
       "similarity": {
         "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 4,
+        "n": 2,
         "median_return_60": 0.020041130058969958,
         "positive_rate_60": 0.5,
-        "median_mae_60": -0.0461487914371414,
+        "median_mae_60": -0.061291840874628356,
         "matches": [
           {
-            "similarity": 100.0,
-            "symbol": "AAOI",
-            "date": "2026-10-26",
-            "stage": "趋势恶化",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.8,
-            "symbol": "QLD",
-            "date": "2026-11-13",
-            "stage": "趋势恶化",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.5,
-            "symbol": "GLD",
-            "date": "2026-10-14",
-            "stage": "趋势恶化",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.4,
+            "similarity": 99.9,
             "symbol": "ORCL",
             "date": "2026-11-25",
             "stage": "趋势恶化",
@@ -4138,15 +2962,15 @@
             "mae_60": null
           },
           {
-            "similarity": 99.3,
-            "symbol": "NOW",
-            "date": "2026-12-03",
+            "similarity": 99.9,
+            "symbol": "GLD",
+            "date": "2026-10-14",
             "stage": "趋势恶化",
             "return_60": null,
             "mae_60": null
           },
           {
-            "similarity": 99.3,
+            "similarity": 99.7,
             "symbol": "GLD",
             "date": "2026-11-12",
             "stage": "趋势恶化",
@@ -4154,7 +2978,31 @@
             "mae_60": null
           },
           {
-            "similarity": 99.0,
+            "similarity": 99.5,
+            "symbol": "AAOI",
+            "date": "2026-10-26",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.3,
+            "symbol": "QLD",
+            "date": "2026-11-13",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.9,
+            "symbol": "NOW",
+            "date": "2026-12-03",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.6,
             "symbol": "SPCX",
             "date": "2026-11-11",
             "stage": "趋势恶化",
@@ -4162,15 +3010,7 @@
             "mae_60": null
           },
           {
-            "similarity": 99.0,
-            "symbol": "HYG",
-            "date": "2026-10-19",
-            "stage": "趋势恶化",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.0,
+            "similarity": 98.6,
             "symbol": "ORCL",
             "date": "2026-10-08",
             "stage": "趋势恶化",
@@ -4178,7 +3018,15 @@
             "mae_60": null
           },
           {
-            "similarity": 98.7,
+            "similarity": 98.5,
+            "symbol": "HYG",
+            "date": "2026-10-19",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.2,
             "symbol": "AVGO",
             "date": "2026-11-02",
             "stage": "趋势恶化",
@@ -4191,12 +3039,12 @@
       "research_priority": 27.0
     },
     {
-      "timestamp": "2026-12-04",
+      "timestamp": "2026-12-07",
       "symbol": "ORCL",
-      "price": 97.48,
-      "drawdown": -0.6104695304695305,
-      "rsi": 35.2,
-      "score": -91.0,
+      "price": 94.805,
+      "drawdown": -0.6211588411588411,
+      "rsi": 33.7,
+      "score": -92.6,
       "stage": "趋势恶化",
       "weekly": "空头",
       "zone": null,
@@ -4208,9 +3056,9 @@
         "real_yield_regime": "RISING",
         "yield_curve": "NORMALIZING",
         "inflation_regime": "UNKNOWN",
-        "credit_regime": "EASY",
+        "credit_regime": "NEUTRAL",
         "financial_conditions": "NEUTRAL",
-        "macro_risk_score": 29.0,
+        "macro_risk_score": 35.0,
         "components": [
           {
             "name": "policy_rate",
@@ -4228,7 +3076,7 @@
             "name": "real_yield",
             "score": 15,
             "max": 15,
-            "reason": "DFII10=2.95"
+            "reason": "DFII10=2.9"
           },
           {
             "name": "inflation",
@@ -4244,9 +3092,9 @@
           },
           {
             "name": "credit",
-            "score": 2,
+            "score": 8,
             "max": 15,
-            "reason": "HY_OAS=3.48"
+            "reason": "HY_OAS=3.55"
           },
           {
             "name": "financial_conditions",
@@ -4265,29 +3113,13 @@
       },
       "similarity": {
         "method": "technical-v1-stage+pulse+weekly+zone",
-        "n": 5,
-        "median_return_60": -0.00523175403053322,
-        "positive_rate_60": 0.4,
-        "median_mae_60": -0.03638191495930554,
+        "n": 2,
+        "median_return_60": 0.020041130058969958,
+        "positive_rate_60": 0.5,
+        "median_mae_60": -0.061291840874628356,
         "matches": [
           {
-            "similarity": 99.6,
-            "symbol": "HYG",
-            "date": "2026-08-03",
-            "stage": "趋势恶化",
-            "return_60": -0.02156098254796257,
-            "mae_60": -0.03152190696515256
-          },
-          {
-            "similarity": 99.4,
-            "symbol": "GLD",
-            "date": "2026-11-12",
-            "stage": "趋势恶化",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.3,
+            "similarity": 99.8,
             "symbol": "SOFI",
             "date": "2026-10-22",
             "stage": "趋势恶化",
@@ -4295,15 +3127,7 @@
             "mae_60": null
           },
           {
-            "similarity": 99.2,
-            "symbol": "GLD",
-            "date": "2026-10-14",
-            "stage": "趋势恶化",
-            "return_60": null,
-            "mae_60": null
-          },
-          {
-            "similarity": 99.1,
+            "similarity": 99.6,
             "symbol": "TLT",
             "date": "2026-08-11",
             "stage": "趋势恶化",
@@ -4311,7 +3135,7 @@
             "mae_60": -0.06180800584012647
           },
           {
-            "similarity": 98.8,
+            "similarity": 99.4,
             "symbol": "DRAM",
             "date": "2026-11-04",
             "stage": "趋势恶化",
@@ -4319,7 +3143,7 @@
             "mae_60": null
           },
           {
-            "similarity": 98.7,
+            "similarity": 99.3,
             "symbol": "LITE",
             "date": "2026-11-24",
             "stage": "趋势恶化",
@@ -4327,7 +3151,196 @@
             "mae_60": null
           },
           {
+            "similarity": 99.3,
+            "symbol": "AVGO",
+            "date": "2026-09-14",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.9,
+            "symbol": "TSM",
+            "date": "2026-11-16",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.9,
+            "symbol": "GLD",
+            "date": "2026-11-12",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
             "similarity": 98.7,
+            "symbol": "GLD",
+            "date": "2026-10-14",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.6,
+            "symbol": "GOOG",
+            "date": "2026-11-20",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.1,
+            "symbol": "AAOI",
+            "date": "2026-10-26",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          }
+        ]
+      },
+      "contradictions": [],
+      "research_priority": 27.0
+    },
+    {
+      "timestamp": "2026-12-07",
+      "symbol": "NVDA",
+      "price": 130.77,
+      "drawdown": -0.46267000862883667,
+      "rsi": 31.8,
+      "score": -84.1,
+      "stage": "趋势恶化",
+      "weekly": "空头",
+      "zone": null,
+      "structure": "LH/LL",
+      "supertrend": "空头",
+      "data_confidence": "高（双源校验）",
+      "macro": {
+        "rates_regime": "STABLE",
+        "real_yield_regime": "RISING",
+        "yield_curve": "NORMALIZING",
+        "inflation_regime": "UNKNOWN",
+        "credit_regime": "NEUTRAL",
+        "financial_conditions": "NEUTRAL",
+        "macro_risk_score": 35.0,
+        "components": [
+          {
+            "name": "policy_rate",
+            "score": 2,
+            "max": 15,
+            "reason": "DFF=3.89"
+          },
+          {
+            "name": "yield_curve",
+            "score": 2,
+            "max": 15,
+            "reason": "T10Y2Y=0.22"
+          },
+          {
+            "name": "real_yield",
+            "score": 15,
+            "max": 15,
+            "reason": "DFII10=2.9"
+          },
+          {
+            "name": "inflation",
+            "score": 3,
+            "max": 15,
+            "reason": "inflation=None"
+          },
+          {
+            "name": "unemployment",
+            "score": 4,
+            "max": 15,
+            "reason": "UNRATE=4.0"
+          },
+          {
+            "name": "credit",
+            "score": 8,
+            "max": 15,
+            "reason": "HY_OAS=3.55"
+          },
+          {
+            "name": "financial_conditions",
+            "score": 1,
+            "max": 10,
+            "reason": "NFCI=-0.407"
+          }
+        ]
+      },
+      "market_regime": "正常",
+      "historical_stage_evidence": {
+        "n60": 1596,
+        "median60": 0.017538645375972384,
+        "positive_rate60": 0.5426065162907269,
+        "label": "历史结果分化"
+      },
+      "similarity": {
+        "method": "technical-v1-stage+pulse+weekly+zone",
+        "n": 2,
+        "median_return_60": 0.020041130058969958,
+        "positive_rate_60": 0.5,
+        "median_mae_60": -0.061291840874628356,
+        "matches": [
+          {
+            "similarity": 100.0,
+            "symbol": "SPCX",
+            "date": "2026-11-11",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 100.0,
+            "symbol": "HYG",
+            "date": "2026-10-19",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 100.0,
+            "symbol": "ORCL",
+            "date": "2026-10-08",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.7,
+            "symbol": "NOW",
+            "date": "2026-12-03",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.6,
+            "symbol": "AVGO",
+            "date": "2026-11-02",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.3,
+            "symbol": "QLD",
+            "date": "2026-11-13",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.2,
+            "symbol": "AAOI",
+            "date": "2026-12-04",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.0,
             "symbol": "AAOI",
             "date": "2026-10-26",
             "stage": "趋势恶化",
@@ -4336,16 +3349,841 @@
           },
           {
             "similarity": 98.7,
+            "symbol": "IWM",
+            "date": "2026-11-25",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.7,
+            "symbol": "TLT",
+            "date": "2026-09-24",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          }
+        ]
+      },
+      "contradictions": [],
+      "research_priority": 27.0
+    },
+    {
+      "timestamp": "2026-12-07",
+      "symbol": "GOOG",
+      "price": 283.94,
+      "drawdown": -0.29799490691522246,
+      "rsi": 46.3,
+      "score": -53.6,
+      "stage": "趋势恶化",
+      "weekly": "空头",
+      "zone": null,
+      "structure": "LH/LL",
+      "supertrend": "空头",
+      "data_confidence": "高（双源校验）",
+      "macro": {
+        "rates_regime": "STABLE",
+        "real_yield_regime": "RISING",
+        "yield_curve": "NORMALIZING",
+        "inflation_regime": "UNKNOWN",
+        "credit_regime": "NEUTRAL",
+        "financial_conditions": "NEUTRAL",
+        "macro_risk_score": 35.0,
+        "components": [
+          {
+            "name": "policy_rate",
+            "score": 2,
+            "max": 15,
+            "reason": "DFF=3.89"
+          },
+          {
+            "name": "yield_curve",
+            "score": 2,
+            "max": 15,
+            "reason": "T10Y2Y=0.22"
+          },
+          {
+            "name": "real_yield",
+            "score": 15,
+            "max": 15,
+            "reason": "DFII10=2.9"
+          },
+          {
+            "name": "inflation",
+            "score": 3,
+            "max": 15,
+            "reason": "inflation=None"
+          },
+          {
+            "name": "unemployment",
+            "score": 4,
+            "max": 15,
+            "reason": "UNRATE=4.0"
+          },
+          {
+            "name": "credit",
+            "score": 8,
+            "max": 15,
+            "reason": "HY_OAS=3.55"
+          },
+          {
+            "name": "financial_conditions",
+            "score": 1,
+            "max": 10,
+            "reason": "NFCI=-0.407"
+          }
+        ]
+      },
+      "market_regime": "正常",
+      "historical_stage_evidence": {
+        "n60": 1596,
+        "median60": 0.017538645375972384,
+        "positive_rate60": 0.5426065162907269,
+        "label": "历史结果分化"
+      },
+      "similarity": {
+        "method": "technical-v1-stage+pulse+weekly+zone",
+        "n": 6,
+        "median_return_60": -0.00035621008128877696,
+        "positive_rate_60": 0.5,
+        "median_mae_60": -0.05945831554098263,
+        "matches": [
+          {
+            "similarity": 99.6,
+            "symbol": "SPCX",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.5,
+            "symbol": "VIX",
+            "date": "2026-08-27",
+            "stage": "趋势恶化",
+            "return_60": 0.9600275730835912,
+            "mae_60": -0.0206754090973561
+          },
+          {
+            "similarity": 97.9,
             "symbol": "AVGO",
-            "date": "2026-09-14",
+            "date": "2026-09-28",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.9,
+            "symbol": "QQQM",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.9,
+            "symbol": "QQQ",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.9,
+            "symbol": "IWM",
+            "date": "2026-11-05",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.9,
+            "symbol": "HYG",
+            "date": "2026-11-03",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.9,
+            "symbol": "AAOI",
+            "date": "2026-09-28",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.7,
+            "symbol": "ORCL",
+            "date": "2026-11-04",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.1,
+            "symbol": "QLD",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          }
+        ]
+      },
+      "contradictions": [],
+      "research_priority": 27.0
+    },
+    {
+      "timestamp": "2026-12-07",
+      "symbol": "DRAM",
+      "price": 39.59,
+      "drawdown": -0.5132776001967052,
+      "rsi": 45.7,
+      "score": -58.9,
+      "stage": "趋势恶化",
+      "weekly": "空头",
+      "zone": null,
+      "structure": "LH/LL",
+      "supertrend": "空头",
+      "data_confidence": "有限校验（未完成双源确认）",
+      "macro": {
+        "rates_regime": "STABLE",
+        "real_yield_regime": "RISING",
+        "yield_curve": "NORMALIZING",
+        "inflation_regime": "UNKNOWN",
+        "credit_regime": "NEUTRAL",
+        "financial_conditions": "NEUTRAL",
+        "macro_risk_score": 35.0,
+        "components": [
+          {
+            "name": "policy_rate",
+            "score": 2,
+            "max": 15,
+            "reason": "DFF=3.89"
+          },
+          {
+            "name": "yield_curve",
+            "score": 2,
+            "max": 15,
+            "reason": "T10Y2Y=0.22"
+          },
+          {
+            "name": "real_yield",
+            "score": 15,
+            "max": 15,
+            "reason": "DFII10=2.9"
+          },
+          {
+            "name": "inflation",
+            "score": 3,
+            "max": 15,
+            "reason": "inflation=None"
+          },
+          {
+            "name": "unemployment",
+            "score": 4,
+            "max": 15,
+            "reason": "UNRATE=4.0"
+          },
+          {
+            "name": "credit",
+            "score": 8,
+            "max": 15,
+            "reason": "HY_OAS=3.55"
+          },
+          {
+            "name": "financial_conditions",
+            "score": 1,
+            "max": 10,
+            "reason": "NFCI=-0.407"
+          }
+        ]
+      },
+      "market_regime": "正常",
+      "historical_stage_evidence": {
+        "n60": 1596,
+        "median60": 0.017538645375972384,
+        "positive_rate60": 0.5426065162907269,
+        "label": "历史结果分化"
+      },
+      "similarity": {
+        "method": "technical-v1-stage+pulse+weekly+zone",
+        "n": 6,
+        "median_return_60": -0.00035621008128877696,
+        "positive_rate_60": 0.5,
+        "median_mae_60": -0.05945831554098263,
+        "matches": [
+          {
+            "similarity": 99.7,
+            "symbol": "AVGO",
+            "date": "2026-09-28",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.7,
+            "symbol": "SPCX",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.7,
+            "symbol": "QQQM",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.7,
+            "symbol": "QQQ",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.7,
+            "symbol": "HYG",
+            "date": "2026-11-03",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.6,
+            "symbol": "IWM",
+            "date": "2026-11-05",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.0,
+            "symbol": "GOOG",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.9,
+            "symbol": "QLD",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.7,
+            "symbol": "VIX",
+            "date": "2026-08-27",
+            "stage": "趋势恶化",
+            "return_60": 0.9600275730835912,
+            "mae_60": -0.0206754090973561
+          },
+          {
+            "similarity": 97.2,
+            "symbol": "TQQQ",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          }
+        ]
+      },
+      "contradictions": [],
+      "research_priority": 27.0
+    },
+    {
+      "timestamp": "2026-12-07",
+      "symbol": "SPCX",
+      "price": 128.25,
+      "drawdown": -0.43161673462152095,
+      "rsi": 41.7,
+      "score": -56.1,
+      "stage": "趋势恶化",
+      "weekly": "空头",
+      "zone": null,
+      "structure": "LH/LL",
+      "supertrend": "空头",
+      "data_confidence": "有限校验（未完成双源确认）",
+      "macro": {
+        "rates_regime": "STABLE",
+        "real_yield_regime": "RISING",
+        "yield_curve": "NORMALIZING",
+        "inflation_regime": "UNKNOWN",
+        "credit_regime": "NEUTRAL",
+        "financial_conditions": "NEUTRAL",
+        "macro_risk_score": 35.0,
+        "components": [
+          {
+            "name": "policy_rate",
+            "score": 2,
+            "max": 15,
+            "reason": "DFF=3.89"
+          },
+          {
+            "name": "yield_curve",
+            "score": 2,
+            "max": 15,
+            "reason": "T10Y2Y=0.22"
+          },
+          {
+            "name": "real_yield",
+            "score": 15,
+            "max": 15,
+            "reason": "DFII10=2.9"
+          },
+          {
+            "name": "inflation",
+            "score": 3,
+            "max": 15,
+            "reason": "inflation=None"
+          },
+          {
+            "name": "unemployment",
+            "score": 4,
+            "max": 15,
+            "reason": "UNRATE=4.0"
+          },
+          {
+            "name": "credit",
+            "score": 8,
+            "max": 15,
+            "reason": "HY_OAS=3.55"
+          },
+          {
+            "name": "financial_conditions",
+            "score": 1,
+            "max": 10,
+            "reason": "NFCI=-0.407"
+          }
+        ]
+      },
+      "market_regime": "正常",
+      "historical_stage_evidence": {
+        "n60": 1596,
+        "median60": 0.017538645375972384,
+        "positive_rate60": 0.5426065162907269,
+        "label": "历史结果分化"
+      },
+      "similarity": {
+        "method": "technical-v1-stage+pulse+weekly+zone",
+        "n": 6,
+        "median_return_60": -0.00035621008128877696,
+        "positive_rate_60": 0.5,
+        "median_mae_60": -0.05945831554098263,
+        "matches": [
+          {
+            "similarity": 98.9,
+            "symbol": "GOOG",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.7,
+            "symbol": "AVGO",
+            "date": "2026-09-28",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.6,
+            "symbol": "VIX",
+            "date": "2026-08-27",
+            "stage": "趋势恶化",
+            "return_60": 0.9600275730835912,
+            "mae_60": -0.0206754090973561
+          },
+          {
+            "similarity": 97.8,
+            "symbol": "QQQ",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.7,
+            "symbol": "QQQM",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.7,
+            "symbol": "IWM",
+            "date": "2026-11-05",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.7,
+            "symbol": "HYG",
+            "date": "2026-11-03",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.9,
+            "symbol": "QLD",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.3,
+            "symbol": "TQQQ",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 96.3,
+            "symbol": "SMH",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          }
+        ]
+      },
+      "contradictions": [],
+      "research_priority": 27.0
+    },
+    {
+      "timestamp": "2026-12-07",
+      "symbol": "QLD",
+      "price": 70.09,
+      "drawdown": -0.3102735681952371,
+      "rsi": 41.1,
+      "score": -75.4,
+      "stage": "趋势恶化",
+      "weekly": "空头",
+      "zone": null,
+      "structure": "LH/LL",
+      "supertrend": "空头",
+      "data_confidence": "高（双源校验）",
+      "macro": {
+        "rates_regime": "STABLE",
+        "real_yield_regime": "RISING",
+        "yield_curve": "NORMALIZING",
+        "inflation_regime": "UNKNOWN",
+        "credit_regime": "NEUTRAL",
+        "financial_conditions": "NEUTRAL",
+        "macro_risk_score": 35.0,
+        "components": [
+          {
+            "name": "policy_rate",
+            "score": 2,
+            "max": 15,
+            "reason": "DFF=3.89"
+          },
+          {
+            "name": "yield_curve",
+            "score": 2,
+            "max": 15,
+            "reason": "T10Y2Y=0.22"
+          },
+          {
+            "name": "real_yield",
+            "score": 15,
+            "max": 15,
+            "reason": "DFII10=2.9"
+          },
+          {
+            "name": "inflation",
+            "score": 3,
+            "max": 15,
+            "reason": "inflation=None"
+          },
+          {
+            "name": "unemployment",
+            "score": 4,
+            "max": 15,
+            "reason": "UNRATE=4.0"
+          },
+          {
+            "name": "credit",
+            "score": 8,
+            "max": 15,
+            "reason": "HY_OAS=3.55"
+          },
+          {
+            "name": "financial_conditions",
+            "score": 1,
+            "max": 10,
+            "reason": "NFCI=-0.407"
+          }
+        ]
+      },
+      "market_regime": "正常",
+      "historical_stage_evidence": {
+        "n60": 1596,
+        "median60": 0.017538645375972384,
+        "positive_rate60": 0.5426065162907269,
+        "label": "历史结果分化"
+      },
+      "similarity": {
+        "method": "technical-v1-stage+pulse+weekly+zone",
+        "n": 3,
+        "median_return_60": 0.045314014148473136,
+        "positive_rate_60": 0.6666666666666666,
+        "median_mae_60": -0.060775675909130245,
+        "matches": [
+          {
+            "similarity": 99.7,
+            "symbol": "DIA",
+            "date": "2026-11-27",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.6,
+            "symbol": "NVDA",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.2,
+            "symbol": "META",
+            "date": "2026-08-12",
+            "stage": "趋势恶化",
+            "return_60": 0.045314014148473136,
+            "mae_60": -0.060775675909130245
+          },
+          {
+            "similarity": 98.6,
+            "symbol": "CRWV",
+            "date": "2026-11-18",
             "stage": "趋势恶化",
             "return_60": null,
             "mae_60": null
           },
           {
             "similarity": 98.4,
-            "symbol": "QLD",
-            "date": "2026-11-13",
+            "symbol": "IWM",
+            "date": "2026-11-25",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.4,
+            "symbol": "TLT",
+            "date": "2026-09-24",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.9,
+            "symbol": "AAOI",
+            "date": "2026-12-04",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.8,
+            "symbol": "INTC",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.5,
+            "symbol": "AVGO",
+            "date": "2026-11-02",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.3,
+            "symbol": "TQQQ",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          }
+        ]
+      },
+      "contradictions": [],
+      "research_priority": 27.0
+    },
+    {
+      "timestamp": "2026-12-07",
+      "symbol": "TQQQ",
+      "price": 47.0,
+      "drawdown": -0.4664547379477688,
+      "rsi": 39.9,
+      "score": -77.1,
+      "stage": "趋势恶化",
+      "weekly": "空头",
+      "zone": null,
+      "structure": "LH/LL",
+      "supertrend": "空头",
+      "data_confidence": "高（双源校验）",
+      "macro": {
+        "rates_regime": "STABLE",
+        "real_yield_regime": "RISING",
+        "yield_curve": "NORMALIZING",
+        "inflation_regime": "UNKNOWN",
+        "credit_regime": "NEUTRAL",
+        "financial_conditions": "NEUTRAL",
+        "macro_risk_score": 35.0,
+        "components": [
+          {
+            "name": "policy_rate",
+            "score": 2,
+            "max": 15,
+            "reason": "DFF=3.89"
+          },
+          {
+            "name": "yield_curve",
+            "score": 2,
+            "max": 15,
+            "reason": "T10Y2Y=0.22"
+          },
+          {
+            "name": "real_yield",
+            "score": 15,
+            "max": 15,
+            "reason": "DFII10=2.9"
+          },
+          {
+            "name": "inflation",
+            "score": 3,
+            "max": 15,
+            "reason": "inflation=None"
+          },
+          {
+            "name": "unemployment",
+            "score": 4,
+            "max": 15,
+            "reason": "UNRATE=4.0"
+          },
+          {
+            "name": "credit",
+            "score": 8,
+            "max": 15,
+            "reason": "HY_OAS=3.55"
+          },
+          {
+            "name": "financial_conditions",
+            "score": 1,
+            "max": 10,
+            "reason": "NFCI=-0.407"
+          }
+        ]
+      },
+      "market_regime": "正常",
+      "historical_stage_evidence": {
+        "n60": 1596,
+        "median60": 0.017538645375972384,
+        "positive_rate60": 0.5426065162907269,
+        "label": "历史结果分化"
+      },
+      "similarity": {
+        "method": "technical-v1-stage+pulse+weekly+zone",
+        "n": 2,
+        "median_return_60": 0.020041130058969958,
+        "positive_rate_60": 0.5,
+        "median_mae_60": -0.061291840874628356,
+        "matches": [
+          {
+            "similarity": 99.7,
+            "symbol": "DIA",
+            "date": "2026-11-27",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.1,
+            "symbol": "CRWV",
+            "date": "2026-11-18",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.0,
+            "symbol": "NVDA",
+            "date": "2026-12-07",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.0,
+            "symbol": "IWM",
+            "date": "2026-11-25",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 99.0,
+            "symbol": "TLT",
+            "date": "2026-09-24",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.7,
+            "symbol": "META",
+            "date": "2026-08-12",
+            "stage": "趋势恶化",
+            "return_60": 0.045314014148473136,
+            "mae_60": -0.060775675909130245
+          },
+          {
+            "similarity": 98.4,
+            "symbol": "AAOI",
+            "date": "2026-12-04",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 98.0,
+            "symbol": "AVGO",
+            "date": "2026-11-02",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.7,
+            "symbol": "SPCX",
+            "date": "2026-11-11",
+            "stage": "趋势恶化",
+            "return_60": null,
+            "mae_60": null
+          },
+          {
+            "similarity": 97.7,
+            "symbol": "HYG",
+            "date": "2026-10-19",
             "stage": "趋势恶化",
             "return_60": null,
             "mae_60": null
@@ -4383,13 +4221,13 @@
           "excess_vs_qqq_avg": 0.037828948284292695
         },
         "120": {
-          "n": 789,
-          "avg": 0.18938061807207632,
-          "median": 0.09663865546218497,
-          "positive_rate": 0.6476552598225602,
-          "mae_avg": -0.15017789369175352,
-          "mfe_avg": 0.3856529336123387,
-          "excess_vs_qqq_avg": 0.10132678042624368
+          "n": 793,
+          "avg": 0.1871669700756898,
+          "median": 0.09610558077888376,
+          "positive_rate": 0.6456494325346784,
+          "mae_avg": -0.15115016697911998,
+          "mfe_avg": 0.38413858653339583,
+          "excess_vs_qqq_avg": 0.10019207928778519
         }
       },
       "learned_from": "STOOQ causal event study",
@@ -4403,31 +4241,31 @@
       },
       "horizons": {
         "20": {
-          "n": 1610,
-          "avg": 0.019354434021576394,
-          "median": 0.008531171624106548,
-          "positive_rate": 0.5527950310559007,
-          "mae_avg": -0.06212037797694899,
-          "mfe_avg": 0.08860635458494082,
-          "excess_vs_qqq_avg": 0.009569849346030366
+          "n": 1611,
+          "avg": 0.0193327967316258,
+          "median": 0.008472592115660316,
+          "positive_rate": 0.5524518932340161,
+          "mae_avg": -0.06211742674852887,
+          "mfe_avg": 0.08857905093306216,
+          "excess_vs_qqq_avg": 0.009565610391808603
         },
         "60": {
-          "n": 1560,
-          "avg": 0.07195960889447066,
-          "median": 0.028174318094135065,
-          "positive_rate": 0.5980769230769231,
-          "mae_avg": -0.11080040403517956,
-          "mfe_avg": 0.2030717509065448,
-          "excess_vs_qqq_avg": 0.04122248356115598
+          "n": 1561,
+          "avg": 0.07171832936797079,
+          "median": 0.028148717456047523,
+          "positive_rate": 0.5976937860345932,
+          "mae_avg": -0.11097952530197935,
+          "mfe_avg": 0.20302188312524,
+          "excess_vs_qqq_avg": 0.04106419346075526
         },
         "120": {
-          "n": 1467,
-          "avg": 0.1838749192809873,
-          "median": 0.08158701140222147,
-          "positive_rate": 0.6728016359918201,
-          "mae_avg": -0.1371606407012286,
-          "mfe_avg": 0.3696441773796174,
-          "excess_vs_qqq_avg": 0.10022068627388113
+          "n": 1469,
+          "avg": 0.18357192824889837,
+          "median": 0.081358242243313,
+          "positive_rate": 0.6718856364874064,
+          "mae_avg": -0.13708414015053702,
+          "mfe_avg": 0.36919076393521544,
+          "excess_vs_qqq_avg": 0.1002029133813419
         }
       },
       "learned_from": "STOOQ causal event study",
@@ -4450,22 +4288,22 @@
           "excess_vs_qqq_avg": 0.00702023030371244
         },
         "60": {
-          "n": 1118,
-          "avg": 0.05944899437054468,
-          "median": 0.02395042742167741,
-          "positive_rate": 0.5661896243291592,
-          "mae_avg": -0.11194156700270458,
-          "mfe_avg": 0.19168732881549222,
-          "excess_vs_qqq_avg": 0.0325884703784353
+          "n": 1119,
+          "avg": 0.0597167470867303,
+          "median": 0.024014425047127252,
+          "positive_rate": 0.5665773011617515,
+          "mae_avg": -0.11199256280007513,
+          "mfe_avg": 0.1924980017359811,
+          "excess_vs_qqq_avg": 0.03296219823222048
         },
         "120": {
-          "n": 1060,
-          "avg": 0.159336056128672,
-          "median": 0.08450190787755718,
-          "positive_rate": 0.6773584905660377,
-          "mae_avg": -0.13960992766935776,
-          "mfe_avg": 0.336556944911214,
-          "excess_vs_qqq_avg": 0.07711957032657817
+          "n": 1062,
+          "avg": 0.158783432900534,
+          "median": 0.08433257011711359,
+          "positive_rate": 0.6760828625235404,
+          "mae_avg": -0.13968649189356683,
+          "mfe_avg": 0.33596299479890135,
+          "excess_vs_qqq_avg": 0.0769743013126698
         }
       },
       "learned_from": "STOOQ causal event study",
@@ -4497,13 +4335,13 @@
           "excess_vs_qqq_avg": 0.03868880892404047
         },
         "120": {
-          "n": 1170,
-          "avg": 0.1887498401781858,
-          "median": 0.06860798192934803,
-          "positive_rate": 0.6222222222222222,
-          "mae_avg": -0.16529983916907404,
-          "mfe_avg": 0.41098089353016715,
-          "excess_vs_qqq_avg": 0.10162136685078836
+          "n": 1174,
+          "avg": 0.18765173088003254,
+          "median": 0.06782976592120926,
+          "positive_rate": 0.620954003407155,
+          "mae_avg": -0.16556390849832764,
+          "mfe_avg": 0.4100342801341256,
+          "excess_vs_qqq_avg": 0.10124889929118976
         }
       },
       "learned_from": "STOOQ causal event study",
@@ -4518,21 +4356,21 @@
       "horizons": {
         "20": {
           "n": 816,
-          "avg": 0.030099841392210957,
+          "avg": 0.03009697365589923,
           "median": 0.015925350694329432,
           "positive_rate": 0.5943627450980392,
           "mae_avg": -0.05739874661437267,
           "mfe_avg": 0.09265621243564497,
-          "excess_vs_qqq_avg": 0.017935019767146176
+          "excess_vs_qqq_avg": 0.01793214851213959
         },
         "60": {
-          "n": 791,
-          "avg": 0.09357423220918205,
-          "median": 0.03201568114995079,
-          "positive_rate": 0.6245259165613148,
-          "mae_avg": -0.09538203214895621,
-          "mfe_avg": 0.2148951166224781,
-          "excess_vs_qqq_avg": 0.054485521130801774
+          "n": 792,
+          "avg": 0.09296297573131476,
+          "median": 0.03190136687036238,
+          "positive_rate": 0.6237373737373737,
+          "mae_avg": -0.09583152569797061,
+          "mfe_avg": 0.2147454457368056,
+          "excess_vs_qqq_avg": 0.05403807642747506
         },
         "120": {
           "n": 769,
@@ -4555,13 +4393,13 @@
       },
       "horizons": {
         "20": {
-          "n": 565,
-          "avg": 0.032766830095529706,
-          "median": 0.021630211667071242,
-          "positive_rate": 0.6265486725663717,
-          "mae_avg": -0.05351234770919406,
-          "mfe_avg": 0.09649749844301707,
-          "excess_vs_qqq_avg": 0.01889240488062528
+          "n": 566,
+          "avg": 0.03300340221675362,
+          "median": 0.0217863194587381,
+          "positive_rate": 0.627208480565371,
+          "mae_avg": -0.0536333293681179,
+          "mfe_avg": 0.09774345125454624,
+          "excess_vs_qqq_avg": 0.01924508666863631
         },
         "60": {
           "n": 552,
@@ -4611,13 +4449,13 @@
           "excess_vs_qqq_avg": 0.037755476688833056
         },
         "120": {
-          "n": 1504,
-          "avg": 0.18522492376992863,
-          "median": 0.07404692213895603,
-          "positive_rate": 0.6376329787234043,
-          "mae_avg": -0.1619047683943786,
-          "mfe_avg": 0.40324973312508156,
-          "excess_vs_qqq_avg": 0.09833517534351399
+          "n": 1505,
+          "avg": 0.1853789757738935,
+          "median": 0.07427850090489296,
+          "positive_rate": 0.6378737541528239,
+          "mae_avg": -0.16188591908839267,
+          "mfe_avg": 0.40377143738734594,
+          "excess_vs_qqq_avg": 0.09863392501116507
         }
       },
       "learned_from": "STOOQ causal event study",
@@ -4627,22 +4465,14 @@
   "opportunity_queue": [
     {
       "rank": 1,
-      "symbol": "TSLA",
-      "research_priority": 74.0,
-      "stage": "二次启动",
-      "similarity_n60": 14,
+      "symbol": "AMZN",
+      "research_priority": 55.0,
+      "stage": "震荡观察",
+      "similarity_n60": 0,
       "contradictions": 0
     },
     {
       "rank": 2,
-      "symbol": "AMZN",
-      "research_priority": 67.0,
-      "stage": "趋势延续",
-      "similarity_n60": 23,
-      "contradictions": 0
-    },
-    {
-      "rank": 3,
       "symbol": "IREN",
       "research_priority": 52.0,
       "stage": "修复中",
@@ -4650,23 +4480,15 @@
       "contradictions": 0
     },
     {
-      "rank": 4,
-      "symbol": "NVDA",
-      "research_priority": 52.0,
-      "stage": "修复中",
-      "similarity_n60": 2,
-      "contradictions": 0
-    },
-    {
-      "rank": 5,
+      "rank": 3,
       "symbol": "TSM",
       "research_priority": 52.0,
       "stage": "修复中",
-      "similarity_n60": 4,
+      "similarity_n60": 5,
       "contradictions": 0
     },
     {
-      "rank": 6,
+      "rank": 4,
       "symbol": "LITE",
       "research_priority": 52.0,
       "stage": "修复中",
@@ -4674,15 +4496,15 @@
       "contradictions": 0
     },
     {
-      "rank": 7,
+      "rank": 5,
       "symbol": "AVGO",
       "research_priority": 52.0,
       "stage": "修复中",
-      "similarity_n60": 9,
+      "similarity_n60": 10,
       "contradictions": 0
     },
     {
-      "rank": 8,
+      "rank": 6,
       "symbol": "MRVL",
       "research_priority": 52.0,
       "stage": "修复中",
@@ -4690,7 +4512,7 @@
       "contradictions": 0
     },
     {
-      "rank": 9,
+      "rank": 7,
       "symbol": "NBIS",
       "research_priority": 52.0,
       "stage": "修复中",
@@ -4698,16 +4520,32 @@
       "contradictions": 0
     },
     {
-      "rank": 10,
-      "symbol": "GOOG",
+      "rank": 8,
+      "symbol": "AMD",
+      "research_priority": 52.0,
+      "stage": "修复中",
+      "similarity_n60": 7,
+      "contradictions": 0
+    },
+    {
+      "rank": 9,
+      "symbol": "HOOD",
       "research_priority": 52.0,
       "stage": "修复中",
       "similarity_n60": 4,
       "contradictions": 0
     },
     {
+      "rank": 10,
+      "symbol": "QQQM",
+      "research_priority": 52.0,
+      "stage": "修复中",
+      "similarity_n60": 5,
+      "contradictions": 0
+    },
+    {
       "rank": 11,
-      "symbol": "AMD",
+      "symbol": "VGT",
       "research_priority": 52.0,
       "stage": "修复中",
       "similarity_n60": 4,
@@ -4715,10 +4553,10 @@
     },
     {
       "rank": 12,
-      "symbol": "HOOD",
+      "symbol": "QQQ",
       "research_priority": 52.0,
       "stage": "修复中",
-      "similarity_n60": 4,
+      "similarity_n60": 5,
       "contradictions": 0
     }
   ],

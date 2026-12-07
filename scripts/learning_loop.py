@@ -188,13 +188,15 @@ def plan(topic_ctx: dict, matured_topics: set) -> list:
 
 def prompt_for(topic: str, ctx: dict, contract: dict) -> str:
     t = TOPICS[topic]
+    ids = sorted(evidence_ids(ctx))
     bench = "cash (absolute return)" if t["benchmark"] == "CASH" else t["benchmark"]
     return (
         "You are MyAlpha's research analyst. Form at most ONE falsifiable view, or abstain. Use only the facts below; "
-        "do not invent data. Cite evidence by the ids given in brackets.\n"
+        "do not invent data. Cite evidence only by the ids listed below.\n"
         f"Topic: {t['zh']} ({topic}). Instrument: {t['symbol']}. Benchmark: {bench}.\n"
         f"Allowed horizons (NYSE sessions): {contract['rules']['horizons_sessions']}.\n"
         f"Facts (JSON): {json.dumps(ctx, ensure_ascii=False, sort_keys=True)}\n"
+        f"Evidence ids you may cite (exact strings, e.g. price:ret_60 means facts.price.ret_60): {json.dumps(ids)}\n"
         "Steps: 1) draft a view: direction 'outperform' or 'underperform' versus the benchmark over one horizon, the "
         "evidence ids, what would prove it wrong (a checkable condition), confidence low/medium/high. 2) red-team it: "
         "list the strongest counter-argument; if it is fatal, abstain. Abstain whenever evidence is thin or mixed, or "

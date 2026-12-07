@@ -8,7 +8,7 @@
  * Reminders and research hints only: never an order, never an amount. */
 (function (root) {
   var KEY = 'myalpha.home.v2';
-  var DEFAULT_NEW = false;   // Owner flips this when he confirms the new homepage
+  var DEFAULT_NEW = true;    // Owner confirmed the new homepage as default (2026-12-07); old one stays one tap away
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {

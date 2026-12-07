@@ -1,10 +1,10 @@
 // S4-3 (Owner 2026-11-21): 今日面板 — headline per mode, cards keep risk and folded evidence, escaping,
-// default stays the old homepage, no order wording in the panel's own text. Fixtures are labelled as fixtures.
+// new homepage is the default (Owner 2026-12-07), no order wording in the panel's own text. Fixtures are labelled as fixtures.
 const assert = require('assert');
 require('../docs/assets/today-panel.js');
 const T = globalThis.MAVTodayPanel._test;
 
-assert.strictEqual(T.DEFAULT_NEW, false, 'switching the homepage default is Owner-approved');
+assert.strictEqual(T.DEFAULT_NEW, true, 'new homepage is the default (Owner, 2026-12-07); the chip and ?home=old still switch back');
 
 // unreadable file -> cannot judge, never a silent blank
 const none = T.panelHtml(null);

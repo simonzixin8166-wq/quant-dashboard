@@ -20,7 +20,8 @@ async function publicRun(viewport,name){
   try{const h=await page.request.get(base+'/research/historical_journal.json?qa='+Date.now());history=h.ok()&&Boolean((await h.json())?.summary?.events)}catch{}
   try{const a=await page.request.get(base+'/research/autonomous_agent.json?qa='+Date.now());agent=a.ok()&&String((await a.json())?.version||'').startsWith('5.5.')}catch{}
   const txt=(await page.locator('body').innerText()).slice(0,250000);
-  const soleOutletTitle=await page.locator('#tab-overview h1').first().innerText().catch(()=> '');
+  // textContent, not innerText: since #373 the old hero sits in the closed details.tp-legacy fold (not rendered)
+  const soleOutletTitle=await page.locator('#tab-overview h1').first().evaluate(el=>el.textContent||'').catch(()=> '');
   const singleOutletLoaded=await page.evaluate(()=>Boolean(window.MAVSingleActionOutlet));
   await page.waitForSelector('#macroEventRow[data-state]',{timeout:8000}).catch(()=>{});
   const macroRow=await page.evaluate(()=>{const el=document.getElementById('macroEventRow');if(!el)return {present:false};const st=el.getAttribute('data-state');const r=el.getBoundingClientRect();return {present:true,rendered:Boolean(st),state:st||null,judgment:el.getAttribute('data-judgment')||null,overflow:document.documentElement.scrollWidth>window.innerWidth+1,h:Math.round(r.height)}}).catch(()=>({present:false}));

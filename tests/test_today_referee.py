@@ -73,6 +73,14 @@ assert o["actions"] == [] and "VGT 仍在二级" in o["hold_zh"]
 # 4 re-entry after a leave -> ACTION worded as re-entry
 i = base(); enter(i, "QQQM", -0.13, "t1", kind="reenter")
 assert "再次跌破一级" in run(i)["actions"][0]["title_zh"]
+# Owner 2026-12-08 (text only): a re-entry says when the tier was first hit and that each tier is used once
+assert "本轮下跌此前已触发过一级" in run(i)["actions"][0]["reason_zh"] and "每档在同一轮下跌只用一次" in run(i)["actions"][0]["reason_zh"]
+i = base(); i["core"]["events"].append({"symbol": "VGT", "kind": "enter", "line": "t2", "as_of": "2026-11-12", "cycle_id": "VGT@130.6600"})
+enter(i, "VGT", -0.211, "t2", kind="reenter"); i["core"]["events"][-1]["cycle_id"] = "VGT@130.6600"
+_r = next(a for a in run(i)["actions"] if a["symbol"] == "VGT")["reason_zh"]
+assert _r.startswith("本轮下跌 2026-11-12 已触发过二级") and "如果那次已经加过仓，这次不用操作" in _r, _r
+i = base(); enter(i, "VGT", -0.21, "t2")
+assert "触发过" not in next(a for a in run(i)["actions"] if a["symbol"] == "VGT")["reason_zh"], "a first entry keeps the original wording"
 
 # 5 near line is not an action (only t1/t2/t3)
 i = base(); enter(i, "QQQM", -0.105, "near")

@@ -187,7 +187,7 @@ assert v["judgment"] == "evaluated" and abs(v["cycle_ath"] - 130.66) < 0.01 and 
 assert v["sent"] == ["enter:near", "enter:t1", "leave:t1"], v                 # VGT (14.9% < 15%) repaired silently
 assert not any("：VGT" in m for m in m2), m2
 # the same 14.9% is beyond QQQM's 12% line after its leave: a re-entry alert (Owner 2026-11-17), keyed by session
-assert any("QQQM 再次跌破一级" in m for m in m2) and r["events"][-1]["key"].endswith("|reenter:t1|2026-11-13")
+assert any("QQQM 再次跌破一级" in m and "每档在同一轮下跌只用一次" in m for m in m2) and r["events"][-1]["key"].endswith("|reenter:t1|2026-11-13")
 # the bad 11/10 row itself (prev cycle at the true ATH) -> cannot judge, no tier alert
 bad_row = {"date": "2026-11-09", "close": 111.98, "prev_close": 108.51, "strategy_drawdown": -0.16952396,
            "ath_is_true": True, "ath_validation": "PASS", "ytd_high": 130.66}
@@ -200,3 +200,12 @@ rb = cta.build(datetime(2026, 11, 10, 16, 31, tzinfo=timezone.utc), lambda t: m3
 assert rb["symbols"]["VGT"]["judgment"] == "cannot_judge" and "inconsistent" in rb["symbols"]["VGT"]["reason"]
 assert not any("进入一级" in m for m in m3) and all("暂不能判断" in m for m in m3), m3
 print("PASS 11/10 regression: stale drawdown with a fresh close is cannot-judge; artefact cycle ATH repaired silently")
+
+# Owner 2026-12-08 (text only, thresholds unchanged): a re-entry names the first entry of the same cycle
+_ev = [{"cycle_id": "VGT@130.6600", "kind": "enter", "line": "t1", "as_of": "2026-11-10"},
+       {"cycle_id": "VGT@130.6600", "kind": "enter", "line": "t2", "as_of": "2026-11-20"},
+       {"cycle_id": "VGT@120.0000", "kind": "enter", "line": "t2", "as_of": "2025-04-07"}]
+assert cta.first_enter_date(_ev, "VGT@130.6600", "t2") == "2026-11-20" and cta.first_enter_date(_ev, "VGT@130.6600", "t3") is None
+assert cta.reenter_note("二级", "2026-11-20").startswith("本轮下跌 2026-11-20 已触发过二级；")
+assert cta.reenter_note("二级", None).startswith("本轮下跌此前已触发过二级；")
+print("PASS core tier re-entry note: first entry of the same cycle, each tier used once (text only)")

@@ -116,10 +116,19 @@ def core_candidates(core: dict | None, review: dict | None, session: str) -> tup
             counter = f"{sym} 进入{LINE_ZH[line]}的历史样本不足，无法给出回放参考；下跌可能继续。"
         leave = th.get(line, 0) - (core.get("leave_buffer_pp") or 0.02)
         kind_zh = "再次跌破" if e["kind"] == "reenter" else "进入"
+        reason = f"按你的分档计划，{sym} 已到{LINE_ZH[line]}加仓线 {_pct(th.get(line, 0))}；是否加仓、加多少由你决定。"
+        if e["kind"] == "reenter":
+            # Owner 2026-12-08 (text only): each tier is used once per drawdown, so say when it was first hit
+            first = next((x.get("as_of") for x in core.get("events") or [] if x.get("symbol") == sym
+                          and x.get("kind") == "enter" and x.get("line") == line
+                          and (not e.get("cycle_id") or x.get("cycle_id") == e.get("cycle_id"))), None)
+            when = f"本轮下跌 {first} 已触发过{LINE_ZH[line]}" if first else f"本轮下跌此前已触发过{LINE_ZH[line]}"
+            reason = (f"{when}；按你的规则每档在同一轮下跌只用一次，如果那次已经加过仓，这次不用操作；"
+                      f"没加过的话，是否加仓、加多少由你决定。")
         acts.append(_card(
             "ACTION", "TIER_REMINDER", sym, "formal_trigger",
             f"{sym} {kind_zh}{LINE_ZH[line]}（回撤 {_pct(dd)}）",
-            f"按你的分档计划，{sym} 已到{LINE_ZH[line]}加仓线 {_pct(th.get(line, 0))}；是否加仓、加多少由你决定。",
+            reason,
             [{"source": "docs/research/core_tier_alert_status.json", "as_of": session, "key": e.get("key")},
              {"source": "docs/research/threshold_review.json", "as_of": (review or {}).get("generated_at", "")[:10]}],
             counter,

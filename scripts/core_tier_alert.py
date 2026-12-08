@@ -44,7 +44,21 @@ def notify(text):
     return send_telegram(text)
 
 
-def message(sym, kind, line, row, tiers, as_of):
+def first_enter_date(events, cycle_id, line):
+    """Session of the first 'enter' of this line in this drawdown cycle (None if not in the kept event history)."""
+    for e in events or []:
+        if e.get("cycle_id") == cycle_id and e.get("kind") == "enter" and e.get("line") == line:
+            return e.get("as_of")
+    return None
+
+
+def reenter_note(label, first):
+    """Owner 2026-12-08 (text only, thresholds unchanged): each add-on tier is used once per drawdown."""
+    when = f"本轮下跌 {first} 已触发过{label}" if first else f"本轮下跌此前已触发过{label}"
+    return f"{when}；按你的规则每档在同一轮下跌只用一次，如果那次已经加过仓，这次不用操作。"
+
+
+def message(sym, kind, line, row, tiers, as_of, first=None):
     dd = float(row.get("strategy_drawdown"))
     th, px = cts.thresholds(tiers), cts.trigger_prices(row.get("close"), dd, tiers)
     if kind == "enter" and line == "near":
@@ -56,7 +70,8 @@ def message(sym, kind, line, row, tiers, as_of):
         head, ref = f"{sym} 再次跌破{cts.LABEL_ZH[line]}加仓线（本轮回撤中此前已回升离开）", line
     else:
         head, ref = f"{sym} 回升，已离开{cts.LABEL_ZH[line]}加仓线", line
-    return (f"MyAlpha｜核心ETF回撤分档：{head}\n"
+    note = (reenter_note(cts.LABEL_ZH[line], first) + "\n") if kind == "reenter" and line in ("t1", "t2", "t3") else ""
+    return (f"MyAlpha｜核心ETF回撤分档：{head}\n{note}"
             f"当前回撤（距历史最高）{dd:.1%}；{cts.LABEL_ZH[ref]}阈值 {th[ref]:.0%}，对应价格 ≈ {px.get(ref, '—')}。"
             f"一/二/三级 = {th['t1']:.0%}/{th['t2']:.0%}/{th['t3']:.0%}。数据日期 {as_of}，数据可信。\n{DISCLAIMER}")
 
@@ -136,7 +151,7 @@ def build(now=None, send=notify, data=None, config=None, server=None, previous=N
             for kind, line in evs:
                 # first enter keeps its cycle key; leave / reenter can repeat in a cycle, so their key carries the session
                 key = f"{cid}|{kind}:{line}" if kind == "enter" else f"{cid}|{kind}:{line}|{as_of}"
-                emit(key, message(sym, kind, line, row, tiers, as_of),
+                emit(key, message(sym, kind, line, row, tiers, as_of, first_enter_date(events, cid, line)),
                      {"symbol": sym, "kind": kind, "line": line, "cycle_id": cid,
                       "drawdown": row.get("strategy_drawdown"), "as_of": as_of})
             rec = {**state, "cycle_id": cid, "judgment": "evaluated", "reason": "ok", **audit,

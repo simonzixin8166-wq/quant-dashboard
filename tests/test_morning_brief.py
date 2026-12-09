@@ -126,3 +126,23 @@ _ll = mb.learning_line({"learning_state": "UNPROVEN", "measures": {"judgments": 
                         "experience": {"h20": {"scored": 482, "episode_scored": 122, "pooled_rate": None}}}})
 assert "命中" not in _ll.replace("不合并算命中率", "") and "独立判断 122" in _ll, _ll
 print("PASS morning brief: no pooled hit count")
+
+# 2026-12-09: three briefs. Two runs chained to two Dailies woke at 07:00 together (one stale, from a Daily before
+# the close) and both sent; the fresh one's push failed, so the 08:37 backstop sent a third. A chained run sends
+# only when it has the close and no newer Daily has pushed; otherwise it writes nothing.
+sent.clear()
+d5 = Path(tempfile.mkdtemp())
+kw5 = dict(kw, state_path=d5 / "s.json", out_path=d5 / "o.json")
+r = mb.run(now=NOW, data=data("2026-11-11"), remote={}, chained=True, **kw5)            # stale, chained
+assert r["delivery"] == "deferred_until_fresh" and not sent and not (d5 / "s.json").exists() and not (d5 / "o.json").exists()
+r = mb.run(now=NOW, data=data("2026-11-12"), remote={}, chained=True, newer_daily=True, **kw5)   # fresh, older Daily
+assert r["delivery"] == "deferred_newer_daily" and not sent and not (d5 / "s.json").exists()
+r = mb.run(now=NOW, data=data("2026-11-12"), remote={}, chained=True, newer_daily=False, **kw5)  # newest fresh Daily
+assert r["delivery"] == "sent" and len(sent) == 1 and not sent[0].startswith("MyAlpha 早报（收盘数据已更新）")
+# the backstop (schedule / dispatch, not chained) still sends a stale brief when no fresh Daily came: unchanged
+sent.clear()
+d6 = Path(tempfile.mkdtemp())
+kw6 = dict(kw, state_path=d6 / "s.json", out_path=d6 / "o.json")
+assert mb.run(now=NOW, data=data("2026-11-11"), remote={}, chained=False, **kw6)["delivery"] == "sent" and len(sent) == 1
+assert mb.newer_daily_on_main(rel="no/such/file.json") is False, "git unavailable or file missing -> fail open"
+print("PASS a chained brief sends only from the newest Daily with the close; the backstop still covers a late close")

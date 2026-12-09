@@ -17,7 +17,7 @@ never an order, never a threshold. Learning state stays UNPROVEN / FINAL=NO.
 
 Quota (Owner 2026-12-04): new-content understanding first, this loop second (<= LOOP_CALLS), images third, old backlog
 last. The loop runs live only after wxc-bot's daily understanding run of the same Pacific quota day finished without a
-quota stop or a busy (503) answer and left room under the shared daily cap; otherwise it records a skipped day and
+quota stop and left room under the shared daily cap (Owner 2026-12-09: the loop goes first; busy answers no longer block); otherwise it records a skipped day and
 never makes it up later. Dry run (default, LEARNING_LOOP_LIVE unset) never calls Gemini: it writes nothing to the
 ledger and only reports what it would do.
 """
@@ -243,9 +243,22 @@ def restated(view: dict, ctx: dict) -> bool:
     return view["direction"] == crowd
 
 
-def call_gemini(prompt: str, key: str, post=None):
-    """One attempt only (Owner 2026-12-04: no quota spent on retries). Returns (answer|None, status)."""
-    post = post or _post
+BUSY_RETRY_WAIT = 45          # seconds; a 5xx is the server being busy, not a used call
+
+
+def call_gemini(prompt: str, key: str, post=None, sleep=None):
+    """Returns (answer|None, status). One attempt, plus one retry only after a busy 5xx answer (Owner 2026-12-09:
+    busy days kept skipping the loop; a 5xx is not a successful call, so the retry does not double-spend)."""
+    import time as _t
+    post, sleep = post or _post, sleep or _t.sleep
+    ans, st = _call_once(prompt, key, post)
+    if isinstance(st, int) and 500 <= st < 600:
+        sleep(BUSY_RETRY_WAIT)
+        ans, st = _call_once(prompt, key, post)
+    return ans, st
+
+
+def _call_once(prompt: str, key: str, post):
     try:
         code, body = post(ENDPOINT, {"model": MODEL, "input": [{"type": "text", "text": prompt}]},
                           {"x-goog-api-key": key, "Content-Type": "application/json"})
@@ -276,20 +289,19 @@ def call_gemini(prompt: str, key: str, post=None):
 # ----------------------------------------------------------------------------------------------- gate
 
 def quota_gate(shadow_rows: list, now_utc: datetime) -> tuple[bool, str]:
-    """Live only after today's (Pacific quota day) understanding run finished cleanly and left room for the loop."""
+    """Owner 2026-12-09 ("每天先学习循环，然后再理解"): the loop goes first in the Pacific quota day and no longer
+    waits for, or is blocked by, the daily understanding run. A busy (5xx) answer there says nothing about the
+    server hours later (12/8: one 503 at 08:07Z blocked the 21:30Z loop). Skip only when the day's quota is really
+    gone: an understanding run already hit a quota stop, or its calls leave no room for the loop."""
     today = now_utc.astimezone(PT).date().isoformat()
     rows = [r for r in shadow_rows if str(r.get("run_at") or "")
             and datetime.fromisoformat(str(r["run_at"]).replace("Z", "+00:00")).astimezone(PT).date().isoformat() == today]
-    if not rows:
-        return False, "当天的每日理解还没跑完"
     if any(r.get("quota_stop") for r in rows):
-        return False, "每日理解碰到额度用完"
-    if any(str(k).startswith("5") for r in rows for k in (r.get("errors") or {})):
-        return False, "Gemini 服务器繁忙"
+        return False, "当天额度已用完（每日理解碰到额度上限）"
     used = sum(int(r.get("calls") or 0) for r in rows)
     if used + LOOP_CALLS > DAILY_CAP:
         return False, f"当天已用 {used} 次，留给学习循环的额度不够"
-    return True, f"当天已用 {used} 次"
+    return True, (f"当天已用 {used} 次" if rows else "学习循环先于每日理解运行")
 
 
 # ----------------------------------------------------------------------------------------------- record / check

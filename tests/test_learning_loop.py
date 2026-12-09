@@ -50,15 +50,36 @@ claims = [{"symbol": "NVDA", "stance": "buy", "published_at": "2026-12-02 10:00"
 assert ll.author_signal(claims, ll.TOPICS["ai_semis"]["authors"], "2026-12-03") == \
     {"bullish": 1, "bearish": 1, "bull_authors": 1, "bear_authors": 1}
 
-# quota gate (Owner 2026-12-04): after today's understanding run, no quota stop, no busy answer, room left
+# quota gate (Owner 2026-12-09, "先学习循环再理解"): the loop goes first; not blocked by a busy understanding run;
+# skipped only when the day's quota is really gone (quota stop, or no room left under the shared cap)
 now = datetime(2026, 12, 4, 9, 0, tzinfo=timezone.utc)          # 01:00 PT on 12-04
 row = {"run_at": "2026-12-04T08:07:00+00:00", "calls": 10, "errors": {}, "quota_stop": False}
-assert ll.quota_gate([], now) == (False, "当天的每日理解还没跑完")
-assert ll.quota_gate([{**row, "run_at": "2026-12-03T08:07:00+00:00"}], now)[0] is False
-assert ll.quota_gate([row], now)[0] is True
+assert ll.quota_gate([], now) == (True, "学习循环先于每日理解运行")
+assert ll.quota_gate([{**row, "run_at": "2026-12-03T08:07:00+00:00"}], now) == (True, "学习循环先于每日理解运行")
+assert ll.quota_gate([row], now) == (True, "当天已用 10 次")
 assert ll.quota_gate([{**row, "quota_stop": "http_429"}], now)[0] is False
-assert ll.quota_gate([{**row, "errors": {"503": 2}}], now) == (False, "Gemini 服务器繁忙")
-assert ll.quota_gate([{**row, "calls": 19}], now)[0] is False
+assert ll.quota_gate([{**row, "errors": {"503": 2}}], now) == (True, "当天已用 10 次"), "a busy understanding run no longer blocks"
+assert ll.quota_gate([{**row, "calls": 18}], now)[0] is False
+# the 12/8 case: one 503 at 08:07Z, loop at 21:30Z the same Pacific day -> runs now
+_d8 = [{"run_at": "2026-12-08T08:07:20+00:00", "calls": 14, "errors": {"503": 1}, "quota_stop": False},
+       {"run_at": "2026-12-08T20:15:00+00:00", "calls": 1, "errors": {}, "quota_stop": False}]
+assert ll.quota_gate(_d8, datetime(2026, 12, 8, 21, 30, tzinfo=timezone.utc)) == (True, "当天已用 15 次")
+# own call: one retry after a busy 5xx only; 429 / 4xx / success are not retried
+_seq, _slept = [], []
+def _post_seq(codes):
+    it = iter(codes)
+    def f(url, payload, headers):
+        c = next(it); _seq.append(c)
+        return c, {"outputs": [{"text": '{"decision": "abstain"}'}]} if c == 200 else {}
+    return f
+assert ll.call_gemini("p", "k", post=_post_seq([503, 200]), sleep=_slept.append) == ({"decision": "abstain"}, 200)
+assert _seq == [503, 200] and _slept == [ll.BUSY_RETRY_WAIT]
+_seq.clear()
+assert ll.call_gemini("p", "k", post=_post_seq([503, 503]), sleep=lambda s: None) == (None, 503) and _seq == [503, 503]
+_seq.clear()
+assert ll.call_gemini("p", "k", post=_post_seq([429]), sleep=lambda s: None) == (None, 429) and _seq == [429]
+_seq.clear()
+assert ll.call_gemini("p", "k", post=_post_seq([200]), sleep=lambda s: None)[1] == 200 and _seq == [200]
 
 # view rows: maturity on the NYSE calendar, attested only before the next open, hashes present, never production
 pctx = {"price": {"close": 600.0}, "bench_price": {"close": 650.0}, "authors": {}}
@@ -108,7 +129,7 @@ print("PASS learning loop v0: plan, validation, restatement, quota gate, atteste
 
 # one attempt only; a busy answer returns no view (stdlib POST injected)
 assert ll.call_gemini("p", "k", post=lambda *a: (200, {"outputs": [{"text": '{"decision":"abstain"}'}]})) == ({"decision": "abstain"}, 200)
-assert ll.call_gemini("p", "k", post=lambda *a: (503, None)) == (None, 503)
+assert ll.call_gemini("p", "k", post=lambda *a: (503, None), sleep=lambda s: None) == (None, 503)
 print("PASS learning loop Gemini call: one attempt, busy -> no view")
 
 

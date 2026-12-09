@@ -224,6 +224,18 @@ def remote_state(rel=None):
         return None
 
 
+def newer_daily_on_main(rel=None):
+    """True when origin/main carries a different docs/data.json than this checkout: a later Daily has pushed, and the
+    brief chained to that Daily will send instead. False when git is unavailable (fail open: send as before)."""
+    import subprocess
+    rel = rel or DATA.relative_to(ROOT).as_posix()
+    try:
+        out = subprocess.run(["git", "show", f"FETCH_HEAD:{rel}"], cwd=ROOT, check=True, timeout=30, capture_output=True)
+        return out.stdout != DATA.read_bytes()
+    except Exception:
+        return False
+
+
 def merge_state(local, remote):
     """Per Shanghai date keep the further-along record: sent beats not sent, a fresh send beats a stale one."""
     rank = lambda e: (2 if (e or {}).get("status") == "sent" and (e or {}).get("fresh") else
@@ -235,11 +247,19 @@ def merge_state(local, remote):
     return out
 
 
-def run(now=None, send=notify, state_path=STATE, out_path=OUT, force=False, remote=None, **inputs):
+def run(now=None, send=notify, state_path=STATE, out_path=OUT, force=False, remote=None, chained=False,
+        newer_daily=False, **inputs):
     now = now or datetime.now(timezone.utc)
     brief = build(now=now, **inputs)
     if not force and window(now) != "open":
         brief["delivery"] = f"outside_window_{window(now)}"
+        return brief
+    # 2026-12-09: three briefs on 12/9. Two runs chained to two Dailies both woke at 07:00, one with stale data
+    # (Daily before the close), and both sent; the fresh one's push then hit a rebase conflict, so the 08:37
+    # backstop sent a third. A chained run now sends only if it is chained to the newest Daily and has the close;
+    # otherwise it writes nothing and the newer chained run, or the 00:37Z/02:37Z backstop, sends.
+    if chained and not force and (newer_daily or not brief["fresh"]):
+        brief["delivery"] = "deferred_newer_daily" if newer_daily else "deferred_until_fresh"
         return brief
     local = load(state_path, {}) or {}
     state = merge_state(local, remote)
@@ -275,8 +295,11 @@ def main():
         if window(now) == "early" and 0 < gap <= MAX_WAIT_H * 3600:
             print(f"waiting {gap / 60:.0f} min until {SEND_FROM:02d}:00 Shanghai")
             time.sleep(gap)
-    b = run(force="--force" in sys.argv, send=(lambda t: "dry_run") if "--dry-run" in sys.argv else notify,
-            remote=None if "--dry-run" in sys.argv else remote_state())
+    dry = "--dry-run" in sys.argv
+    remote = None if dry else remote_state()      # fetches origin/main into FETCH_HEAD
+    chained = os.getenv("GITHUB_EVENT_NAME") == "workflow_run"
+    b = run(force="--force" in sys.argv, send=(lambda t: "dry_run") if dry else notify, remote=remote,
+            chained=chained, newer_daily=bool(chained and not dry and newer_daily_on_main()))
     print(b["text"])
     print(f"\ndelivery={b['delivery']} fresh={b['fresh']}")
     return 0

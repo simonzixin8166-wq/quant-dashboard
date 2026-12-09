@@ -1,13 +1,13 @@
 {
   "version": "6.13.2",
-  "generated_at": "2026-12-08T21:30:50.781124+00:00",
+  "generated_at": "2026-12-09T21:31:46.480944+00:00",
   "mode": "controlled_research_only",
   "production_mutation": false,
   "automatic_orders": false,
   "max_abs_priority_delta": 5.0,
   "task_kind_priority_delta": {},
   "playbook_validation_priority_bonus": {
-    "CP-01": 4,
+    "CP-01": 7,
     "CP-02": 7,
     "CP-03": 7
   },
@@ -26,7 +26,7 @@
     },
     "CP-03": {
       "effective_n": 229,
-      "alignment20_effective_weighted": 0.5932948695759783,
+      "alignment20_effective_weighted": 0.5925890759521798,
       "state": "replay_mixed",
       "provenance": "historical_replay_post_rule_design"
     }
@@ -45,8 +45,8 @@
       "provenance": "forward_out_of_sample"
     },
     "CP-01": {
-      "mature5": 33,
-      "aligned5_rate": 0.6666666666666666,
+      "mature5": 36,
+      "aligned5_rate": 0.6111111111111112,
       "state": "forward_supportive",
       "provenance": "forward_out_of_sample"
     }
@@ -121,17 +121,22 @@
     "mode": "shadow_research_only",
     "counts": {
       "playbooks": 3,
-      "challenger_candidates": 2,
-      "forward_mature20": 37,
+      "challenger_candidates": 3,
+      "forward_mature20": 39,
       "forward_mature60": 0,
-      "attribution_reviews": 4
+      "attribution_reviews": 6
     },
     "playbook_states": {
-      "CP-01": "forward_mixed",
+      "CP-01": "forward_challenging",
       "CP-02": "forward_challenging",
       "CP-03": "forward_challenging"
     },
     "challenger_candidates": [
+      {
+        "challenger_id": "faaf9ac4402759",
+        "playbook_id": "CP-01",
+        "state": "shadow_candidate"
+      },
       {
         "challenger_id": "097d3d4d732b0f",
         "playbook_id": "CP-02",
@@ -146,7 +151,7 @@
     "automatic_promotion": false
   },
   "change_log": {
-    "previous_generated_at": "2026-12-08T20:29:41.781690+00:00",
+    "previous_generated_at": "2026-12-08T21:30:50.781124+00:00",
     "recomputed_from_current_evidence": true,
     "cumulative_same_day_learning": false,
     "rollback": "delete/ignore controlled_learning_policy.json to return all controlled deltas to zero"

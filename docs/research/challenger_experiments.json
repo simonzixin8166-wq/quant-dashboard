@@ -1,12 +1,136 @@
 {
   "version": "6.13.0",
-  "generated_at": "2026-12-08T21:29:41.183983+00:00",
+  "generated_at": "2026-12-09T21:29:42.866041+00:00",
   "mode": "preregistered_shadow_research_only",
   "source_feedback_version": "6.12.1",
   "source_replay_version": "6.11.1",
-  "candidate_count": 2,
-  "experiment_count": 4,
+  "candidate_count": 3,
+  "experiment_count": 6,
   "experiments": [
+    {
+      "experiment_id": "816e1525b22fde02",
+      "challenger_id": "faaf9ac4402759",
+      "playbook_id": "CP-01",
+      "state": "preregistered_shadow",
+      "experiment_key": "state_detail_separation",
+      "hypothesis": "不同回撤档位可能具有不同前瞻质量；先分层验证，不合并成单一胜率。",
+      "variant": "evaluate_each_existing_tier_separately",
+      "baseline_snapshot": {
+        "provenance": "historical_replay_post_rule_design",
+        "effective_n20": 150,
+        "by_state_detail": [
+          {
+            "state_detail": "tier1",
+            "raw_events": 200,
+            "effective_clusters": 75,
+            "mature20_raw_n": 188,
+            "mature20_effective_n": 74,
+            "aligned_rate20": 0.6276595744680851,
+            "avg_return20": 0.022488989365296457,
+            "avg_mae20": -0.07278387751596264,
+            "avg_mfe20": 0.08518296877317955
+          },
+          {
+            "state_detail": "tier2",
+            "raw_events": 125,
+            "effective_clusters": 56,
+            "mature20_raw_n": 120,
+            "mature20_effective_n": 54,
+            "aligned_rate20": 0.65,
+            "avg_return20": 0.030850202638312375,
+            "avg_mae20": -0.07682176487599503,
+            "avg_mfe20": 0.10250106462746214
+          },
+          {
+            "state_detail": "tier3",
+            "raw_events": 46,
+            "effective_clusters": 22,
+            "mature20_raw_n": 46,
+            "mature20_effective_n": 22,
+            "aligned_rate20": 0.5217391304347826,
+            "avg_return20": -0.004229420119147374,
+            "avg_mae20": -0.10964675242824262,
+            "avg_mfe20": 0.11160570817984813
+          }
+        ]
+      },
+      "minimum_gate": {
+        "forward_mature20_required": 3,
+        "historical_effective_n20_required": 20,
+        "current_historical_effective_n20": 150
+      },
+      "execution": {
+        "ready": true,
+        "result_status": "not_run",
+        "result": null
+      },
+      "frozen_spec": true,
+      "changes_production_rule": false,
+      "automatic_promotion": false,
+      "human_review_required": true
+    },
+    {
+      "experiment_id": "cd4b13c5f2e0c928",
+      "challenger_id": "faaf9ac4402759",
+      "playbook_id": "CP-01",
+      "state": "preregistered_shadow",
+      "experiment_key": "confirmation_delay_1_session",
+      "hypothesis": "增加一交易日确认可能减少短暂回撤触发，但会牺牲更早入场。",
+      "variant": "research_only_one_session_confirmation",
+      "baseline_snapshot": {
+        "provenance": "historical_replay_post_rule_design",
+        "effective_n20": 150,
+        "by_state_detail": [
+          {
+            "state_detail": "tier1",
+            "raw_events": 200,
+            "effective_clusters": 75,
+            "mature20_raw_n": 188,
+            "mature20_effective_n": 74,
+            "aligned_rate20": 0.6276595744680851,
+            "avg_return20": 0.022488989365296457,
+            "avg_mae20": -0.07278387751596264,
+            "avg_mfe20": 0.08518296877317955
+          },
+          {
+            "state_detail": "tier2",
+            "raw_events": 125,
+            "effective_clusters": 56,
+            "mature20_raw_n": 120,
+            "mature20_effective_n": 54,
+            "aligned_rate20": 0.65,
+            "avg_return20": 0.030850202638312375,
+            "avg_mae20": -0.07682176487599503,
+            "avg_mfe20": 0.10250106462746214
+          },
+          {
+            "state_detail": "tier3",
+            "raw_events": 46,
+            "effective_clusters": 22,
+            "mature20_raw_n": 46,
+            "mature20_effective_n": 22,
+            "aligned_rate20": 0.5217391304347826,
+            "avg_return20": -0.004229420119147374,
+            "avg_mae20": -0.10964675242824262,
+            "avg_mfe20": 0.11160570817984813
+          }
+        ]
+      },
+      "minimum_gate": {
+        "forward_mature20_required": 3,
+        "historical_effective_n20_required": 20,
+        "current_historical_effective_n20": 150
+      },
+      "execution": {
+        "ready": true,
+        "result_status": "not_run",
+        "result": null
+      },
+      "frozen_spec": true,
+      "changes_production_rule": false,
+      "automatic_promotion": false,
+      "human_review_required": true
+    },
     {
       "experiment_id": "f1460f2bfab5cea3",
       "challenger_id": "097d3d4d732b0f",
@@ -191,12 +315,12 @@
             "state_detail": "candidate",
             "raw_events": 549,
             "effective_clusters": 148,
-            "mature20_raw_n": 542,
+            "mature20_raw_n": 543,
             "mature20_effective_n": 148,
-            "aligned_rate20": 0.5904059040590406,
-            "avg_return20": 0.01680432320714829,
-            "avg_mae20": -0.07163880116134941,
-            "avg_mfe20": 0.07995174778629319
+            "aligned_rate20": 0.5893186003683242,
+            "avg_return20": 0.016682228128720212,
+            "avg_mae20": -0.07173049026832083,
+            "avg_mfe20": 0.07987965816733235
           },
           {
             "state_detail": "strong",
@@ -242,12 +366,12 @@
             "state_detail": "candidate",
             "raw_events": 549,
             "effective_clusters": 148,
-            "mature20_raw_n": 542,
+            "mature20_raw_n": 543,
             "mature20_effective_n": 148,
-            "aligned_rate20": 0.5904059040590406,
-            "avg_return20": 0.01680432320714829,
-            "avg_mae20": -0.07163880116134941,
-            "avg_mfe20": 0.07995174778629319
+            "aligned_rate20": 0.5893186003683242,
+            "avg_return20": 0.016682228128720212,
+            "avg_mae20": -0.07173049026832083,
+            "avg_mfe20": 0.07987965816733235
           },
           {
             "state_detail": "strong",

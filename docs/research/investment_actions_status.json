@@ -1,6 +1,6 @@
 {
  "version": "6.11-p2",
- "generated_at": "2026-12-10T09:53:07.903589Z",
+ "generated_at": "2026-12-10T14:32:35.867960Z",
  "module": "v6.11-gold-dca",
  "freshness": {
   "live_max_age_minutes": 20,
@@ -9,13 +9,13 @@
   "real_yield_max_age_days": 7
  },
  "gold": {
-  "state": "WAIT",
+  "state": "DATA_STALE",
   "review_kind": null,
   "zone": "above_plan",
   "stage": null,
   "stage_budget_pct": null,
   "reasons": [
-   "高于观察区；等待 $3,040–3,275"
+   "黄金报价过期或缺失：停止生成新的 BUY 建议"
   ],
   "blockers": [],
   "next_band": {
@@ -25,48 +25,46 @@
   },
   "buy_data_gate": {
    "trusted_spot_daily": false,
-   "daily_basis": "futures_proxy",
+   "daily_basis": "spot_estimate_from_futures",
    "rule": "BUY 仅在可信现货日线下生成；估算/代理日线最多 WATCH"
   },
   "quote": {
-   "price": 3787.9,
-   "basis": "futures_proxy",
-   "source": "Yahoo COMEX期货(GC=F)代理",
-   "as_of": "2026-12-10T09:42:53Z",
-   "freshness": "DELAYED",
-   "age_minutes": 10.2,
+   "price": 3781.38,
+   "basis": "spot",
+   "source": "gold-api.com 现货",
+   "as_of": "2026-12-10T06:58:08Z",
+   "freshness": "STALE",
+   "age_minutes": 454.5,
    "market_open": true,
-   "errors": [
-    "gold-api:HTTPError"
-   ]
+   "errors": null
   },
   "fx": {
-   "usdcny": 6.6722,
-   "as_of": "2026-12-10T09:52:17Z",
+   "usdcny": 6.6662,
+   "as_of": "2026-12-10T14:32:17Z",
    "source": "Yahoo CNY=X"
   },
-  "cny_per_gram": 812.57,
+  "cny_per_gram": 810.44,
   "band_cny_per_gram": [
    {
     "usd": 3275,
-    "cny_per_gram": 702.54
+    "cny_per_gram": 701.91
    },
    {
     "usd": 3040,
-    "cny_per_gram": 652.13
+    "cny_per_gram": 651.54
    },
    {
     "usd": 2805,
-    "cny_per_gram": 601.72
+    "cny_per_gram": 601.18
    },
    {
     "usd": 2500,
-    "cny_per_gram": 536.29
+    "cny_per_gram": 535.81
    }
   ],
   "year_stats": {
    "year": 2026,
-   "basis": "futures_proxy",
+   "basis": "spot_estimate_from_futures",
    "high": {
     "value": 5595.47,
     "date": "2026-01-29",
@@ -88,13 +86,13 @@
     "cny_per_gram": 864.34
    },
    "low_estimate_after_verified": {
-    "value": 3425.2,
+    "value": 3404.28,
     "date": "2026-11-25",
-    "basis": "futures_proxy",
+    "basis": "spot_estimate_from_futures",
     "note": "期货基差估算，未经核实",
     "usdcny": 6.664,
     "usdcny_date": "2026-11-25",
-    "cny_per_gram": 733.86
+    "cny_per_gram": 729.38
    },
    "coverage": {
     "from": "2026-01-02",
@@ -102,35 +100,35 @@
     "sessions": 237
    },
    "low_is_full_year_confirmed": false,
-   "drawdown_from_high_pct": -32.3,
-   "above_low_pct": -4.33
+   "drawdown_from_high_pct": -32.42,
+   "above_low_pct": -4.49
   },
   "etf_quotes": {
    "GLDM": {
-    "price": 76.13,
+    "price": 74.86,
     "currency": "USD",
-    "as_of": "2026-12-09T21:00:00Z",
+    "as_of": "2026-12-10T14:32:57Z",
     "source": "Yahoo GLDM",
     "delayed": true
    },
    "IAU": {
-    "price": 72.31,
+    "price": 71.09,
     "currency": "USD",
-    "as_of": "2026-12-09T21:00:00Z",
+    "as_of": "2026-12-10T14:32:50Z",
     "source": "Yahoo IAU",
     "delayed": true
    },
    "GLD": {
-    "price": 352.71,
+    "price": 346.75,
     "currency": "USD",
-    "as_of": "2026-12-09T21:00:00Z",
+    "as_of": "2026-12-10T14:32:54Z",
     "source": "Yahoo GLD",
     "delayed": true
    },
    "SGLN": {
-    "price": 5603.0,
+    "price": 5634.0,
     "currency": "GBp",
-    "as_of": "2026-12-10T09:35:28Z",
+    "as_of": "2026-12-10T14:17:53Z",
     "source": "Yahoo SGLN.L",
     "delayed": true
    }
@@ -142,8 +140,8 @@
       "id": "gold_close_below",
       "met": false,
       "value": [
-       3797.10009765625,
-       3801.800048828125
+       3776.17998065625,
+       3780.879931828125
       ],
       "rule": "连续2个交易日收在 $3,040 以下"
      },
@@ -156,7 +154,7 @@
      {
       "id": "dxy_rise",
       "met": false,
-      "value_pct": -0.22,
+      "value_pct": 0.02,
       "rule": "DXY 5 日涨幅 > 1.5%"
      }
     ],
@@ -165,7 +163,7 @@
     "pause": false,
     "complete": true,
     "ry_change_bp_5d": null,
-    "dxy_change_pct_5d": -0.22
+    "dxy_change_pct_5d": 0.02
    },
    "deep_review": {
     "triggered": false,
@@ -175,11 +173,11 @@
     "weeks": [
      {
       "date": "2026-12-04",
-      "close": 3783.3
+      "close": 3762.38
      },
      {
       "date": "2026-12-09",
-      "close": 3801.8
+      "close": 3780.88
      }
     ]
    },
@@ -187,16 +185,16 @@
     "ok": false,
     "stabilized": false,
     "trend": true,
-    "sma5": 3787.58,
-    "detail": "仍在创新低；收盘 3,802 ≥ 5日均线 3,788",
+    "sma5": 3766.66,
+    "detail": "仍在创新低；收盘 3,781 ≥ 5日均线 3,767",
     "as_of": "2026-12-09"
    }
   },
   "inputs": {
    "daily": {
-    "source": "Yahoo COMEX期货日线(代理)",
-    "basis": "futures_proxy",
-    "futures_spot_basis": null,
+    "source": "COMEX期货日线 − 实时基差 +20.9（现货估算）",
+    "basis": "spot_estimate_from_futures",
+    "futures_spot_basis": 20.92,
     "last_date": "2026-12-10",
     "fresh": true
    },
@@ -208,7 +206,7 @@
    "dxy": {
     "source": "Yahoo DX-Y.NYB",
     "last_date": "2026-12-10",
-    "last": 104.81
+    "last": 105.07
    },
    "macro_fresh": false,
    "etf_flows": "unavailable_free_source"
@@ -292,23 +290,23 @@
   ],
   "quotes": {
    "QQQM": {
-    "price": 269.17,
+    "price": 268.1,
     "currency": "USD",
-    "as_of": "2026-12-09T21:00:01Z",
+    "as_of": "2026-12-10T14:32:52Z",
     "source": "Yahoo QQQM",
     "delayed": true
    },
    "QLD": {
-    "price": 72.19,
+    "price": 71.64,
     "currency": "USD",
-    "as_of": "2026-12-09T21:00:00Z",
+    "as_of": "2026-12-10T14:32:50Z",
     "source": "Yahoo QLD",
     "delayed": true
    },
    "VGT": {
-    "price": 105.07,
+    "price": 104.68,
     "currency": "USD",
-    "as_of": "2026-12-09T21:00:00Z",
+    "as_of": "2026-12-10T14:32:53Z",
     "source": "Yahoo VGT",
     "delayed": true
    }
@@ -345,6 +343,6 @@
   "outcome_basis_note": "期货估算日线上的结果为 proxy_estimate_unverified，不计为已验证",
   "capture_mode": "live_observation_state_entries",
   "rule_changes_from_immature_outcomes": false,
-  "daily_basis": "futures_proxy"
+  "daily_basis": "spot_estimate_from_futures"
  }
 }

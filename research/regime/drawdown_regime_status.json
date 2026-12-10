@@ -1,15 +1,15 @@
 {
  "version": "drawdown-regime-0.1",
- "generated_at": "2026-12-09T23:33:06+00:00",
- "macro_as_of": "2026-12-09",
+ "generated_at": "2026-12-10T21:30:29+00:00",
+ "macro_as_of": "2026-12-10",
  "type": "RATES_VALUATION",
  "label_zh": "利率与估值回调型（类似 2022）",
- "explain_zh": "信用和就业平稳，压力主要来自高利率压低科技股估值；历史上这类下跌可以很深，但不是体系崩溃。 信用利差 3.6%、失业率 4.0%、金融条件 -0.422、实际利率 2.88%、VIX 20.73。",
+ "explain_zh": "信用和就业平稳，压力主要来自高利率压低科技股估值；历史上这类下跌可以很深，但不是体系崩溃。 信用利差 3.65%、失业率 4.0%、金融条件 -0.422、实际利率 2.81%、VIX 26.16。",
  "checks": {
   "credit": {
    "series": "BAMLH0A0HYM2",
    "label_zh": "高收益债利差",
-   "value": 3.6,
+   "value": 3.65,
    "level": "calm",
    "rule_zh": "≥5% 警惕，≥7% 危机（2022 峰值约 5.8%，2008 约 21.8%）"
   },
@@ -32,35 +32,35 @@
   "real_yield": {
    "series": "DFII10",
    "label_zh": "10 年期实际利率",
-   "value": 2.88,
-   "change_20d": 0.25,
+   "value": 2.81,
+   "change_20d": 0.1499999999999999,
    "level": "stress",
    "rule_zh": "≥1.5% 估值有压力，≥2.0%（或 20 天升 ≥0.5 点）压力大；这是 2022 型下跌的主因"
   },
   "fear": {
    "series": "yahoo_close",
-   "date": "2026-12-09",
+   "date": "2026-12-10",
    "label_zh": "恐慌指数 VIX",
-   "value": 20.73,
+   "value": 26.16,
    "level": "calm",
    "rule_zh": "≥30 紧张，≥40 恐慌（只作温度参考，不单独决定类型）"
   }
  },
  "drawdowns": {
   "QQQM": {
-   "drawdown": -0.1432,
+   "drawdown": -0.1709,
    "zone": "t1",
-   "as_of": "2026-12-09"
+   "as_of": "2026-12-10"
   },
   "VGT": {
-   "drawdown": -0.1959,
-   "zone": "t1",
-   "as_of": "2026-12-09"
+   "drawdown": -0.2283,
+   "zone": "t2",
+   "as_of": "2026-12-10"
   },
   "QLD": {
-   "drawdown": -0.2896,
+   "drawdown": -0.336,
    "zone": "t1",
-   "as_of": "2026-12-09"
+   "as_of": "2026-12-10"
   }
  },
  "last_alerted_type": "RATES_VALUATION",

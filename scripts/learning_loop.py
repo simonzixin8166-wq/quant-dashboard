@@ -449,6 +449,9 @@ def main(argv=None) -> int:
         done_today = {(v["session"], v["topic"]) for v in views}
         picks = [p for p in picks if (session, p["topic"]) not in done_today]
         status["planned"] = picks
+        # A later run for the same session (e.g. a late duplicate Daily) keeps what that session already wrote.
+        status["written"] = [{"topic": v["topic"], "decision": v["decision"], "view_id": v["view_id"]}
+                             for v in views if v.get("session") == session]
         if picks and live:
             try:
                 ok, why = quota_gate(fetch_json(SHADOW_URL, lines=True), now)
@@ -474,6 +477,8 @@ def main(argv=None) -> int:
                         f.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
         elif picks:
             status["skipped_reason_zh"] = "演练模式（LEARNING_LOOP_LIVE 未开启），不调用 Gemini"
+        elif status["written"]:
+            status["skipped_reason_zh"] = "本交易日已写过观点，不重复"
         else:
             status["skipped_reason_zh"] = "今天没有值得研究的变化"
 

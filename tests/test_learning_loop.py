@@ -140,3 +140,26 @@ _pr = ll.prompt_for("gold", _ctx, contract)
 _listed = set(json.loads(_pr.split("Evidence ids you may cite")[1].split(": ", 1)[1].split("\n")[0]))
 assert _listed == ll.evidence_ids(_ctx) and "price:ret_60" in _listed and "in brackets" not in _pr
 print("PASS learning loop prompt lists the citable evidence ids")
+
+
+# 2026-12-11: a late duplicate Daily for the same session rewrote status.json with written=[] and
+# "no change today". The later run now keeps that session's views and says it already ran.
+with tempfile.TemporaryDirectory() as d:
+    d = Path(d)
+    ll.VIEWS, ll.OUTCOMES, ll.STATUS = d / "v.jsonl", d / "o.jsonl", d / "s.json"
+    ll.fetch_json = lambda *a, **k: (_ for _ in ()).throw(OSError("no network in tests"))
+    latest = max(ll.load_closes()["QQQ"])
+    done = {"session": latest, "decision": "view", "contract_hash": "x", "attested_forward": True, "restated": False, "horizon": 20}
+    ll.VIEWS.write_text("".join(json.dumps({**done, "topic": t, "view_id": f"id-{t}"}) + "\n"
+                                for t in ll.TOPICS), encoding="utf-8")
+    os.environ["LEARNING_LOOP_LIVE"] = "1"
+    try:
+        assert ll.main(["--now", f"{latest}T23:30:00+00:00"]) == 0
+    finally:
+        os.environ.pop("LEARNING_LOOP_LIVE", None)
+    st = json.loads(ll.STATUS.read_text(encoding="utf-8"))
+    if not str(st["skipped_reason_zh"]).startswith("价格数据未到"):
+        assert st["planned"] == [] and st["skipped_reason_zh"] == "本交易日已写过观点，不重复", st
+        assert sorted(w["view_id"] for w in st["written"]) == sorted(f"id-{t}" for t in ll.TOPICS), st
+    assert len(ll.VIEWS.read_text(encoding="utf-8").splitlines()) == len(ll.TOPICS)  # nothing appended
+print("PASS learning loop: a second run for the same session keeps that session's views")

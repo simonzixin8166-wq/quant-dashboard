@@ -1,6 +1,6 @@
 {
  "version": "threshold-ledger-1.0",
- "generated_at": "2026-12-11T21:28:27+00:00",
+ "generated_at": "2026-12-12T01:33:51+00:00",
  "policy": "record_and_review_only_no_orders_no_threshold_change",
  "rule": "core_tier_state.advance: enter once per cycle, leave at line - 2 pp, re-enter after a leave (Owner 2026-11-17); near = t1 - 2 pp; ATH = running max high",
  "live_from": "2026-11-02",
@@ -2775,27 +2775,27 @@
  "transitions_no_longer_supported": [],
  "published_mismatches": [],
  "shock_events": {
-  "events": 35,
+  "events": 37,
   "retracted": 0,
   "corrected": 3,
   "by_subject": {
    "MARKET": 7,
    "AMD": 6,
    "NVDA": 5,
-   "AVGO": 4,
+   "AVGO": 5,
    "TSM": 4,
    "TSLA": 3,
+   "META": 2,
    "GOOGL": 2,
    "MSFT": 1,
    "AAPL": 1,
-   "AMZN": 1,
-   "META": 1
+   "AMZN": 1
   },
   "by_severity": {
-   "medium": 32,
+   "medium": 34,
    "high": 3
   },
-  "price_triggers": 32,
+  "price_triggers": 34,
   "news_triggers": 5,
   "vix_triggers": 2,
   "list": [
@@ -3183,17 +3183,39 @@
     "first_seen": "2026-12-11T01:38:42+00:00",
     "retracted": false,
     "corrections": 0
+   },
+   {
+    "event_id": "AVGO@2026-12-10",
+    "subject": "AVGO",
+    "ref_session": "2026-12-10",
+    "severity": "medium",
+    "price_trigger": true,
+    "news_trigger": false,
+    "first_seen": "2026-12-11T21:32:05+00:00",
+    "retracted": false,
+    "corrections": 0
+   },
+   {
+    "event_id": "META@2026-12-10",
+    "subject": "META",
+    "ref_session": "2026-12-10",
+    "severity": "medium",
+    "price_trigger": true,
+    "news_trigger": false,
+    "first_seen": "2026-12-11T21:32:05+00:00",
+    "retracted": false,
+    "corrections": 0
    }
   ]
  },
  "turning_point_checklist": {
-  "sessions": 36,
-  "trigger_sessions": 1,
+  "sessions": 37,
+  "trigger_sessions": 2,
   "max_met": 3,
   "met_sessions_by_condition": {
-   "sentiment": 12,
-   "easing": 19,
-   "earnings": 12
+   "sentiment": 13,
+   "easing": 20,
+   "earnings": 13
   },
   "first_met": {
    "sentiment": "2026-10-27",
@@ -3201,18 +3223,18 @@
    "earnings": "2026-11-24"
   },
   "latest": {
-   "market_date": "2026-12-10",
-   "met": 2,
-   "near": 2,
-   "qqq_close": 632.21,
-   "recorded_at": "2026-12-10T21:30:17.309821+00:00",
+   "market_date": "2026-12-11",
+   "met": 3,
+   "near": 1,
+   "qqq_close": 640.19,
+   "recorded_at": "2026-12-11T21:29:19.595007+00:00",
    "statuses": {
     "earnings": "met",
     "easing": "met",
-    "sentiment": "near",
+    "sentiment": "met",
     "yield_10y": "near"
    },
-   "trigger": false,
+   "trigger": true,
    "v": 1
   }
  },

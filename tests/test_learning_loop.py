@@ -163,3 +163,54 @@ with tempfile.TemporaryDirectory() as d:
         assert sorted(w["view_id"] for w in st["written"]) == sorted(f"id-{t}" for t in ll.TOPICS), st
     assert len(ll.VIEWS.read_text(encoding="utf-8").splitlines()) == len(ll.TOPICS)  # nothing appended
 print("PASS learning loop: a second run for the same session keeps that session's views")
+
+
+# W50 review (2026-12-13): ai_semis wrote the same "SMH underperforms QQQ" view on 12/09, 12/10 and 12/11. Under
+# pass_gate_v1 they merge into one, so a topic with a view < 10 sessions old is not re-asked (unless the drawdown
+# type changed); abstentions do not block; the boundary is exactly 10 sessions.
+_v = lambda s, t="ai_semis", d="view": {"session": s, "topic": t, "decision": d}
+assert ll.open_recent_topics([_v("2026-12-09"), _v("2026-12-10"), _v("2026-12-07", "gold", "abstain")],
+                             "2026-12-11", False) == {"ai_semis": "2026-12-10"}
+assert ll.open_recent_topics([_v("2026-12-09")], "2026-12-11", True) == {}
+assert ll.open_recent_topics([_v("2026-12-11")], "2026-12-11", False) == {}          # same session: handled elsewhere
+assert len(ll.tc.sessions_between("2026-12-09", "2026-12-23")) == 10
+assert ll.open_recent_topics([_v("2026-12-09")], "2026-12-23", False) == {}          # 10 sessions later: look again
+assert ll.open_recent_topics([_v("2026-12-09")], "2026-12-22", False) == {"ai_semis": "2026-12-09"}
+
+# the scoring rule is stated in the prompt and written into each view as plain Chinese
+_pr2 = ll.prompt_for("nasdaq", _ctx, contract)
+assert "relative_return = (QQQ close / start close - 1) - (0)" in _pr2 and "do not add other conditions" in _pr2
+assert "SMH close / start close - 1) - (QQQ close / start close - 1)" in ll.prompt_for("ai_semis", _ctx, contract)
+_rv = ll.view_row("2026-12-10", "nasdaq", {**v, "horizon": 20}, {"price": {"close": 632.21}, "authors": {}}, chash, "p",
+                  datetime(2026, 12, 10, 21, 30, tzinfo=timezone.utc), "m")
+assert _rv["scored_as_zh"] == "2027-01-11 收盘时，QQQ 收盘价低于写观点当天的收盘价算对，否则算错。按写下当天固定的规则打分，事后不改。", _rv
+_rb = ll.view_row("2026-12-10", "ai_semis", {**v, "direction": "outperform", "horizon": 60},
+                  {"price": {"close": 413.47}, "bench_price": {"close": 632.21}, "authors": {}}, chash, "p",
+                  datetime(2026, 12, 10, 21, 30, tzinfo=timezone.utc), "m")
+assert _rb["scored_as_zh"].startswith("2027-03-10 收盘时，SMH 的涨跌幅高于 QQQ"), _rb
+assert "scored_as_zh" not in ab
+
+# end to end: every picked topic already has a recent view -> no call, status says why
+with tempfile.TemporaryDirectory() as d:
+    d = Path(d)
+    ll.VIEWS, ll.OUTCOMES, ll.STATUS = d / "v.jsonl", d / "o.jsonl", d / "s.json"
+    ll.fetch_json = lambda *a, **k: (_ for _ in ()).throw(OSError("no network in tests"))
+    latest = max(ll.load_closes()["QQQ"])
+    prev = ll.tc.previous_session(__import__("datetime").date.fromisoformat(latest)).isoformat()
+    ll.VIEWS.write_text("".join(json.dumps({**done, "session": prev, "topic": t, "view_id": f"p-{t}"}) + "\n"
+                                for t in ll.TOPICS), encoding="utf-8")
+    _orig_plan = ll.plan
+    ll.plan = lambda ctxs, m: [{"topic": t, "score": 2, "why_zh": ["FIXTURE"]} for t in list(ll.TOPICS)[:3]]
+    ll.regime_change = (lambda f: (lambda hist: {**f(hist), "changed": False}))(ll.regime_change)
+    os.environ["LEARNING_LOOP_LIVE"] = "1"
+    try:
+        assert ll.main(["--now", f"{latest}T23:30:00+00:00"]) == 0
+    finally:
+        os.environ.pop("LEARNING_LOOP_LIVE", None)
+        ll.plan = _orig_plan
+    st = json.loads(ll.STATUS.read_text(encoding="utf-8"))
+    if not str(st["skipped_reason_zh"]).startswith("价格数据未到"):
+        assert st["planned"] == [] and len(st["deferred"]) == 3, st
+        assert st["skipped_reason_zh"] == "今天值得看的主题都有不到 10 个交易日的观点，不重复写", st
+    assert len(ll.VIEWS.read_text(encoding="utf-8").splitlines()) == len(ll.TOPICS)   # no call, nothing appended
+print("PASS learning loop: recent same-topic views are not re-asked; scoring rule stated in prompt and view")

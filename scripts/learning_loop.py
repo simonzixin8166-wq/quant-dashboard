@@ -184,6 +184,26 @@ def plan(topic_ctx: dict, matured_topics: set) -> list:
     return [{"topic": k, "score": s, "why_zh": w} for s, k, w in picks[:MAX_TOPICS]]
 
 
+RECENT_VIEW_SESSIONS = 10     # pass_gate_v1 §2: same topic and direction within 10 sessions counts as one view
+
+
+def open_recent_topics(views: list, session: str, regime_changed: bool) -> dict:
+    """Topics with a view written fewer than RECENT_VIEW_SESSIONS sessions before `session` -> that view's session.
+
+    2026-12-09/10/11: ai_semis wrote "SMH underperforms QQQ" three days running from the same trend facts. Under
+    pass_gate_v1 those merge into one independent view, so the two extra calls added nothing but quota. A topic is
+    looked at again once its last view is 10 sessions old, or at once when the drawdown type changes."""
+    if regime_changed:
+        return {}
+    out = {}
+    for v in views:
+        if v.get("decision") != "view" or not v.get("session") or v["session"] >= session:
+            continue
+        if len(tc.sessions_between(v["session"], session)) < RECENT_VIEW_SESSIONS:
+            out[v["topic"]] = max(out.get(v["topic"], ""), v["session"])
+    return out
+
+
 # ----------------------------------------------------------------------------------------------- think
 
 def prompt_for(topic: str, ctx: dict, contract: dict) -> str:
@@ -195,6 +215,11 @@ def prompt_for(topic: str, ctx: dict, contract: dict) -> str:
         "do not invent data. Cite evidence only by the ids listed below.\n"
         f"Topic: {t['zh']} ({topic}). Instrument: {t['symbol']}. Benchmark: {bench}.\n"
         f"Allowed horizons (NYSE sessions): {contract['rules']['horizons_sessions']}.\n"
+        f"Scoring is fixed in advance and is the only test of the view: at the close of the horizon's last session, "
+        f"relative_return = ({t['symbol']} close / start close - 1) - "
+        f"({'0' if t['benchmark'] == 'CASH' else t['benchmark'] + ' close / start close - 1'}); 'outperform' is right "
+        "if relative_return > 0, 'underperform' if it is < 0. So invalidation_zh must state exactly that condition in "
+        "plain words; do not add other conditions (moving-average crossings, rate moves, intermediate prices).\n"
         f"Facts (JSON): {json.dumps(ctx, ensure_ascii=False, sort_keys=True)}\n"
         f"Evidence ids you may cite (exact strings, e.g. price:ret_60 means facts.price.ret_60): {json.dumps(ids)}\n"
         "Steps: 1) draft a view: direction 'outperform' or 'underperform' versus the benchmark over one horizon, the "
@@ -310,6 +335,19 @@ def next_open_utc(session: date) -> datetime:
     return datetime.combine(tc.next_session(session), time(9, 30), ET).astimezone(timezone.utc)
 
 
+def scored_as_zh(t: dict, direction: str, matures_on: str) -> str:
+    """The frozen scoring rule (config/system_view_contract.json hit_if) in plain Chinese, written with the view.
+
+    W50 review: 3 of the first 6 views wrote an invalidation that differs from how they are scored (e.g. "QQQ breaks
+    above its 200-day average" for a view scored on QQQ's 20-session return), so the record now says it outright."""
+    up = direction == "outperform"
+    if t["benchmark"] == "CASH":
+        cond = f"{t['symbol']} 收盘价{'高于' if up else '低于'}写观点当天的收盘价"
+    else:
+        cond = f"{t['symbol']} 的涨跌幅{'高于' if up else '低于'} {t['benchmark']}（都从写观点当天收盘算起）"
+    return f"{matures_on} 收盘时，{cond}算对，否则算错。按写下当天固定的规则打分，事后不改。"
+
+
 def view_row(session: str, topic: str, view: dict, ctx: dict, contract_hash: str, prompt: str, now_utc: datetime,
              model: str | None) -> dict:
     t = TOPICS[topic]
@@ -323,6 +361,8 @@ def view_row(session: str, topic: str, view: dict, ctx: dict, contract_hash: str
         "matures": ({str(view["horizon"]): tc.add_sessions(sess, view["horizon"]).isoformat()}
                     if view["decision"] == "view" else {}),
         "restated": restated(view, ctx) if view["decision"] == "view" else False,
+        **({"scored_as_zh": scored_as_zh(t, view["direction"], tc.add_sessions(sess, view["horizon"]).isoformat())}
+           if view["decision"] == "view" else {}),
         "captured_at": now_utc.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "attested_forward": now_utc < next_open_utc(sess),
         "contract_hash": contract_hash, "prompt_sha": sha(prompt.encode())[:16], "input_sha": sha(ctx)[:16],
@@ -448,6 +488,13 @@ def main(argv=None) -> int:
         picks = plan(ctxs, matured_topics)
         done_today = {(v["session"], v["topic"]) for v in views}
         picks = [p for p in picks if (session, p["topic"]) not in done_today]
+        recent = open_recent_topics(views, session, bool(regime.get("changed")))
+        deferred = [{"topic": p["topic"], "reason_zh": f"{recent[p['topic']]} 已写过同主题观点，不到 "
+                     f"{RECENT_VIEW_SESSIONS} 个交易日，按及格线会合并成同一个观点，不重复写"}
+                    for p in picks if p["topic"] in recent]
+        picks = [p for p in picks if p["topic"] not in recent]
+        if deferred:
+            status["deferred"] = deferred
         status["planned"] = picks
         # A later run for the same session (e.g. a late duplicate Daily) keeps what that session already wrote.
         status["written"] = [{"topic": v["topic"], "decision": v["decision"], "view_id": v["view_id"]}
@@ -479,6 +526,8 @@ def main(argv=None) -> int:
             status["skipped_reason_zh"] = "演练模式（LEARNING_LOOP_LIVE 未开启），不调用 Gemini"
         elif status["written"]:
             status["skipped_reason_zh"] = "本交易日已写过观点，不重复"
+        elif deferred:
+            status["skipped_reason_zh"] = "今天值得看的主题都有不到 10 个交易日的观点，不重复写"
         else:
             status["skipped_reason_zh"] = "今天没有值得研究的变化"
 

@@ -64,3 +64,22 @@ assert sig["trigger_10"] is True
 assert sig["status"] in {"watch","candidate","risk"}
 assert "不修改TQQQ X2" in sig["guardrail"]
 assert sig["source_method"]["author"].startswith("lionhill")
+
+# 2026-12-11/12: the late follow-up Daily (~01:30Z) built X2 from Yahoo 5y data ending one session earlier than the
+# close-run Daily had already written; docs/data.json rolled back to the older session and today_actions marked
+# tqqq_x2 untrusted. A later run must never replace a newer closed-session state with an older one.
+from opportunity_strategy import keep_newer_tqqq_x2
+_old = {"available": True, "date": "2026-12-11", "rule": "hard_exit", "target_position": 0, "changed": False}
+_new = {"available": True, "date": "2026-12-10", "rule": "hard_exit", "target_position": 0, "changed": False}
+_kept = keep_newer_tqqq_x2(_new, _old)
+assert _kept["date"] == "2026-12-11" and _kept["kept_from_previous_run"]["rejected_date"] == "2026-12-10"
+assert "kept_from_previous_run" not in _old                      # the previous state itself is not mutated
+_newer = dict(_new, date="2026-12-14")
+assert keep_newer_tqqq_x2(_newer, _old) is _newer                # a newer session always wins
+_same = dict(_new, date="2026-12-11", rule="hold")
+assert keep_newer_tqqq_x2(_same, _old) is _same                  # same session: the fresh computation wins
+assert keep_newer_tqqq_x2({"available": False, "error": "x"}, _old)["available"] is False   # errors stay visible
+assert keep_newer_tqqq_x2(_new, None) is _new and keep_newer_tqqq_x2(_new, {"available": False}) is _new
+_src = (Path(__file__).resolve().parents[1] / "scripts" / "fetch_and_build.py").read_text(encoding="utf-8")
+assert 'keep_newer_tqqq_x2(build_tqqq_x2_strategy(' in _src and 'old_data.get("tqqq_x2")' in _src
+print("test_opportunity_strategy.py: X2 no-rollback guard passed")

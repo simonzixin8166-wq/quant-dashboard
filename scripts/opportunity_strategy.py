@@ -209,6 +209,27 @@ def build_leaps_radar(asset_rows, vix_value=None):
     }
 
 
+def keep_newer_tqqq_x2(new, old):
+    """Never let a later run replace a newer closed-session X2 state with an older one.
+
+    2026-12-11 and 12-12: the late follow-up Daily (~01:30Z, after 20:15 ET) got a Yahoo 5y QQQ/VIX pair whose
+    latest common session was one day older than the close-run Daily had already written (12/10 instead of
+    12/11; 12/09 instead of 12/10), so docs/data.json rolled back and today_actions marked tqqq_x2 untrusted.
+    The previous state is kept unchanged and labelled as such; any newer or same-date result still wins.
+    """
+    new, old = new or {}, old or {}
+    if not (new.get("available") and old.get("available")):
+        return new
+    n, o = str(new.get("date") or ""), str(old.get("date") or "")
+    if not (n and o and n < o):
+        return new
+    kept = dict(old)
+    kept["kept_from_previous_run"] = {"rejected_date": n, "kept_date": o,
+                                      "reason_zh": f"本次行情只到 {n}，比上一次已算出的 {o} 旧，保留上一次结果，不回退"}
+    print(f"::notice title=TQQQ X2::kept {o}; this run's data ended {n} (older), not rolled back")
+    return kept
+
+
 def merge_alert_history(previous, tqqq, leaps, limit=None):
     items = [dict(item) for item in (previous or []) if isinstance(item, dict)]
     if tqqq.get("available") and (tqqq.get("changed") or tqqq.get("target_position") != 67):

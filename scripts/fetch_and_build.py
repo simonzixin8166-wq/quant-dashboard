@@ -5,11 +5,13 @@ import pandas as pd
 import warnings
 from zoneinfo import ZoneInfo
 try:
-    from opportunity_strategy import build_tqqq_x2_strategy, build_leaps_radar, build_leverage_rebound_signal, merge_alert_history
+    from opportunity_strategy import (build_tqqq_x2_strategy, build_leaps_radar, build_leverage_rebound_signal,
+                                      merge_alert_history, keep_newer_tqqq_x2)
 except ModuleNotFoundError:
     import sys
     sys.path.insert(0, os.path.dirname(__file__))
-    from opportunity_strategy import build_tqqq_x2_strategy, build_leaps_radar, merge_alert_history
+    from opportunity_strategy import (build_tqqq_x2_strategy, build_leaps_radar, build_leverage_rebound_signal,
+                                      merge_alert_history, keep_newer_tqqq_x2)
 
 warnings.filterwarnings("ignore")
 
@@ -1338,7 +1340,8 @@ def build():
     except Exception: qqq_strategy_rows = strategy_rows.get("QQQ", [])
     try: vix_strategy_rows = fetch_yahoo_index("%5EVIX", range_="5y")
     except Exception: vix_strategy_rows = []
-    tqqq_x2 = build_tqqq_x2_strategy(qqq_strategy_rows, vix_strategy_rows, recorded_position=0)
+    tqqq_x2 = keep_newer_tqqq_x2(build_tqqq_x2_strategy(qqq_strategy_rows, vix_strategy_rows, recorded_position=0),
+                                 old_data.get("tqqq_x2"))
     leaps_radar = build_leaps_radar(strategy_rows, vix_data.get("close") if "error" not in vix_data else None)
     leverage_rebound = build_leverage_rebound_signal(
         qqq_strategy_rows, vix_strategy_rows, tqqq_x2, leaps_radar,

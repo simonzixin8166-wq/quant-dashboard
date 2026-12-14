@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import learning_loop as ll  # noqa: E402
 
+ll.MEMORY_DIR = Path(tempfile.mkdtemp()) / "memory"   # never write the experience-memory snapshot into the repo
+
 contract, chash = ll.load_contract()
 assert contract["contract_id"] == "svc-1.0" and contract["rules"]["horizons_sessions"] == [20, 60]
 assert set(contract["rules"]["topics"]) == set(ll.TOPICS)
@@ -214,3 +216,25 @@ with tempfile.TemporaryDirectory() as d:
         assert st["skipped_reason_zh"] == "今天值得看的主题都有不到 10 个交易日的观点，不重复写", st
     assert len(ll.VIEWS.read_text(encoding="utf-8").splitlines()) == len(ll.TOPICS)   # no call, nothing appended
 print("PASS learning loop: recent same-topic views are not re-asked; scoring rule stated in prompt and view")
+
+
+# 2026-12-14 experience memory v0: the loop writes the snapshot for its session but does not put it in the prompt yet
+with tempfile.TemporaryDirectory() as d:
+    d = Path(d)
+    ll.VIEWS, ll.OUTCOMES, ll.STATUS = d / "v.jsonl", d / "o.jsonl", d / "s.json"
+    latest = max(ll.load_closes()["QQQ"])
+    assert ll.main(["--now", f"{latest}T23:30:00+00:00"]) == 0      # live off: no Gemini call
+    st = json.loads(ll.STATUS.read_text(encoding="utf-8"))
+    if not str(st.get("skipped_reason_zh")).startswith("价格数据未到"):
+        m = st["memory"]
+        assert m["in_prompt"] is False and ("sha256" in m or "error" in m), m
+        if "sha256" in m:
+            assert json.loads((ll.MEMORY_DIR / "latest.json").read_text(encoding="utf-8"))["sha256"] == m["sha256"]
+            assert set(m["items"]) == set(ll.TOPICS), m
+print("PASS learning loop: experience memory snapshot recorded, not in the prompt")
+
+# experience memory has its own tests; run them here so the existing CI list covers them without a workflow change
+import subprocess  # noqa: E402
+r = subprocess.run([sys.executable, str(Path(__file__).with_name("test_experience_memory.py"))], capture_output=True, text=True)
+print(r.stdout.strip())
+assert r.returncode == 0, r.stderr

@@ -48,6 +48,7 @@ CONTRACT = ROOT / "config" / "system_view_contract.json"
 VIEWS = ROOT / "research" / "archive" / "system_views.jsonl"
 OUTCOMES = ROOT / "research" / "archive" / "system_view_outcomes.jsonl"
 STATUS = ROOT / "research" / "learning_loop" / "status.json"
+MEMORY_DIR = ROOT / "research" / "learning_loop" / "memory"
 CLAIMS_URL = "https://raw.githubusercontent.com/simonzixin8166-wq/wxc-bot/main/state/author_claims_hp.json"
 SHADOW_URL = "https://raw.githubusercontent.com/simonzixin8166-wq/wxc-bot/main/research/shadow/gemini_shadow_daily.jsonl"
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
@@ -478,6 +479,21 @@ def main(argv=None) -> int:
     if latest != session:
         status["skipped_reason_zh"] = f"价格数据未到 {session}（最新 {latest}）"
     else:
+        # experience memory v0 (W50 gap 1): snapshot only, not in the prompt yet (shadow arm from 12/22); never blocks
+        try:
+            import experience_memory as em
+            snap = em.build(session)
+            MEMORY_DIR.mkdir(parents=True, exist_ok=True)
+            (MEMORY_DIR / "latest.json").write_text(json.dumps(snap, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            log = MEMORY_DIR / "snapshots.jsonl"
+            if not any(r.get("session") == session and r.get("sha256") == snap["sha256"] for r in read_jsonl(log)):
+                with log.open("a", encoding="utf-8") as f:
+                    f.write(json.dumps({"session": session, "sha256": snap["sha256"], "version": snap["version"],
+                                        "items": sum(len(v) for v in snap["topics"].values())}) + "\n")
+            status["memory"] = {"sha256": snap["sha256"], "version": snap["version"],
+                                "items": {k: len(v) for k, v in snap["topics"].items()}, "in_prompt": False}
+        except Exception as e:  # noqa: BLE001
+            status["memory"] = {"error": f"{type(e).__name__}: {e}"[:200], "in_prompt": False}
         try:
             claims = (fetch_json(CLAIMS_URL) or {}).get("claims") or []
         except Exception:  # noqa: BLE001

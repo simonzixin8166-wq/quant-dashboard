@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""Experience memory v0 ("总结" step of the learning loop): what happened after similar situations.
+
+Design: Claude project claude/research/experience_memory_v0_design_2026-12-14.md (W50 gap 1).
+
+For each learning-loop topic it builds at most a few short, factual summaries from outcomes that had already
+matured on or before the session (the loop writes its views after that session's close), so a view can cite
+"memory:..." evidence. It reads only append-only ledgers the system already keeps; no network, no Gemini call.
+
+Rules (design §3):
+  - only outcomes matured on or before `session` (the newest matured date is recorded per item);
+  - fewer than MIN_N outcomes -> the count only, no rate, no mean;
+  - genuine forward and after-the-fact reconstruction are never mixed; every item says which it is;
+  - facts only ("n times, k up"), never "so buy / sell";
+  - the snapshot is deterministic for a given session and ledgers, and its sha256 is logged.
+
+v0 writes the snapshot only. Feeding it to the loop's prompt starts as a shadow arm (design §4, from 12/22).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import trading_calendar as tc  # noqa: E402
+
+VERSION = "em-0.1"
+MIN_N = 20                     # pass_gate_v1 §5: fewer than 20 matured -> count only
+ARCHIVE = ROOT / "research" / "archive"
+EVENTS = ROOT / "research" / "macro_events" / "event_outcome_records"
+OUT_DIR = ROOT / "research" / "learning_loop" / "memory"
+
+SEMIS = {"NVDA", "AMD", "AVGO", "TSM", "MU", "SMH", "SOXX"}
+# which kinds of memory bear on which topic (learning_loop.TOPICS)
+TOPIC_SOURCES = {
+    "nasdaq": ("macro", "event", "self"),
+    "rates_tech": ("macro", "event", "self"),
+    "ai_semis": ("fwd", "self"),
+    "gold": ("self",),
+}
+
+
+def read_jsonl(p: Path) -> list:
+    if not p.exists():
+        return []
+    return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> list:
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [round(c - h, 3), round(c + h, 3)]
+
+
+def summarise(rets: list, ups: int, last: str) -> dict:
+    """Count always; rate, interval and mean only from MIN_N on."""
+    n = len(rets)
+    out = {"n": n, "latest_matured": last}
+    if n >= MIN_N:
+        out.update({"up": ups, "up_rate": round(ups / n, 3), "up_rate_ci95": wilson(ups, n),
+                    "mean_return_pct": round(sum(rets) / n, 2)})
+    else:
+        out["note_zh"] = f"样本不足 {MIN_N}，只给数量"
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ sources
+
+def macro_items(session: str) -> list:
+    """Same macro regime as the newest observation known at `session`: SPY over the next 20 sessions (genuine forward).
+
+    The full six-part key rarely repeats within a few months (n=0 on 2026-12-11), so when it has fewer than MIN_N
+    matured outcomes the match falls back to the rates and real-yield parts only, and the item says so."""
+    obs = [o for o in read_jsonl(ARCHIVE / "macro_regime_observations.jsonl") if o.get("as_of", "") <= session]
+    if not obs:
+        return []
+    cur = max(obs, key=lambda o: o["as_of"])
+    key = cur.get("regime_key") or ""
+    rows = [r for r in read_jsonl(ARCHIVE / "macro_regime_outcomes.jsonl")
+            if r.get("horizon_sessions") == 20 and r.get("horizon_end", "9") <= session
+            and r.get("spy_return_pct") is not None]
+    match, level = [r for r in rows if r.get("regime_key") == key], "full"
+    if len(match) < MIN_N:
+        short = "|".join(key.split("|")[:2])
+        match, level, key = [r for r in rows if "|".join(r.get("regime_key", "").split("|")[:2]) == short], "rates_real_yield", short
+    rets = [r["spy_return_pct"] for r in match]
+    s = summarise(rets, sum(1 for x in rets if x > 0), max((r["horizon_end"] for r in match), default=None))
+    what = ("宏观状态与今天相同" if level == "full" else "利率和实际利率状态与今天相同") + f"（{key}）时，之后 20 个交易日 SPY 的表现"
+    return [{"id": f"memory:macro:{key}:20", "kind": "genuine_forward", "match": level, "what_zh": what,
+             "regime_as_of": cur["as_of"], "note_overlap_zh": "相邻交易日的观察期重叠，样本不完全独立", **s}]
+
+
+def expectations() -> dict:
+    """decision bucket -> what the forward contract expects (fsc-1.0), e.g. 等待修复 -> underperform_qqq."""
+    p = ROOT / "config" / "forward_scoring_contract.json"
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    out = {}
+
+    def walk(x):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if isinstance(v, dict) and "expect" in v:
+                    out[k] = v["expect"]
+                else:
+                    walk(v)
+    walk(d)
+    return out
+
+
+EXPECT_ZH = {"underperform_qqq": "预期跑输 QQQ", "outperform_qqq": "预期跑赢 QQQ"}
+
+
+def fwd_items(session: str) -> list:
+    """Semiconductor names in the daily forward ledger: 20-session hit by decision bucket (genuine forward only).
+    A name stays in a bucket for many days, so rows overlap; the item gives the number of distinct names too."""
+    by, exp = {}, expectations()
+    for r in read_jsonl(ARCHIVE / "forward_outcomes.jsonl"):
+        if (r.get("group") != "genuine_forward" or r.get("h") != 20 or r.get("symbol") not in SEMIS
+                or r.get("hit") not in (True, False) or r.get("matures_on", "9") > session):
+            continue
+        by.setdefault(r.get("decision") or "?", []).append(r)
+    out = []
+    for dec in sorted(by):
+        rows = by[dec]
+        rets = [100 * (r.get("excess_vs_qqq") or 0) for r in rows]
+        s = summarise(rets, sum(1 for r in rows if r["hit"]), max(r["matures_on"] for r in rows))
+        if "up" in s:   # for this source "up" means the bucket's call was right
+            s["hit"], s["hit_rate"], s["hit_rate_ci95"] = s.pop("up"), s.pop("up_rate"), s.pop("up_rate_ci95")
+            s["mean_excess_vs_qqq_pct"] = s.pop("mean_return_pct")
+        e = EXPECT_ZH.get(exp.get(dec), exp.get(dec) or "预期未登记")
+        out.append({"id": f"memory:fwd:semis:{dec}:20", "kind": "genuine_forward",
+                    "what_zh": f"半导体个股被系统归为「{dec}」（{e}）后，20 个交易日这个预期对了几次",
+                    "distinct_symbols": len({r["symbol"] for r in rows}),
+                    "note_overlap_zh": "同一只股票连续多天计入，样本不独立", **s})
+    return out
+
+
+def event_items(session: str) -> list:
+    """Each released CPI/PPI: QQQ from the day before release to the newest checkpoint known at `session`."""
+    out = []
+    for p in sorted(EVENTS.glob("*.jsonl")) if EVENTS.exists() else []:
+        rows = [r for r in read_jsonl(p) if r.get("session", "9") <= session]
+        base = next((r for r in rows if r.get("checkpoint") == "T-1"), None)
+        after = [r for r in rows if r.get("checkpoint", "").startswith("T") and r.get("checkpoint") != "T-1"]
+        if not base or not after:
+            continue
+        last = max(after, key=lambda r: r["session"])
+        q0, q1 = base["market"]["closes"].get("QQQ"), last["market"]["closes"].get("QQQ")
+        if not q0 or not q1:
+            continue
+        out.append({"id": f"memory:event:{base['event']}", "kind": "genuine_record",
+                    "what_zh": f"{base['event']} 发布前一天到 {last['checkpoint']}（{last['session']}）QQQ 的变化",
+                    "qqq_change_pct": round(100 * (q1 / q0 - 1), 2), "checkpoint": last["checkpoint"],
+                    "latest_matured": last["session"], "n": 1, "note_zh": "单次事件，只是事实，不是规律"})
+    return out[-3:]
+
+
+def self_items(session: str, topic: str) -> list:
+    """The system's own matured views on this topic (from 2027-01-11 on); empty until then."""
+    rows = [r for r in read_jsonl(ARCHIVE / "system_view_outcomes.jsonl")
+            if r.get("topic") == topic and r.get("hit") is not None and (r.get("matures_on") or "9") <= session]
+    if not rows:
+        return []
+    s = summarise([0.0] * len(rows), sum(1 for r in rows if r["hit"]), max(r["matures_on"] for r in rows))
+    for k in ("mean_return_pct",):
+        s.pop(k, None)
+    if "up" in s:
+        s["hit"], s["hit_rate"], s["hit_rate_ci95"] = s.pop("up"), s.pop("up_rate"), s.pop("up_rate_ci95")
+    return [{"id": f"memory:self:{topic}", "kind": "genuine_forward",
+             "what_zh": "系统自己在这个主题上已到期观点的打分", **s}]
+
+
+# ------------------------------------------------------------------------------------------------ build
+
+def build(session: str) -> dict:
+    shared = {"macro": macro_items(session), "fwd": fwd_items(session), "event": event_items(session)}
+    topics = {}
+    for topic, kinds in TOPIC_SOURCES.items():
+        items = []
+        for k in kinds:
+            items += self_items(session, topic) if k == "self" else shared[k]
+        topics[topic] = items
+    body = {"version": VERSION, "session": session, "min_n": MIN_N, "topics": topics,
+            "production_use": False, "rules_zh": "只用该交易日收盘前已到期的结果；样本不足 20 只给数量；只给事实，不给买卖结论"}
+    body["sha256"] = hashlib.sha256(json.dumps(body, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    return body
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--now", help="UTC ISO time (tests)")
+    ap.add_argument("--out-dir", default=str(OUT_DIR))
+    a = ap.parse_args(argv)
+    now = datetime.fromisoformat(a.now.replace("Z", "+00:00")) if a.now else datetime.now(timezone.utc)
+    session = tc.expected_latest_completed_session(now).isoformat()
+    snap = build(session)
+    out = Path(a.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "latest.json").write_text(json.dumps(snap, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    log = out / "snapshots.jsonl"
+    seen = {(r["session"], r["sha256"]) for r in read_jsonl(log)}
+    if (session, snap["sha256"]) not in seen:
+        with log.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"session": session, "sha256": snap["sha256"], "version": VERSION,
+                                "items": sum(len(v) for v in snap["topics"].values())}) + "\n")
+    print(f"::notice title=Experience memory::{session} items="
+          + ",".join(f"{k}:{len(v)}" for k, v in snap["topics"].items()) + f" sha={snap['sha256'][:12]}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

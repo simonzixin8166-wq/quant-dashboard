@@ -1,6 +1,6 @@
 {
   "version": "6.11.1",
-  "generated_at": "2026-12-12T01:33:54.021100+00:00",
+  "generated_at": "2026-12-14T21:29:33.762158+00:00",
   "mode": "research_only",
   "evidence_provenance": "historical_replay_post_rule_design",
   "forward_evidence_mixed": false,
@@ -44,7 +44,7 @@
     }
   },
   "summary": {
-    "raw_events": 1763,
+    "raw_events": 1764,
     "effective_clusters": 951,
     "replayable_playbooks": 3,
     "blocked_playbooks": 0,
@@ -243,18 +243,18 @@
       ],
       "horizons": {
         "5": {
-          "raw_n": 124,
-          "effective_n": 55,
-          "aligned_rate": 0.5887096774193549,
+          "raw_n": 125,
+          "effective_n": 56,
+          "aligned_rate": 0.584,
           "aligned_rate_ci95": {
-            "low": 0.5007047839959217,
-            "high": 0.6713833648952484
+            "low": 0.49635008136364206,
+            "high": 0.666640932493359
           },
-          "avg_return": 0.012057433634849235,
-          "median_return": 0.012548459298826309,
-          "avg_mae": -0.041401797573192664,
-          "avg_mfe": 0.05183870745294502,
-          "avg_excess_vs_qqq": 0.003443953373973811
+          "avg_return": 0.011716032635371104,
+          "median_return": 0.012511899904800838,
+          "avg_mae": -0.04131552472300645,
+          "avg_mfe": 0.0516270158922103,
+          "avg_excess_vs_qqq": 0.003324472807208797
         },
         "20": {
           "raw_n": 120,
@@ -624,7 +624,7 @@
     "CP-02:hard_exit": {
       "playbook_id": "CP-02",
       "state_detail": "hard_exit",
-      "raw_events": 120,
+      "raw_events": 121,
       "effective_clusters": 88,
       "independent_dates": [
         "2000-04-04",
@@ -1146,17 +1146,17 @@
       ],
       "horizons": {
         "5": {
-          "raw_n": 38,
-          "effective_n": 33,
-          "aligned_rate": 0.5,
+          "raw_n": 39,
+          "effective_n": 34,
+          "aligned_rate": 0.5128205128205128,
           "aligned_rate_ci95": {
-            "low": 0.34849928364395105,
-            "high": 0.6515007163560489
+            "low": 0.36199362884457964,
+            "high": 0.6613482467013799
           },
-          "avg_return": -0.003634351189788995,
-          "median_return": 0.000894781312796411,
-          "avg_mae": -0.028873974162325445,
-          "avg_mfe": 0.022776837426684238,
+          "avg_return": -0.004031587667698624,
+          "median_return": -0.0019106341362313817,
+          "avg_mae": -0.028630011903664546,
+          "avg_mfe": 0.022721057784668586,
           "avg_excess_vs_qqq": null
         },
         "20": {
@@ -1525,6 +1525,25 @@
   },
   "recent_replay_events": [
     {
+      "playbook_id": "CP-02",
+      "entity_key": "CP-02:TQQQ",
+      "symbol": "TQQQ",
+      "evaluation_asset": "QQQ",
+      "event_date": "2026-12-14",
+      "state_detail": "hard_exit",
+      "objective_group": "risk_reduction",
+      "expected_direction": "bearish",
+      "baseline_close": 631.81,
+      "rule_hash": "f89277cd0b6f80aa2682799ee45d3c02a0cd76633d855cb0621557bc18db8fb5",
+      "evidence_provenance": "historical_replay_post_rule_design",
+      "scoreable": true,
+      "outcomes": {
+        "5": null,
+        "20": null,
+        "60": null
+      }
+    },
+    {
       "playbook_id": "CP-01",
       "entity_key": "CP-01:VGT",
       "symbol": "VGT",
@@ -1589,7 +1608,15 @@
       "evidence_provenance": "historical_replay_post_rule_design",
       "scoreable": true,
       "outcomes": {
-        "5": null,
+        "5": {
+          "maturity_date": "2026-12-14",
+          "return": -0.030617691299917538,
+          "mae": -0.030617691299917538,
+          "mfe": 0.02537726236110438,
+          "benchmark_return": -0.019126573828264548,
+          "excess_vs_benchmark": -0.01149111747165299,
+          "aligned": false
+        },
         "20": null,
         "60": null
       }
@@ -1608,7 +1635,15 @@
       "evidence_provenance": "historical_replay_post_rule_design",
       "scoreable": true,
       "outcomes": {
-        "5": null,
+        "5": {
+          "maturity_date": "2026-12-14",
+          "return": -0.019126573828264548,
+          "mae": -0.0193594460745502,
+          "mfe": 0.0206014313880738,
+          "benchmark_return": null,
+          "excess_vs_benchmark": null,
+          "aligned": true
+        },
         "20": null,
         "60": null
       }
@@ -6039,47 +6074,6 @@
           "mfe": 0.2669398907103824,
           "benchmark_return": 0.2627339812814975,
           "excess_vs_benchmark": -0.0001656752705685438,
-          "aligned": true
-        }
-      }
-    },
-    {
-      "playbook_id": "CP-01",
-      "entity_key": "CP-01:QQQM",
-      "symbol": "QQQM",
-      "event_date": "2025-04-21",
-      "state_detail": "tier2",
-      "previous_level": 1,
-      "baseline_close": 178.4,
-      "rule_hash": "d9b0fd2812a09d4709f4df173bf6d816f4dc58c89debde69866841ca7f391c5e",
-      "evidence_provenance": "historical_replay_post_rule_design",
-      "scoreable": true,
-      "outcomes": {
-        "5": {
-          "maturity_date": "2025-04-28",
-          "return": 0.09030269058295959,
-          "mae": 0.009977578475336424,
-          "mfe": 0.09579596412556057,
-          "benchmark_return": 0.0907390732146569,
-          "excess_vs_benchmark": -0.0004363826316973185,
-          "aligned": true
-        },
-        "20": {
-          "maturity_date": "2025-05-19",
-          "return": 0.2048206278026905,
-          "mae": 0.009977578475336424,
-          "mfe": 0.20577354260089686,
-          "benchmark_return": 0.205259633811272,
-          "excess_vs_benchmark": -0.0004390060085814884,
-          "aligned": true
-        },
-        "60": {
-          "maturity_date": "2025-07-17",
-          "return": 0.296244394618834,
-          "mae": 0.009977578475336424,
-          "mfe": 0.2973654708520179,
-          "benchmark_return": 0.2971300593382742,
-          "excess_vs_benchmark": -0.0008856647194401823,
           "aligned": true
         }
       }

@@ -1,0 +1,131 @@
+{
+ "version": "em-0.1",
+ "session": "2026-12-14",
+ "min_n": 20,
+ "topics": {
+  "nasdaq": [
+   {
+    "id": "memory:macro:STABLE|STABLE:20",
+    "kind": "genuine_forward",
+    "match": "rates_real_yield",
+    "what_zh": "利率和实际利率状态与今天相同（STABLE|STABLE）时，之后 20 个交易日 SPY 的表现",
+    "regime_as_of": "2026-12-14",
+    "note_overlap_zh": "相邻交易日的观察期重叠，样本不完全独立",
+    "n": 17,
+    "latest_matured": "2026-12-14",
+    "note_zh": "样本不足 20，只给数量"
+   },
+   {
+    "id": "memory:event:cpi_2026_09",
+    "kind": "genuine_record",
+    "what_zh": "cpi_2026_09 发布前一天到 T+10（2026-10-28）QQQ 的变化",
+    "qqq_change_pct": -2.42,
+    "checkpoint": "T+10",
+    "latest_matured": "2026-10-28",
+    "n": 1,
+    "note_zh": "单次事件，只是事实，不是规律"
+   },
+   {
+    "id": "memory:event:cpi_2026_11",
+    "kind": "genuine_record",
+    "what_zh": "cpi_2026_11 发布前一天到 T+1（2026-12-11）QQQ 的变化",
+    "qqq_change_pct": -2.06,
+    "checkpoint": "T+1",
+    "latest_matured": "2026-12-11",
+    "n": 1,
+    "note_zh": "单次事件，只是事实，不是规律"
+   }
+  ],
+  "rates_tech": [
+   {
+    "id": "memory:macro:STABLE|STABLE:20",
+    "kind": "genuine_forward",
+    "match": "rates_real_yield",
+    "what_zh": "利率和实际利率状态与今天相同（STABLE|STABLE）时，之后 20 个交易日 SPY 的表现",
+    "regime_as_of": "2026-12-14",
+    "note_overlap_zh": "相邻交易日的观察期重叠，样本不完全独立",
+    "n": 17,
+    "latest_matured": "2026-12-14",
+    "note_zh": "样本不足 20，只给数量"
+   },
+   {
+    "id": "memory:event:cpi_2026_09",
+    "kind": "genuine_record",
+    "what_zh": "cpi_2026_09 发布前一天到 T+10（2026-10-28）QQQ 的变化",
+    "qqq_change_pct": -2.42,
+    "checkpoint": "T+10",
+    "latest_matured": "2026-10-28",
+    "n": 1,
+    "note_zh": "单次事件，只是事实，不是规律"
+   },
+   {
+    "id": "memory:event:cpi_2026_11",
+    "kind": "genuine_record",
+    "what_zh": "cpi_2026_11 发布前一天到 T+1（2026-12-11）QQQ 的变化",
+    "qqq_change_pct": -2.06,
+    "checkpoint": "T+1",
+    "latest_matured": "2026-12-11",
+    "n": 1,
+    "note_zh": "单次事件，只是事实，不是规律"
+   }
+  ],
+  "ai_semis": [
+   {
+    "id": "memory:fwd:semis:修复候选:20",
+    "kind": "genuine_forward",
+    "what_zh": "半导体个股被系统归为「修复候选」（预期跑赢 QQQ）后，20 个交易日这个预期对了几次",
+    "distinct_symbols": 5,
+    "note_overlap_zh": "同一只股票连续多天计入，样本不独立",
+    "n": 25,
+    "latest_matured": "2026-12-14",
+    "hit": 3,
+    "hit_rate": 0.12,
+    "hit_rate_ci95": [
+     0.042,
+     0.3
+    ],
+    "mean_excess_vs_qqq_pct": -9.18
+   },
+   {
+    "id": "memory:fwd:semis:大跌机会候选:20",
+    "kind": "genuine_forward",
+    "what_zh": "半导体个股被系统归为「大跌机会候选」（预期跑赢 QQQ）后，20 个交易日这个预期对了几次",
+    "distinct_symbols": 1,
+    "note_overlap_zh": "同一只股票连续多天计入，样本不独立",
+    "n": 1,
+    "latest_matured": "2026-11-11",
+    "note_zh": "样本不足 20，只给数量"
+   },
+   {
+    "id": "memory:fwd:semis:等待修复:20",
+    "kind": "genuine_forward",
+    "what_zh": "半导体个股被系统归为「等待修复」（预期跑输 QQQ）后，20 个交易日这个预期对了几次",
+    "distinct_symbols": 5,
+    "note_overlap_zh": "同一只股票连续多天计入，样本不独立",
+    "n": 93,
+    "latest_matured": "2026-12-14",
+    "hit": 64,
+    "hit_rate": 0.688,
+    "hit_rate_ci95": [
+     0.588,
+     0.773
+    ],
+    "mean_excess_vs_qqq_pct": -5.98
+   },
+   {
+    "id": "memory:fwd:semis:高位观察:20",
+    "kind": "genuine_forward",
+    "what_zh": "半导体个股被系统归为「高位观察」（not_outperform_qqq）后，20 个交易日这个预期对了几次",
+    "distinct_symbols": 3,
+    "note_overlap_zh": "同一只股票连续多天计入，样本不独立",
+    "n": 4,
+    "latest_matured": "2026-11-06",
+    "note_zh": "样本不足 20，只给数量"
+   }
+  ],
+  "gold": []
+ },
+ "production_use": false,
+ "rules_zh": "只用该交易日收盘前已到期的结果；样本不足 20 只给数量；只给事实，不给买卖结论",
+ "sha256": "355cc22d70397c0fe7d5ceb6131023c63ef89d2f859dd5038a955b3ebb9ca0e5"
+}

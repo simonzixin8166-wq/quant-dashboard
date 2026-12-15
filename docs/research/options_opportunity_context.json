@@ -1,6 +1,6 @@
 {
   "version": "options-opportunity-context-1.1",
-  "generated_at": "2026-12-15T16:44:25.291553+00:00",
+  "generated_at": "2026-12-15T21:30:59.596276+00:00",
   "universe": [
     "QQQ",
     "SOFI",
@@ -10,72 +10,126 @@
     "TSLA"
   ],
   "ranked_scan_order": [
+    "LITE",
     "IREN",
-    "NVDA",
     "TSLA",
-    "LITE"
+    "NVDA"
   ],
   "records": {
-    "IREN": {
-      "symbol": "IREN",
-      "as_of": "2026-12-14",
-      "price_as_of": "2026-12-14",
+    "QQQ": {
+      "symbol": "QQQ",
+      "as_of": "2026-12-15",
+      "price_as_of": "2026-12-15",
       "support_as_of": "2026-12-15",
-      "inputs_aligned": false,
+      "inputs_aligned": true,
+      "status": "context_only",
+      "state": "context_only",
+      "scan_priority": "medium",
+      "strategy_preference": null,
+      "scan_lanes": [],
+      "research_modes": [],
+      "nearest_support": {
+        "low": 615.0,
+        "high": 626.53,
+        "strength": "强",
+        "distance_pct": 0.0,
+        "window": "1Y"
+      },
+      "rv20_ann_pct": 40.98,
+      "rv60_ann_pct": 32.48,
+      "garch20": {
+        "status": "arch_dependency_unavailable",
+        "horizon": 20
+      },
+      "context": {
+        "price": 626.38,
+        "rsi14": 39.23842592534508,
+        "dist_200ma": -0.0873425345122213,
+        "window_drawdown": -0.17890568621904002,
+        "nearest_support": {
+          "low": 615.0,
+          "high": 626.53,
+          "strength": "强",
+          "distance_pct": 0.0,
+          "window": "1Y"
+        },
+        "rv20_ann_pct": 40.98,
+        "rv60_ann_pct": 32.48,
+        "garch20_ann_pct": null,
+        "near_strong_support": true,
+        "forecast_vol_expanding": false,
+        "trend_constructive": false,
+        "structurally_weak": false
+      },
+      "reasons": [],
+      "required_before_strategy_candidate": [
+        "thesis_intact_or_explicit_index_case",
+        "live_option_chain",
+        "iv_rank_or_percentile",
+        "event_risk",
+        "bid_ask_liquidity",
+        "dte_delta_contract_fit"
+      ],
+      "semantic_boundary": "research_chain_scan_not_trade_action",
+      "trade_action": null,
+      "production_effect": "none"
+    },
+    "LITE": {
+      "symbol": "LITE",
+      "as_of": "2026-12-15",
+      "price_as_of": "2026-12-15",
+      "support_as_of": "2026-12-15",
+      "inputs_aligned": true,
       "status": "scan_context_ready",
       "state": "chain_scan_candidate",
       "scan_priority": "medium",
-      "strategy_preference": null,
+      "strategy_preference": {
+        "primary": "SELL_PUT",
+        "source": "user_strategy_preference",
+        "note": "High-volatility name; prioritize premium-selling research before long-call expressions."
+      },
       "scan_lanes": [
-        "SELL_PUT_CHAIN_SCAN",
-        "REVERSAL_CALL_RESEARCH"
+        "SELL_PUT_CHAIN_SCAN"
       ],
       "research_modes": [
-        "SELL_PUT_SCREEN",
-        "LEAPS_SCREEN"
+        "SELL_PUT_SCREEN"
       ],
       "nearest_support": {
-        "low": 11.8,
-        "high": 11.955,
+        "low": 575.0,
+        "high": 585.28,
         "strength": "强",
         "distance_pct": 0.0,
         "window": "90D"
       },
-      "rv20_ann_pct": 147.77,
-      "rv60_ann_pct": 123.7,
+      "rv20_ann_pct": 110.59,
+      "rv60_ann_pct": 112.25,
       "garch20": {
-        "status": "ok",
-        "horizon": 20,
-        "ann_vol_pct_avg": 118.45,
-        "ann_vol_pct_day1": 121.8,
-        "ann_vol_pct_day20": 115.66,
-        "omega": 1.54924184,
-        "alpha1": 0.02639075,
-        "beta1": 0.94039773
+        "status": "arch_dependency_unavailable",
+        "horizon": 20
       },
       "context": {
-        "price": 11.54,
-        "rsi14": 32.92852194528143,
-        "dist_200ma": -0.7084527852131983,
-        "window_drawdown": -0.8367912653626939,
+        "price": 585.18,
+        "rsi14": 48.22492597284945,
+        "dist_200ma": -0.2773901135001566,
+        "window_drawdown": -0.4880314960629921,
         "nearest_support": {
-          "low": 11.8,
-          "high": 11.955,
+          "low": 575.0,
+          "high": 585.28,
           "strength": "强",
           "distance_pct": 0.0,
           "window": "90D"
         },
-        "rv20_ann_pct": 147.77,
-        "rv60_ann_pct": 123.7,
-        "garch20_ann_pct": 118.45,
+        "rv20_ann_pct": 110.59,
+        "rv60_ann_pct": 112.25,
+        "garch20_ann_pct": null,
         "near_strong_support": true,
         "forecast_vol_expanding": false,
         "trend_constructive": false,
         "structurally_weak": true
       },
       "reasons": [
+        "preferred_sell_put_research",
         "strong_support_plus_volatility",
-        "oversold_near_support",
         "below_200ma_risk"
       ],
       "required_before_strategy_candidate": [
@@ -90,20 +144,16 @@
       "trade_action": null,
       "production_effect": "none"
     },
-    "NVDA": {
-      "symbol": "NVDA",
-      "as_of": "2026-12-14",
-      "price_as_of": "2026-12-14",
+    "IREN": {
+      "symbol": "IREN",
+      "as_of": "2026-12-15",
+      "price_as_of": "2026-12-15",
       "support_as_of": "2026-12-15",
-      "inputs_aligned": false,
+      "inputs_aligned": true,
       "status": "scan_context_ready",
       "state": "chain_scan_candidate",
       "scan_priority": "medium",
-      "strategy_preference": {
-        "primary": "SELL_PUT",
-        "source": "user_strategy_preference",
-        "note": "Prioritize cash-secured Sell Put research; live chain, support and event gates still apply."
-      },
+      "strategy_preference": null,
       "scan_lanes": [
         "SELL_PUT_CHAIN_SCAN",
         "REVERSAL_CALL_RESEARCH"
@@ -113,46 +163,39 @@
         "LEAPS_SCREEN"
       ],
       "nearest_support": {
-        "low": 120.0,
-        "high": 121.205,
+        "low": 11.7,
+        "high": 11.84,
         "strength": "强",
         "distance_pct": 0.0,
-        "window": "2Y"
+        "window": "90D"
       },
-      "rv20_ann_pct": 125.72,
-      "rv60_ann_pct": 79.37,
+      "rv20_ann_pct": 147.37,
+      "rv60_ann_pct": 123.52,
       "garch20": {
-        "status": "ok",
-        "horizon": 20,
-        "ann_vol_pct_avg": 55.78,
-        "ann_vol_pct_day1": 54.64,
-        "ann_vol_pct_day20": 56.4,
-        "omega": 1.27716323,
-        "alpha1": 0.23870673,
-        "beta1": 0.66106316
+        "status": "arch_dependency_unavailable",
+        "horizon": 20
       },
       "context": {
-        "price": 123.62,
-        "rsi14": 31.081904642611676,
-        "dist_200ma": -0.3817978431986241,
-        "window_drawdown": -0.4920491432797798,
+        "price": 11.85,
+        "rsi14": 34.288661534138384,
+        "dist_200ma": -0.69949961006379,
+        "window_drawdown": -0.8324069752641181,
         "nearest_support": {
-          "low": 120.0,
-          "high": 121.205,
+          "low": 11.7,
+          "high": 11.84,
           "strength": "强",
           "distance_pct": 0.0,
-          "window": "2Y"
+          "window": "90D"
         },
-        "rv20_ann_pct": 125.72,
-        "rv60_ann_pct": 79.37,
-        "garch20_ann_pct": 55.78,
+        "rv20_ann_pct": 147.37,
+        "rv60_ann_pct": 123.52,
+        "garch20_ann_pct": null,
         "near_strong_support": true,
         "forecast_vol_expanding": false,
         "trend_constructive": false,
         "structurally_weak": true
       },
       "reasons": [
-        "preferred_sell_put_research",
         "strong_support_plus_volatility",
         "oversold_near_support",
         "below_200ma_risk"
@@ -171,10 +214,10 @@
     },
     "TSLA": {
       "symbol": "TSLA",
-      "as_of": "2026-12-14",
-      "price_as_of": "2026-12-14",
+      "as_of": "2026-12-15",
+      "price_as_of": "2026-12-15",
       "support_as_of": "2026-12-15",
-      "inputs_aligned": false,
+      "inputs_aligned": true,
       "status": "scan_context_ready",
       "state": "chain_scan_candidate",
       "scan_priority": "medium",
@@ -187,38 +230,32 @@
       ],
       "nearest_support": {
         "low": 355.0,
-        "high": 367.99,
+        "high": 366.18,
         "strength": "超强",
         "distance_pct": 0.0,
         "window": "90D"
       },
-      "rv20_ann_pct": 72.87,
-      "rv60_ann_pct": 56.96,
+      "rv20_ann_pct": 72.75,
+      "rv60_ann_pct": 56.91,
       "garch20": {
-        "status": "ok",
-        "horizon": 20,
-        "ann_vol_pct_avg": 60.9,
-        "ann_vol_pct_day1": 61.01,
-        "ann_vol_pct_day20": 60.81,
-        "omega": 0.2061365,
-        "alpha1": 0.02153737,
-        "beta1": 0.96411219
+        "status": "arch_dependency_unavailable",
+        "horizon": 20
       },
       "context": {
-        "price": 362.57001,
-        "rsi14": 43.97271552236999,
-        "dist_200ma": -0.04489946915094281,
-        "window_drawdown": -0.2731591578926519,
+        "price": 366.2,
+        "rsi14": 45.36546910749645,
+        "dist_200ma": -0.03486529222952491,
+        "window_drawdown": -0.2658821495475844,
         "nearest_support": {
           "low": 355.0,
-          "high": 367.99,
+          "high": 366.18,
           "strength": "超强",
           "distance_pct": 0.0,
           "window": "90D"
         },
-        "rv20_ann_pct": 72.87,
-        "rv60_ann_pct": 56.96,
-        "garch20_ann_pct": 60.9,
+        "rv20_ann_pct": 72.75,
+        "rv60_ann_pct": 56.91,
+        "garch20_ann_pct": null,
         "near_strong_support": true,
         "forecast_vol_expanding": false,
         "trend_constructive": false,
@@ -239,76 +276,12 @@
       "trade_action": null,
       "production_effect": "none"
     },
-    "QQQ": {
-      "symbol": "QQQ",
-      "as_of": "2026-12-14",
-      "price_as_of": "2026-12-14",
-      "support_as_of": "2026-12-15",
-      "inputs_aligned": false,
-      "status": "context_only",
-      "state": "context_only",
-      "scan_priority": "low",
-      "strategy_preference": null,
-      "scan_lanes": [],
-      "research_modes": [],
-      "nearest_support": {
-        "low": 630.0,
-        "high": 633.31,
-        "strength": "中",
-        "distance_pct": 0.0,
-        "window": "2Y"
-      },
-      "rv20_ann_pct": 40.96,
-      "rv60_ann_pct": 32.47,
-      "garch20": {
-        "status": "ok",
-        "horizon": 20,
-        "ann_vol_pct_avg": 26.61,
-        "ann_vol_pct_day1": 28.38,
-        "ann_vol_pct_day20": 25.19,
-        "omega": 0.08371585,
-        "alpha1": 0.10781907,
-        "beta1": 0.84996046
-      },
-      "context": {
-        "price": 631.79999,
-        "rsi14": 40.664715793504804,
-        "dist_200ma": -0.07932274417470016,
-        "window_drawdown": -0.17180085693050973,
-        "nearest_support": {
-          "low": 630.0,
-          "high": 633.31,
-          "strength": "中",
-          "distance_pct": 0.0,
-          "window": "2Y"
-        },
-        "rv20_ann_pct": 40.96,
-        "rv60_ann_pct": 32.47,
-        "garch20_ann_pct": 26.61,
-        "near_strong_support": false,
-        "forecast_vol_expanding": false,
-        "trend_constructive": false,
-        "structurally_weak": false
-      },
-      "reasons": [],
-      "required_before_strategy_candidate": [
-        "thesis_intact_or_explicit_index_case",
-        "live_option_chain",
-        "iv_rank_or_percentile",
-        "event_risk",
-        "bid_ask_liquidity",
-        "dte_delta_contract_fit"
-      ],
-      "semantic_boundary": "research_chain_scan_not_trade_action",
-      "trade_action": null,
-      "production_effect": "none"
-    },
     "SOFI": {
       "symbol": "SOFI",
-      "as_of": "2026-12-14",
-      "price_as_of": "2026-12-14",
+      "as_of": "2026-12-15",
+      "price_as_of": "2026-12-15",
       "support_as_of": "2026-12-15",
-      "inputs_aligned": false,
+      "inputs_aligned": true,
       "status": "context_only",
       "state": "context_only",
       "scan_priority": "low",
@@ -317,38 +290,32 @@
       "research_modes": [],
       "nearest_support": {
         "low": 11.9,
-        "high": 12.1658,
+        "high": 12.04,
         "strength": "中",
         "distance_pct": 0.0,
         "window": "2Y"
       },
-      "rv20_ann_pct": 51.29,
-      "rv60_ann_pct": 54.83,
+      "rv20_ann_pct": 51.78,
+      "rv60_ann_pct": 55.01,
       "garch20": {
-        "status": "ok",
-        "horizon": 20,
-        "ann_vol_pct_avg": 56.35,
-        "ann_vol_pct_day1": 55.88,
-        "ann_vol_pct_day20": 56.72,
-        "omega": 0.49094833,
-        "alpha1": 0.02026113,
-        "beta1": 0.94233364
+        "status": "arch_dependency_unavailable",
+        "horizon": 20
       },
       "context": {
-        "price": 12.45,
-        "rsi14": 35.96719161206008,
-        "dist_200ma": -0.2524138924917134,
-        "window_drawdown": -0.5907297830374754,
+        "price": 12.04,
+        "rsi14": 33.17401105804568,
+        "dist_200ma": -0.27565222884335977,
+        "window_drawdown": -0.5977280320748413,
         "nearest_support": {
           "low": 11.9,
-          "high": 12.1658,
+          "high": 12.04,
           "strength": "中",
           "distance_pct": 0.0,
           "window": "2Y"
         },
-        "rv20_ann_pct": 51.29,
-        "rv60_ann_pct": 54.83,
-        "garch20_ann_pct": 56.35,
+        "rv20_ann_pct": 51.78,
+        "rv60_ann_pct": 55.01,
+        "garch20_ann_pct": null,
         "near_strong_support": false,
         "forecast_vol_expanding": false,
         "trend_constructive": false,
@@ -369,19 +336,19 @@
       "trade_action": null,
       "production_effect": "none"
     },
-    "LITE": {
-      "symbol": "LITE",
-      "as_of": "2026-12-14",
-      "price_as_of": "2026-12-14",
+    "NVDA": {
+      "symbol": "NVDA",
+      "as_of": "2026-12-15",
+      "price_as_of": "2026-12-15",
       "support_as_of": "2026-12-15",
-      "inputs_aligned": false,
+      "inputs_aligned": true,
       "status": "scan_context_ready",
       "state": "chain_scan_candidate",
       "scan_priority": "low",
       "strategy_preference": {
         "primary": "SELL_PUT",
         "source": "user_strategy_preference",
-        "note": "High-volatility name; prioritize premium-selling research before long-call expressions."
+        "note": "Prioritize cash-secured Sell Put research; live chain, support and event gates still apply."
       },
       "scan_lanes": [
         "SELL_PUT_CHAIN_SCAN"
@@ -390,39 +357,33 @@
         "SELL_PUT_SCREEN"
       ],
       "nearest_support": {
-        "low": 590.0,
-        "high": 595.3599,
+        "low": 119.0,
+        "high": 119.22,
         "strength": "中",
         "distance_pct": 0.0,
-        "window": "90D"
+        "window": "2Y"
       },
-      "rv20_ann_pct": 111.05,
-      "rv60_ann_pct": 112.47,
+      "rv20_ann_pct": 125.98,
+      "rv60_ann_pct": 79.52,
       "garch20": {
-        "status": "ok",
-        "horizon": 20,
-        "ann_vol_pct_avg": 82.44,
-        "ann_vol_pct_day1": 76.69,
-        "ann_vol_pct_day20": 86.78,
-        "omega": 1.41088765,
-        "alpha1": 0.15001858,
-        "beta1": 0.8102672
+        "status": "arch_dependency_unavailable",
+        "horizon": 20
       },
       "context": {
-        "price": 575.049988,
-        "rsi14": 46.90693782430891,
-        "dist_200ma": -0.2907665110801812,
-        "window_drawdown": -0.4968941487314086,
+        "price": 119.25,
+        "rsi14": 29.434887688483315,
+        "dist_200ma": -0.40270712771264644,
+        "window_drawdown": -0.5100053416608457,
         "nearest_support": {
-          "low": 590.0,
-          "high": 595.3599,
+          "low": 119.0,
+          "high": 119.22,
           "strength": "中",
           "distance_pct": 0.0,
-          "window": "90D"
+          "window": "2Y"
         },
-        "rv20_ann_pct": 111.05,
-        "rv60_ann_pct": 112.47,
-        "garch20_ann_pct": 82.44,
+        "rv20_ann_pct": 125.98,
+        "rv60_ann_pct": 79.52,
+        "garch20_ann_pct": null,
         "near_strong_support": false,
         "forecast_vol_expanding": false,
         "trend_constructive": false,
@@ -447,65 +408,119 @@
   },
   "records_list": [
     {
-      "symbol": "IREN",
-      "as_of": "2026-12-14",
-      "price_as_of": "2026-12-14",
+      "symbol": "QQQ",
+      "as_of": "2026-12-15",
+      "price_as_of": "2026-12-15",
       "support_as_of": "2026-12-15",
-      "inputs_aligned": false,
+      "inputs_aligned": true,
+      "status": "context_only",
+      "state": "context_only",
+      "scan_priority": "medium",
+      "strategy_preference": null,
+      "scan_lanes": [],
+      "research_modes": [],
+      "nearest_support": {
+        "low": 615.0,
+        "high": 626.53,
+        "strength": "强",
+        "distance_pct": 0.0,
+        "window": "1Y"
+      },
+      "rv20_ann_pct": 40.98,
+      "rv60_ann_pct": 32.48,
+      "garch20": {
+        "status": "arch_dependency_unavailable",
+        "horizon": 20
+      },
+      "context": {
+        "price": 626.38,
+        "rsi14": 39.23842592534508,
+        "dist_200ma": -0.0873425345122213,
+        "window_drawdown": -0.17890568621904002,
+        "nearest_support": {
+          "low": 615.0,
+          "high": 626.53,
+          "strength": "强",
+          "distance_pct": 0.0,
+          "window": "1Y"
+        },
+        "rv20_ann_pct": 40.98,
+        "rv60_ann_pct": 32.48,
+        "garch20_ann_pct": null,
+        "near_strong_support": true,
+        "forecast_vol_expanding": false,
+        "trend_constructive": false,
+        "structurally_weak": false
+      },
+      "reasons": [],
+      "required_before_strategy_candidate": [
+        "thesis_intact_or_explicit_index_case",
+        "live_option_chain",
+        "iv_rank_or_percentile",
+        "event_risk",
+        "bid_ask_liquidity",
+        "dte_delta_contract_fit"
+      ],
+      "semantic_boundary": "research_chain_scan_not_trade_action",
+      "trade_action": null,
+      "production_effect": "none"
+    },
+    {
+      "symbol": "LITE",
+      "as_of": "2026-12-15",
+      "price_as_of": "2026-12-15",
+      "support_as_of": "2026-12-15",
+      "inputs_aligned": true,
       "status": "scan_context_ready",
       "state": "chain_scan_candidate",
       "scan_priority": "medium",
-      "strategy_preference": null,
+      "strategy_preference": {
+        "primary": "SELL_PUT",
+        "source": "user_strategy_preference",
+        "note": "High-volatility name; prioritize premium-selling research before long-call expressions."
+      },
       "scan_lanes": [
-        "SELL_PUT_CHAIN_SCAN",
-        "REVERSAL_CALL_RESEARCH"
+        "SELL_PUT_CHAIN_SCAN"
       ],
       "research_modes": [
-        "SELL_PUT_SCREEN",
-        "LEAPS_SCREEN"
+        "SELL_PUT_SCREEN"
       ],
       "nearest_support": {
-        "low": 11.8,
-        "high": 11.955,
+        "low": 575.0,
+        "high": 585.28,
         "strength": "强",
         "distance_pct": 0.0,
         "window": "90D"
       },
-      "rv20_ann_pct": 147.77,
-      "rv60_ann_pct": 123.7,
+      "rv20_ann_pct": 110.59,
+      "rv60_ann_pct": 112.25,
       "garch20": {
-        "status": "ok",
-        "horizon": 20,
-        "ann_vol_pct_avg": 118.45,
-        "ann_vol_pct_day1": 121.8,
-        "ann_vol_pct_day20": 115.66,
-        "omega": 1.54924184,
-        "alpha1": 0.02639075,
-        "beta1": 0.94039773
+        "status": "arch_dependency_unavailable",
+        "horizon": 20
       },
       "context": {
-        "price": 11.54,
-        "rsi14": 32.92852194528143,
-        "dist_200ma": -0.7084527852131983,
-        "window_drawdown": -0.8367912653626939,
+        "price": 585.18,
+        "rsi14": 48.22492597284945,
+        "dist_200ma": -0.2773901135001566,
+        "window_drawdown": -0.4880314960629921,
         "nearest_support": {
-          "low": 11.8,
-          "high": 11.955,
+          "low": 575.0,
+          "high": 585.28,
           "strength": "强",
           "distance_pct": 0.0,
           "window": "90D"
         },
-        "rv20_ann_pct": 147.77,
-        "rv60_ann_pct": 123.7,
-        "garch20_ann_pct": 118.45,
+        "rv20_ann_pct": 110.59,
+        "rv60_ann_pct": 112.25,
+        "garch20_ann_pct": null,
         "near_strong_support": true,
         "forecast_vol_expanding": false,
         "trend_constructive": false,
         "structurally_weak": true
       },
       "reasons": [
+        "preferred_sell_put_research",
         "strong_support_plus_volatility",
-        "oversold_near_support",
         "below_200ma_risk"
       ],
       "required_before_strategy_candidate": [
@@ -521,19 +536,15 @@
       "production_effect": "none"
     },
     {
-      "symbol": "NVDA",
-      "as_of": "2026-12-14",
-      "price_as_of": "2026-12-14",
+      "symbol": "IREN",
+      "as_of": "2026-12-15",
+      "price_as_of": "2026-12-15",
       "support_as_of": "2026-12-15",
-      "inputs_aligned": false,
+      "inputs_aligned": true,
       "status": "scan_context_ready",
       "state": "chain_scan_candidate",
       "scan_priority": "medium",
-      "strategy_preference": {
-        "primary": "SELL_PUT",
-        "source": "user_strategy_preference",
-        "note": "Prioritize cash-secured Sell Put research; live chain, support and event gates still apply."
-      },
+      "strategy_preference": null,
       "scan_lanes": [
         "SELL_PUT_CHAIN_SCAN",
         "REVERSAL_CALL_RESEARCH"
@@ -543,46 +554,39 @@
         "LEAPS_SCREEN"
       ],
       "nearest_support": {
-        "low": 120.0,
-        "high": 121.205,
+        "low": 11.7,
+        "high": 11.84,
         "strength": "强",
         "distance_pct": 0.0,
-        "window": "2Y"
+        "window": "90D"
       },
-      "rv20_ann_pct": 125.72,
-      "rv60_ann_pct": 79.37,
+      "rv20_ann_pct": 147.37,
+      "rv60_ann_pct": 123.52,
       "garch20": {
-        "status": "ok",
-        "horizon": 20,
-        "ann_vol_pct_avg": 55.78,
-        "ann_vol_pct_day1": 54.64,
-        "ann_vol_pct_day20": 56.4,
-        "omega": 1.27716323,
-        "alpha1": 0.23870673,
-        "beta1": 0.66106316
+        "status": "arch_dependency_unavailable",
+        "horizon": 20
       },
       "context": {
-        "price": 123.62,
-        "rsi14": 31.081904642611676,
-        "dist_200ma": -0.3817978431986241,
-        "window_drawdown": -0.4920491432797798,
+        "price": 11.85,
+        "rsi14": 34.288661534138384,
+        "dist_200ma": -0.69949961006379,
+        "window_drawdown": -0.8324069752641181,
         "nearest_support": {
-          "low": 120.0,
-          "high": 121.205,
+          "low": 11.7,
+          "high": 11.84,
           "strength": "强",
           "distance_pct": 0.0,
-          "window": "2Y"
+          "window": "90D"
         },
-        "rv20_ann_pct": 125.72,
-        "rv60_ann_pct": 79.37,
-        "garch20_ann_pct": 55.78,
+        "rv20_ann_pct": 147.37,
+        "rv60_ann_pct": 123.52,
+        "garch20_ann_pct": null,
         "near_strong_support": true,
         "forecast_vol_expanding": false,
         "trend_constructive": false,
         "structurally_weak": true
       },
       "reasons": [
-        "preferred_sell_put_research",
         "strong_support_plus_volatility",
         "oversold_near_support",
         "below_200ma_risk"
@@ -601,10 +605,10 @@
     },
     {
       "symbol": "TSLA",
-      "as_of": "2026-12-14",
-      "price_as_of": "2026-12-14",
+      "as_of": "2026-12-15",
+      "price_as_of": "2026-12-15",
       "support_as_of": "2026-12-15",
-      "inputs_aligned": false,
+      "inputs_aligned": true,
       "status": "scan_context_ready",
       "state": "chain_scan_candidate",
       "scan_priority": "medium",
@@ -617,38 +621,32 @@
       ],
       "nearest_support": {
         "low": 355.0,
-        "high": 367.99,
+        "high": 366.18,
         "strength": "超强",
         "distance_pct": 0.0,
         "window": "90D"
       },
-      "rv20_ann_pct": 72.87,
-      "rv60_ann_pct": 56.96,
+      "rv20_ann_pct": 72.75,
+      "rv60_ann_pct": 56.91,
       "garch20": {
-        "status": "ok",
-        "horizon": 20,
-        "ann_vol_pct_avg": 60.9,
-        "ann_vol_pct_day1": 61.01,
-        "ann_vol_pct_day20": 60.81,
-        "omega": 0.2061365,
-        "alpha1": 0.02153737,
-        "beta1": 0.96411219
+        "status": "arch_dependency_unavailable",
+        "horizon": 20
       },
       "context": {
-        "price": 362.57001,
-        "rsi14": 43.97271552236999,
-        "dist_200ma": -0.04489946915094281,
-        "window_drawdown": -0.2731591578926519,
+        "price": 366.2,
+        "rsi14": 45.36546910749645,
+        "dist_200ma": -0.03486529222952491,
+        "window_drawdown": -0.2658821495475844,
         "nearest_support": {
           "low": 355.0,
-          "high": 367.99,
+          "high": 366.18,
           "strength": "超强",
           "distance_pct": 0.0,
           "window": "90D"
         },
-        "rv20_ann_pct": 72.87,
-        "rv60_ann_pct": 56.96,
-        "garch20_ann_pct": 60.9,
+        "rv20_ann_pct": 72.75,
+        "rv60_ann_pct": 56.91,
+        "garch20_ann_pct": null,
         "near_strong_support": true,
         "forecast_vol_expanding": false,
         "trend_constructive": false,
@@ -670,75 +668,11 @@
       "production_effect": "none"
     },
     {
-      "symbol": "QQQ",
-      "as_of": "2026-12-14",
-      "price_as_of": "2026-12-14",
-      "support_as_of": "2026-12-15",
-      "inputs_aligned": false,
-      "status": "context_only",
-      "state": "context_only",
-      "scan_priority": "low",
-      "strategy_preference": null,
-      "scan_lanes": [],
-      "research_modes": [],
-      "nearest_support": {
-        "low": 630.0,
-        "high": 633.31,
-        "strength": "中",
-        "distance_pct": 0.0,
-        "window": "2Y"
-      },
-      "rv20_ann_pct": 40.96,
-      "rv60_ann_pct": 32.47,
-      "garch20": {
-        "status": "ok",
-        "horizon": 20,
-        "ann_vol_pct_avg": 26.61,
-        "ann_vol_pct_day1": 28.38,
-        "ann_vol_pct_day20": 25.19,
-        "omega": 0.08371585,
-        "alpha1": 0.10781907,
-        "beta1": 0.84996046
-      },
-      "context": {
-        "price": 631.79999,
-        "rsi14": 40.664715793504804,
-        "dist_200ma": -0.07932274417470016,
-        "window_drawdown": -0.17180085693050973,
-        "nearest_support": {
-          "low": 630.0,
-          "high": 633.31,
-          "strength": "中",
-          "distance_pct": 0.0,
-          "window": "2Y"
-        },
-        "rv20_ann_pct": 40.96,
-        "rv60_ann_pct": 32.47,
-        "garch20_ann_pct": 26.61,
-        "near_strong_support": false,
-        "forecast_vol_expanding": false,
-        "trend_constructive": false,
-        "structurally_weak": false
-      },
-      "reasons": [],
-      "required_before_strategy_candidate": [
-        "thesis_intact_or_explicit_index_case",
-        "live_option_chain",
-        "iv_rank_or_percentile",
-        "event_risk",
-        "bid_ask_liquidity",
-        "dte_delta_contract_fit"
-      ],
-      "semantic_boundary": "research_chain_scan_not_trade_action",
-      "trade_action": null,
-      "production_effect": "none"
-    },
-    {
       "symbol": "SOFI",
-      "as_of": "2026-12-14",
-      "price_as_of": "2026-12-14",
+      "as_of": "2026-12-15",
+      "price_as_of": "2026-12-15",
       "support_as_of": "2026-12-15",
-      "inputs_aligned": false,
+      "inputs_aligned": true,
       "status": "context_only",
       "state": "context_only",
       "scan_priority": "low",
@@ -747,38 +681,32 @@
       "research_modes": [],
       "nearest_support": {
         "low": 11.9,
-        "high": 12.1658,
+        "high": 12.04,
         "strength": "中",
         "distance_pct": 0.0,
         "window": "2Y"
       },
-      "rv20_ann_pct": 51.29,
-      "rv60_ann_pct": 54.83,
+      "rv20_ann_pct": 51.78,
+      "rv60_ann_pct": 55.01,
       "garch20": {
-        "status": "ok",
-        "horizon": 20,
-        "ann_vol_pct_avg": 56.35,
-        "ann_vol_pct_day1": 55.88,
-        "ann_vol_pct_day20": 56.72,
-        "omega": 0.49094833,
-        "alpha1": 0.02026113,
-        "beta1": 0.94233364
+        "status": "arch_dependency_unavailable",
+        "horizon": 20
       },
       "context": {
-        "price": 12.45,
-        "rsi14": 35.96719161206008,
-        "dist_200ma": -0.2524138924917134,
-        "window_drawdown": -0.5907297830374754,
+        "price": 12.04,
+        "rsi14": 33.17401105804568,
+        "dist_200ma": -0.27565222884335977,
+        "window_drawdown": -0.5977280320748413,
         "nearest_support": {
           "low": 11.9,
-          "high": 12.1658,
+          "high": 12.04,
           "strength": "中",
           "distance_pct": 0.0,
           "window": "2Y"
         },
-        "rv20_ann_pct": 51.29,
-        "rv60_ann_pct": 54.83,
-        "garch20_ann_pct": 56.35,
+        "rv20_ann_pct": 51.78,
+        "rv60_ann_pct": 55.01,
+        "garch20_ann_pct": null,
         "near_strong_support": false,
         "forecast_vol_expanding": false,
         "trend_constructive": false,
@@ -800,18 +728,18 @@
       "production_effect": "none"
     },
     {
-      "symbol": "LITE",
-      "as_of": "2026-12-14",
-      "price_as_of": "2026-12-14",
+      "symbol": "NVDA",
+      "as_of": "2026-12-15",
+      "price_as_of": "2026-12-15",
       "support_as_of": "2026-12-15",
-      "inputs_aligned": false,
+      "inputs_aligned": true,
       "status": "scan_context_ready",
       "state": "chain_scan_candidate",
       "scan_priority": "low",
       "strategy_preference": {
         "primary": "SELL_PUT",
         "source": "user_strategy_preference",
-        "note": "High-volatility name; prioritize premium-selling research before long-call expressions."
+        "note": "Prioritize cash-secured Sell Put research; live chain, support and event gates still apply."
       },
       "scan_lanes": [
         "SELL_PUT_CHAIN_SCAN"
@@ -820,39 +748,33 @@
         "SELL_PUT_SCREEN"
       ],
       "nearest_support": {
-        "low": 590.0,
-        "high": 595.3599,
+        "low": 119.0,
+        "high": 119.22,
         "strength": "中",
         "distance_pct": 0.0,
-        "window": "90D"
+        "window": "2Y"
       },
-      "rv20_ann_pct": 111.05,
-      "rv60_ann_pct": 112.47,
+      "rv20_ann_pct": 125.98,
+      "rv60_ann_pct": 79.52,
       "garch20": {
-        "status": "ok",
-        "horizon": 20,
-        "ann_vol_pct_avg": 82.44,
-        "ann_vol_pct_day1": 76.69,
-        "ann_vol_pct_day20": 86.78,
-        "omega": 1.41088765,
-        "alpha1": 0.15001858,
-        "beta1": 0.8102672
+        "status": "arch_dependency_unavailable",
+        "horizon": 20
       },
       "context": {
-        "price": 575.049988,
-        "rsi14": 46.90693782430891,
-        "dist_200ma": -0.2907665110801812,
-        "window_drawdown": -0.4968941487314086,
+        "price": 119.25,
+        "rsi14": 29.434887688483315,
+        "dist_200ma": -0.40270712771264644,
+        "window_drawdown": -0.5100053416608457,
         "nearest_support": {
-          "low": 590.0,
-          "high": 595.3599,
+          "low": 119.0,
+          "high": 119.22,
           "strength": "中",
           "distance_pct": 0.0,
-          "window": "90D"
+          "window": "2Y"
         },
-        "rv20_ann_pct": 111.05,
-        "rv60_ann_pct": 112.47,
-        "garch20_ann_pct": 82.44,
+        "rv20_ann_pct": 125.98,
+        "rv60_ann_pct": 79.52,
+        "garch20_ann_pct": null,
         "near_strong_support": false,
         "forecast_vol_expanding": false,
         "trend_constructive": false,

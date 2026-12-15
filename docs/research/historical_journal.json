@@ -1,6 +1,6 @@
 {
   "version": "5.3.0",
-  "generated_at": "2026-12-14T21:29:27.335544+00:00",
+  "generated_at": "2026-12-15T05:05:36.819839+00:00",
   "source": "user-supplied STOOQ OHLCV + daily dashboard append",
   "method": "causal Trend Pulse state-entry event study; 5y window; 10-session same-state cooldown",
   "guardrails": [
@@ -138,11 +138,11 @@
     },
     {
       "symbol": "IWM",
-      "rows": 5483,
+      "rows": 5484,
       "first_date": "2005-02-25",
-      "last_date": "2026-12-11",
+      "last_date": "2026-12-14",
       "eligible": true,
-      "latest_score": -84.47,
+      "latest_score": -86.3,
       "latest_stage": "趋势恶化"
     },
     {
@@ -340,7 +340,7 @@
       "first_date": "1990-01-02",
       "last_date": "2026-12-14",
       "eligible": true,
-      "latest_score": 3.29,
+      "latest_score": 3.32,
       "latest_stage": "震荡观察"
     },
     {
@@ -384,251 +384,493 @@
     "expected_session": "2026-12-14",
     "appended": [
       {
+        "symbol": "IWM",
+        "date": "2026-12-14",
+        "close": 260.9200134277344,
+        "source": "Yahoo (yfinance) fallback"
+      }
+    ],
+    "unchanged": [
+      "IREN"
+    ],
+    "quarantined": [
+      {
         "symbol": "AMD",
         "date": "2026-12-14",
-        "close": 408.48,
+        "old": [
+          417.595,
+          438.83,
+          407.82,
+          408.48
+        ],
+        "new": [
+          417.72,
+          438.98001,
+          407.78,
+          408.5
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.AMD"
       },
       {
         "symbol": "AMZN",
         "date": "2026-12-14",
-        "close": 253.33,
+        "old": [
+          253.1,
+          256.47,
+          250.7,
+          253.33
+        ],
+        "new": [
+          253.020004,
+          256.48999,
+          250.69,
+          253.28
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.AMZN"
       },
       {
         "symbol": "AVGO",
         "date": "2026-12-14",
-        "close": 348.12,
+        "old": [
+          353.04,
+          366.145,
+          348.09,
+          348.12
+        ],
+        "new": [
+          353.019989,
+          366.17001,
+          348.070007,
+          348.12
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.AVGO"
       },
       {
         "symbol": "DRAM",
         "date": "2026-12-14",
-        "close": 39.37,
+        "old": [
+          40.1,
+          41.775,
+          39.36,
+          39.37
+        ],
+        "new": [
+          40.080002,
+          41.78,
+          39.35,
+          39.39
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.DRAM"
       },
       {
         "symbol": "GOOG",
         "date": "2026-12-14",
-        "close": 263.01,
+        "old": [
+          266.04,
+          271.53,
+          262.99,
+          263.01
+        ],
+        "new": [
+          266.089996,
+          271.56,
+          262.98999,
+          263.040009
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.GOOG"
       },
       {
         "symbol": "HOOD",
         "date": "2026-12-14",
-        "close": 66.92,
+        "old": [
+          67.07,
+          68.38,
+          66.53,
+          66.92
+        ],
+        "new": [
+          67.07,
+          68.43,
+          66.53,
+          66.95
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.HOOD"
       },
       {
         "symbol": "INTC",
         "date": "2026-12-14",
-        "close": 51.825,
+        "old": [
+          54.31,
+          55.295,
+          51.79,
+          51.825
+        ],
+        "new": [
+          54.24,
+          55.3,
+          51.78,
+          51.86
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.INTC"
-      },
-      {
-        "symbol": "IREN",
-        "date": "2026-12-14",
-        "close": 11.54,
-        "source": "docs/data.json stocks.IREN"
       },
       {
         "symbol": "LITE",
         "date": "2026-12-14",
-        "close": 574.94,
+        "old": [
+          577.82,
+          616.0,
+          574.695,
+          574.94
+        ],
+        "new": [
+          576.0,
+          616.82001,
+          574.5,
+          575.049988
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.LITE"
       },
       {
         "symbol": "MRVL",
         "date": "2026-12-14",
-        "close": 147.53,
+        "old": [
+          151.65,
+          160.0,
+          147.47,
+          147.53
+        ],
+        "new": [
+          151.67999,
+          160.0,
+          147.36,
+          147.50999
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.MRVL"
       },
       {
         "symbol": "MSFT",
         "date": "2026-12-14",
-        "close": 428.255,
+        "old": [
+          440.35,
+          442.965,
+          427.96,
+          428.255
+        ],
+        "new": [
+          441.0,
+          443.049988,
+          427.95001,
+          428.19
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.MSFT"
       },
       {
         "symbol": "NBIS",
         "date": "2026-12-14",
-        "close": 84.4,
+        "old": [
+          83.8,
+          89.84,
+          83.48,
+          84.4
+        ],
+        "new": [
+          83.68,
+          89.92,
+          83.4,
+          84.4
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.NBIS"
       },
       {
         "symbol": "NVDA",
         "date": "2026-12-14",
-        "close": 123.545,
+        "old": [
+          127.28,
+          129.665,
+          123.545,
+          123.545
+        ],
+        "new": [
+          127.31,
+          129.67,
+          123.54,
+          123.62
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.NVDA"
       },
       {
         "symbol": "ORCL",
         "date": "2026-12-14",
-        "close": 98.61,
+        "old": [
+          99.75,
+          103.485,
+          97.47,
+          98.61
+        ],
+        "new": [
+          99.57,
+          103.5,
+          97.44,
+          98.6
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.ORCL"
       },
       {
         "symbol": "QLD",
         "date": "2026-12-14",
-        "close": 67.26,
+        "old": [
+          69.42,
+          71.16,
+          67.26,
+          67.26
+        ],
+        "new": [
+          69.36,
+          71.2,
+          67.23,
+          67.25
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.QLD"
       },
       {
         "symbol": "QQQ",
         "date": "2026-12-14",
-        "close": 631.81,
+        "old": [
+          641.58,
+          650.045,
+          631.77,
+          631.81
+        ],
+        "new": [
+          641.58002,
+          650.15997,
+          631.73999,
+          631.79999
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.QQQ"
       },
       {
         "symbol": "QQQM",
         "date": "2026-12-14",
-        "close": 260.21,
+        "old": [
+          264.25,
+          267.61,
+          260.21,
+          260.21
+        ],
+        "new": [
+          264.20001,
+          267.685,
+          260.14001,
+          260.22
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.QQQM"
       },
       {
         "symbol": "SMH",
         "date": "2026-12-14",
-        "close": 414.81,
+        "old": [
+          426.13,
+          435.405,
+          414.67,
+          414.81
+        ],
+        "new": [
+          426.029999,
+          435.69,
+          414.64001,
+          414.88
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.SMH"
       },
       {
         "symbol": "SOFI",
         "date": "2026-12-14",
-        "close": 12.44,
+        "old": [
+          12.87,
+          13.07,
+          12.435,
+          12.44
+        ],
+        "new": [
+          12.87,
+          13.076,
+          12.43,
+          12.45
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.SOFI"
       },
       {
         "symbol": "SPCX",
         "date": "2026-12-14",
-        "close": 146.89,
+        "old": [
+          144.71,
+          148.81,
+          143.83,
+          146.89
+        ],
+        "new": [
+          144.78999,
+          148.83,
+          143.78999,
+          146.95
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.SPCX"
       },
       {
         "symbol": "SPY",
         "date": "2026-12-14",
-        "close": 697.4,
+        "old": [
+          707.58,
+          711.58,
+          697.35,
+          697.4
+        ],
+        "new": [
+          707.54999,
+          711.64001,
+          697.33002,
+          697.42999
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.SPY"
       },
       {
         "symbol": "TQQQ",
         "date": "2026-12-14",
-        "close": 44.07,
+        "old": [
+          46.18,
+          47.99,
+          44.05,
+          44.07
+        ],
+        "new": [
+          46.16,
+          48.0,
+          44.040001,
+          44.060001
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.TQQQ"
       },
       {
         "symbol": "TSLA",
         "date": "2026-12-14",
-        "close": 362.41,
+        "old": [
+          357.26,
+          370.6,
+          355.87,
+          362.41
+        ],
+        "new": [
+          357.10001,
+          370.57999,
+          349.029999,
+          362.57001
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.TSLA"
       },
       {
         "symbol": "TSM",
         "date": "2026-12-14",
-        "close": 323.11,
+        "old": [
+          330.24,
+          335.35,
+          323.0,
+          323.11
+        ],
+        "new": [
+          330.040009,
+          335.45999,
+          322.95999,
+          323.20001
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.TSM"
       },
       {
         "symbol": "VGT",
         "date": "2026-12-14",
-        "close": 99.89,
+        "old": [
+          101.75,
+          103.5,
+          99.89,
+          99.89
+        ],
+        "new": [
+          101.67,
+          103.62,
+          99.86,
+          99.86
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.VGT"
       },
       {
         "symbol": "VOO",
         "date": "2026-12-14",
-        "close": 641.06,
+        "old": [
+          650.36,
+          653.93,
+          641.0,
+          641.06
+        ],
+        "new": [
+          650.35999,
+          654.099976,
+          640.92999,
+          641.02002
+        ],
+        "action": "quarantined; correct only via data/history/corrections.jsonl with an independent source",
+        "reason": "conflict",
         "source": "docs/data.json stocks.VOO"
-      },
-      {
-        "symbol": "AAOI",
-        "date": "2026-12-14",
-        "close": 32.970001220703125,
-        "source": "Yahoo (yfinance) fallback"
-      },
-      {
-        "symbol": "AAPL",
-        "date": "2026-12-14",
-        "close": 332.6700134277344,
-        "source": "Yahoo (yfinance) fallback"
-      },
-      {
-        "symbol": "CRWV",
-        "date": "2026-12-14",
-        "close": 39.54999923706055,
-        "source": "Yahoo (yfinance) fallback"
-      },
-      {
-        "symbol": "DIA",
-        "date": "2026-12-14",
-        "close": 485.30999755859375,
-        "source": "Yahoo (yfinance) fallback"
-      },
-      {
-        "symbol": "GLD",
-        "date": "2026-12-14",
-        "close": 335.3599853515625,
-        "source": "Yahoo (yfinance) fallback"
-      },
-      {
-        "symbol": "HYG",
-        "date": "2026-12-11",
-        "close": 76.12000274658203,
-        "source": "Yahoo (yfinance) fallback"
-      },
-      {
-        "symbol": "HYG",
-        "date": "2026-12-14",
-        "close": 76.0999984741211,
-        "source": "Yahoo (yfinance) fallback"
-      },
-      {
-        "symbol": "META",
-        "date": "2026-12-14",
-        "close": 659.1400146484375,
-        "source": "Yahoo (yfinance) fallback"
-      },
-      {
-        "symbol": "MU",
-        "date": "2026-12-14",
-        "close": 739.6500244140625,
-        "source": "Yahoo (yfinance) fallback"
-      },
-      {
-        "symbol": "NOW",
-        "date": "2026-12-14",
-        "close": 77.98999786376953,
-        "source": "Yahoo (yfinance) fallback"
-      },
-      {
-        "symbol": "TLT",
-        "date": "2026-12-14",
-        "close": 82.33999633789062,
-        "source": "Yahoo (yfinance) fallback"
-      },
-      {
-        "symbol": "XLE",
-        "date": "2026-12-14",
-        "close": 58.290000915527344,
-        "source": "Yahoo (yfinance) fallback"
-      },
-      {
-        "symbol": "XLF",
-        "date": "2026-12-14",
-        "close": 53.66999816894531,
-        "source": "Yahoo (yfinance) fallback"
-      },
-      {
-        "symbol": "XLK",
-        "date": "2026-12-14",
-        "close": 153.19000244140625,
-        "source": "Yahoo (yfinance) fallback"
       }
     ],
-    "unchanged": [],
-    "quarantined": [],
-    "missing": [
-      "IWM"
-    ],
+    "missing": [],
     "close_only": [],
     "not_final": [],
     "sources": {
@@ -658,94 +900,15 @@
       "TSM": "docs/data.json stocks.TSM",
       "VGT": "docs/data.json stocks.VGT",
       "VOO": "docs/data.json stocks.VOO",
-      "AAOI": "Yahoo (yfinance) fallback",
-      "AAPL": "Yahoo (yfinance) fallback",
-      "CRWV": "Yahoo (yfinance) fallback",
-      "DIA": "Yahoo (yfinance) fallback",
-      "GLD": "Yahoo (yfinance) fallback",
-      "HYG": "Yahoo (yfinance) fallback",
-      "IWM": "stale: no finalized full-OHLC bar after the archive from any free source",
-      "META": "Yahoo (yfinance) fallback",
-      "MU": "Yahoo (yfinance) fallback",
-      "NOW": "Yahoo (yfinance) fallback",
-      "TLT": "Yahoo (yfinance) fallback",
-      "XLE": "Yahoo (yfinance) fallback",
-      "XLF": "Yahoo (yfinance) fallback",
-      "XLK": "Yahoo (yfinance) fallback"
+      "IWM": "Yahoo (yfinance) fallback"
     },
     "fallback_diagnostics": {
       "provider": "Yahoo (yfinance download, period=10d, interval=1d)",
       "requests": 1,
-      "requested_symbols": 14,
+      "requested_symbols": 1,
       "error": null,
       "per_symbol": {
-        "AAOI": {
-          "raw_last_date": "2026-12-14",
-          "rows": 10,
-          "last_complete_date": "2026-12-14"
-        },
-        "AAPL": {
-          "raw_last_date": "2026-12-14",
-          "rows": 10,
-          "last_complete_date": "2026-12-14"
-        },
-        "CRWV": {
-          "raw_last_date": "2026-12-14",
-          "rows": 10,
-          "last_complete_date": "2026-12-14"
-        },
-        "DIA": {
-          "raw_last_date": "2026-12-14",
-          "rows": 10,
-          "last_complete_date": "2026-12-14"
-        },
-        "GLD": {
-          "raw_last_date": "2026-12-14",
-          "rows": 10,
-          "last_complete_date": "2026-12-14"
-        },
-        "HYG": {
-          "raw_last_date": "2026-12-14",
-          "rows": 10,
-          "last_complete_date": "2026-12-14"
-        },
         "IWM": {
-          "raw_last_date": "2026-12-14",
-          "rows": 10,
-          "last_complete_date": "2026-12-14",
-          "outcome": "no_bar_after_archive (raw_last=2026-12-14, complete_last=2026-12-14)"
-        },
-        "META": {
-          "raw_last_date": "2026-12-14",
-          "rows": 10,
-          "last_complete_date": "2026-12-14"
-        },
-        "MU": {
-          "raw_last_date": "2026-12-14",
-          "rows": 10,
-          "last_complete_date": "2026-12-14"
-        },
-        "NOW": {
-          "raw_last_date": "2026-12-14",
-          "rows": 10,
-          "last_complete_date": "2026-12-14"
-        },
-        "TLT": {
-          "raw_last_date": "2026-12-14",
-          "rows": 10,
-          "last_complete_date": "2026-12-14"
-        },
-        "XLE": {
-          "raw_last_date": "2026-12-14",
-          "rows": 10,
-          "last_complete_date": "2026-12-14"
-        },
-        "XLF": {
-          "raw_last_date": "2026-12-14",
-          "rows": 10,
-          "last_complete_date": "2026-12-14"
-        },
-        "XLK": {
           "raw_last_date": "2026-12-14",
           "rows": 10,
           "last_complete_date": "2026-12-14"
@@ -759,7 +922,7 @@
     "events": 8097,
     "mature_20": 7983,
     "mature_60": 7712,
-    "mature_120": 7305
+    "mature_120": 7306
   },
   "profiles": {
     "趋势启动": {
@@ -927,13 +1090,13 @@
           "excess_vs_qqq_avg": 0.054336975243236885
         },
         "120": {
-          "n": 768,
-          "avg": 0.21177462164124117,
-          "median": 0.09528010779099894,
-          "positive_rate": 0.7135416666666666,
-          "mae_avg": -0.12857705194124827,
-          "mfe_avg": 0.4067410045413229,
-          "excess_vs_qqq_avg": 0.12437808833258686
+          "n": 769,
+          "avg": 0.21134245242464278,
+          "median": 0.09511363064329381,
+          "positive_rate": 0.7126137841352406,
+          "mae_avg": -0.12858363723844926,
+          "mfe_avg": 0.40624889969786887,
+          "excess_vs_qqq_avg": 0.12420378607086506
         }
       },
       "evidence": {
@@ -1104,7 +1267,7 @@
       "events": 201,
       "mature_20": 199,
       "mature_60": 192,
-      "mature_120": 184
+      "mature_120": 185
     },
     "LITE": {
       "events": 201,

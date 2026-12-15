@@ -370,8 +370,62 @@
     "T+10": "2026-12-30"
    },
    "note": "official outcome fetched after release (PPI_EVENTS, added 2026-12-07); checkpoints T-1..T+10 recorded from exact-session data only",
-   "official_outcome_recorded_at": null,
-   "outcome_status": "pending"
+   "official_outcome_recorded_at": "2026-12-15T19:46:58Z",
+   "outcome_status": "recorded",
+   "official_outcome": {
+    "values": {
+     "reference_month": "2026-11",
+     "headline_mom_sa": -0.1,
+     "core_mom_sa": 0.4,
+     "headline_yoy_nsa": 5.7,
+     "core_yoy_nsa": 4.9,
+     "index": {
+      "headline_sa": 159.731,
+      "core_sa": 145.355,
+      "headline_nsa": 159.184,
+      "core_nsa": 145.073
+     }
+    },
+    "official_source": {
+     "api": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+     "series": {
+      "headline_sa": "WPSFD4",
+      "core_sa": "WPSFD49116",
+      "headline_nsa": "WPUFD4",
+      "core_nsa": "WPUFD49116"
+     },
+     "release_text": "https://www.bls.gov/news.release/ppi.nr0.htm",
+     "published_at": "2026-12-15T13:30:00Z",
+     "captured_at": "2026-12-15T19:46:58Z",
+     "http_status": 200,
+     "api_status": "REQUEST_SUCCEEDED",
+     "data_sha256": "76fca61a68712d0017afae8374f31a5bdd33ed87000bb63f4b6bc40e6281b37a",
+     "source_used": "bls_api",
+     "mirror": null
+    },
+    "cross_check": {
+     "url": "https://www.bls.gov/news.release/ppi.nr0.htm",
+     "http_status": 200,
+     "sha256": "03d509490c12dc963e92d856e2c513e60f323a49360e79edca4271a1970f026f",
+     "parsed": {
+      "reference_month": "2026-11",
+      "headline_mom_sa": -0.1,
+      "headline_yoy_nsa": 5.7,
+      "core_mom_sa": 0.4,
+      "core_yoy_nsa": 4.9
+     },
+     "result": "match"
+    },
+    "surprise": "unknown",
+    "surprise_measure": null,
+    "surprise_diff_pp": null,
+    "consensus_status": "consensus_unavailable",
+    "reference_expectation_diffs": [],
+    "expectations_file": "research/macro_events/expectations/ppi_2026_11.json",
+    "expectations_preregistered_at": null
+   },
+   "surprise": "unknown",
+   "summary": "2026年11月 PPI：最终需求环比 -0.1%（季调）、同比 5.7%；核心（除食品、能源和贸易服务）环比 +0.4%、同比 4.9%（BLS 官方）｜无可靠共识预期，不判定偏软/偏热"
   }
  },
  "production_use": false

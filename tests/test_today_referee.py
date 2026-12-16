@@ -208,3 +208,12 @@ with tempfile.TemporaryDirectory() as t:
     p.write_text(json.dumps({"a": 1}) + "\n", encoding="utf-8")
     assert tr.read_jsonl(p) == [{"a": 1}]
 print("PASS today referee: 24 standard cases (trust, hard risk, tiers, DCA, overflow, watch-only, lifecycle, privacy)")
+
+# 2026-12-16: QLD at 34.98% vs the 35% line read "回撤 35.0%，还差 0.0 个百分点" -> two decimals and plain words
+i = base(); i["core"]["symbols"]["QLD"] = sym("QLD", -0.34983, "t1")
+o = run(i)
+assert "QLD 仍在一级（回撤 34.98%），距二级（35.0%）还差不到 0.1 个百分点，下一次收盘就可能进入" in o["hold_zh"], o["hold_zh"]
+assert "还差 0.0" not in o["hold_zh"]
+i = base(); i["core"]["symbols"]["QLD"] = sym("QLD", -0.3270, "t1")
+assert "距二级（35.0%）还差 2.3 个百分点" in run(i)["hold_zh"]                      # ordinary gaps unchanged
+print("PASS core hold text: a gap under 0.05 pp is shown in plain words, never as 0.0")

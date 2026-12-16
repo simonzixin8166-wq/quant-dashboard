@@ -1,18 +1,18 @@
 {
  "version": "em-0.1",
- "session": "2026-12-15",
+ "session": "2026-12-16",
  "min_n": 20,
  "topics": {
   "nasdaq": [
    {
-    "id": "memory:macro:STABLE|STABLE:20",
+    "id": "memory:macro:FALLING|STABLE:20",
     "kind": "genuine_forward",
     "match": "rates_real_yield",
-    "what_zh": "利率和实际利率状态与今天相同（STABLE|STABLE）时，之后 20 个交易日 SPY 的表现",
-    "regime_as_of": "2026-12-15",
+    "what_zh": "利率和实际利率状态与今天相同（FALLING|STABLE）时，之后 20 个交易日 SPY 的表现",
+    "regime_as_of": "2026-12-16",
     "note_overlap_zh": "相邻交易日的观察期重叠，样本不完全独立",
-    "n": 18,
-    "latest_matured": "2026-12-15",
+    "n": 2,
+    "latest_matured": "2026-12-09",
     "note_zh": "样本不足 20，只给数量"
    },
    {
@@ -48,14 +48,14 @@
   ],
   "rates_tech": [
    {
-    "id": "memory:macro:STABLE|STABLE:20",
+    "id": "memory:macro:FALLING|STABLE:20",
     "kind": "genuine_forward",
     "match": "rates_real_yield",
-    "what_zh": "利率和实际利率状态与今天相同（STABLE|STABLE）时，之后 20 个交易日 SPY 的表现",
-    "regime_as_of": "2026-12-15",
+    "what_zh": "利率和实际利率状态与今天相同（FALLING|STABLE）时，之后 20 个交易日 SPY 的表现",
+    "regime_as_of": "2026-12-16",
     "note_overlap_zh": "相邻交易日的观察期重叠，样本不完全独立",
-    "n": 18,
-    "latest_matured": "2026-12-15",
+    "n": 2,
+    "latest_matured": "2026-12-09",
     "note_zh": "样本不足 20，只给数量"
    },
    {
@@ -96,15 +96,15 @@
     "what_zh": "半导体个股被系统归为「修复候选」（预期跑赢 QQQ）后，20 个交易日这个预期对了几次",
     "distinct_symbols": 5,
     "note_overlap_zh": "同一只股票连续多天计入，样本不独立",
-    "n": 27,
-    "latest_matured": "2026-12-15",
-    "hit": 4,
-    "hit_rate": 0.148,
+    "n": 29,
+    "latest_matured": "2026-12-16",
+    "hit": 5,
+    "hit_rate": 0.172,
     "hit_rate_ci95": [
-     0.059,
-     0.325
+     0.076,
+     0.345
     ],
-    "mean_excess_vs_qqq_pct": -8.57
+    "mean_excess_vs_qqq_pct": -7.95
    },
    {
     "id": "memory:fwd:semis:大跌机会候选:20",
@@ -122,15 +122,15 @@
     "what_zh": "半导体个股被系统归为「等待修复」（预期跑输 QQQ）后，20 个交易日这个预期对了几次",
     "distinct_symbols": 5,
     "note_overlap_zh": "同一只股票连续多天计入，样本不独立",
-    "n": 96,
-    "latest_matured": "2026-12-15",
-    "hit": 67,
-    "hit_rate": 0.698,
+    "n": 99,
+    "latest_matured": "2026-12-16",
+    "hit": 70,
+    "hit_rate": 0.707,
     "hit_rate_ci95": [
-     0.6,
-     0.781
+     0.611,
+     0.788
     ],
-    "mean_excess_vs_qqq_pct": -6.15
+    "mean_excess_vs_qqq_pct": -6.22
    },
    {
     "id": "memory:fwd:semis:高位观察:20",
@@ -147,5 +147,5 @@
  },
  "production_use": false,
  "rules_zh": "只用该交易日收盘前已到期的结果；样本不足 20 只给数量；只给事实，不给买卖结论",
- "sha256": "7fdf7c6f370385c9f8c775dcb303f1357fa153eff29a7e074ab80656208f867d"
+ "sha256": "ea077d3bbf88aff78bbc04a21652f49783a771ad0eed4b3d72f34b73441ca09e"
 }

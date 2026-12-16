@@ -1,11 +1,11 @@
 {
   "version": "6.13.0",
-  "generated_at": "2026-12-16T19:01:42.516945+00:00",
+  "generated_at": "2026-12-16T21:28:42.341356+00:00",
   "mode": "preregistered_shadow_research_only",
   "source_feedback_version": "6.12.1",
   "source_replay_version": "6.11.1",
-  "candidate_count": 3,
-  "experiment_count": 6,
+  "candidate_count": 2,
+  "experiment_count": 4,
   "experiments": [
     {
       "experiment_id": "816e1525b22fde02",
@@ -132,174 +132,6 @@
       "human_review_required": true
     },
     {
-      "experiment_id": "f1460f2bfab5cea3",
-      "challenger_id": "097d3d4d732b0f",
-      "playbook_id": "CP-02",
-      "state": "preregistered_shadow",
-      "experiment_key": "risk_direction_separation",
-      "hypothesis": "降风险与恢复风险属于相反目标，必须分别评价而不是合并胜率。",
-      "variant": "separate_risk_reduction_and_risk_restore",
-      "baseline_snapshot": {
-        "provenance": "historical_replay_post_rule_design",
-        "effective_n20": 566,
-        "by_state_detail": [
-          {
-            "state_detail": "full_restore",
-            "raw_events": 240,
-            "effective_clusters": 209,
-            "mature20_raw_n": 240,
-            "mature20_effective_n": 209,
-            "aligned_rate20": 0.6208333333333333,
-            "avg_return20": 0.003990744064567534,
-            "avg_mae20": -0.03923390244988015,
-            "avg_mfe20": 0.03625225687222217
-          },
-          {
-            "state_detail": "hard_exit",
-            "raw_events": 121,
-            "effective_clusters": 88,
-            "mature20_raw_n": 118,
-            "mature20_effective_n": 86,
-            "aligned_rate20": 0.4661016949152542,
-            "avg_return20": -0.006356178825231312,
-            "avg_mae20": -0.07681713641667523,
-            "avg_mfe20": 0.06071502349229504
-          },
-          {
-            "state_detail": "partial_restore",
-            "raw_events": 226,
-            "effective_clusters": 179,
-            "mature20_raw_n": 226,
-            "mature20_effective_n": 179,
-            "aligned_rate20": 0.5663716814159292,
-            "avg_return20": -0.0010008950706539062,
-            "avg_mae20": -0.05551278410346983,
-            "avg_mfe20": 0.05180836605131102
-          },
-          {
-            "state_detail": "tier1",
-            "raw_events": 68,
-            "effective_clusters": 59,
-            "mature20_raw_n": 68,
-            "mature20_effective_n": 59,
-            "aligned_rate20": 0.27941176470588236,
-            "avg_return20": 0.015805288430974094,
-            "avg_mae20": -0.04100153432637776,
-            "avg_mfe20": 0.047597095622937
-          },
-          {
-            "state_detail": "tier2",
-            "raw_events": 39,
-            "effective_clusters": 34,
-            "mature20_raw_n": 38,
-            "mature20_effective_n": 33,
-            "aligned_rate20": 0.39473684210526316,
-            "avg_return20": 0.014180626233153687,
-            "avg_mae20": -0.050270631728657235,
-            "avg_mfe20": 0.046384411141304684
-          }
-        ]
-      },
-      "minimum_gate": {
-        "forward_mature20_required": 3,
-        "historical_effective_n20_required": 20,
-        "current_historical_effective_n20": 566
-      },
-      "execution": {
-        "ready": true,
-        "result_status": "not_run",
-        "result": null
-      },
-      "frozen_spec": true,
-      "changes_production_rule": false,
-      "automatic_promotion": false,
-      "human_review_required": true
-    },
-    {
-      "experiment_id": "c29232d49962fc27",
-      "challenger_id": "097d3d4d732b0f",
-      "playbook_id": "CP-02",
-      "state": "preregistered_shadow",
-      "experiment_key": "state_detail_separation",
-      "hypothesis": "hard_exit/tier2/tier1/restore 的历史质量可能不同；先定位薄弱状态，不直接改阈值。",
-      "variant": "evaluate_each_existing_action_state_separately",
-      "baseline_snapshot": {
-        "provenance": "historical_replay_post_rule_design",
-        "effective_n20": 566,
-        "by_state_detail": [
-          {
-            "state_detail": "full_restore",
-            "raw_events": 240,
-            "effective_clusters": 209,
-            "mature20_raw_n": 240,
-            "mature20_effective_n": 209,
-            "aligned_rate20": 0.6208333333333333,
-            "avg_return20": 0.003990744064567534,
-            "avg_mae20": -0.03923390244988015,
-            "avg_mfe20": 0.03625225687222217
-          },
-          {
-            "state_detail": "hard_exit",
-            "raw_events": 121,
-            "effective_clusters": 88,
-            "mature20_raw_n": 118,
-            "mature20_effective_n": 86,
-            "aligned_rate20": 0.4661016949152542,
-            "avg_return20": -0.006356178825231312,
-            "avg_mae20": -0.07681713641667523,
-            "avg_mfe20": 0.06071502349229504
-          },
-          {
-            "state_detail": "partial_restore",
-            "raw_events": 226,
-            "effective_clusters": 179,
-            "mature20_raw_n": 226,
-            "mature20_effective_n": 179,
-            "aligned_rate20": 0.5663716814159292,
-            "avg_return20": -0.0010008950706539062,
-            "avg_mae20": -0.05551278410346983,
-            "avg_mfe20": 0.05180836605131102
-          },
-          {
-            "state_detail": "tier1",
-            "raw_events": 68,
-            "effective_clusters": 59,
-            "mature20_raw_n": 68,
-            "mature20_effective_n": 59,
-            "aligned_rate20": 0.27941176470588236,
-            "avg_return20": 0.015805288430974094,
-            "avg_mae20": -0.04100153432637776,
-            "avg_mfe20": 0.047597095622937
-          },
-          {
-            "state_detail": "tier2",
-            "raw_events": 39,
-            "effective_clusters": 34,
-            "mature20_raw_n": 38,
-            "mature20_effective_n": 33,
-            "aligned_rate20": 0.39473684210526316,
-            "avg_return20": 0.014180626233153687,
-            "avg_mae20": -0.050270631728657235,
-            "avg_mfe20": 0.046384411141304684
-          }
-        ]
-      },
-      "minimum_gate": {
-        "forward_mature20_required": 3,
-        "historical_effective_n20_required": 20,
-        "current_historical_effective_n20": 566
-      },
-      "execution": {
-        "ready": true,
-        "result_status": "not_run",
-        "result": null
-      },
-      "frozen_spec": true,
-      "changes_production_rule": false,
-      "automatic_promotion": false,
-      "human_review_required": true
-    },
-    {
       "experiment_id": "4718ab0189a1c799",
       "challenger_id": "6f78b455c0b657",
       "playbook_id": "CP-03",
@@ -309,7 +141,7 @@
       "variant": "evaluate_candidate_and_strong_separately",
       "baseline_snapshot": {
         "provenance": "historical_replay_post_rule_design",
-        "effective_n20": 228,
+        "effective_n20": 229,
         "by_state_detail": [
           {
             "state_detail": "candidate",
@@ -326,19 +158,19 @@
             "state_detail": "strong",
             "raw_events": 149,
             "effective_clusters": 81,
-            "mature20_raw_n": 147,
-            "mature20_effective_n": 80,
-            "aligned_rate20": 0.5986394557823129,
-            "avg_return20": 0.013223957567230582,
-            "avg_mae20": -0.07458878804566069,
-            "avg_mfe20": 0.08759756796058586
+            "mature20_raw_n": 148,
+            "mature20_effective_n": 81,
+            "aligned_rate20": 0.5945945945945946,
+            "avg_return20": 0.012815539192046008,
+            "avg_mae20": -0.07469445621641023,
+            "avg_mfe20": 0.08723486386332899
           }
         ]
       },
       "minimum_gate": {
         "forward_mature20_required": 3,
         "historical_effective_n20_required": 20,
-        "current_historical_effective_n20": 228
+        "current_historical_effective_n20": 229
       },
       "execution": {
         "ready": true,
@@ -360,7 +192,7 @@
       "variant": "stratify_existing_signals_by_risk_context",
       "baseline_snapshot": {
         "provenance": "historical_replay_post_rule_design",
-        "effective_n20": 228,
+        "effective_n20": 229,
         "by_state_detail": [
           {
             "state_detail": "candidate",
@@ -377,19 +209,19 @@
             "state_detail": "strong",
             "raw_events": 149,
             "effective_clusters": 81,
-            "mature20_raw_n": 147,
-            "mature20_effective_n": 80,
-            "aligned_rate20": 0.5986394557823129,
-            "avg_return20": 0.013223957567230582,
-            "avg_mae20": -0.07458878804566069,
-            "avg_mfe20": 0.08759756796058586
+            "mature20_raw_n": 148,
+            "mature20_effective_n": 81,
+            "aligned_rate20": 0.5945945945945946,
+            "avg_return20": 0.012815539192046008,
+            "avg_mae20": -0.07469445621641023,
+            "avg_mfe20": 0.08723486386332899
           }
         ]
       },
       "minimum_gate": {
         "forward_mature20_required": 3,
         "historical_effective_n20_required": 20,
-        "current_historical_effective_n20": 228
+        "current_historical_effective_n20": 229
       },
       "execution": {
         "ready": true,

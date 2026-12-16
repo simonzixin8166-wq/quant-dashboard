@@ -1,18 +1,18 @@
 {
   "version": "6.12.1",
-  "generated_at": "2026-12-16T19:01:42.479128+00:00",
+  "generated_at": "2026-12-16T21:28:42.307525+00:00",
   "mode": "shadow_research_only",
   "playbooks": {
     "CP-01": {
       "state": "forward_challenging",
       "forward_provenance": "forward_out_of_sample",
       "replay_provenance": "historical_replay_post_rule_design",
-      "trigger_records": 57,
-      "mature5": 44,
-      "mature20": 8,
+      "trigger_records": 60,
+      "mature5": 45,
+      "mature20": 11,
       "mature60": 0,
-      "aligned_rate5": 0.5,
-      "aligned_rate20": 0.25,
+      "aligned_rate5": 0.4888888888888889,
+      "aligned_rate20": 0.18181818181818182,
       "aligned_rate60": null,
       "baseline_mismatch": 0,
       "timing_uncertain": 0,
@@ -22,45 +22,45 @@
         {
           "tag": "forward_direction_challenging",
           "severity": "review",
-          "evidence_n": 8,
+          "evidence_n": 11,
           "hypothesis": "20日 Forward 方向一致率偏低；需要检查触发条件是否过宽、状态持续时间或环境依赖。"
         },
         {
           "tag": "replay_forward_divergence",
           "severity": "review",
-          "evidence_n": 8,
+          "evidence_n": 11,
           "hypothesis": "Forward 与历史 Replay 的20日方向一致率出现明显偏离；优先检查市场环境差异、样本聚类与状态定义，不自动改阈值。"
         }
       ],
       "by_state_detail": {
         "tier1": {
-          "trigger_records": 46,
+          "trigger_records": 48,
           "late_detected": 0,
           "timing_uncertain": 0,
           "baseline_mismatch": 0,
           "horizons": {
             "5": {
-              "mature": 37,
+              "mature": 38,
               "aligned": 17,
-              "not_aligned": 20,
-              "pending": 9
+              "not_aligned": 21,
+              "pending": 10
             },
             "20": {
-              "mature": 8,
+              "mature": 11,
               "aligned": 2,
-              "not_aligned": 6,
-              "pending": 38
+              "not_aligned": 9,
+              "pending": 37
             },
             "60": {
               "mature": 0,
               "aligned": 0,
               "not_aligned": 0,
-              "pending": 46
+              "pending": 48
             }
           }
         },
         "tier2": {
-          "trigger_records": 11,
+          "trigger_records": 12,
           "late_detected": 0,
           "timing_uncertain": 0,
           "baseline_mismatch": 0,
@@ -69,51 +69,45 @@
               "mature": 7,
               "aligned": 5,
               "not_aligned": 2,
-              "pending": 4
+              "pending": 5
             },
             "20": {
               "mature": 0,
               "aligned": 0,
               "not_aligned": 0,
-              "pending": 11
+              "pending": 12
             },
             "60": {
               "mature": 0,
               "aligned": 0,
               "not_aligned": 0,
-              "pending": 11
+              "pending": 12
             }
           }
         }
       }
     },
     "CP-02": {
-      "state": "forward_challenging",
+      "state": "forward_mixed",
       "forward_provenance": "forward_out_of_sample",
       "replay_provenance": "historical_replay_post_rule_design",
       "trigger_records": 21,
       "mature5": 18,
-      "mature20": 10,
+      "mature20": 11,
       "mature60": 0,
       "aligned_rate5": 0.3888888888888889,
-      "aligned_rate20": 0.4,
+      "aligned_rate20": 0.45454545454545453,
       "aligned_rate60": null,
       "baseline_mismatch": 0,
       "timing_uncertain": 2,
-      "replay_effective_n20": 566,
-      "replay_aligned_rate20": 0.5313269493108668,
+      "replay_effective_n20": 567,
+      "replay_aligned_rate20": 0.531900324546432,
       "attribution": [
         {
           "tag": "late_detection_timing",
           "severity": "review",
           "evidence_n": 2,
           "hypothesis": "存在检测时点不确定样本；先隔离时点误差，不能把它当成规则本身失败。"
-        },
-        {
-          "tag": "forward_direction_challenging",
-          "severity": "review",
-          "evidence_n": 10,
-          "hypothesis": "20日 Forward 方向一致率偏低；需要检查触发条件是否过宽、状态持续时间或环境依赖。"
         }
       ],
       "by_state_detail": {
@@ -234,10 +228,10 @@
               "pending": 3
             },
             "20": {
-              "mature": 1,
-              "aligned": 1,
+              "mature": 2,
+              "aligned": 2,
               "not_aligned": 0,
-              "pending": 10
+              "pending": 9
             },
             "60": {
               "mature": 0,
@@ -255,26 +249,26 @@
       "replay_provenance": "historical_replay_post_rule_design",
       "trigger_records": 38,
       "mature5": 38,
-      "mature20": 28,
+      "mature20": 31,
       "mature60": 0,
       "aligned_rate5": 0.34210526315789475,
-      "aligned_rate20": 0.03571428571428571,
+      "aligned_rate20": 0.03225806451612903,
       "aligned_rate60": null,
       "baseline_mismatch": 0,
       "timing_uncertain": 0,
-      "replay_effective_n20": 228,
-      "replay_aligned_rate20": 0.5904872070285604,
+      "replay_effective_n20": 229,
+      "replay_aligned_rate20": 0.5890920912754974,
       "attribution": [
         {
           "tag": "forward_direction_challenging",
           "severity": "review",
-          "evidence_n": 28,
+          "evidence_n": 31,
           "hypothesis": "20日 Forward 方向一致率偏低；需要检查触发条件是否过宽、状态持续时间或环境依赖。"
         },
         {
           "tag": "replay_forward_divergence",
           "severity": "review",
-          "evidence_n": 28,
+          "evidence_n": 31,
           "hypothesis": "Forward 与历史 Replay 的20日方向一致率出现明显偏离；优先检查市场环境差异、样本聚类与状态定义，不自动改阈值。"
         }
       ],
@@ -292,10 +286,10 @@
               "pending": 0
             },
             "20": {
-              "mature": 21,
+              "mature": 23,
               "aligned": 1,
-              "not_aligned": 20,
-              "pending": 7
+              "not_aligned": 22,
+              "pending": 5
             },
             "60": {
               "mature": 0,
@@ -318,10 +312,10 @@
               "pending": 0
             },
             "20": {
-              "mature": 7,
+              "mature": 8,
               "aligned": 0,
-              "not_aligned": 7,
-              "pending": 3
+              "not_aligned": 8,
+              "pending": 2
             },
             "60": {
               "mature": 0,
@@ -342,29 +336,6 @@
       "reason_tags": [
         "forward_direction_challenging",
         "replay_forward_divergence"
-      ],
-      "proposal_scope": "diagnostic_only",
-      "allowed_actions": [
-        "compare alternative environment filters",
-        "compare state-duration / cooldown variants",
-        "compare stricter confirmation in historical replay"
-      ],
-      "forbidden_actions": [
-        "change production threshold",
-        "change Hard Exit",
-        "change position size",
-        "place order",
-        "automatic promotion"
-      ],
-      "human_review_required": true
-    },
-    {
-      "challenger_id": "097d3d4d732b0f",
-      "playbook_id": "CP-02",
-      "state": "shadow_candidate",
-      "reason_tags": [
-        "late_detection_timing",
-        "forward_direction_challenging"
       ],
       "proposal_scope": "diagnostic_only",
       "allowed_actions": [
@@ -407,13 +378,13 @@
   ],
   "counts": {
     "playbooks": 3,
-    "challenger_candidates": 3,
-    "forward_mature20": 46,
+    "challenger_candidates": 2,
+    "forward_mature20": 53,
     "forward_mature60": 0,
-    "attribution_reviews": 6
+    "attribution_reviews": 5
   },
   "change_log": {
-    "previous_generated_at": "2026-12-16T03:47:47.618716+00:00",
+    "previous_generated_at": "2026-12-16T19:01:42.479128+00:00",
     "stateless_recompute": true,
     "automatic_promotion": false
   },

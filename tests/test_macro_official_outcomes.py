@@ -250,6 +250,12 @@ assert mo.checkpoint_records("ppi_2026_11", PPI, T("2026-12-15T13:31:00Z"), mark
 rt = mo.checkpoint_records("ppi_2026_11", ev, T("2026-12-15T21:45:00Z"), market=mk("2026-12-15", 663.3), existing=r)
 assert [x["checkpoint"] for x in rt] == ["T"] and "author_forecast_check" not in rt[0] and "PPI" in rt[0]["risk_note_zh"]
 assert rt[0]["production_use"] is False and rt[0]["used_in_decision"] is False
-# committed calendar: PPI is pending (no outcome before the release)
-assert CAL["events"]["ppi_2026_11"].get("official_outcome_recorded_at") is None and CAL["events"]["ppi_2026_11"]["outcome_status"] == "pending"
+# committed calendar: no PPI outcome before the release. Before 12/15 13:30Z it is pending; once the Daily records it
+# (12/15 19:46Z) the recorded time must be after the release. (Was "always pending", which broke CI on 12/16.)
+_ppi = CAL["events"]["ppi_2026_11"]
+_rec = _ppi.get("official_outcome_recorded_at")
+if _rec is None:
+    assert _ppi["outcome_status"] == "pending", _ppi.get("outcome_status")
+else:
+    assert _rec >= "2026-12-15T13:30:00Z" and _ppi["outcome_status"] != "pending", (_rec, _ppi.get("outcome_status"))
 print("PASS November PPI: BLS final-demand series, own parser and mirror, fail-closed, T-1 from the 12/14 session only")

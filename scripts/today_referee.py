@@ -98,11 +98,17 @@ def core_candidates(core: dict | None, review: dict | None, session: str) -> tup
             continue
         th, dd, zone = s.get("thresholds") or {}, float(s.get("drawdown") or 0), s.get("zone")
         nxt = next((ln for ln in ("t1", "t2", "t3") if abs(dd) < th.get(ln, 9)), None)
-        to_next = f"距{LINE_ZH[nxt]}（{_pct(th[nxt])}）还差 {(th[nxt] - abs(dd)) * 100:.1f} 个百分点" if nxt else "已过三级线"
+        gap = (th[nxt] - abs(dd)) * 100 if nxt else None
+        # 2026-12-16: QLD 34.98% vs the 35% line read "回撤 35.0%，还差 0.0 个百分点". Very close: two decimals, plain words.
+        close = gap is not None and gap < 0.05
+        to_next = ("已过三级线" if not nxt else
+                   f"距{LINE_ZH[nxt]}（{_pct(th[nxt])}）还差不到 0.1 个百分点，下一次收盘就可能进入" if close else
+                   f"距{LINE_ZH[nxt]}（{_pct(th[nxt])}）还差 {gap:.1f} 个百分点")
+        dd_txt = f"{abs(dd) * 100:.2f}%" if close else _pct(dd)
         ev = [e for e in todays if e["symbol"] == sym]
         if not ev:
             if zone in ("t1", "t2", "t3"):
-                holds.append(f"{sym} 仍在{LINE_ZH[zone]}（回撤 {_pct(dd)}），{to_next}")
+                holds.append(f"{sym} 仍在{LINE_ZH[zone]}（回撤 {dd_txt}），{to_next}")
             continue
         e = max(ev, key=lambda x: ("t1", "t2", "t3").index(x["line"]))
         line = e["line"]

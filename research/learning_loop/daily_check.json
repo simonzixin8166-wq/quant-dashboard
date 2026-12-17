@@ -1,0 +1,187 @@
+{
+ "version": "dc-0.1",
+ "session": "2026-12-16",
+ "production_use": false,
+ "note_zh": "每日自查：中间值只用来提前发现问题，不算打分；打分仍按观点合同和及格线。",
+ "open_views": {
+  "count": 6,
+  "on_track": 1,
+  "early_warning": 1,
+  "items": [
+   {
+    "view_id": "ba0914585a63e3f059b7",
+    "topic": "ai_semis",
+    "session": "2026-12-09",
+    "direction": "underperform",
+    "benchmark": "QQQ",
+    "horizon": 60,
+    "sessions_elapsed": 5,
+    "interim_pp": 1.37,
+    "on_track": false,
+    "early_warning": false
+   },
+   {
+    "view_id": "70faef801d1f30da4f13",
+    "topic": "gold",
+    "session": "2026-12-09",
+    "direction": "underperform",
+    "benchmark": "CASH",
+    "horizon": 60,
+    "sessions_elapsed": 5,
+    "interim_pp": -5.0,
+    "on_track": true,
+    "early_warning": false
+   },
+   {
+    "view_id": "b865a23f41601afe026d",
+    "topic": "ai_semis",
+    "session": "2026-12-10",
+    "direction": "underperform",
+    "benchmark": "QQQ",
+    "horizon": 60,
+    "sessions_elapsed": 4,
+    "interim_pp": 3.37,
+    "on_track": false,
+    "early_warning": true
+   },
+   {
+    "view_id": "58a448a9cbd1cb4d4cd6",
+    "topic": "nasdaq",
+    "session": "2026-12-10",
+    "direction": "underperform",
+    "benchmark": "CASH",
+    "horizon": 20,
+    "sessions_elapsed": 4,
+    "interim_pp": 1.08,
+    "on_track": false,
+    "early_warning": false
+   },
+   {
+    "view_id": "3fbef8e0bb3f30bed1dd",
+    "topic": "rates_tech",
+    "session": "2026-12-10",
+    "direction": "underperform",
+    "benchmark": "SPY",
+    "horizon": 20,
+    "sessions_elapsed": 4,
+    "interim_pp": 2.12,
+    "on_track": false,
+    "early_warning": false
+   },
+   {
+    "view_id": "b8e80cf109e099b3c9ea",
+    "topic": "ai_semis",
+    "session": "2026-12-11",
+    "direction": "underperform",
+    "benchmark": "QQQ",
+    "horizon": 60,
+    "sessions_elapsed": 3,
+    "interim_pp": 1.25,
+    "on_track": false,
+    "early_warning": false
+   }
+  ]
+ },
+ "diversity": {
+  "views": 6,
+  "abstentions": 2,
+  "by_direction": {
+   "underperform": 6
+  },
+  "one_way": true
+ },
+ "forward_20d": {
+  "等待修复": {
+   "all": {
+    "n": 479,
+    "hits": 334,
+    "rate": 0.697,
+    "ci95": [
+     0.655,
+     0.737
+    ]
+   },
+   "last_20_sessions": {
+    "n": 346,
+    "hits": 242,
+    "rate": 0.699,
+    "ci95": [
+     0.649,
+     0.745
+    ]
+   },
+   "matured_today": 20,
+   "deteriorating": false
+  },
+  "修复候选": {
+   "all": {
+    "n": 159,
+    "hits": 52,
+    "rate": 0.327,
+    "ci95": [
+     0.259,
+     0.403
+    ]
+   },
+   "last_20_sessions": {
+    "n": 136,
+    "hits": 39,
+    "rate": 0.287,
+    "ci95": [
+     0.217,
+     0.368
+    ]
+   },
+   "matured_today": 4,
+   "deteriorating": false
+  },
+  "高位观察": {
+   "all": {
+    "n": 23,
+    "hits": 15,
+    "rate": 0.652,
+    "ci95": [
+     0.449,
+     0.812
+    ]
+   },
+   "last_20_sessions": {
+    "n": 1,
+    "note_zh": "样本不足 20"
+   },
+   "matured_today": 0,
+   "deteriorating": false
+  }
+ },
+ "understanding": {
+  "run_at": "2026-12-17T03:27:53+00:00",
+  "records": 13,
+  "coverage": 1.0,
+  "quota_stop": false,
+  "ce4_fallback": 0,
+  "calls": 1,
+  "backlog_remaining": 158,
+  "agree_with_old_method": {
+   "both_pairs": 2,
+   "direction_agree": 2,
+   "rate": 1.0
+  }
+ },
+ "issues": [
+  {
+   "kind": "view_against_direction",
+   "severity": "watch",
+   "zh": "AI 半导体（2026-12-10 写的「跑输 QQQ」）到今天反方向走了 3.4 个百分点，期限过了 4/60 个交易日。中间值不算打分，但要查依据是否已经失效。"
+  },
+  {
+   "kind": "one_way_views",
+   "severity": "improve",
+   "zh": "最近 20 个交易日的 6 个观点全是「跑输」，只在顺着趋势判断；行情一反弹就会一起错。"
+  },
+  {
+   "kind": "forward_weak_bucket",
+   "severity": "owner_review",
+   "zh": "前瞻「修复候选」一直不准：20 天到期只对了 52/159 = 33%（95% 区间 26%–40%）。这类判断的规则要复查，改规则需 Owner 批准。"
+  }
+ ]
+}

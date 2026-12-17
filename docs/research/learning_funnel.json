@@ -1,6 +1,6 @@
 {
  "version": "p3-12.1",
- "generated_at": "2026-12-16T21:30:16.168895+00:00",
+ "generated_at": "2026-12-17T15:11:38.815014+00:00",
  "layers": [
   "discovered",
   "canonical_persisted",
@@ -23,11 +23,11 @@
   "market": {
    "learning_maturity": "forward_collecting",
    "funnel_issues": [],
-   "discovered": 68,
-   "canonical_persisted": 68,
-   "interpretable": 68,
+   "discovered": 69,
+   "canonical_persisted": 69,
+   "interpretable": 69,
    "candidate_claim_or_state": 17,
-   "effective_forward_eligible": 227,
+   "effective_forward_eligible": 228,
    "independently_matured": 142,
    "benchmark_evaluated": 36,
    "downstream_consumer_count": 1,
@@ -36,10 +36,10 @@
   "fundamental": {
    "learning_maturity": "unproven_no_forward_samples",
    "funnel_issues": [],
-   "discovered": 7730,
-   "canonical_persisted": 875,
-   "interpretable": 875,
-   "candidate_claim_or_state": 428,
+   "discovered": 7757,
+   "canonical_persisted": 876,
+   "interpretable": 876,
+   "candidate_claim_or_state": 429,
    "effective_forward_eligible": null,
    "independently_matured": null,
    "benchmark_evaluated": null,
@@ -49,9 +49,9 @@
   "event": {
    "learning_maturity": "context_only",
    "funnel_issues": [],
-   "discovered": 5678,
-   "canonical_persisted": 5678,
-   "interpretable": 5678,
+   "discovered": 5747,
+   "canonical_persisted": 5747,
+   "interpretable": 5747,
    "candidate_claim_or_state": 0,
    "effective_forward_eligible": 0,
    "independently_matured": 0,
@@ -88,9 +88,9 @@
   "external_research": {
    "learning_maturity": "forward_collecting",
    "funnel_issues": [],
-   "discovered": 5436,
-   "canonical_persisted": 5436,
-   "interpretable": 3297,
+   "discovered": 5449,
+   "canonical_persisted": 5449,
+   "interpretable": 3310,
    "candidate_claim_or_state": 63,
    "effective_forward_eligible": 52,
    "independently_matured": 4,
@@ -102,19 +102,19 @@
  "engines": {
   "market": {
    "discovered": {
-    "count": 68,
+    "count": 69,
     "definition": "macro/regime observations captured",
     "evidence": "research/archive/macro_regime_observations.jsonl",
     "dedup_key": "observation_id"
    },
    "canonical_persisted": {
-    "count": 68,
+    "count": 69,
     "definition": "append-only archived observations",
     "evidence": "research/archive/macro_regime_observations.jsonl",
     "dedup_key": "observation_id"
    },
    "interpretable": {
-    "count": 68,
+    "count": 69,
     "definition": "observations with a regime and acceptable input quality",
     "evidence": "research/archive/macro_regime_observations.jsonl",
     "dedup_key": "observation_id"
@@ -126,7 +126,7 @@
     "dedup_key": "regime_key"
    },
    "effective_forward_eligible": {
-    "count": 227,
+    "count": 228,
     "definition": "point-in-time capable live macro observations (observed_at recorded) + live market-state snapshots tracked for outcomes",
     "evidence": "research/archive/macro_regime_observations.jsonl + research/archive/market_state_outcomes.jsonl",
     "dedup_key": "observation_id / kind|as_of|state"
@@ -170,25 +170,25 @@
   },
   "fundamental": {
    "discovered": {
-    "count": 7730,
+    "count": 7757,
     "definition": "XBRL facts captured (company_fundamental_memory archive)",
     "evidence": "docs/research/company_fundamental_memory.json",
     "dedup_key": "fact"
    },
    "canonical_persisted": {
-    "count": 875,
+    "count": 876,
     "definition": "filing-level observations persisted",
     "evidence": "research/archive/fundamental_observations.jsonl",
     "dedup_key": "observation_id (accn)"
    },
    "interpretable": {
-    "count": 875,
+    "count": 876,
     "definition": "observations with parsed metrics",
     "evidence": "research/archive/fundamental_observations.jsonl",
     "dedup_key": "observation_id"
    },
    "candidate_claim_or_state": {
-    "count": 428,
+    "count": 429,
     "definition": "observations with a derived fundamental state",
     "evidence": "research/archive/fundamental_observations.jsonl",
     "dedup_key": "observation_id"
@@ -236,19 +236,19 @@
   },
   "event": {
    "discovered": {
-    "count": 5678,
+    "count": 5747,
     "definition": "news/event items archived",
     "evidence": "research/archive/events",
     "dedup_key": "uuid"
    },
    "canonical_persisted": {
-    "count": 5678,
+    "count": 5747,
     "definition": "append-only monthly event shards",
     "evidence": "research/archive/events",
     "dedup_key": "uuid"
    },
    "interpretable": {
-    "count": 5678,
+    "count": 5747,
     "definition": "items with title, url and event date",
     "evidence": "research/archive/events",
     "dedup_key": "uuid"
@@ -432,29 +432,29 @@
   },
   "external_research": {
    "discovered": {
-    "count": 5436,
+    "count": 5449,
     "definition": "distinct canonical source keys (forum/blog/YouTube)",
     "evidence": "research/store/source_store.json",
     "dedup_key": "source_key"
    },
    "canonical_persisted": {
-    "count": 5436,
+    "count": 5449,
     "definition": "Source Store records (append-only)",
     "evidence": "research/store/source_store.json",
     "dedup_key": "source_key"
    },
    "interpretable": {
-    "count": 3297,
+    "count": 3310,
     "definition": "records with body text available (excerpt ≤360 chars or full text ≥1000); title-only excluded",
     "evidence": "docs/data/source_intelligence.json",
     "dedup_key": "feed id",
     "text_depth": {
      "title_only": 2145,
-     "excerpt": 3297,
+     "excerpt": 3310,
      "full_text": 0,
-     "original_length_known": 3297
+     "original_length_known": 3310
     },
-    "records_processed_by_source_reading": 5436,
+    "records_processed_by_source_reading": 5449,
     "note": "processed ≠ understood: most forum rows reach Source Reading as title/excerpt only"
    },
    "candidate_claim_or_state": {

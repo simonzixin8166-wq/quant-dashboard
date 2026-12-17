@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import learning_loop as ll  # noqa: E402
 
 ll.MEMORY_DIR = Path(tempfile.mkdtemp()) / "memory"   # never write the experience-memory snapshot into the repo
+ll.CHECK_DIR = Path(tempfile.mkdtemp()) / "check"     # nor the daily self-check
 
 contract, chash = ll.load_contract()
 assert contract["contract_id"] == "svc-1.0" and contract["rules"]["horizons_sessions"] == [20, 60]
@@ -311,3 +312,54 @@ with tempfile.TemporaryDirectory() as d:
     assert len(log) == 1 and log[0]["session"] == "2026-12-11", log
     assert json.loads((out / "latest.json").read_text(encoding="utf-8"))["sha256"] == log[0]["sha256"]
     print("PASS experience memory: snapshot written, hash logged once per session")
+
+
+# ------------------------------------------------------------------ daily self-check (scripts/daily_check.py), Owner 2026-12-17
+import daily_check as dc  # noqa: E402
+
+closes_t = {"QQQ": {"2026-12-01": 100.0, "2026-12-02": 101.0, "2026-12-03": 104.0},
+            "SMH": {"2026-12-01": 200.0, "2026-12-02": 200.0, "2026-12-03": 213.0},
+            "GLD": {"2026-12-01": 50.0, "2026-12-03": 48.0}}
+views_t = [
+    {"view_id": "a", "decision": "view", "topic": "ai_semis", "session": "2026-12-01", "symbol": "SMH", "benchmark": "QQQ",
+     "direction": "underperform", "horizon": 20, "start_close": {"SMH": 200.0, "QQQ": 100.0}},       # SMH +6.5% vs QQQ +4%: against
+    {"view_id": "b", "decision": "view", "topic": "gold", "session": "2026-12-01", "symbol": "GLD", "benchmark": "CASH",
+     "direction": "underperform", "horizon": 20, "start_close": {"GLD": 50.0}},                       # GLD -4%: on track
+    {"view_id": "c", "decision": "view", "topic": "nasdaq", "session": "2026-12-01", "symbol": "QQQ", "benchmark": "CASH",
+     "direction": "underperform", "horizon": 20, "start_close": {"QQQ": 100.0}},
+    {"view_id": "d", "decision": "view", "topic": "rates_tech", "session": "2026-12-02", "symbol": "QQQ", "benchmark": "SPY",
+     "direction": "underperform", "horizon": 20, "start_close": {"QQQ": 101.0, "SPY": 1.0}},          # SPY missing: unavailable
+    {"view_id": "e", "decision": "view", "topic": "gold", "session": "2026-12-03", "symbol": "GLD", "benchmark": "CASH",
+     "direction": "outperform", "horizon": 20, "start_close": {"GLD": 48.0}},                         # written today: not open yet
+    {"view_id": "f", "decision": "abstain", "topic": "ai_semis", "session": "2026-12-02"}]
+fwd_t = ([{"group": "genuine_forward", "h": 20, "decision": "修复候选", "hit": i < 6, "matures_on": "2026-12-02"} for i in range(25)]
+         + [{"group": "genuine_forward", "h": 20, "decision": "等待修复", "hit": True, "matures_on": "2026-12-03"}] * 30
+         + [{"group": "genuine_forward", "h": 20, "decision": "等待修复", "hit": False, "matures_on": "2026-12-09"}] * 30)  # future
+sd_t = [{"run_at": "2026-12-03T23:37:00+00:00", "records": 10, "coverage": 0.8, "quota_stop": "http_429", "ce4_fallback": 2,
+         "both_pairs": 4, "direction_agree": 3, "backfill": {"remaining": 0}}]
+c = dc.build("2026-12-03", views_t, [{"view_id": "c"}], closes_t, fwd_t, sd_t)
+items = {v["view_id"]: v for v in c["open_views"]["items"]}
+assert set(items) == {"a", "b", "d"}, items                                  # c already scored, e written today, f abstain
+assert items["a"]["interim_pp"] == 2.5 and items["a"]["on_track"] is False and items["a"]["early_warning"] is False
+assert items["b"]["interim_pp"] == -4.0 and items["b"]["on_track"] is True
+assert items["d"]["status"] == "unavailable"
+assert c["open_views"]["count"] == 2 and c["open_views"]["on_track"] == 1
+assert c["diversity"]["views"] == 5 and c["diversity"]["one_way"] is False and c["diversity"]["abstentions"] == 1
+assert c["diversity"]["by_direction"] == {"underperform": 4, "outperform": 1}            # view e points the other way
+c1 = dc.build("2026-12-03", views_t[:4] + views_t[5:], [{"view_id": "c"}], closes_t, fwd_t, sd_t)
+assert c1["diversity"]["one_way"] is True and c1["issues"][0]["kind"] == "one_way_views" and "跑输" in c1["issues"][0]["zh"]
+assert c["forward_20d"]["等待修复"]["all"]["n"] == 30                         # rows maturing after the session not used
+kinds = [i["kind"] for i in c["issues"]]
+assert kinds == ["forward_weak_bucket", "understanding_gap"], kinds
+assert "6/25" in c["issues"][0]["zh"] and "Owner" in c["issues"][0]["zh"]
+assert c["understanding"]["agree_with_old_method"]["rate"] == 0.75 and c["production_use"] is False
+views_t[0]["start_close"]["SMH"] = 190.0                                     # now SMH +12.1% vs QQQ +4%: early warning
+c2 = dc.build("2026-12-03", views_t, [], closes_t, fwd_t, [])
+assert c2["issues"][0]["kind"] == "view_against_direction" and "AI 半导体" in c2["issues"][0]["zh"]
+assert "understanding_unavailable" in [i["kind"] for i in c2["issues"]]
+with tempfile.TemporaryDirectory() as d:
+    for _ in range(2):
+        dc.write(c, Path(d))
+    log = (Path(d) / "daily_check_log.jsonl").read_text(encoding="utf-8").splitlines()
+    assert len(log) == 1 and json.loads(log[0])["issues"] == kinds
+print("PASS daily check: interim per open view, early warning, one-way, weak forward bucket, understanding gap, log once")

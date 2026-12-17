@@ -50,6 +50,9 @@ OUTCOMES = ROOT / "research" / "archive" / "system_view_outcomes.jsonl"
 STATUS = ROOT / "research" / "learning_loop" / "status.json"
 MEMORY_DIR = ROOT / "research" / "learning_loop" / "memory"
 CLAIMS_URL = "https://raw.githubusercontent.com/simonzixin8166-wq/wxc-bot/main/state/author_claims_hp.json"
+SHADOW_DAILY_URL = "https://raw.githubusercontent.com/simonzixin8166-wq/wxc-bot/main/research/shadow/gemini_shadow_daily.jsonl"
+CHECK_DIR = ROOT / "research" / "learning_loop"
+ARCHIVE_DIR = ROOT / "research" / "archive"
 SHADOW_URL = "https://raw.githubusercontent.com/simonzixin8166-wq/wxc-bot/main/research/shadow/gemini_shadow_daily.jsonl"
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
 MODEL = os.getenv("LEARNING_LOOP_MODEL", "gemini-3.5-flash")
@@ -554,6 +557,20 @@ def main(argv=None) -> int:
                 f.write(json.dumps(o, ensure_ascii=False, sort_keys=True) + "\n")
         outcomes += new_out
     status["summary"] = summary(views, outcomes, contract["rules"]["min_n_for_rate"])
+    # Owner 2026-12-17: daily self-check with leading signals (open views so far, one-way views, forward trend,
+    # understanding run); read by Claude every morning. Descriptive only; never blocks the loop.
+    if latest == session:
+        try:
+            import daily_check as dc
+            try:
+                shadow_daily = fetch_json(SHADOW_DAILY_URL, lines=True)[-3:]
+            except Exception:  # noqa: BLE001
+                shadow_daily = []
+            chk = dc.build(session, views, outcomes, closes, dc.read_jsonl(ARCHIVE_DIR / "forward_outcomes.jsonl"), shadow_daily)
+            dc.write(chk, CHECK_DIR)
+            status["daily_check"] = {"version": chk["version"], "issues": [i["kind"] for i in chk["issues"]]}
+        except Exception as e:  # noqa: BLE001
+            status["daily_check"] = {"error": f"{type(e).__name__}: {e}"[:200]}
     STATUS.parent.mkdir(parents=True, exist_ok=True)
     STATUS.write_text(json.dumps(status, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"::notice title=Learning loop::session={session} live={live} planned={[p['topic'] for p in status['planned']]} "

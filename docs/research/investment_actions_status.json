@@ -1,6 +1,6 @@
 {
  "version": "6.11-p2",
- "generated_at": "2026-12-17T21:32:12.722607Z",
+ "generated_at": "2026-12-17T22:23:10.668647Z",
  "module": "v6.11-gold-dca",
  "freshness": {
   "live_max_age_minutes": 20,
@@ -29,13 +29,13 @@
    "rule": "BUY 仅在可信现货日线下生成；估算/代理日线最多 WATCH"
   },
   "quote": {
-   "price": 3700.65,
+   "price": 3694.85,
    "basis": "spot",
    "source": "gold-api.com 现货",
-   "as_of": "2026-12-17T21:32:08Z",
-   "freshness": "LIVE",
-   "age_minutes": 0.1,
-   "market_open": true,
+   "as_of": "2026-12-17T22:23:08Z",
+   "freshness": "CLOSED",
+   "age_minutes": 0.0,
+   "market_open": false,
    "errors": null
   },
   "fx": {
@@ -43,7 +43,7 @@
    "as_of": "2026-12-17T21:32:18Z",
    "source": "Yahoo CNY=X"
   },
-  "cny_per_gram": 796.86,
+  "cny_per_gram": 795.61,
   "band_cny_per_gram": [
    {
     "usd": 3275,
@@ -86,13 +86,13 @@
     "cny_per_gram": 864.34
    },
    "low_estimate_after_verified": {
-    "value": 3405.45,
+    "value": 3405.85,
     "date": "2026-11-25",
     "basis": "spot_estimate_from_futures",
     "note": "期货基差估算，未经核实",
     "usdcny": 6.664,
     "usdcny_date": "2026-11-25",
-    "cny_per_gram": 729.63
+    "cny_per_gram": 729.71
    },
    "coverage": {
     "from": "2026-01-02",
@@ -100,8 +100,8 @@
     "sessions": 242
    },
    "low_is_full_year_confirmed": false,
-   "drawdown_from_high_pct": -33.86,
-   "above_low_pct": -6.53
+   "drawdown_from_high_pct": -33.97,
+   "above_low_pct": -6.68
   },
   "etf_quotes": {
    "GLDM": {
@@ -140,8 +140,8 @@
       "id": "gold_close_below",
       "met": false,
       "value": [
-       3718.34999965625,
-       3619.049950828125
+       3619.450146828125,
+       3694.850049171875
       ],
       "rule": "连续2个交易日收在 $3,040 以下"
      },
@@ -154,7 +154,7 @@
      {
       "id": "dxy_rise",
       "met": false,
-      "value_pct": 0.36,
+      "value_pct": 0.39,
       "rule": "DXY 5 日涨幅 > 1.5%"
      }
     ],
@@ -163,7 +163,7 @@
     "pause": false,
     "complete": true,
     "ry_change_bp_5d": 0.0,
-    "dxy_change_pct_5d": 0.36
+    "dxy_change_pct_5d": 0.39
    },
    "deep_review": {
     "triggered": false,
@@ -173,28 +173,28 @@
     "weeks": [
      {
       "date": "2026-12-11",
-      "close": 3723.95
+      "close": 3724.35
      },
      {
-      "date": "2026-12-16",
-      "close": 3619.05
+      "date": "2026-12-17",
+      "close": 3694.85
      }
     ]
    },
    "confirmation": {
     "ok": false,
     "stabilized": false,
-    "trend": false,
-    "sma5": 3691.45,
-    "detail": "仍在创新低；收盘 3,619 < 5日均线 3,691",
-    "as_of": "2026-12-16"
+    "trend": true,
+    "sma5": 3685.53,
+    "detail": "仍在创新低；收盘 3,695 ≥ 5日均线 3,686",
+    "as_of": "2026-12-17"
    }
   },
   "inputs": {
    "daily": {
-    "source": "COMEX期货日线 − 实时基差 +19.8（现货估算）",
+    "source": "COMEX期货日线 − 实时基差 +19.3（现货估算）",
     "basis": "spot_estimate_from_futures",
-    "futures_spot_basis": 19.75,
+    "futures_spot_basis": 19.35,
     "last_date": "2026-12-17",
     "fresh": true
    },
@@ -206,7 +206,7 @@
    "dxy": {
     "source": "Yahoo DX-Y.NYB",
     "last_date": "2026-12-17",
-    "last": 106.06
+    "last": 106.08
    },
    "macro_fresh": true,
    "etf_flows": "unavailable_free_source"
@@ -331,7 +331,7 @@
   "observation_eligible": 35,
   "scoreable_predictions": 3,
   "mature_any": {
-   "20d": 28,
+   "20d": 29,
    "60d": 0,
    "120d": 0
   },

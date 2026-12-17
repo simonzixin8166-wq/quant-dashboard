@@ -1,27 +1,30 @@
 {
- "generated_at": "2026-12-17T15:11:13Z",
+ "generated_at": "2026-12-17T21:30:04Z",
  "inputs": {
   "old": {
    "path": "docs/research/company_fundamental_memory.json",
-   "generated_at": "2026-12-17T15:10:47.401780+00:00"
+   "generated_at": "2026-12-17T21:29:52.539766+00:00"
   },
   "new": {
    "path": "docs/research/sec_fundamentals.json",
-   "generated_at": "2026-12-17T15:09:47Z"
+   "generated_at": "2026-12-17T21:28:58Z"
   },
   "archive": "research/archive/fundamentals"
  },
  "coverage": {
   "old_symbols": [
    "AMD",
+   "AMZN",
    "AVGO",
    "HOOD",
    "IREN",
    "LITE",
    "MRVL",
    "NBIS",
+   "NVDA",
    "ORCL",
    "SOFI",
+   "SPCX",
    "TSM"
   ],
   "new_symbols": [
@@ -59,21 +62,23 @@
   ],
   "overlap": [
    "AMD",
+   "AMZN",
    "AVGO",
    "HOOD",
    "IREN",
    "LITE",
    "MRVL",
    "NBIS",
+   "NVDA",
    "ORCL",
    "SOFI",
+   "SPCX",
    "TSM"
   ],
   "only_old": [],
   "only_new": [
    "AAOI",
    "AAPL",
-   "AMZN",
    "CRWV",
    "DIA",
    "GLD",
@@ -85,8 +90,6 @@
    "MSFT",
    "MU",
    "NOW",
-   "NVDA",
-   "SPCX",
    "TLT",
    "TSLA",
    "XLE",
@@ -100,19 +103,19 @@
  },
  "class_tally": {
   "revenue": {
-   "only_new": 13,
-   "old_ytd_period": 5,
+   "only_new": 10,
+   "old_ytd_period": 7,
    "agree": 2,
    "neither": 9,
-   "concept_switch": 2,
-   "old_stale": 3,
+   "concept_switch": 3,
+   "old_stale": 4,
    "old_non_usd": 1
   },
   "net_income": {
-   "only_new": 13,
-   "old_ytd_period": 5,
+   "only_new": 10,
+   "old_ytd_period": 7,
+   "old_misaligned": 5,
    "concept_switch": 1,
-   "old_misaligned": 3,
    "old_stale": 2,
    "neither": 9,
    "agree": 1,
@@ -189,7 +192,7 @@
    }
   },
   "NVDA": {
-   "in_old_memory": false,
+   "in_old_memory": true,
    "in_new_source": true,
    "old_path_view": {
     "revenue": {
@@ -215,7 +218,7 @@
      "period_kind": "ytd_or_other"
     }
    },
-   "old_path_basis": "archive-only (symbol not in current old run)",
+   "old_path_basis": "company_fundamental_memory latest",
    "new_view": {
     "revenue": {
      "value": 115844000000,
@@ -247,10 +250,12 @@
    },
    "classes": {
     "revenue": [
-     "only_new"
+     "concept_switch",
+     "old_stale"
     ],
     "net_income": [
-     "only_new"
+     "old_misaligned",
+     "old_ytd_period"
     ]
    }
   },
@@ -604,7 +609,7 @@
    }
   },
   "AMZN": {
-   "in_old": false,
+   "in_old": true,
    "in_new": true,
    "new_available": true,
    "new_metrics_status": {
@@ -614,7 +619,17 @@
    },
    "metrics": {
     "revenue": {
-     "old": null,
+     "old": {
+      "value": 584069000000,
+      "start": "2026-01-01",
+      "end": "2026-09-30",
+      "filed": "2026-10-30",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "unit": "USD",
+      "form": "10-Q",
+      "accn": "0001018724-26-000040",
+      "period_kind": "ytd_or_other"
+     },
      "new": {
       "value": 201944000000,
       "start": "2026-07-01",
@@ -627,7 +642,7 @@
       "period_kind": "quarter"
      },
      "classes": [
-      "only_new"
+      "old_ytd_period"
      ],
      "archive_rows": 132,
      "archive_has_new_fact": true,
@@ -639,7 +654,17 @@
      ]
     },
     "net_income": {
-     "old": null,
+     "old": {
+      "value": 134779000000,
+      "start": "2025-10-01",
+      "end": "2026-09-30",
+      "filed": "2026-10-30",
+      "concept": "NetIncomeLoss",
+      "unit": "USD",
+      "form": "10-Q",
+      "accn": "0001018724-26-000040",
+      "period_kind": "year"
+     },
      "new": {
       "value": 20685000000,
       "start": "2026-07-01",
@@ -652,7 +677,7 @@
       "period_kind": "quarter"
      },
      "classes": [
-      "only_new"
+      "old_misaligned"
      ],
      "archive_rows": 423,
      "archive_has_new_fact": true,
@@ -1723,7 +1748,7 @@
    }
   },
   "NVDA": {
-   "in_old": false,
+   "in_old": true,
    "in_new": true,
    "new_available": true,
    "new_metrics_status": {
@@ -1733,7 +1758,17 @@
    },
    "metrics": {
     "revenue": {
-     "old": null,
+     "old": {
+      "value": 26914000000,
+      "start": "2021-02-01",
+      "end": "2022-01-30",
+      "filed": "2022-03-18",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "unit": "USD",
+      "form": "10-K",
+      "accn": "0001045810-22-000036",
+      "period_kind": "year"
+     },
      "new": {
       "value": 115844000000,
       "start": "2026-07-27",
@@ -1746,7 +1781,8 @@
       "period_kind": "quarter"
      },
      "classes": [
-      "only_new"
+      "concept_switch",
+      "old_stale"
      ],
      "archive_rows": 28,
      "archive_has_new_fact": false,
@@ -1758,7 +1794,17 @@
      ]
     },
     "net_income": {
-     "old": null,
+     "old": {
+      "value": 183297000000,
+      "start": "2026-01-26",
+      "end": "2026-10-25",
+      "filed": "2026-12-09",
+      "concept": "NetIncomeLoss",
+      "unit": "USD",
+      "form": "10-Q",
+      "accn": "0001045810-26-000101",
+      "period_kind": "ytd_or_other"
+     },
      "new": {
       "value": 65287000000,
       "start": "2026-07-27",
@@ -1771,7 +1817,8 @@
       "period_kind": "quarter"
      },
      "classes": [
-      "only_new"
+      "old_misaligned",
+      "old_ytd_period"
      ],
      "archive_rows": 313,
      "archive_has_new_fact": true,
@@ -1949,7 +1996,7 @@
    }
   },
   "SPCX": {
-   "in_old": false,
+   "in_old": true,
    "in_new": true,
    "new_available": true,
    "new_metrics_status": {
@@ -1959,7 +2006,17 @@
    },
    "metrics": {
     "revenue": {
-     "old": null,
+     "old": {
+      "value": 27083000000,
+      "start": "2026-01-01",
+      "end": "2026-09-30",
+      "filed": "2026-10-22",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "unit": "USD",
+      "form": "10-Q",
+      "accn": "0001628280-26-066880",
+      "period_kind": "ytd_or_other"
+     },
      "new": {
       "value": 14575000000,
       "start": "2026-07-01",
@@ -1972,7 +2029,7 @@
       "period_kind": "quarter"
      },
      "classes": [
-      "only_new"
+      "old_ytd_period"
      ],
      "archive_rows": 8,
      "archive_has_new_fact": true,
@@ -1984,7 +2041,17 @@
      ]
     },
     "net_income": {
-     "old": null,
+     "old": {
+      "value": -413000000,
+      "start": "2026-01-01",
+      "end": "2026-09-30",
+      "filed": "2026-10-22",
+      "concept": "NetIncomeLoss",
+      "unit": "USD",
+      "form": "10-Q",
+      "accn": "0001628280-26-066880",
+      "period_kind": "ytd_or_other"
+     },
      "new": {
       "value": 4404000000,
       "start": "2026-07-01",
@@ -1997,7 +2064,7 @@
       "period_kind": "quarter"
      },
      "classes": [
-      "only_new"
+      "old_ytd_period"
      ],
      "archive_rows": 8,
      "archive_has_new_fact": true,
@@ -2229,14 +2296,14 @@
  "read_only": true,
  "production_use": false,
  "note": "audit only: neither source nor any consumer is changed; anomaly_review values are held for review, not declared false",
- "content_sha256": "4b6a68b77e68ad85ffc822d6fd1d256349923050531599bdf5f4115021b5c7e0",
+ "content_sha256": "88f4fff65ad9afd29116f32755666ec370009309ef520f25bd4f9f9c81d4a796",
  "shadow_v2_vs_new": {
   "status": "compared",
-  "shadow_generated_at": "2026-12-17T15:10:53Z",
+  "shadow_generated_at": "2026-12-17T21:29:55Z",
   "shadow_counts": {
    "symbols": 25,
    "ok": 24,
-   "archive_added": 34,
+   "archive_added": 0,
    "archive_total": 35413,
    "non_usd_skipped": 386,
    "ytd_or_other_rows": 8035,

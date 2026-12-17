@@ -1,6 +1,6 @@
 {
   "version": "6.9.0",
-  "generated_at": "2026-12-17T15:11:30.267189+00:00",
+  "generated_at": "2026-12-17T21:30:20.786879+00:00",
   "planner_version": "6.14.3",
   "results": [
     {
@@ -11,13 +11,13 @@
       "priority": 88.0,
       "research_status": "analyzed",
       "supporting_evidence": [
-        "20日参与度偏弱：仅 21% 成分股站上20日线",
-        "50日参与度偏弱：仅 29% 成分股站上50日线",
-        "长期参与度不足：45% 成分股站上200日线",
-        "短期宽度继续恶化：20日宽度10日斜率 -41.7%",
-        "A/D累计线偏弱：20日标准化A/D累计 -1.46",
-        "52周新高参与不足：仅 0.4% 成分股处于52周新高",
-        "市场参与度评分：9.2/100",
+        "20日参与度偏弱：仅 32% 成分股站上20日线",
+        "50日参与度偏弱：仅 36% 成分股站上50日线",
+        "长期参与度不足：50% 成分股站上200日线",
+        "短期宽度继续恶化：20日宽度10日斜率 -28.4%",
+        "A/D累计线偏弱：20日标准化A/D累计 -0.76",
+        "52周新高参与不足：仅 0.8% 成分股处于52周新高",
+        "市场参与度评分：19.8/100",
         "宽度组合状态：B20_LOW|B50_LOW|B200_LOW|SLOPE_DOWN|SPY_RSP_OK|QQQ_QQQE_OK|AD_NEG|NH52_THIN"
       ],
       "counter_evidence": [],
@@ -42,124 +42,35 @@
         "cross_asset_divergence"
       ],
       "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
-      "analysis_runs": 40,
+      "analysis_runs": 41,
       "first_analyzed_at": "2026-12-03T21:30:29.293747+00:00",
-      "last_analyzed_at": "2026-12-17T15:11:30.267189+00:00"
-    },
-    {
-      "task_id": "9dd02d7dc13f4e",
-      "kind": "regime_combination",
-      "key": "US_REGIME",
-      "title": "美股 · 风险环境存在组合分化",
-      "priority": 82.0,
-      "research_status": "analyzed",
-      "supporting_evidence": [
-        "当前组合状态：CROSS_LOW|BREADTH_FRAGILE|VIX_ALERT",
-        "跨资产层：跨资产背离有限；风险信号 1",
-        "宽度层：参与度脆弱 · 权重股主导；参与度评分 9.2",
-        "VIX=23.77，分区 alert"
-      ],
-      "counter_evidence": [],
-      "unknowns": [
-        "同组合 5 日成熟样本仍不足",
-        "同组合 20 日成熟样本仍不足",
-        "同组合 60 日成熟样本仍不足"
-      ],
-      "evidence_score": 38,
-      "confidence": "low",
-      "confidence_scope": "research_result",
-      "provisional_conclusion": "已有初步支持证据，但关键外部事实仍缺失，暂不升级为结论。",
-      "next_validation": [
-        "同类组合状态历史5/20/60日结果如何？",
-        "宽度还是利率/信用哪一侧先修复？",
-        "VIX是否从低波动补涨确认风险？",
-        "什么变化足以让组合状态降级？"
-      ],
-      "source_requirements": [
-        "regime_combination_memory",
-        "breadth_intelligence",
-        "cross_asset_divergence",
-        "SPY",
-        "VIX"
-      ],
-      "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
-      "analysis_runs": 40,
-      "first_analyzed_at": "2026-12-03T21:30:29.293747+00:00",
-      "last_analyzed_at": "2026-12-17T15:11:30.267189+00:00"
-    },
-    {
-      "task_id": "152b739c30c6e6",
-      "kind": "leverage_rebound",
-      "key": "QQQ",
-      "title": "QQQ · 10%+回调但仍震荡 · 等待形态选择",
-      "priority": 78.0,
-      "research_status": "analyzed",
-      "supporting_evidence": [
-        "QQQ距近252日高点 -15.9%",
-        "TQQQ X2现有正式规则：防守 · 空仓 / 保持上一收盘目标",
-        "QQQ LEAPS Radar：观察",
-        "QQQ 252日回撤：-15.9%",
-        "回调情境状态：10%+回调但仍震荡 · 等待形态选择",
-        "Source Hypothesis：lionhill / 狮山巡礼 · 市场大调整时：TQQQ还是QQQ LEAPS，仅作待验证方法来源"
-      ],
-      "counter_evidence": [
-        "市场宽度仍脆弱，指数修复可能缺乏广度确认",
-        "价格仍位于MA20/MA50附近震荡，TQQQ存在波动率拖累，LEAPS也承受Theta/IV回落",
-        "QQQ尚未形成MA20修复确认，不把单纯跌幅视作进场条件"
-      ],
-      "unknowns": [
-        "LEAPS具体IV、Bid/Ask、期限结构需在期权链中单独核验",
-        "博主关于不同情境下相对收益的判断属于待验证Source Hypothesis，需用MyAlpha历史样本继续验证"
-      ],
-      "evidence_score": 96,
-      "confidence": "high",
-      "confidence_scope": "research_result",
-      "provisional_conclusion": "证据存在分歧，保持研究状态并优先验证反证。",
-      "next_validation": [
-        "当前更接近V型修复、震荡筑底还是深熊延续？",
-        "TQQQ现有X2规则是否允许恢复敞口？",
-        "QQQ LEAPS的IV/Theta/流动性是否合理？",
-        "市场宽度是否确认修复？"
-      ],
-      "source_requirements": [
-        "leverage_rebound",
-        "TQQQ_X2",
-        "LEAPS_Radar",
-        "market_breadth",
-        "VIX",
-        "source_method_lionhill"
-      ],
-      "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
-      "analysis_runs": 98,
-      "first_analyzed_at": "2026-11-14T02:13:39.872773+00:00",
-      "last_analyzed_at": "2026-12-17T15:11:30.267189+00:00"
+      "last_analyzed_at": "2026-12-17T21:30:20.786879+00:00"
     },
     {
       "task_id": "71b1256b404fb6",
       "kind": "market_anomaly",
       "key": "TQQQ",
       "title": "TQQQ · 异动/趋势专项研究",
-      "priority": 72.0,
+      "priority": 88.0,
       "research_status": "analyzed",
       "supporting_evidence": [
-        "Trend Pulse / Situation 当前阶段：趋势恶化",
-        "Learning Engine 研究优先级：27/100",
-        "相同阶段60日历史样本：1600，中位收益 1.8%",
-        "该标的是ETF/基金工具，单一公司SEC披露不适用；应使用成分股、基金文件和行业证据。"
+        "Trend Pulse / Situation 当前阶段：修复中",
+        "Learning Engine 研究优先级：52/100",
+        "相同阶段60日历史样本：1250，中位收益 2.3%",
+        "该标的是ETF/基金工具，单一公司SEC披露不适用；应使用成分股、基金文件和行业证据。",
+        "Trend Pulse 数据校验状态：双源校验通过"
       ],
-      "counter_evidence": [
-        "Trend Pulse 数据校验状态：有限校验"
-      ],
+      "counter_evidence": [],
       "unknowns": [
         "暂无可用外部研究记录",
         "已读取 5 条相关一般媒体线索，但暂无 Reuters/AP/新闻稿等高优先级事件源确认",
         "行业同业联动样本暂不足",
         "公司IR官网全文仍待专用连接；当前已使用SEC官方披露与分级媒体事件线索"
       ],
-      "evidence_score": 36,
-      "confidence": "low",
+      "evidence_score": 40,
+      "confidence": "medium",
       "confidence_scope": "research_result",
-      "provisional_conclusion": "证据存在分歧，保持研究状态并优先验证反证。",
+      "provisional_conclusion": "已有初步支持证据，但关键外部事实仍缺失，暂不升级为结论。",
       "next_validation": [
         "这次变化由公司事件、行业共振还是市场因素驱动？",
         "支持原 Thesis 的证据是什么？",
@@ -174,83 +85,36 @@
         "industry_peers"
       ],
       "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
-      "analysis_runs": 2,
+      "analysis_runs": 3,
       "first_analyzed_at": "2026-12-17T03:13:42.062197+00:00",
-      "last_analyzed_at": "2026-12-17T15:11:30.267189+00:00"
-    },
-    {
-      "task_id": "23345e714a50c1",
-      "kind": "market_anomaly",
-      "key": "NBIS",
-      "title": "NBIS · 异动/趋势专项研究",
-      "priority": 72.0,
-      "research_status": "analyzed",
-      "supporting_evidence": [
-        "Trend Pulse / Situation 当前阶段：趋势恶化",
-        "Learning Engine 研究优先级：27/100",
-        "相同阶段60日历史样本：1600，中位收益 1.8%",
-        "Source Intelligence 有 18 条与 NBIS 相关研究记录；最近 3 条已进入独立验证层",
-        "SEC官方披露：最近 6-K，提交日 2026-11-12",
-        "SEC文档已抓取官方原文证据片段，可用于下一步事件核验",
-        "高优先级事件源：Business Wire · GridCARE Hires Former Nebius and AIB Executive Eyal Rozen as Head of Sales to Scale Power Acceleration",
-        "同业联动：2 个可比标的，方向 broad_positive，平均日变动 3.6%"
-      ],
-      "counter_evidence": [
-        "Trend Pulse 数据校验状态：有限校验"
-      ],
-      "unknowns": [
-        "外部作者自述操作的到期复盘 5 条（未经核实，仅作背景，不计入反证或失败归因）",
-        "公司IR官网全文仍待专用连接；当前已使用SEC官方披露与分级媒体事件线索"
-      ],
-      "evidence_score": 100,
-      "confidence": "high",
-      "confidence_scope": "research_result",
-      "provisional_conclusion": "证据存在分歧，保持研究状态并优先验证反证。",
-      "next_validation": [
-        "这次变化由公司事件、行业共振还是市场因素驱动？",
-        "支持原 Thesis 的证据是什么？",
-        "最强反证是什么？",
-        "明日需要验证什么？"
-      ],
-      "source_requirements": [
-        "market_data",
-        "trend_pulse",
-        "SEC/IR",
-        "company_news",
-        "industry_peers"
-      ],
-      "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
-      "analysis_runs": 2,
-      "first_analyzed_at": "2026-12-17T03:13:42.062197+00:00",
-      "last_analyzed_at": "2026-12-17T15:11:30.267189+00:00"
+      "last_analyzed_at": "2026-12-17T21:30:20.786879+00:00"
     },
     {
       "task_id": "f99e71116d7597",
       "kind": "market_anomaly",
       "key": "HOOD",
       "title": "HOOD · 异动/趋势专项研究",
-      "priority": 72.0,
+      "priority": 88.0,
       "research_status": "analyzed",
       "supporting_evidence": [
-        "Trend Pulse / Situation 当前阶段：趋势恶化",
-        "Learning Engine 研究优先级：27/100",
-        "相同阶段60日历史样本：1600，中位收益 1.8%",
+        "Trend Pulse / Situation 当前阶段：修复中",
+        "Learning Engine 研究优先级：52/100",
+        "相同阶段60日历史样本：1250，中位收益 2.3%",
         "SEC官方披露：最近 10-Q，提交日 2026-10-28",
-        "SEC文档已抓取官方原文证据片段，可用于下一步事件核验"
+        "SEC文档已抓取官方原文证据片段，可用于下一步事件核验",
+        "Trend Pulse 数据校验状态：双源校验通过"
       ],
-      "counter_evidence": [
-        "Trend Pulse 数据校验状态：有限校验"
-      ],
+      "counter_evidence": [],
       "unknowns": [
         "暂无可用外部研究记录",
         "已读取 5 条相关一般媒体线索，但暂无 Reuters/AP/新闻稿等高优先级事件源确认",
         "行业同业联动样本暂不足",
         "公司IR官网全文仍待专用连接；当前已使用SEC官方披露与分级媒体事件线索"
       ],
-      "evidence_score": 48,
+      "evidence_score": 52,
       "confidence": "medium",
       "confidence_scope": "research_result",
-      "provisional_conclusion": "证据存在分歧，保持研究状态并优先验证反证。",
+      "provisional_conclusion": "已有初步支持证据，但关键外部事实仍缺失，暂不升级为结论。",
       "next_validation": [
         "这次变化由公司事件、行业共振还是市场因素驱动？",
         "支持原 Thesis 的证据是什么？",
@@ -265,38 +129,36 @@
         "industry_peers"
       ],
       "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
-      "analysis_runs": 2,
+      "analysis_runs": 3,
       "first_analyzed_at": "2026-12-17T03:13:42.062197+00:00",
-      "last_analyzed_at": "2026-12-17T15:11:30.267189+00:00"
+      "last_analyzed_at": "2026-12-17T21:30:20.786879+00:00"
     },
     {
-      "task_id": "b528aa82a03ae2",
+      "task_id": "cc5c623eb18172",
       "kind": "market_anomaly",
-      "key": "LITE",
-      "title": "LITE · 异动/趋势专项研究",
-      "priority": 72.0,
+      "key": "MRVL",
+      "title": "MRVL · 异动/趋势专项研究",
+      "priority": 88.0,
       "research_status": "analyzed",
       "supporting_evidence": [
-        "Trend Pulse / Situation 当前阶段：修复中",
-        "Learning Engine 研究优先级：57/100",
-        "相同阶段60日历史样本：1250，中位收益 2.3%",
-        "Source Intelligence 有 11 条与 LITE 相关研究记录；最近 3 条已进入独立验证层",
-        "SEC官方披露：最近 8-K，提交日 2026-11-23",
+        "Trend Pulse / Situation 当前阶段：趋势启动",
+        "Learning Engine 研究优先级：66/100",
+        "相同阶段60日历史样本：848，中位收益 3.0%",
+        "Source Intelligence 有 12 条与 MRVL 相关研究记录；最近 3 条已进入独立验证层",
+        "SEC官方披露：最近 8-K，提交日 2026-12-10",
         "SEC文档已抓取官方原文证据片段，可用于下一步事件核验",
-        "同业联动：2 个可比标的，方向 broad_positive，平均日变动 4.9%"
+        "Trend Pulse 数据校验状态：双源校验通过",
+        "高优先级事件源：Barrons.com · Why Nvidia Is Among Today's Top Gainers"
       ],
-      "counter_evidence": [
-        "Trend Pulse 数据校验状态：有限校验"
-      ],
+      "counter_evidence": [],
       "unknowns": [
-        "外部作者自述操作的到期复盘 1 条（未经核实，仅作背景，不计入反证或失败归因）",
-        "已读取 5 条相关一般媒体线索，但暂无 Reuters/AP/新闻稿等高优先级事件源确认",
+        "行业同业联动样本暂不足",
         "公司IR官网全文仍待专用连接；当前已使用SEC官方披露与分级媒体事件线索"
       ],
-      "evidence_score": 82,
+      "evidence_score": 96,
       "confidence": "high",
       "confidence_scope": "research_result",
-      "provisional_conclusion": "证据存在分歧，保持研究状态并优先验证反证。",
+      "provisional_conclusion": "已有初步支持证据，但关键外部事实仍缺失，暂不升级为结论。",
       "next_validation": [
         "这次变化由公司事件、行业共振还是市场因素驱动？",
         "支持原 Thesis 的证据是什么？",
@@ -312,8 +174,143 @@
       ],
       "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
       "analysis_runs": 1,
+      "first_analyzed_at": "2026-12-17T21:30:20.786879+00:00",
+      "last_analyzed_at": "2026-12-17T21:30:20.786879+00:00"
+    },
+    {
+      "task_id": "b528aa82a03ae2",
+      "kind": "market_anomaly",
+      "key": "LITE",
+      "title": "LITE · 异动/趋势专项研究",
+      "priority": 88.0,
+      "research_status": "analyzed",
+      "supporting_evidence": [
+        "Trend Pulse / Situation 当前阶段：趋势启动",
+        "Learning Engine 研究优先级：66/100",
+        "相同阶段60日历史样本：848，中位收益 3.0%",
+        "Source Intelligence 有 11 条与 LITE 相关研究记录；最近 3 条已进入独立验证层",
+        "SEC官方披露：最近 8-K，提交日 2026-11-23",
+        "SEC文档已抓取官方原文证据片段，可用于下一步事件核验",
+        "Trend Pulse 数据校验状态：双源校验通过",
+        "同业联动：2 个可比标的，方向 broad_positive，平均日变动 9.5%"
+      ],
+      "counter_evidence": [],
+      "unknowns": [
+        "外部作者自述操作的到期复盘 1 条（未经核实，仅作背景，不计入反证或失败归因）",
+        "已读取 5 条相关一般媒体线索，但暂无 Reuters/AP/新闻稿等高优先级事件源确认",
+        "公司IR官网全文仍待专用连接；当前已使用SEC官方披露与分级媒体事件线索"
+      ],
+      "evidence_score": 86,
+      "confidence": "high",
+      "confidence_scope": "research_result",
+      "provisional_conclusion": "已有初步支持证据，但关键外部事实仍缺失，暂不升级为结论。",
+      "next_validation": [
+        "这次变化由公司事件、行业共振还是市场因素驱动？",
+        "支持原 Thesis 的证据是什么？",
+        "最强反证是什么？",
+        "明日需要验证什么？"
+      ],
+      "source_requirements": [
+        "market_data",
+        "trend_pulse",
+        "SEC/IR",
+        "company_news",
+        "industry_peers"
+      ],
+      "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
+      "analysis_runs": 2,
       "first_analyzed_at": "2026-12-17T15:11:30.267189+00:00",
-      "last_analyzed_at": "2026-12-17T15:11:30.267189+00:00"
+      "last_analyzed_at": "2026-12-17T21:30:20.786879+00:00"
+    },
+    {
+      "task_id": "970cd03ca29c6a",
+      "kind": "market_anomaly",
+      "key": "AMD",
+      "title": "AMD · 异动/趋势专项研究",
+      "priority": 88.0,
+      "research_status": "analyzed",
+      "supporting_evidence": [
+        "Trend Pulse / Situation 当前阶段：修复中",
+        "Learning Engine 研究优先级：57/100",
+        "相同阶段60日历史样本：1250，中位收益 2.3%",
+        "Source Intelligence 有 12 条与 AMD 相关研究记录；最近 3 条已进入独立验证层",
+        "SEC官方披露：最近 8-K，提交日 2026-12-08",
+        "SEC文档已抓取官方原文证据片段，可用于下一步事件核验",
+        "Trend Pulse 数据校验状态：双源校验通过",
+        "高优先级事件源：Business Wire · Pathway Software Makes the Core Math Behind AI Over 20% Faster on Chips Already in Data Centers"
+      ],
+      "counter_evidence": [],
+      "unknowns": [
+        "外部作者自述操作的到期复盘 2 条（未经核实，仅作背景，不计入反证或失败归因）",
+        "行业同业联动样本暂不足",
+        "公司IR官网全文仍待专用连接；当前已使用SEC官方披露与分级媒体事件线索"
+      ],
+      "evidence_score": 86,
+      "confidence": "high",
+      "confidence_scope": "research_result",
+      "provisional_conclusion": "已有初步支持证据，但关键外部事实仍缺失，暂不升级为结论。",
+      "next_validation": [
+        "这次变化由公司事件、行业共振还是市场因素驱动？",
+        "支持原 Thesis 的证据是什么？",
+        "最强反证是什么？",
+        "明日需要验证什么？"
+      ],
+      "source_requirements": [
+        "market_data",
+        "trend_pulse",
+        "SEC/IR",
+        "company_news",
+        "industry_peers"
+      ],
+      "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
+      "analysis_runs": 1,
+      "first_analyzed_at": "2026-12-17T21:30:20.786879+00:00",
+      "last_analyzed_at": "2026-12-17T21:30:20.786879+00:00"
+    },
+    {
+      "task_id": "f1d0463b84d88b",
+      "kind": "market_anomaly",
+      "key": "NVDA",
+      "title": "NVDA · 异动/趋势专项研究",
+      "priority": 88.0,
+      "research_status": "analyzed",
+      "supporting_evidence": [
+        "Trend Pulse / Situation 当前阶段：修复中",
+        "Learning Engine 研究优先级：52/100",
+        "相同阶段60日历史样本：1250，中位收益 2.3%",
+        "Source Intelligence 有 51 条与 NVDA 相关研究记录；最近 3 条已进入独立验证层",
+        "SEC官方披露：最近 10-Q，提交日 2026-12-09",
+        "SEC文档已抓取官方原文证据片段，可用于下一步事件核验",
+        "Trend Pulse 数据校验状态：双源校验通过",
+        "同业联动：3 个可比标的，方向 broad_positive，平均日变动 10.2%"
+      ],
+      "counter_evidence": [],
+      "unknowns": [
+        "外部作者自述操作的到期复盘 3 条（未经核实，仅作背景，不计入反证或失败归因）",
+        "已读取 5 条相关一般媒体线索，但暂无 Reuters/AP/新闻稿等高优先级事件源确认",
+        "公司IR官网全文仍待专用连接；当前已使用SEC官方披露与分级媒体事件线索"
+      ],
+      "evidence_score": 86,
+      "confidence": "high",
+      "confidence_scope": "research_result",
+      "provisional_conclusion": "已有初步支持证据，但关键外部事实仍缺失，暂不升级为结论。",
+      "next_validation": [
+        "这次变化由公司事件、行业共振还是市场因素驱动？",
+        "支持原 Thesis 的证据是什么？",
+        "最强反证是什么？",
+        "明日需要验证什么？"
+      ],
+      "source_requirements": [
+        "market_data",
+        "trend_pulse",
+        "SEC/IR",
+        "company_news",
+        "industry_peers"
+      ],
+      "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
+      "analysis_runs": 1,
+      "first_analyzed_at": "2026-12-17T21:30:20.786879+00:00",
+      "last_analyzed_at": "2026-12-17T21:30:20.786879+00:00"
     },
     {
       "task_id": "f53d7e0ebf3c87",
@@ -359,17 +356,17 @@
         "market_history"
       ],
       "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
-      "analysis_runs": 55,
+      "analysis_runs": 56,
       "first_analyzed_at": "2026-11-27T04:58:15.027263+00:00",
-      "last_analyzed_at": "2026-12-17T15:11:30.267189+00:00"
+      "last_analyzed_at": "2026-12-17T21:30:20.786879+00:00"
     }
   ],
   "summary": {
     "analyzed": 8,
-    "high_confidence": 4,
-    "medium_confidence": 2,
-    "low_confidence": 2,
-    "with_counter_evidence": 6,
+    "high_confidence": 5,
+    "medium_confidence": 3,
+    "low_confidence": 0,
+    "with_counter_evidence": 1,
     "with_unknowns": 8
   },
   "policy": {

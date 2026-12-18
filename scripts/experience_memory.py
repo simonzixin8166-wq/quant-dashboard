@@ -19,10 +19,13 @@ v0 writes the snapshot only. Feeding it to the loop's prompt starts as a shadow 
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
+import io
 import json
 import math
 import sys
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -36,15 +39,21 @@ MIN_N = 20                     # pass_gate_v1 §5: fewer than 20 matured -> coun
 ARCHIVE = ROOT / "research" / "archive"
 EVENTS = ROOT / "research" / "macro_events" / "event_outcome_records"
 OUT_DIR = ROOT / "research" / "learning_loop" / "memory"
+PRICES = ROOT / "data" / "history" / "stooq_watchlist.zip"
 
 SEMIS = {"NVDA", "AMD", "AVGO", "TSM", "MU", "SMH", "SOXX"}
 # which kinds of memory bear on which topic (learning_loop.TOPICS)
 TOPIC_SOURCES = {
-    "nasdaq": ("macro", "event", "self"),
-    "rates_tech": ("macro", "event", "self"),
-    "ai_semis": ("fwd", "self"),
-    "gold": ("self",),
+    "nasdaq": ("macro", "event", "self", "replay"),
+    "rates_tech": ("macro", "event", "self", "replay"),
+    "ai_semis": ("fwd", "self", "replay"),
+    "gold": ("self", "replay"),
 }
+# symbol / benchmark per topic; must match learning_loop.TOPICS (a test checks it)
+TOPIC_PAIRS = {"nasdaq": ("QQQ", "CASH"), "ai_semis": ("SMH", "QQQ"), "rates_tech": ("QQQ", "SPY"), "gold": ("GLD", "CASH")}
+REPLAY_HORIZONS = (20, 60)
+RET60_BUCKETS = ((-1e9, -0.20, "60 天跌超 20%"), (-0.20, -0.10, "60 天跌 10%–20%"),
+                 (-0.10, 0.0, "60 天跌 0–10%"), (0.0, 1e9, "60 天上涨"))
 
 
 def read_jsonl(p: Path) -> list:
@@ -182,18 +191,93 @@ def self_items(session: str, topic: str) -> list:
              "what_zh": "系统自己在这个主题上已到期观点的打分", **s}]
 
 
+def load_closes(path: Path | None = None) -> dict:
+    """Canonical daily closes (the same Stooq archive the learning loop reads); missing archive -> {}."""
+    path = path or PRICES
+    out = {}
+    try:
+        z = zipfile.ZipFile(path)
+    except (OSError, zipfile.BadZipFile):
+        return out
+    with z:
+        for s in {x for pair in TOPIC_PAIRS.values() for x in pair if x != "CASH"}:
+            name = f"{s.lower()}_us_d.csv"
+            if name in z.namelist():
+                out[s] = {r["Date"]: float(r["Close"]) for r in csv.DictReader(io.TextIOWrapper(z.open(name), encoding="utf-8"))
+                          if r.get("Close") not in (None, "", "null")}
+    return out
+
+
+def _bucket(r60: float) -> str:
+    return next(label for lo, hi, label in RET60_BUCKETS if lo <= r60 < hi)
+
+
+def _state(series: dict, days: list, i: int):
+    """(below SMA200, 60-day return bucket) at days[i], or None without 200 sessions of history."""
+    if i < 200:
+        return None
+    c = series[days[i]]
+    sma = sum(series[d] for d in days[i - 199:i + 1]) / 200
+    return c < sma, _bucket(c / series[days[i - 60]] - 1)
+
+
+def replay_items(session: str, topic: str, closes: dict) -> list:
+    """After-the-fact reconstruction (W51 daily check, one_way_views): on past days when the topic's symbol was in the
+    same trend state as at `session` (below / above its 200-day average and the same 60-day return bucket), how
+    often did it beat its benchmark over the next 20 / 60 sessions? Only windows that ended on or before `session`.
+    Windows are taken without overlap (after a match the next H sessions are skipped), so n counts independent
+    windows. This is history, not forward evidence: it is labelled 事后重建 and never mixed with genuine forward."""
+    sym, bench = TOPIC_PAIRS[topic]
+    s = closes.get(sym) or {}
+    b = closes.get(bench) or {} if bench != "CASH" else None
+    days = [d for d in sorted(s) if d <= session]
+    if not days or days[-1] != session or (b is not None and session not in b):
+        return []
+    now = _state(s, days, len(days) - 1)
+    if now is None:
+        return []
+    below, bucket = now
+    out = {"id": f"memory:replay:{topic}:{'below' if below else 'above'}_sma200:{bucket}",
+           "kind": "replay_reconstruction",
+           "what_zh": (f"事后重建：过去 {sym} {'低于' if below else '高于'} 200 日均线、且{bucket}时，之后 "
+                       + "/".join(str(h) for h in REPLAY_HORIZONS) + " 个交易日"
+                       + (f"跑赢 {bench} 的次数" if b is not None else "上涨的次数")),
+           "symbol": sym, "benchmark": bench, "history_from": days[0],
+           "note_zh": "历史回放，分量低于真实前瞻；观察期不重叠，n 是独立窗口数；只是事实，不是结论"}
+    for h in REPLAY_HORIZONS:
+        rets, last, i = [], None, 200
+        while i + h < len(days):
+            st = _state(s, days, i)
+            d0, d1 = days[i], days[i + h]
+            if st == now and (b is None or (d0 in b and d1 in b)):
+                r = s[d1] / s[d0] - 1 - ((b[d1] / b[d0] - 1) if b is not None else 0.0)
+                rets.append(round(100 * r, 4))
+                last = d1
+                i += h
+            else:
+                i += 1
+        out[f"h{h}"] = summarise(rets, sum(1 for x in rets if x > 0), last)
+    return [out]
+
+
 # ------------------------------------------------------------------------------------------------ build
 
-def build(session: str) -> dict:
+def build(session: str, closes: dict | None = None) -> dict:
     shared = {"macro": macro_items(session), "fwd": fwd_items(session), "event": event_items(session)}
+    closes = load_closes() if closes is None else closes
     topics = {}
     for topic, kinds in TOPIC_SOURCES.items():
         items = []
         for k in kinds:
-            items += self_items(session, topic) if k == "self" else shared[k]
+            if k == "self":
+                items += self_items(session, topic)
+            elif k == "replay":
+                items += replay_items(session, topic, closes)
+            else:
+                items += shared[k]
         topics[topic] = items
     body = {"version": VERSION, "session": session, "min_n": MIN_N, "topics": topics,
-            "production_use": False, "rules_zh": "只用该交易日收盘前已到期的结果；样本不足 20 只给数量；只给事实，不给买卖结论"}
+            "production_use": False, "rules_zh": "只用该交易日收盘前已到期的结果；样本不足 20 只给数量；只给事实，不给买卖结论；历史回放标「事后重建」，不与真实前瞻混算"}
     body["sha256"] = hashlib.sha256(json.dumps(body, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     return body
 

@@ -1,5 +1,5 @@
 {
- "version": "dc-0.1",
+ "version": "dc-0.2",
  "session": "2026-12-17",
  "production_use": false,
  "note_zh": "每日自查：中间值只用来提前发现问题，不算打分；打分仍按观点合同和及格线。",
@@ -93,57 +93,69 @@
  "forward_20d": {
   "等待修复": {
    "all": {
-    "n": 497,
-    "hits": 345,
-    "rate": 0.694,
+    "n": 455,
+    "hits": 333,
+    "rate": 0.732,
     "ci95": [
-     0.652,
-     0.733
+     0.689,
+     0.771
     ]
    },
    "last_20_sessions": {
-    "n": 344,
-    "hits": 237,
-    "rate": 0.689,
+    "n": 314,
+    "hits": 228,
+    "rate": 0.726,
     "ci95": [
-     0.638,
-     0.736
+     0.674,
+     0.772
     ]
    },
-   "matured_today": 18,
+   "matured_today": 16,
    "deteriorating": false
   },
   "修复候选": {
    "all": {
-    "n": 164,
-    "hits": 55,
-    "rate": 0.335,
+    "n": 154,
+    "hits": 51,
+    "rate": 0.331,
     "ci95": [
-     0.268,
-     0.411
+     0.262,
+     0.409
     ]
    },
    "last_20_sessions": {
-    "n": 137,
-    "hits": 39,
-    "rate": 0.285,
+    "n": 127,
+    "hits": 35,
+    "rate": 0.276,
     "ci95": [
-     0.216,
-     0.365
+     0.205,
+     0.359
     ]
    },
    "matured_today": 5,
-   "deteriorating": false
+   "deteriorating": false,
+   "shadow_fsc_1_2": {
+    "forward": {
+     "n": 0,
+     "note_zh": "样本不足 20"
+    },
+    "recalculated": {
+     "n": 23,
+     "hits": 12,
+     "rate": 0.522,
+     "ci95": [
+      0.33,
+      0.708
+     ],
+     "note_zh": "事后重算，不算前瞻"
+    },
+    "no_prediction": 131
+   }
   },
   "高位观察": {
    "all": {
-    "n": 23,
-    "hits": 15,
-    "rate": 0.652,
-    "ci95": [
-     0.449,
-     0.812
-    ]
+    "n": 19,
+    "note_zh": "样本不足 20"
    },
    "last_20_sessions": {
     "n": 1,
@@ -154,16 +166,17 @@
   }
  },
  "understanding": {
-  "run_at": "2026-12-17T03:27:53+00:00",
-  "records": 13,
+  "run_at": "2026-12-18T02:38:47+00:00",
+  "latest_run_at": "2026-12-18T02:38:47+00:00",
+  "records": 21,
   "coverage": 1.0,
   "quota_stop": false,
   "ce4_fallback": 0,
-  "calls": 1,
-  "backlog_remaining": 158,
+  "calls": 2,
+  "backlog_remaining": 60,
   "agree_with_old_method": {
-   "both_pairs": 2,
-   "direction_agree": 2,
+   "both_pairs": 1,
+   "direction_agree": 1,
    "rate": 1.0
   }
  },
@@ -181,7 +194,7 @@
   {
    "kind": "forward_weak_bucket",
    "severity": "owner_review",
-   "zh": "前瞻「修复候选」一直不准：20 天到期只对了 55/164 = 34%（95% 区间 27%–41%）。这类判断的规则要复查，改规则需 Owner 批准。"
+   "zh": "前瞻「修复候选」一直不准：20 天到期只对了 51/154 = 33%（95% 区间 26%–41%）。这类判断的规则要复查，改规则需 Owner 批准。"
   }
  ]
 }

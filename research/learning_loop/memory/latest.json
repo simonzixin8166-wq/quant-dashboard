@@ -1,19 +1,25 @@
 {
  "version": "em-0.1",
- "session": "2026-12-17",
+ "session": "2026-12-18",
  "min_n": 20,
  "topics": {
   "nasdaq": [
    {
-    "id": "memory:macro:FALLING|STABLE:20",
+    "id": "memory:macro:STABLE|STABLE:20",
     "kind": "genuine_forward",
     "match": "rates_real_yield",
-    "what_zh": "利率和实际利率状态与今天相同（FALLING|STABLE）时，之后 20 个交易日 SPY 的表现",
-    "regime_as_of": "2026-12-17",
+    "what_zh": "利率和实际利率状态与今天相同（STABLE|STABLE）时，之后 20 个交易日 SPY 的表现",
+    "regime_as_of": "2026-12-18",
     "note_overlap_zh": "相邻交易日的观察期重叠，样本不完全独立",
-    "n": 2,
-    "latest_matured": "2026-12-09",
-    "note_zh": "样本不足 20，只给数量"
+    "n": 21,
+    "latest_matured": "2026-12-18",
+    "up": 1,
+    "up_rate": 0.048,
+    "up_rate_ci95": [
+     0.008,
+     0.227
+    ],
+    "mean_return_pct": -5.13
    },
    {
     "id": "memory:event:cpi_2026_09",
@@ -46,48 +52,54 @@
     "note_zh": "单次事件，只是事实，不是规律"
    },
    {
-    "id": "memory:replay:nasdaq:below_sma200:60 天跌 10%–20%",
+    "id": "memory:replay:nasdaq:below_sma200:60 天跌 0–10%",
     "kind": "replay_reconstruction",
-    "what_zh": "事后重建：过去 QQQ 低于 200 日均线、且60 天跌 10%–20%时，之后 20/60 个交易日上涨的次数",
+    "what_zh": "事后重建：过去 QQQ 低于 200 日均线、且60 天跌 0–10%时，之后 20/60 个交易日上涨的次数",
     "symbol": "QQQ",
     "benchmark": "CASH",
     "history_from": "1999-03-10",
     "note_zh": "历史回放，分量低于真实前瞻；观察期不重叠，n 是独立窗口数；只是事实，不是结论",
     "h20": {
-     "n": 45,
-     "latest_matured": "2025-05-09",
-     "up": 22,
-     "up_rate": 0.489,
+     "n": 76,
+     "latest_matured": "2026-12-04",
+     "up": 50,
+     "up_rate": 0.658,
      "up_rate_ci95": [
-      0.35,
-      0.63
+      0.546,
+      0.755
      ],
-     "mean_return_pct": -1.46
+     "mean_return_pct": 0.7
     },
     "h60": {
-     "n": 23,
-     "latest_matured": "2025-06-09",
-     "up": 12,
-     "up_rate": 0.522,
+     "n": 40,
+     "latest_matured": "2026-06-16",
+     "up": 24,
+     "up_rate": 0.6,
      "up_rate_ci95": [
-      0.33,
-      0.708
+      0.446,
+      0.737
      ],
-     "mean_return_pct": -1.34
+     "mean_return_pct": 1.77
     }
    }
   ],
   "rates_tech": [
    {
-    "id": "memory:macro:FALLING|STABLE:20",
+    "id": "memory:macro:STABLE|STABLE:20",
     "kind": "genuine_forward",
     "match": "rates_real_yield",
-    "what_zh": "利率和实际利率状态与今天相同（FALLING|STABLE）时，之后 20 个交易日 SPY 的表现",
-    "regime_as_of": "2026-12-17",
+    "what_zh": "利率和实际利率状态与今天相同（STABLE|STABLE）时，之后 20 个交易日 SPY 的表现",
+    "regime_as_of": "2026-12-18",
     "note_overlap_zh": "相邻交易日的观察期重叠，样本不完全独立",
-    "n": 2,
-    "latest_matured": "2026-12-09",
-    "note_zh": "样本不足 20，只给数量"
+    "n": 21,
+    "latest_matured": "2026-12-18",
+    "up": 1,
+    "up_rate": 0.048,
+    "up_rate_ci95": [
+     0.008,
+     0.227
+    ],
+    "mean_return_pct": -5.13
    },
    {
     "id": "memory:event:cpi_2026_09",
@@ -120,28 +132,34 @@
     "note_zh": "单次事件，只是事实，不是规律"
    },
    {
-    "id": "memory:replay:rates_tech:below_sma200:60 天跌 10%–20%",
+    "id": "memory:replay:rates_tech:below_sma200:60 天跌 0–10%",
     "kind": "replay_reconstruction",
-    "what_zh": "事后重建：过去 QQQ 低于 200 日均线、且60 天跌 10%–20%时，之后 20/60 个交易日跑赢 SPY 的次数",
+    "what_zh": "事后重建：过去 QQQ 低于 200 日均线、且60 天跌 0–10%时，之后 20/60 个交易日跑赢 SPY 的次数",
     "symbol": "QQQ",
     "benchmark": "SPY",
     "history_from": "1999-03-10",
     "note_zh": "历史回放，分量低于真实前瞻；观察期不重叠，n 是独立窗口数；只是事实，不是结论",
     "h20": {
-     "n": 28,
-     "latest_matured": "2025-05-09",
-     "up": 14,
-     "up_rate": 0.5,
+     "n": 56,
+     "latest_matured": "2026-12-04",
+     "up": 31,
+     "up_rate": 0.554,
      "up_rate_ci95": [
-      0.326,
-      0.674
+      0.424,
+      0.676
      ],
-     "mean_return_pct": 0.04
+     "mean_return_pct": 0.48
     },
     "h60": {
-     "n": 15,
-     "latest_matured": "2025-06-09",
-     "note_zh": "样本不足 20，只给数量"
+     "n": 30,
+     "latest_matured": "2026-06-16",
+     "up": 18,
+     "up_rate": 0.6,
+     "up_rate_ci95": [
+      0.423,
+      0.754
+     ],
+     "mean_return_pct": 1.93
     }
    }
   ],
@@ -168,8 +186,8 @@
     "what_zh": "半导体个股被系统归为「大跌机会候选」（预期跑赢 QQQ）后，20 个交易日这个预期对了几次",
     "distinct_symbols": 1,
     "note_overlap_zh": "同一只股票连续多天计入，样本不独立",
-    "n": 1,
-    "latest_matured": "2026-11-11",
+    "n": 2,
+    "latest_matured": "2026-12-18",
     "note_zh": "样本不足 20，只给数量"
    },
    {
@@ -178,15 +196,15 @@
     "what_zh": "半导体个股被系统归为「等待修复」（预期跑输 QQQ）后，20 个交易日这个预期对了几次",
     "distinct_symbols": 5,
     "note_overlap_zh": "同一只股票连续多天计入，样本不独立",
-    "n": 102,
-    "latest_matured": "2026-12-17",
-    "hit": 72,
-    "hit_rate": 0.706,
+    "n": 106,
+    "latest_matured": "2026-12-18",
+    "hit": 75,
+    "hit_rate": 0.708,
     "hit_rate_ci95": [
-     0.611,
+     0.615,
      0.786
     ],
-    "mean_excess_vs_qqq_pct": -6.16
+    "mean_excess_vs_qqq_pct": -6.04
    },
    {
     "id": "memory:fwd:semis:高位观察:20",
@@ -254,5 +272,5 @@
  },
  "production_use": false,
  "rules_zh": "只用该交易日收盘前已到期的结果；样本不足 20 只给数量；只给事实，不给买卖结论；历史回放标「事后重建」，不与真实前瞻混算",
- "sha256": "a6c53cc899b91d5e5e5b75f1d4be146b67c6401a0568577c73b7e6f451a8b484"
+ "sha256": "27ffcc351fe332bd3d39752121e5f6e24278ddbd09c9ebf6a121f26d12ee41ad"
 }

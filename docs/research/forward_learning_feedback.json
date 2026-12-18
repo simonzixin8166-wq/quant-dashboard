@@ -1,61 +1,48 @@
 {
   "version": "6.12.1",
-  "generated_at": "2026-12-18T15:05:33.668199+00:00",
+  "generated_at": "2026-12-18T21:28:47.418713+00:00",
   "mode": "shadow_research_only",
   "playbooks": {
     "CP-01": {
-      "state": "forward_challenging",
+      "state": "forward_mixed",
       "forward_provenance": "forward_out_of_sample",
       "replay_provenance": "historical_replay_post_rule_design",
-      "trigger_records": 63,
-      "mature5": 48,
-      "mature20": 14,
+      "trigger_records": 64,
+      "mature5": 51,
+      "mature20": 17,
       "mature60": 0,
-      "aligned_rate5": 0.5208333333333334,
-      "aligned_rate20": 0.35714285714285715,
+      "aligned_rate5": 0.5490196078431373,
+      "aligned_rate20": 0.47058823529411764,
       "aligned_rate60": null,
       "baseline_mismatch": 0,
       "timing_uncertain": 0,
       "replay_effective_n20": 151,
       "replay_aligned_rate20": 0.61532012850064,
-      "attribution": [
-        {
-          "tag": "forward_direction_challenging",
-          "severity": "review",
-          "evidence_n": 14,
-          "hypothesis": "20日 Forward 方向一致率偏低；需要检查触发条件是否过宽、状态持续时间或环境依赖。"
-        },
-        {
-          "tag": "replay_forward_divergence",
-          "severity": "review",
-          "evidence_n": 14,
-          "hypothesis": "Forward 与历史 Replay 的20日方向一致率出现明显偏离；优先检查市场环境差异、样本聚类与状态定义，不自动改阈值。"
-        }
-      ],
+      "attribution": [],
       "by_state_detail": {
         "tier1": {
-          "trigger_records": 51,
+          "trigger_records": 52,
           "late_detected": 0,
           "timing_uncertain": 0,
           "baseline_mismatch": 0,
           "horizons": {
             "5": {
-              "mature": 40,
-              "aligned": 19,
+              "mature": 42,
+              "aligned": 21,
               "not_aligned": 21,
-              "pending": 11
+              "pending": 10
             },
             "20": {
-              "mature": 14,
-              "aligned": 5,
+              "mature": 17,
+              "aligned": 8,
               "not_aligned": 9,
-              "pending": 37
+              "pending": 35
             },
             "60": {
               "mature": 0,
               "aligned": 0,
               "not_aligned": 0,
-              "pending": 51
+              "pending": 52
             }
           }
         },
@@ -66,10 +53,10 @@
           "baseline_mismatch": 0,
           "horizons": {
             "5": {
-              "mature": 8,
-              "aligned": 6,
+              "mature": 9,
+              "aligned": 7,
               "not_aligned": 2,
-              "pending": 4
+              "pending": 3
             },
             "20": {
               "mature": 0,
@@ -88,15 +75,15 @@
       }
     },
     "CP-02": {
-      "state": "forward_mixed",
+      "state": "forward_challenging",
       "forward_provenance": "forward_out_of_sample",
       "replay_provenance": "historical_replay_post_rule_design",
       "trigger_records": 21,
       "mature5": 19,
-      "mature20": 12,
+      "mature20": 13,
       "mature60": 0,
       "aligned_rate5": 0.3684210526315789,
-      "aligned_rate20": 0.4166666666666667,
+      "aligned_rate20": 0.38461538461538464,
       "aligned_rate60": null,
       "baseline_mismatch": 0,
       "timing_uncertain": 2,
@@ -108,6 +95,12 @@
           "severity": "review",
           "evidence_n": 2,
           "hypothesis": "存在检测时点不确定样本；先隔离时点误差，不能把它当成规则本身失败。"
+        },
+        {
+          "tag": "forward_direction_challenging",
+          "severity": "review",
+          "evidence_n": 13,
+          "hypothesis": "20日 Forward 方向一致率偏低；需要检查触发条件是否过宽、状态持续时间或环境依赖。"
         }
       ],
       "by_state_detail": {
@@ -228,10 +221,10 @@
               "pending": 2
             },
             "20": {
-              "mature": 3,
+              "mature": 4,
               "aligned": 2,
-              "not_aligned": 1,
-              "pending": 8
+              "not_aligned": 2,
+              "pending": 7
             },
             "60": {
               "mature": 0,
@@ -249,26 +242,26 @@
       "replay_provenance": "historical_replay_post_rule_design",
       "trigger_records": 38,
       "mature5": 38,
-      "mature20": 34,
+      "mature20": 36,
       "mature60": 0,
       "aligned_rate5": 0.34210526315789475,
-      "aligned_rate20": 0.11764705882352941,
+      "aligned_rate20": 0.16666666666666666,
       "aligned_rate60": null,
       "baseline_mismatch": 0,
       "timing_uncertain": 0,
       "replay_effective_n20": 229,
-      "replay_aligned_rate20": 0.5900544850458393,
+      "replay_aligned_rate20": 0.5910308034288451,
       "attribution": [
         {
           "tag": "forward_direction_challenging",
           "severity": "review",
-          "evidence_n": 34,
+          "evidence_n": 36,
           "hypothesis": "20日 Forward 方向一致率偏低；需要检查触发条件是否过宽、状态持续时间或环境依赖。"
         },
         {
           "tag": "replay_forward_divergence",
           "severity": "review",
-          "evidence_n": 34,
+          "evidence_n": 36,
           "hypothesis": "Forward 与历史 Replay 的20日方向一致率出现明显偏离；优先检查市场环境差异、样本聚类与状态定义，不自动改阈值。"
         }
       ],
@@ -286,10 +279,10 @@
               "pending": 0
             },
             "20": {
-              "mature": 24,
-              "aligned": 2,
+              "mature": 26,
+              "aligned": 4,
               "not_aligned": 22,
-              "pending": 4
+              "pending": 2
             },
             "60": {
               "mature": 0,
@@ -330,12 +323,12 @@
   },
   "challengers": [
     {
-      "challenger_id": "faaf9ac4402759",
-      "playbook_id": "CP-01",
+      "challenger_id": "097d3d4d732b0f",
+      "playbook_id": "CP-02",
       "state": "shadow_candidate",
       "reason_tags": [
-        "forward_direction_challenging",
-        "replay_forward_divergence"
+        "late_detection_timing",
+        "forward_direction_challenging"
       ],
       "proposal_scope": "diagnostic_only",
       "allowed_actions": [
@@ -379,12 +372,12 @@
   "counts": {
     "playbooks": 3,
     "challenger_candidates": 2,
-    "forward_mature20": 60,
+    "forward_mature20": 66,
     "forward_mature60": 0,
-    "attribution_reviews": 5
+    "attribution_reviews": 4
   },
   "change_log": {
-    "previous_generated_at": "2026-12-17T21:28:47.906896+00:00",
+    "previous_generated_at": "2026-12-18T15:05:33.668199+00:00",
     "stateless_recompute": true,
     "automatic_promotion": false
   },

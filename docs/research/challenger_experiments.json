@@ -1,6 +1,6 @@
 {
   "version": "6.13.0",
-  "generated_at": "2026-12-18T15:05:33.699651+00:00",
+  "generated_at": "2026-12-18T21:28:47.454285+00:00",
   "mode": "preregistered_shadow_research_only",
   "source_feedback_version": "6.12.1",
   "source_replay_version": "6.11.1",
@@ -8,56 +8,78 @@
   "experiment_count": 4,
   "experiments": [
     {
-      "experiment_id": "816e1525b22fde02",
-      "challenger_id": "faaf9ac4402759",
-      "playbook_id": "CP-01",
+      "experiment_id": "f1460f2bfab5cea3",
+      "challenger_id": "097d3d4d732b0f",
+      "playbook_id": "CP-02",
       "state": "preregistered_shadow",
-      "experiment_key": "state_detail_separation",
-      "hypothesis": "不同回撤档位可能具有不同前瞻质量；先分层验证，不合并成单一胜率。",
-      "variant": "evaluate_each_existing_tier_separately",
+      "experiment_key": "risk_direction_separation",
+      "hypothesis": "降风险与恢复风险属于相反目标，必须分别评价而不是合并胜率。",
+      "variant": "separate_risk_reduction_and_risk_restore",
       "baseline_snapshot": {
         "provenance": "historical_replay_post_rule_design",
-        "effective_n20": 151,
+        "effective_n20": 567,
         "by_state_detail": [
           {
+            "state_detail": "full_restore",
+            "raw_events": 240,
+            "effective_clusters": 209,
+            "mature20_raw_n": 240,
+            "mature20_effective_n": 209,
+            "aligned_rate20": 0.6208333333333333,
+            "avg_return20": 0.003990744064567534,
+            "avg_mae20": -0.03923390244988015,
+            "avg_mfe20": 0.03625225687222217
+          },
+          {
+            "state_detail": "hard_exit",
+            "raw_events": 121,
+            "effective_clusters": 88,
+            "mature20_raw_n": 119,
+            "mature20_effective_n": 87,
+            "aligned_rate20": 0.47058823529411764,
+            "avg_return20": -0.006533485185612474,
+            "avg_mae20": -0.07682118465531579,
+            "avg_mfe20": 0.06044704324138556
+          },
+          {
+            "state_detail": "partial_restore",
+            "raw_events": 226,
+            "effective_clusters": 179,
+            "mature20_raw_n": 226,
+            "mature20_effective_n": 179,
+            "aligned_rate20": 0.5663716814159292,
+            "avg_return20": -0.0010008950706539062,
+            "avg_mae20": -0.05551278410346983,
+            "avg_mfe20": 0.05180836605131102
+          },
+          {
             "state_detail": "tier1",
-            "raw_events": 201,
-            "effective_clusters": 76,
-            "mature20_raw_n": 191,
-            "mature20_effective_n": 75,
-            "aligned_rate20": 0.6178010471204188,
-            "avg_return20": 0.02080342333932957,
-            "avg_mae20": -0.07347940283901296,
-            "avg_mfe20": 0.08427849371065796
+            "raw_events": 68,
+            "effective_clusters": 59,
+            "mature20_raw_n": 68,
+            "mature20_effective_n": 59,
+            "aligned_rate20": 0.27941176470588236,
+            "avg_return20": 0.015805288430974094,
+            "avg_mae20": -0.04100153432637776,
+            "avg_mfe20": 0.047597095622937
           },
           {
             "state_detail": "tier2",
-            "raw_events": 126,
-            "effective_clusters": 56,
-            "mature20_raw_n": 120,
-            "mature20_effective_n": 54,
-            "aligned_rate20": 0.65,
-            "avg_return20": 0.030850202638312375,
-            "avg_mae20": -0.07682176487599503,
-            "avg_mfe20": 0.10250106462746214
-          },
-          {
-            "state_detail": "tier3",
-            "raw_events": 46,
-            "effective_clusters": 22,
-            "mature20_raw_n": 46,
-            "mature20_effective_n": 22,
-            "aligned_rate20": 0.5217391304347826,
-            "avg_return20": -0.004229420119147374,
-            "avg_mae20": -0.10964675242824262,
-            "avg_mfe20": 0.11160570817984813
+            "raw_events": 39,
+            "effective_clusters": 34,
+            "mature20_raw_n": 38,
+            "mature20_effective_n": 33,
+            "aligned_rate20": 0.39473684210526316,
+            "avg_return20": 0.014180626233153687,
+            "avg_mae20": -0.050270631728657235,
+            "avg_mfe20": 0.046384411141304684
           }
         ]
       },
       "minimum_gate": {
         "forward_mature20_required": 3,
         "historical_effective_n20_required": 20,
-        "current_historical_effective_n20": 151
+        "current_historical_effective_n20": 567
       },
       "execution": {
         "ready": true,
@@ -70,56 +92,78 @@
       "human_review_required": true
     },
     {
-      "experiment_id": "cd4b13c5f2e0c928",
-      "challenger_id": "faaf9ac4402759",
-      "playbook_id": "CP-01",
+      "experiment_id": "c29232d49962fc27",
+      "challenger_id": "097d3d4d732b0f",
+      "playbook_id": "CP-02",
       "state": "preregistered_shadow",
-      "experiment_key": "confirmation_delay_1_session",
-      "hypothesis": "增加一交易日确认可能减少短暂回撤触发，但会牺牲更早入场。",
-      "variant": "research_only_one_session_confirmation",
+      "experiment_key": "state_detail_separation",
+      "hypothesis": "hard_exit/tier2/tier1/restore 的历史质量可能不同；先定位薄弱状态，不直接改阈值。",
+      "variant": "evaluate_each_existing_action_state_separately",
       "baseline_snapshot": {
         "provenance": "historical_replay_post_rule_design",
-        "effective_n20": 151,
+        "effective_n20": 567,
         "by_state_detail": [
           {
+            "state_detail": "full_restore",
+            "raw_events": 240,
+            "effective_clusters": 209,
+            "mature20_raw_n": 240,
+            "mature20_effective_n": 209,
+            "aligned_rate20": 0.6208333333333333,
+            "avg_return20": 0.003990744064567534,
+            "avg_mae20": -0.03923390244988015,
+            "avg_mfe20": 0.03625225687222217
+          },
+          {
+            "state_detail": "hard_exit",
+            "raw_events": 121,
+            "effective_clusters": 88,
+            "mature20_raw_n": 119,
+            "mature20_effective_n": 87,
+            "aligned_rate20": 0.47058823529411764,
+            "avg_return20": -0.006533485185612474,
+            "avg_mae20": -0.07682118465531579,
+            "avg_mfe20": 0.06044704324138556
+          },
+          {
+            "state_detail": "partial_restore",
+            "raw_events": 226,
+            "effective_clusters": 179,
+            "mature20_raw_n": 226,
+            "mature20_effective_n": 179,
+            "aligned_rate20": 0.5663716814159292,
+            "avg_return20": -0.0010008950706539062,
+            "avg_mae20": -0.05551278410346983,
+            "avg_mfe20": 0.05180836605131102
+          },
+          {
             "state_detail": "tier1",
-            "raw_events": 201,
-            "effective_clusters": 76,
-            "mature20_raw_n": 191,
-            "mature20_effective_n": 75,
-            "aligned_rate20": 0.6178010471204188,
-            "avg_return20": 0.02080342333932957,
-            "avg_mae20": -0.07347940283901296,
-            "avg_mfe20": 0.08427849371065796
+            "raw_events": 68,
+            "effective_clusters": 59,
+            "mature20_raw_n": 68,
+            "mature20_effective_n": 59,
+            "aligned_rate20": 0.27941176470588236,
+            "avg_return20": 0.015805288430974094,
+            "avg_mae20": -0.04100153432637776,
+            "avg_mfe20": 0.047597095622937
           },
           {
             "state_detail": "tier2",
-            "raw_events": 126,
-            "effective_clusters": 56,
-            "mature20_raw_n": 120,
-            "mature20_effective_n": 54,
-            "aligned_rate20": 0.65,
-            "avg_return20": 0.030850202638312375,
-            "avg_mae20": -0.07682176487599503,
-            "avg_mfe20": 0.10250106462746214
-          },
-          {
-            "state_detail": "tier3",
-            "raw_events": 46,
-            "effective_clusters": 22,
-            "mature20_raw_n": 46,
-            "mature20_effective_n": 22,
-            "aligned_rate20": 0.5217391304347826,
-            "avg_return20": -0.004229420119147374,
-            "avg_mae20": -0.10964675242824262,
-            "avg_mfe20": 0.11160570817984813
+            "raw_events": 39,
+            "effective_clusters": 34,
+            "mature20_raw_n": 38,
+            "mature20_effective_n": 33,
+            "aligned_rate20": 0.39473684210526316,
+            "avg_return20": 0.014180626233153687,
+            "avg_mae20": -0.050270631728657235,
+            "avg_mfe20": 0.046384411141304684
           }
         ]
       },
       "minimum_gate": {
         "forward_mature20_required": 3,
         "historical_effective_n20_required": 20,
-        "current_historical_effective_n20": 151
+        "current_historical_effective_n20": 567
       },
       "execution": {
         "ready": true,
@@ -147,12 +191,12 @@
             "state_detail": "candidate",
             "raw_events": 549,
             "effective_clusters": 148,
-            "mature20_raw_n": 546,
+            "mature20_raw_n": 548,
             "mature20_effective_n": 148,
-            "aligned_rate20": 0.5860805860805861,
-            "avg_return20": 0.016137306527957872,
-            "avg_mae20": -0.07194157841715702,
-            "avg_mfe20": 0.07959466031393936
+            "aligned_rate20": 0.5875912408759124,
+            "avg_return20": 0.016242856640928883,
+            "avg_mae20": -0.0720345176652839,
+            "avg_mfe20": 0.07949479155912346
           },
           {
             "state_detail": "strong",
@@ -198,12 +242,12 @@
             "state_detail": "candidate",
             "raw_events": 549,
             "effective_clusters": 148,
-            "mature20_raw_n": 546,
+            "mature20_raw_n": 548,
             "mature20_effective_n": 148,
-            "aligned_rate20": 0.5860805860805861,
-            "avg_return20": 0.016137306527957872,
-            "avg_mae20": -0.07194157841715702,
-            "avg_mfe20": 0.07959466031393936
+            "aligned_rate20": 0.5875912408759124,
+            "avg_return20": 0.016242856640928883,
+            "avg_mae20": -0.0720345176652839,
+            "avg_mfe20": 0.07949479155912346
           },
           {
             "state_detail": "strong",

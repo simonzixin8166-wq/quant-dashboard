@@ -363,3 +363,23 @@ with tempfile.TemporaryDirectory() as d:
     log = (Path(d) / "daily_check_log.jsonl").read_text(encoding="utf-8").splitlines()
     assert len(log) == 1 and json.loads(log[0])["issues"] == kinds
 print("PASS daily check: interim per open view, early warning, one-way, weak forward bucket, understanding gap, log once")
+
+# dc-0.2 (daily improvement check 2026-12-18): benchmark-identical symbols (fsc-1.1: QQQ, QQQM) are never a hit or
+# a miss, and a run with no new records (backlog only) is not an understanding gap.
+assert dc.benchmark_identical() == {"QQQ", "QQQM"}
+fwd_b = fwd_t + [{"group": "genuine_forward", "h": 20, "decision": "修复候选", "symbol": s, "hit": h, "matures_on": "2026-12-02"}
+                 for s, h in (("QQQ", False),) * 6 + (("QQQM", True),) * 4]
+cb = dc.build("2026-12-03", views_t, [], closes_t, fwd_b, sd_t)
+assert cb["forward_20d"]["修复候选"]["all"]["n"] == 25 and cb["forward_20d"]["修复候选"]["all"]["hits"] == 6, cb["forward_20d"]
+sd_b = sd_t + [{"run_at": "2026-12-04T03:00:00+00:00", "records": 13, "coverage": 1.0, "quota_stop": False, "ce4_fallback": 0,
+                "both_pairs": 2, "direction_agree": 2, "backfill": {"remaining": 158}, "calls": 1},
+               {"run_at": "2026-12-04T23:37:00+00:00", "records": 0, "coverage": None, "quota_stop": False, "ce4_fallback": 0,
+                "both_pairs": 0, "direction_agree": 0, "backfill": {"remaining": 60}, "calls": 12}]
+un = dc.understanding(sd_b)
+assert un["coverage"] == 1.0 and un["run_at"].startswith("2026-12-04T03") and un["latest_run_at"].startswith("2026-12-04T23"), un
+assert un["backlog_remaining"] == 60 and un["calls"] == 12, un
+assert "understanding_gap" not in [i["kind"] for i in dc.build("2026-12-03", views_t, [], closes_t, fwd_t, sd_b)["issues"]]
+sd_q = sd_b[:-1] + [{**sd_b[-1], "quota_stop": "http_429"}]                     # a 429 in the newest run still counts
+assert "understanding_gap" in [i["kind"] for i in dc.build("2026-12-03", views_t, [], closes_t, fwd_t, sd_q)["issues"]]
+assert dc.understanding([{"records": 0, "coverage": None}]) == {"status": "unavailable"}
+print("PASS daily check dc-0.2: benchmark-identical rows out of rates; backlog-only run is not an understanding gap")

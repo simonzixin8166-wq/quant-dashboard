@@ -25,7 +25,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "research" / "archive"
 OUT_DIR = ROOT / "research" / "learning_loop"
-VERSION = "dc-0.1"
+CONTRACT_V11 = ROOT / "config" / "forward_scoring_contract_v1_1.json"
+VERSION = "dc-0.2"   # 0.2 (12/18): benchmark-identical symbols out of forward rates; understanding from the last labelling run
 MIN_N = 20
 EARLY_WARN_PP = 3.0          # an open view already this far against its direction gets an early warning (descriptive)
 TREND_DROP_PP = 10.0         # recent 20-session hit rate this much below the all-time rate -> issue
@@ -102,12 +103,23 @@ def diversity(views: list, session: str, sessions: list) -> dict:
 
 # ------------------------------------------------------------------------------------------------ 3. forward trend
 
-def forward_trend(fwd: list, session: str, sessions: list) -> dict:
+def benchmark_identical(path: Path = CONTRACT_V11) -> set:
+    """fsc-1.1: symbols whose excess vs the QQQ benchmark is 0 or tracking error by construction (QQQ, QQQM).
+    They are never a hit or a miss (dc-0.1 counted QQQ as 6 sure misses in 修复候选 and 20 in 等待修复)."""
+    try:
+        return set(json.loads(path.read_text(encoding="utf-8"))["rules"]["benchmark_identical_symbols"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return {"QQQ", "QQQM"}
+
+
+def forward_trend(fwd: list, session: str, sessions: list, excluded: set | None = None) -> dict:
     recent_from = sessions[-ROLL] if len(sessions) >= ROLL else (sessions[0] if sessions else session)
+    excluded = benchmark_identical() if excluded is None else excluded
     out = {}
     for b in BUCKETS:
         rows = [r for r in fwd if r.get("group") == "genuine_forward" and r.get("h") == 20 and r.get("decision") == b
-                and r.get("hit") in (True, False) and r.get("matures_on", "9") <= session]
+                and r.get("hit") in (True, False) and r.get("matures_on", "9") <= session
+                and r.get("symbol") not in excluded]
         rec = [r for r in rows if r["matures_on"] >= recent_from]
         today = [r for r in rows if r["matures_on"] == session]
         all_, last = rate(sum(r["hit"] for r in rows), len(rows)), rate(sum(r["hit"] for r in rec), len(rec))
@@ -120,13 +132,21 @@ def forward_trend(fwd: list, session: str, sessions: list) -> dict:
 # ------------------------------------------------------------------------------------------------ 4. understanding
 
 def understanding(shadow_daily: list) -> dict:
+    """Coverage comes from the newest run that had new records to label. A run with no new records (e.g. only the
+    October backlog, 12/17 23:37Z: records 0, coverage null) is not a gap; quota stop and backlog come from the
+    newest run of any kind."""
     if not shadow_daily:
         return {"status": "unavailable"}
-    d = shadow_daily[-1]
+    last = shadow_daily[-1]
+    d = next((r for r in reversed(shadow_daily) if (r.get("records") or 0) > 0), None)
+    if d is None:
+        return {"status": "unavailable"}
     both, agree = d.get("both_pairs") or 0, d.get("direction_agree") or 0
-    return {"run_at": d.get("run_at"), "records": d.get("records"), "coverage": d.get("coverage"),
-            "quota_stop": d.get("quota_stop"), "ce4_fallback": d.get("ce4_fallback"), "calls": d.get("calls"),
-            "backlog_remaining": (d.get("backfill") or {}).get("remaining"),
+    return {"run_at": d.get("run_at"), "latest_run_at": last.get("run_at"), "records": d.get("records"),
+            "coverage": d.get("coverage"),
+            "quota_stop": last.get("quota_stop") or d.get("quota_stop"), "ce4_fallback": d.get("ce4_fallback"),
+            "calls": last.get("calls"),
+            "backlog_remaining": (last.get("backfill") or {}).get("remaining"),
             "agree_with_old_method": {"both_pairs": both, "direction_agree": agree,
                                       "rate": round(agree / both, 3) if both else None}}
 

@@ -248,6 +248,7 @@ def write(p: Path, rows):
 with tempfile.TemporaryDirectory() as d:
     d = Path(d)
     em.ARCHIVE, em.EVENTS = d / "archive", d / "events"
+    em.PRICES = d / "no_prices.zip"          # no price archive -> no replay items (replay has its own test below)
     key = "STABLE|STABLE|NORMAL|HOT|EASY|NEUTRAL"
     write(em.ARCHIVE / "macro_regime_observations.jsonl",
           [{"as_of": "2026-12-01", "regime_key": key}, {"as_of": "2026-12-20", "regime_key": "RISING|RISING|X|X|X|X"}])
@@ -312,6 +313,47 @@ with tempfile.TemporaryDirectory() as d:
     assert len(log) == 1 and log[0]["session"] == "2026-12-11", log
     assert json.loads((out / "latest.json").read_text(encoding="utf-8"))["sha256"] == log[0]["sha256"]
     print("PASS experience memory: snapshot written, hash logged once per session")
+
+# replay base rates (W51 daily check, one_way_views): same trend state, windows ended on/before the session,
+# no overlapping windows, labelled 事后重建 and kept apart from genuine forward.
+import learning_loop as ll  # noqa: E402
+assert {t: (v["symbol"], v["benchmark"]) for t, v in ll.TOPICS.items()} == em.TOPIC_PAIRS
+
+from datetime import date, timedelta  # noqa: E402
+days_r, d0 = [], date(2020, 1, 1)
+while len(days_r) < 1000:
+    if d0.weekday() < 5:
+        days_r.append(d0.isoformat())
+    d0 += timedelta(days=1)
+# GLD: 300 sessions flat at 100, then a steady fall (below SMA200, 60-day return -10%..-20%), then flat again
+gld, px = {}, 100.0
+for i, dd in enumerate(days_r):
+    if 300 <= i < 900:
+        px *= 0.9975          # ~ -14% over 60 sessions
+    gld[dd] = px
+session_r = days_r[899]
+it = em.replay_items(session_r, "gold", {"GLD": gld})
+assert len(it) == 1 and it[0]["kind"] == "replay_reconstruction" and "事后重建" in it[0]["what_zh"], it
+assert it[0]["id"] == "memory:replay:gold:below_sma200:60 天跌 10%–20%", it[0]["id"]
+h20 = it[0]["h20"]
+assert h20["latest_matured"] <= session_r, h20                                       # no look-ahead
+# matching days: from the first day the state holds until session-20; one window every 20 sessions
+first = next(i for i in range(200, 900) if em._state(gld, days_r, i) == (True, "60 天跌 10%–20%"))
+assert h20["n"] == len(range(first, 900 - 20, 20)) >= 20, (h20, first)                   # windows do not overlap
+assert h20["up"] == 0 and h20["mean_return_pct"] < 0, h20
+# later prices never change the snapshot for that session (outcomes after the session are not seen)
+gld_more = dict(gld, **{dd: 1000.0 for dd in days_r[900:]})
+assert em.replay_items(session_r, "gold", {"GLD": gld_more}) == it
+# relative topic: needs the benchmark on the session; missing -> nothing, not a guess
+assert em.replay_items(session_r, "ai_semis", {"SMH": gld}) == []
+rel = em.replay_items(session_r, "ai_semis", {"SMH": gld, "QQQ": {k: 50.0 for k in days_r}})
+assert rel and "跑赢 QQQ" in rel[0]["what_zh"] and rel[0]["h20"]["up"] == 0, rel
+assert em.replay_items("2019-06-03", "gold", {"GLD": gld}) == []                       # no data on that day
+assert em.replay_items(days_r[100], "gold", {"GLD": gld}) == []                        # < 200 sessions of history
+snap_r = em.build(session_r, closes={"GLD": gld})
+assert snap_r["topics"]["gold"] == it, snap_r["topics"]["gold"]                          # gold now has memory
+assert all(i["kind"] != "replay_reconstruction" for i in snap_r["topics"]["nasdaq"])    # no QQQ prices -> none
+print("PASS experience memory: replay base rates matured-before-session, non-overlapping, labelled 事后重建")
 
 
 # ------------------------------------------------------------------ daily self-check (scripts/daily_check.py), Owner 2026-12-17

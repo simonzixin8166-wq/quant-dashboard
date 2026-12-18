@@ -32,6 +32,7 @@ EARLY_WARN_PP = 3.0          # an open view already this far against its directi
 TREND_DROP_PP = 10.0         # recent 20-session hit rate this much below the all-time rate -> issue
 ROLL = 20                    # sessions in the "recent" window
 BUCKETS = ("等待修复", "修复候选", "高位观察")
+SHADOW_BUCKET, SHADOW_FROM = "修复候选", "2026-12-18"   # fsc-1.2-shadow: ineligible 修复候选 = no prediction
 WEAK_RATE = 0.40             # a forward bucket right less than this often (n >= 20, upper CI < 0.5) is flagged for review
 TOPIC_ZH = {"nasdaq": "纳指", "ai_semis": "AI 半导体", "rates_tech": "利率与科技股", "gold": "黄金"}
 DIR_ZH = {"underperform": "跑输", "outperform": "跑赢"}
@@ -126,6 +127,15 @@ def forward_trend(fwd: list, session: str, sessions: list, excluded: set | None 
         drop = (all_.get("rate") is not None and last.get("rate") is not None
                 and 100 * (all_["rate"] - last["rate"]) >= TREND_DROP_PP)
         out[b] = {"all": all_, "last_20_sessions": last, "matured_today": len(today), "deteriorating": drop}
+        if b == SHADOW_BUCKET:
+            # fsc-1.2-shadow (Owner 2026-12-18): only eligible rows keep a prediction; forward = observed from the start
+            el = [r for r in rows if r.get("eligible") is True]
+            fw = [r for r in el if str(r.get("session") or "") >= SHADOW_FROM]
+            out[b]["shadow_fsc_1_2"] = {
+                "forward": rate(sum(r["hit"] for r in fw), len(fw)),
+                "recalculated": {**rate(sum(r["hit"] for r in el if r not in fw), len(el) - len(fw)),
+                                 "note_zh": "事后重算，不算前瞻"},
+                "no_prediction": sum(1 for r in rows if r.get("eligible") is False)}
     return out
 
 

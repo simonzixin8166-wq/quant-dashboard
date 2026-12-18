@@ -46,3 +46,50 @@ assert s10 - s11 == n_bi, (s10, s11, n_bi)
 src = (ROOT / "scripts" / "forward_outcome_ledger.py").read_text(encoding="utf-8")
 assert '"official": False' in src and "parallel_views" in src
 print(f"PASS fsc-1.1 parallel view: QQQ/QQQM out of hit/miss ({n_bi} committed rows), fsc-1.0 unchanged and official")
+
+# fsc-1.2-shadow (Owner 2026-12-18, shadow test): as fsc-1.1, plus 修复候选 with eligible=false -> 继续观察 (no prediction);
+# rows observed before forward_from_session are an after-the-fact recalculation, never pooled with the forward rows.
+c12, d12 = fol.load_contract_v12s()
+assert d12 == fol.PINNED_V12S[1] and c12["based_on"]["hash"] == d11 and c12["status"] == "shadow"
+assert {k for k in c12["rules"] if k not in c11["rules"]} == {"ineligible_reclass", "ineligible_reclass_policy",
+                                                               "forward_from_session", "forward_from_policy"}
+assert all(c12["rules"][k] == c11["rules"][k] for k in c11["rules"])            # everything else as fsc-1.1
+assert c12["rules"]["ineligible_reclass"] == {"修复候选": "继续观察"} and c12["rules"]["forward_from_session"] == "2026-12-18"
+bad = copy.deepcopy(c12); bad["rules"]["ineligible_reclass"] = {"修复候选": "继续观察", "等待修复": "继续观察"}
+p = ROOT / "tests" / "_tmp_v12.json"; p.write_text(json.dumps(bad, ensure_ascii=False))
+try:
+    fol.load_contract_v12s(p); raise AssertionError("changed shadow contract accepted")
+except fol.ContractError:
+    pass
+finally:
+    p.unlink()
+
+def row12(sym, dec, el, hit, sess, status="matured"):
+    return {"outcome_id": f"{sym}{dec}{el}{hit}{sess}", "event_id": sym + sess, "group": "genuine_forward", "h": 20,
+            "symbol": sym, "decision": dec, "eligible": el, "session": sess, "status": status, "hit": hit, "market_mode": "normal"}
+cur12 = [row12("AMD", "修复候选", False, False, "2026-12-18"), row12("AVGO", "修复候选", True, True, "2026-12-21"),
+         row12("TSLA", "修复候选", False, True, "2026-11-02"), row12("NVDA", "修复候选", True, False, "2026-11-02"),
+         row12("QQQ", "修复候选", True, False, "2026-12-21"), row12("MU", "等待修复", False, True, "2026-12-21"),
+         row12("ORCL", "修复候选", False, None, "2026-12-22", status="unavailable")]
+before = json.dumps(cur12, sort_keys=True)
+fwd12, rec12 = fol.view_v12s(cur12, c12)
+assert json.dumps(cur12, sort_keys=True) == before                              # originals untouched
+assert {o["symbol"] for o in fwd12} == {"AMD", "AVGO", "QQQ", "MU", "ORCL"} and {o["symbol"] for o in rec12} == {"TSLA", "NVDA"}
+by = {o["symbol"]: o for o in fwd12 + rec12}
+assert by["AMD"]["decision"] == "继续观察" and by["AMD"]["hit"] == "abstain"      # ineligible: no prediction
+assert by["TSLA"]["hit"] == "abstain"                                            # a past hit is not kept either
+assert by["AVGO"]["hit"] is True and by["NVDA"]["hit"] is False                  # eligible: scored as fsc-1.1
+assert by["QQQ"]["hit"] == "benchmark_identical" and by["MU"]["hit"] is True     # fsc-1.1 rule kept; other classes untouched
+assert by["ORCL"]["status"] == "unavailable" and by["ORCL"]["hit"] is None       # missing data stays unavailable
+cellf = lambda rows, dec, el: next(c for c in fol.scorecard(rows, {}, "x", c10, d10, "t")["cells"]
+                                   if c["decision"] == dec and c["eligible"] is el)
+assert (cellf(fwd12, "修复候选", True)["scored"], cellf(fwd12, "修复候选", True)["hits"]) == (1, 1)
+assert cellf(fwd12, "继续观察", False)["abstain"] == 1
+# committed data: the recalculated view drops exactly the ineligible 修复候选 scored rows (QQQ/QQQM already out)
+f_all, r_all = fol.view_v12s(outs, c12)
+n_inel = sum(1 for o in fol.view_v11(outs, c11) if o["decision"] == "修复候选" and o.get("eligible") is False
+             and o["status"] == "matured" and o["hit"] in (True, False))
+s12 = sum(c["scored"] for c in fol.scorecard(f_all + r_all, {}, "x", c10, d10, "t")["cells"])
+assert s11 - s12 == n_inel, (s11, s12, n_inel)
+assert "fsc-1.2-shadow" in src and "recalculated_cells" in src
+print(f"PASS fsc-1.2-shadow: ineligible 修复候选 -> 继续观察 ({n_inel} committed rows), forward from 2026-12-18 kept apart")

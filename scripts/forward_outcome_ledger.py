@@ -45,6 +45,10 @@ PINNED = ("fsc-1.0", "3eb0efc58e3eba8b")
 # never replaces the official fsc-1.0 scorecard until the Owner approves the switch.
 PINNED_V11 = ("fsc-1.1", "e1fc145c3a3e4e33")
 CONTRACT_V11 = ROOT / "config" / "forward_scoring_contract_v1_1.json"
+# fsc-1.2-shadow (Owner 2026-12-18, shadow test only): as fsc-1.1, but 修复候选 rows with eligible=false are 继续观察
+# (no prediction). Rows observed before forward_from_session are an after-the-fact recalculation, reported apart.
+PINNED_V12S = ("fsc-1.2-shadow", "d7dcd59225692e3e")
+CONTRACT_V12S = ROOT / "config" / "forward_scoring_contract_v1_2_shadow.json"
 SCORER_VERSION = "fol-1.0"
 LATE_GRACE_SESSIONS = 3          # a missing maturity close stays pending this long (owner-agreed, #133 6383888703)
 GAP_LIMIT = 0.40                 # |day-over-day| move above this with no recorded split -> split_unverified
@@ -129,6 +133,31 @@ def view_v11(current, contract_v11):
             o = {**o, "hit": "benchmark_identical"}
         out.append(o)
     return out
+
+
+def load_contract_v12s(path=None):
+    path = path or CONTRACT_V12S
+    c = json.loads(Path(path).read_text(encoding="utf-8"))
+    digest = sha(json.dumps(c["rules"], ensure_ascii=False, sort_keys=True))
+    if (c.get("contract_id"), digest) != PINNED_V12S or (c.get("based_on") or {}).get("hash") != PINNED_V11[1]:
+        raise ContractError(f"contract_mismatch:{c.get('contract_id')}:{digest}")
+    return c, digest
+
+
+def view_v12s(current, contract_v12s):
+    """fsc-1.2-shadow view: fsc-1.1, then eligible=false rows of the reclassed classes become no-prediction rows.
+    Returns (forward rows, recalculated rows): split by observation session at forward_from_session; copies only."""
+    r = contract_v12s["rules"]
+    reclass, start = r["ineligible_reclass"], r["forward_from_session"]
+    rows = []
+    for o in view_v11(current, contract_v12s):
+        if o.get("decision") in reclass and o.get("eligible") is False:
+            o = {**o, "decision": reclass[o["decision"]]}
+            if o.get("status") == "matured" and o.get("hit") in (True, False):
+                o["hit"] = "abstain"
+        rows.append(o)
+    return ([o for o in rows if str(o.get("session") or "") >= start],
+            [o for o in rows if str(o.get("session") or "") < start])
 
 
 def hit_of(rules, decision, excess):
@@ -469,6 +498,19 @@ def main(argv=None):
     except (OSError, ValueError, KeyError, ContractError) as exc:
         sc["parallel_views"] = [{"contract_id": "fsc-1.1", "status": "unavailable", "reason": type(exc).__name__}]
         print(f"::warning title=Forward outcomes::FSC_1_1_VIEW_UNAVAILABLE {exc}"[:300])
+    # fsc-1.2-shadow (Owner 2026-12-18): shadow test, never official; fail-soft like fsc-1.1
+    try:
+        c12, d12 = load_contract_v12s()
+        fwd12, recalc12 = view_v12s(current, c12)
+        sc["parallel_views"].append({
+            "contract_id": c12["contract_id"], "contract_hash": d12, "status": c12["status"], "based_on": c12["based_on"],
+            "excluded_symbols": c12["rules"]["benchmark_identical_symbols"], "official": False,
+            "ineligible_reclass": c12["rules"]["ineligible_reclass"], "forward_from_session": c12["rules"]["forward_from_session"],
+            "cells": scorecard(fwd12, {}, as_of, contract, digest, now)["cells"],
+            "recalculated_cells": scorecard(recalc12, {}, as_of, contract, digest, now)["cells"]})
+    except (OSError, ValueError, KeyError, ContractError) as exc:
+        sc["parallel_views"].append({"contract_id": "fsc-1.2-shadow", "status": "unavailable", "reason": type(exc).__name__})
+        print(f"::warning title=Forward outcomes::FSC_1_2_SHADOW_UNAVAILABLE {exc}"[:300])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(sc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     sup = sum(1 for x in add if x.get("supersedes"))

@@ -425,3 +425,15 @@ sd_q = sd_b[:-1] + [{**sd_b[-1], "quota_stop": "http_429"}]                     
 assert "understanding_gap" in [i["kind"] for i in dc.build("2026-12-03", views_t, [], closes_t, fwd_t, sd_q)["issues"]]
 assert dc.understanding([{"records": 0, "coverage": None}]) == {"status": "unavailable"}
 print("PASS daily check dc-0.2: benchmark-identical rows out of rates; backlog-only run is not an understanding gap")
+
+# fsc-1.2-shadow in the daily check (Owner 2026-12-18): eligible-only 修复候选, forward from 12/18, recalculation apart
+fwd_s = ([{"group": "genuine_forward", "h": 20, "decision": "修复候选", "symbol": "AMD", "eligible": True, "hit": i < 12,
+           "session": "2026-11-02", "matures_on": "2026-12-01"} for i in range(23)]
+         + [{"group": "genuine_forward", "h": 20, "decision": "修复候选", "symbol": "ORCL", "eligible": False, "hit": False,
+             "session": "2026-11-02", "matures_on": "2026-12-01"}] * 30
+         + [{"group": "genuine_forward", "h": 20, "decision": "修复候选", "symbol": "AVGO", "eligible": True, "hit": True,
+             "session": "2026-12-18", "matures_on": "2026-12-03"}] * 2)
+sh = dc.forward_trend(fwd_s, "2026-12-03", ["2026-12-01", "2026-12-02", "2026-12-03"], excluded=set())["修复候选"]["shadow_fsc_1_2"]
+assert sh["forward"] == {"n": 2, "note_zh": "样本不足 20"} and sh["no_prediction"] == 30, sh
+assert sh["recalculated"]["n"] == 23 and sh["recalculated"]["hits"] == 12 and "事后重算" in sh["recalculated"]["note_zh"], sh
+print("PASS daily check: fsc-1.2-shadow forward vs recalculated, ineligible rows carry no prediction")

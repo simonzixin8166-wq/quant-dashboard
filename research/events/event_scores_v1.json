@@ -1,14 +1,14 @@
 {
   "version": "6.15.8l",
-  "generated_at": "2026-12-18T01:25:58.885001+00:00",
+  "generated_at": "2026-12-19T01:12:45.045316+00:00",
   "spec_version": "1.7",
   "scoring_engine_version": "event_score@6.15.8l",
   "mode": "research_only_adapter",
   "counts": {
-    "events": 333,
+    "events": 334,
     "scoreable": 4,
     "primary_exclusion": {
-      "non_point_in_time_source": 327,
+      "non_point_in_time_source": 328,
       "missing_rule_id": 2
     },
     "conservation_ok": true
@@ -60,7 +60,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -131,7 +131,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "e47e743959bf5eea34951962683923b4477c2a1a78da4a49f114c811dbdf28f6",
+        "price_series_hash": "1e1c6919779897c4ef4c5f5cbbd896db91c873809fe7b31c1f901b40b9844fd9",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -204,7 +204,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -275,7 +275,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -346,7 +346,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -367,6 +367,78 @@
         "published_at_semantics": "upstream_published_at_unverified",
         "timestamp_confidence": "unverified",
         "snapshot_hash": "668b7e7cc66e328cc93b2e76e9d8b4ececd8913f7864bdaaf940197c9f1610a8"
+      },
+      "point_in_time_status": "source_not_genuine_forward",
+      "market_timestamp_cutoff": "strictly_before_baseline_timestamp_utc"
+    },
+    {
+      "event_id": "4cdd55604e14d7076768:0:NFLX:0",
+      "rule_id": null,
+      "legacy_source_id": "4cdd55604e14d7076768",
+      "legacy_operation_index": 0,
+      "spec_version": "1.7",
+      "scoring_engine_version": "event_score@6.15.8l",
+      "author": "bogbog",
+      "symbol": "NFLX",
+      "published_at": "2026-12-10 13:22:00",
+      "baseline_date": "2026-12-11",
+      "baseline_timestamp_utc": "2026-12-11T14:30:00+00:00",
+      "entry_type": "next_session",
+      "fill_status": "simulated_fill",
+      "fill_confidence": "high",
+      "fill_model": "simulated_next_session_open",
+      "entry_inference_source": "baseline_kind:next_session",
+      "entry_registry_version": "1.0",
+      "direction": "bullish",
+      "rule_structural_direction": null,
+      "triggered": true,
+      "scoreable": false,
+      "primary_exclusion_reason": "non_point_in_time_source",
+      "secondary_exclusion_reasons": [
+        "missing_rule_id",
+        "cache_only_unscored"
+      ],
+      "exclusion_reasons": [
+        "missing_rule_id",
+        "cache_only_unscored",
+        "non_point_in_time_source"
+      ],
+      "maturity": {
+        "5": false,
+        "20": false,
+        "60": false
+      },
+      "scores": {
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "data_quality": {
+        "status": "cache_only_unscored",
+        "source": "yfinance_validation_cache",
+        "price_source": "yfinance_validation_cache",
+        "adjustment_basis": "yfinance_auto_adjust_false_native_ohlc",
+        "same_source_only": true,
+        "price_series_hash": "96d7d915f24a46f9c5f737b540be48eed3dc565d3ab9835d2d0455aa3beb9ec5"
+      },
+      "price_provenance": {
+        "price_source": "yfinance_validation_cache",
+        "adjustment_basis": "yfinance_auto_adjust_false_native_ohlc",
+        "baseline_source": "yfinance_validation_cache",
+        "horizon_source": "yfinance_validation_cache",
+        "same_source": true,
+        "provenance_origin": "source_outcome_artifact"
+      },
+      "source_provenance": {
+        "first_fetched_at": "2026-12-12T11:48:29.529453+00:00",
+        "ingest_type": "backfill_ingest",
+        "first_fetched_at_origin": "source_store_first_observation",
+        "admission_class": "backfill",
+        "admission_origin": "outside_visible_window_recovery",
+        "identity_parent_source_key": null,
+        "published_at_semantics": "upstream_published_at_unverified",
+        "timestamp_confidence": "unverified",
+        "snapshot_hash": "7d777f011de792a20ffb06c94060ebb2e7ce969d1d4b1e75540fe37789c2507f"
       },
       "point_in_time_status": "source_not_genuine_forward",
       "market_timestamp_cutoff": "strictly_before_baseline_timestamp_utc"
@@ -402,12 +474,27 @@
         "non_point_in_time_source"
       ],
       "maturity": {
-        "5": false,
+        "5": true,
         "20": false,
         "60": false
       },
       "scores": {
-        "5": null,
+        "5": {
+          "horizon_end_date": "2026-12-18",
+          "raw_return": 0.055111518606366205,
+          "direction_adjusted_return": 0.055111518606366205,
+          "benchmark_return": 0.06965550979185409,
+          "excess_vs_qqq": -0.014543991185487881,
+          "unconditional_baseline_direction_adjusted_return": 0.0032548924935285562,
+          "unconditional_baseline_direction_adjusted_mae": -0.036844703666748586,
+          "unconditional_baseline_n": 252,
+          "unconditional_lift": 0.05185662611283765,
+          "mae": -0.021067947619142546,
+          "mfe": 0.06318391102429688,
+          "direction_adjusted_mae": -0.021067947619142546,
+          "direction_adjusted_mfe": 0.06318391102429688,
+          "legacy_alignment": "aligned"
+        },
         "20": null,
         "60": null
       },
@@ -417,7 +504,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "2654e3e078e0abcd0c8fa3293be28d94e5bee4cd956c9705f85f6890dcceb6c5",
+        "price_series_hash": "0afe1a430b47a7d70d95aa991f1d1b6de28a5c7b80f38ce0d3b1a0a49078d09c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -503,7 +590,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "e47e743959bf5eea34951962683923b4477c2a1a78da4a49f114c811dbdf28f6",
+        "price_series_hash": "1e1c6919779897c4ef4c5f5cbbd896db91c873809fe7b31c1f901b40b9844fd9",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -591,7 +678,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "e47e743959bf5eea34951962683923b4477c2a1a78da4a49f114c811dbdf28f6",
+        "price_series_hash": "1e1c6919779897c4ef4c5f5cbbd896db91c873809fe7b31c1f901b40b9844fd9",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -751,7 +838,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -837,7 +924,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -923,7 +1010,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a47118f2bdd825d40dbdc53355141207f4ae0c032cc692432119fd61a97d0c37",
+        "price_series_hash": "d25ea5e4a524915bdf7eaf8873b98a454b8cce81c3177eef8ad86da4f38ef6fb",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -1009,7 +1096,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "3c89f6a3d2effb5cf96f0973e2f76ad643b7ef40be64b09d80b68409fa46bb1c",
+        "price_series_hash": "30f3eff21042c2ec4fa3adb24226f1043d18647eea279f9060f39e8d56910321",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -1095,7 +1182,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -1181,7 +1268,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -1267,7 +1354,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "e4cb762eb7c9cb9a8d68c30f6400664a814884aa0769327d9b7c6004a02edf2e",
+        "price_series_hash": "1a5dee7180258edc6ae2452cb23c08bf20744268ec4ad25888ed2a666cba390b",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -1353,7 +1440,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0305794eac31db8b50dc0a408b1ea1f1e2f8178aeb1a30c997de829a9792deca",
+        "price_series_hash": "d7b342752243dd5ea14451accbfe1c42b305c1fba6769b8ce3458ffdaa329cd6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -1439,7 +1526,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -1525,7 +1612,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -1611,7 +1698,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "e47e743959bf5eea34951962683923b4477c2a1a78da4a49f114c811dbdf28f6",
+        "price_series_hash": "1e1c6919779897c4ef4c5f5cbbd896db91c873809fe7b31c1f901b40b9844fd9",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -1697,7 +1784,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -1785,7 +1872,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -1873,7 +1960,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "93ba65db95bde6b6e1becb72a692eb5dc48744ea50d07a982e8533c0c479b397",
+        "price_series_hash": "164236fbee134bedb137f01028b018e0dca324b7065f01e4ff91108b04f57d21",
         "overlap_conflicts": [
           {
             "date": "2026-09-30",
@@ -1965,7 +2052,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -2051,7 +2138,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "e47e743959bf5eea34951962683923b4477c2a1a78da4a49f114c811dbdf28f6",
+        "price_series_hash": "1e1c6919779897c4ef4c5f5cbbd896db91c873809fe7b31c1f901b40b9844fd9",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -2137,7 +2224,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -2223,7 +2310,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -2309,7 +2396,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -2397,7 +2484,7 @@
         "price_source": "yfinance_validation_cache",
         "adjustment_basis": "yfinance_auto_adjust_false_native_ohlc",
         "same_source_only": true,
-        "price_series_hash": "a03fba80bdd8c528253e36090a79b9997857d2511158c9b639a5367d2545cbb0"
+        "price_series_hash": "96d7d915f24a46f9c5f737b540be48eed3dc565d3ab9835d2d0455aa3beb9ec5"
       },
       "price_provenance": {
         "price_source": "yfinance_validation_cache",
@@ -2482,7 +2569,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -2568,7 +2655,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -2654,7 +2741,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -2740,7 +2827,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -2826,7 +2913,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "b44e88558844366db36862c3d438d34e6b57eda35c60e762f21bcc6bdd41990c",
+        "price_series_hash": "60762f9f234a433c273f34aa36268a520203865aa99820bda92a12fa7ec8fb31",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -2912,7 +2999,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "b44e88558844366db36862c3d438d34e6b57eda35c60e762f21bcc6bdd41990c",
+        "price_series_hash": "60762f9f234a433c273f34aa36268a520203865aa99820bda92a12fa7ec8fb31",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -2998,7 +3085,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -3055,7 +3142,7 @@
       ],
       "maturity": {
         "5": true,
-        "20": false,
+        "20": true,
         "60": false
       },
       "scores": {
@@ -3075,7 +3162,22 @@
           "direction_adjusted_mfe": 0.030878009487156577,
           "legacy_alignment": "not_aligned"
         },
-        "20": null,
+        "20": {
+          "horizon_end_date": "2026-12-18",
+          "raw_return": -0.04976282108654795,
+          "direction_adjusted_return": -0.04976282108654795,
+          "benchmark_return": 0.009983162725552441,
+          "excess_vs_qqq": -0.05974598381210039,
+          "unconditional_baseline_direction_adjusted_return": 0.048360029911750764,
+          "unconditional_baseline_direction_adjusted_mae": -0.19525097963726695,
+          "unconditional_baseline_n": 252,
+          "unconditional_lift": -0.0981228509982987,
+          "mae": -0.3232793341090128,
+          "mfe": 0.04636176496912192,
+          "direction_adjusted_mae": -0.3232793341090128,
+          "direction_adjusted_mfe": 0.04636176496912192,
+          "legacy_alignment": "not_aligned"
+        },
         "60": null
       },
       "data_quality": {
@@ -3084,7 +3186,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -3141,7 +3243,7 @@
       ],
       "maturity": {
         "5": true,
-        "20": false,
+        "20": true,
         "60": false
       },
       "scores": {
@@ -3161,7 +3263,22 @@
           "direction_adjusted_mfe": 0.0047622451727931114,
           "legacy_alignment": "not_aligned"
         },
-        "20": null,
+        "20": {
+          "horizon_end_date": "2026-12-18",
+          "raw_return": -0.04177773431521592,
+          "direction_adjusted_return": -0.04177773431521592,
+          "benchmark_return": 0.009983162725552441,
+          "excess_vs_qqq": -0.05176089704076836,
+          "unconditional_baseline_direction_adjusted_return": 0.010776817004213499,
+          "unconditional_baseline_direction_adjusted_mae": -0.06974288022822356,
+          "unconditional_baseline_n": 252,
+          "unconditional_lift": -0.05255455131942942,
+          "mae": -0.12039889554203065,
+          "mfe": 0.02518693285697804,
+          "direction_adjusted_mae": -0.12039889554203065,
+          "direction_adjusted_mfe": 0.02518693285697804,
+          "legacy_alignment": "not_aligned"
+        },
         "60": null
       },
       "data_quality": {
@@ -3170,7 +3287,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "9a74befeebd2a41e5545789c744a018bef4f2cc904e916cfd653ab1bc8622c45",
+        "price_series_hash": "738a06fd5d10e5e24e9abc8711650c3efa676bcff4da388988834d8069f94ff9",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -3227,7 +3344,7 @@
       ],
       "maturity": {
         "5": true,
-        "20": false,
+        "20": true,
         "60": false
       },
       "scores": {
@@ -3247,7 +3364,22 @@
           "direction_adjusted_mfe": 0.01741337411142352,
           "legacy_alignment": "not_aligned"
         },
-        "20": null,
+        "20": {
+          "horizon_end_date": "2026-12-18",
+          "raw_return": 0.07775389871604133,
+          "direction_adjusted_return": 0.07775389871604133,
+          "benchmark_return": 0.009983162725552441,
+          "excess_vs_qqq": 0.06777073599048888,
+          "unconditional_baseline_direction_adjusted_return": -0.00175639674027049,
+          "unconditional_baseline_direction_adjusted_mae": -0.09533908542899971,
+          "unconditional_baseline_n": 252,
+          "unconditional_lift": 0.07951029545631182,
+          "mae": -0.23400562076376263,
+          "mfe": 0.08748002424643198,
+          "direction_adjusted_mae": -0.23400562076376263,
+          "direction_adjusted_mfe": 0.08748002424643198,
+          "legacy_alignment": "aligned"
+        },
         "60": null
       },
       "data_quality": {
@@ -3256,7 +3388,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0305794eac31db8b50dc0a408b1ea1f1e2f8178aeb1a30c997de829a9792deca",
+        "price_series_hash": "d7b342752243dd5ea14451accbfe1c42b305c1fba6769b8ce3458ffdaa329cd6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -3313,7 +3445,7 @@
       ],
       "maturity": {
         "5": true,
-        "20": false,
+        "20": true,
         "60": false
       },
       "scores": {
@@ -3333,7 +3465,22 @@
           "direction_adjusted_mfe": 0.18578341616531513,
           "legacy_alignment": "aligned"
         },
-        "20": null,
+        "20": {
+          "horizon_end_date": "2026-12-18",
+          "raw_return": -0.07585665707559508,
+          "direction_adjusted_return": 0.07585665707559508,
+          "benchmark_return": 0.009983162725552441,
+          "excess_vs_qqq": -0.08583981980114752,
+          "unconditional_baseline_direction_adjusted_return": -0.0010198345463936136,
+          "unconditional_baseline_direction_adjusted_mae": -0.0798845788957182,
+          "unconditional_baseline_n": 252,
+          "unconditional_lift": 0.07687649162198869,
+          "mae": -0.22665445984828658,
+          "mfe": 0.12150143866073781,
+          "direction_adjusted_mae": -0.12150143866073781,
+          "direction_adjusted_mfe": 0.22665445984828658,
+          "legacy_alignment": "aligned"
+        },
         "60": null
       },
       "data_quality": {
@@ -3342,7 +3489,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -3399,7 +3546,7 @@
       ],
       "maturity": {
         "5": true,
-        "20": false,
+        "20": true,
         "60": false
       },
       "scores": {
@@ -3419,7 +3566,22 @@
           "direction_adjusted_mfe": 0.04320601127113344,
           "legacy_alignment": "not_aligned"
         },
-        "20": null,
+        "20": {
+          "horizon_end_date": "2026-12-18",
+          "raw_return": -0.11177207263619282,
+          "direction_adjusted_return": -0.11177207263619282,
+          "benchmark_return": 0.009983162725552441,
+          "excess_vs_qqq": -0.12175523536174526,
+          "unconditional_baseline_direction_adjusted_return": -0.04810349353136054,
+          "unconditional_baseline_direction_adjusted_mae": -0.24099101620888944,
+          "unconditional_baseline_n": 252,
+          "unconditional_lift": -0.06366857910483228,
+          "mae": -0.3068252974326863,
+          "mfe": 0.07420162805259856,
+          "direction_adjusted_mae": -0.3068252974326863,
+          "direction_adjusted_mfe": 0.07420162805259856,
+          "legacy_alignment": "not_aligned"
+        },
         "60": null
       },
       "data_quality": {
@@ -3428,7 +3590,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "13fd3a31db697879f533cdc7d5ae6e3b9ab436dd6f3beb7de7073906bf120b50",
+        "price_series_hash": "756752c38b3153274ad94a580ec674828f13b0668e02916ff1255cea80782d3c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -3529,7 +3691,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -3630,7 +3792,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -3731,7 +3893,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -3832,7 +3994,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -3933,7 +4095,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -4034,7 +4196,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "6e34bc8f908e47b7e6b0d6630243ca33e9ba4577ac216c0fe259591134d10232",
+        "price_series_hash": "da15530d495fd51ff51c491f2f62a8cfaab63e9d03dd5b77cb94bbe522924bcb",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -4135,7 +4297,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "13fd3a31db697879f533cdc7d5ae6e3b9ab436dd6f3beb7de7073906bf120b50",
+        "price_series_hash": "756752c38b3153274ad94a580ec674828f13b0668e02916ff1255cea80782d3c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -4236,7 +4398,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -4332,7 +4494,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -4428,7 +4590,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "b44e88558844366db36862c3d438d34e6b57eda35c60e762f21bcc6bdd41990c",
+        "price_series_hash": "60762f9f234a433c273f34aa36268a520203865aa99820bda92a12fa7ec8fb31",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -4529,7 +4691,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a47118f2bdd825d40dbdc53355141207f4ae0c032cc692432119fd61a97d0c37",
+        "price_series_hash": "d25ea5e4a524915bdf7eaf8873b98a454b8cce81c3177eef8ad86da4f38ef6fb",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -4630,7 +4792,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "3c89f6a3d2effb5cf96f0973e2f76ad643b7ef40be64b09d80b68409fa46bb1c",
+        "price_series_hash": "30f3eff21042c2ec4fa3adb24226f1043d18647eea279f9060f39e8d56910321",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -4731,7 +4893,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "3c89f6a3d2effb5cf96f0973e2f76ad643b7ef40be64b09d80b68409fa46bb1c",
+        "price_series_hash": "30f3eff21042c2ec4fa3adb24226f1043d18647eea279f9060f39e8d56910321",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -4832,7 +4994,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -4933,7 +5095,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -5034,7 +5196,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "b44e88558844366db36862c3d438d34e6b57eda35c60e762f21bcc6bdd41990c",
+        "price_series_hash": "60762f9f234a433c273f34aa36268a520203865aa99820bda92a12fa7ec8fb31",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -5135,7 +5297,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "b44e88558844366db36862c3d438d34e6b57eda35c60e762f21bcc6bdd41990c",
+        "price_series_hash": "60762f9f234a433c273f34aa36268a520203865aa99820bda92a12fa7ec8fb31",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -5236,7 +5398,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -5337,7 +5499,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -5438,7 +5600,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "64bbb8a438c88ed7af33dd1435cc756067dd3dade14e849599e5b8273a8a2d80",
+        "price_series_hash": "6b30e5c16f535af03d07e2272a0e3546ac515f7f915958adc4c7ad862f02b1e5",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -5539,7 +5701,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -5640,7 +5802,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -5741,7 +5903,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -5842,7 +6004,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -5943,7 +6105,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -6044,7 +6206,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -6145,7 +6307,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -6246,7 +6408,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -6347,7 +6509,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -6450,7 +6612,7 @@
         "price_source": "yfinance_validation_cache",
         "adjustment_basis": "yfinance_auto_adjust_false_native_ohlc",
         "same_source_only": true,
-        "price_series_hash": "a03fba80bdd8c528253e36090a79b9997857d2511158c9b639a5367d2545cbb0"
+        "price_series_hash": "96d7d915f24a46f9c5f737b540be48eed3dc565d3ab9835d2d0455aa3beb9ec5"
       },
       "price_provenance": {
         "price_source": "yfinance_validation_cache",
@@ -6550,7 +6712,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -6653,7 +6815,7 @@
         "price_source": "yfinance_validation_cache",
         "adjustment_basis": "yfinance_auto_adjust_false_native_ohlc",
         "same_source_only": true,
-        "price_series_hash": "a03fba80bdd8c528253e36090a79b9997857d2511158c9b639a5367d2545cbb0"
+        "price_series_hash": "96d7d915f24a46f9c5f737b540be48eed3dc565d3ab9835d2d0455aa3beb9ec5"
       },
       "price_provenance": {
         "price_source": "yfinance_validation_cache",
@@ -6753,7 +6915,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -6854,7 +7016,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -6955,7 +7117,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0305794eac31db8b50dc0a408b1ea1f1e2f8178aeb1a30c997de829a9792deca",
+        "price_series_hash": "d7b342752243dd5ea14451accbfe1c42b305c1fba6769b8ce3458ffdaa329cd6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -7056,7 +7218,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -7157,7 +7319,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -7258,7 +7420,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "3c89f6a3d2effb5cf96f0973e2f76ad643b7ef40be64b09d80b68409fa46bb1c",
+        "price_series_hash": "30f3eff21042c2ec4fa3adb24226f1043d18647eea279f9060f39e8d56910321",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -7359,7 +7521,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0305794eac31db8b50dc0a408b1ea1f1e2f8178aeb1a30c997de829a9792deca",
+        "price_series_hash": "d7b342752243dd5ea14451accbfe1c42b305c1fba6769b8ce3458ffdaa329cd6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -7462,7 +7624,7 @@
         "price_source": "yfinance_validation_cache",
         "adjustment_basis": "yfinance_auto_adjust_false_native_ohlc",
         "same_source_only": true,
-        "price_series_hash": "a03fba80bdd8c528253e36090a79b9997857d2511158c9b639a5367d2545cbb0"
+        "price_series_hash": "96d7d915f24a46f9c5f737b540be48eed3dc565d3ab9835d2d0455aa3beb9ec5"
       },
       "price_provenance": {
         "price_source": "yfinance_validation_cache",
@@ -7562,7 +7724,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a47118f2bdd825d40dbdc53355141207f4ae0c032cc692432119fd61a97d0c37",
+        "price_series_hash": "d25ea5e4a524915bdf7eaf8873b98a454b8cce81c3177eef8ad86da4f38ef6fb",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -7663,7 +7825,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "3c89f6a3d2effb5cf96f0973e2f76ad643b7ef40be64b09d80b68409fa46bb1c",
+        "price_series_hash": "30f3eff21042c2ec4fa3adb24226f1043d18647eea279f9060f39e8d56910321",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -7938,7 +8100,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0305794eac31db8b50dc0a408b1ea1f1e2f8178aeb1a30c997de829a9792deca",
+        "price_series_hash": "d7b342752243dd5ea14451accbfe1c42b305c1fba6769b8ce3458ffdaa329cd6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -8039,7 +8201,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -8140,7 +8302,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a47118f2bdd825d40dbdc53355141207f4ae0c032cc692432119fd61a97d0c37",
+        "price_series_hash": "d25ea5e4a524915bdf7eaf8873b98a454b8cce81c3177eef8ad86da4f38ef6fb",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -8241,7 +8403,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "3c89f6a3d2effb5cf96f0973e2f76ad643b7ef40be64b09d80b68409fa46bb1c",
+        "price_series_hash": "30f3eff21042c2ec4fa3adb24226f1043d18647eea279f9060f39e8d56910321",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -8429,7 +8591,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "b44e88558844366db36862c3d438d34e6b57eda35c60e762f21bcc6bdd41990c",
+        "price_series_hash": "60762f9f234a433c273f34aa36268a520203865aa99820bda92a12fa7ec8fb31",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -8530,7 +8692,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -8631,7 +8793,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -8732,7 +8894,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -8920,7 +9082,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -9021,7 +9183,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -9122,7 +9284,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0fe9974299224ea2f305b2a6d4f4e1f50cfaa8fe1e295a20ce872252e26151dc",
+        "price_series_hash": "493c91226e9292ff0f2a712acb61dfb12c3a8542d29bf081d150396a0a89e9d1",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -9223,7 +9385,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "64bbb8a438c88ed7af33dd1435cc756067dd3dade14e849599e5b8273a8a2d80",
+        "price_series_hash": "6b30e5c16f535af03d07e2272a0e3546ac515f7f915958adc4c7ad862f02b1e5",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -9324,7 +9486,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -9425,7 +9587,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "51a7221c5ece4aa4511a664b27ed2540074f14587ca865a2cd0263e79ad41ad7",
+        "price_series_hash": "9535790d075c2d22c928632cb1aebf982b786f2a0e60f0a9e939ac94467f9062",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -9526,7 +9688,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "2654e3e078e0abcd0c8fa3293be28d94e5bee4cd956c9705f85f6890dcceb6c5",
+        "price_series_hash": "0afe1a430b47a7d70d95aa991f1d1b6de28a5c7b80f38ce0d3b1a0a49078d09c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -9627,7 +9789,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "b44e88558844366db36862c3d438d34e6b57eda35c60e762f21bcc6bdd41990c",
+        "price_series_hash": "60762f9f234a433c273f34aa36268a520203865aa99820bda92a12fa7ec8fb31",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -9728,7 +9890,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "9f768b146ccaa7bc7ebe21149f3ba0729a655794dafc51298104fff6420e3bb5",
+        "price_series_hash": "1585b69d4cccb44799830cea999eaaa3ebd4d47592a629d143571ff4faa0a9f2",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -9829,7 +9991,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -9930,7 +10092,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -10031,7 +10193,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -10132,7 +10294,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "51a7221c5ece4aa4511a664b27ed2540074f14587ca865a2cd0263e79ad41ad7",
+        "price_series_hash": "9535790d075c2d22c928632cb1aebf982b786f2a0e60f0a9e939ac94467f9062",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -10335,7 +10497,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "b44e88558844366db36862c3d438d34e6b57eda35c60e762f21bcc6bdd41990c",
+        "price_series_hash": "60762f9f234a433c273f34aa36268a520203865aa99820bda92a12fa7ec8fb31",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -10436,7 +10598,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -10537,7 +10699,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "b44e88558844366db36862c3d438d34e6b57eda35c60e762f21bcc6bdd41990c",
+        "price_series_hash": "60762f9f234a433c273f34aa36268a520203865aa99820bda92a12fa7ec8fb31",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -10638,7 +10800,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -10739,7 +10901,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -10842,7 +11004,7 @@
         "price_source": "yfinance_validation_cache",
         "adjustment_basis": "yfinance_auto_adjust_false_native_ohlc",
         "same_source_only": true,
-        "price_series_hash": "a03fba80bdd8c528253e36090a79b9997857d2511158c9b639a5367d2545cbb0"
+        "price_series_hash": "96d7d915f24a46f9c5f737b540be48eed3dc565d3ab9835d2d0455aa3beb9ec5"
       },
       "price_provenance": {
         "price_source": "yfinance_validation_cache",
@@ -10942,7 +11104,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -11038,7 +11200,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -11139,7 +11301,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "b44e88558844366db36862c3d438d34e6b57eda35c60e762f21bcc6bdd41990c",
+        "price_series_hash": "60762f9f234a433c273f34aa36268a520203865aa99820bda92a12fa7ec8fb31",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -11240,7 +11402,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "47c994b544b16c21d6395f512c86456a8183795ca0d15869925a91e339435e9f",
+        "price_series_hash": "56a6f3cfc40c86e0eaccbebab4cda9c0607b74e9c12e62ce54e49899125dfc1c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -11341,7 +11503,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -11442,7 +11604,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -11543,7 +11705,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -11644,7 +11806,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "51a7221c5ece4aa4511a664b27ed2540074f14587ca865a2cd0263e79ad41ad7",
+        "price_series_hash": "9535790d075c2d22c928632cb1aebf982b786f2a0e60f0a9e939ac94467f9062",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -11745,7 +11907,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "3c89f6a3d2effb5cf96f0973e2f76ad643b7ef40be64b09d80b68409fa46bb1c",
+        "price_series_hash": "30f3eff21042c2ec4fa3adb24226f1043d18647eea279f9060f39e8d56910321",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -11846,7 +12008,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "13fd3a31db697879f533cdc7d5ae6e3b9ab436dd6f3beb7de7073906bf120b50",
+        "price_series_hash": "756752c38b3153274ad94a580ec674828f13b0668e02916ff1255cea80782d3c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -11947,7 +12109,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -12048,7 +12210,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -12149,7 +12311,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -12441,7 +12603,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -12542,7 +12704,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -12643,7 +12805,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -12846,7 +13008,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -12947,7 +13109,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -13050,7 +13212,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "3c89f6a3d2effb5cf96f0973e2f76ad643b7ef40be64b09d80b68409fa46bb1c",
+        "price_series_hash": "30f3eff21042c2ec4fa3adb24226f1043d18647eea279f9060f39e8d56910321",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -13151,7 +13313,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "47c994b544b16c21d6395f512c86456a8183795ca0d15869925a91e339435e9f",
+        "price_series_hash": "56a6f3cfc40c86e0eaccbebab4cda9c0607b74e9c12e62ce54e49899125dfc1c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -13252,7 +13414,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "47c994b544b16c21d6395f512c86456a8183795ca0d15869925a91e339435e9f",
+        "price_series_hash": "56a6f3cfc40c86e0eaccbebab4cda9c0607b74e9c12e62ce54e49899125dfc1c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -13353,7 +13515,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -13454,7 +13616,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "e47e743959bf5eea34951962683923b4477c2a1a78da4a49f114c811dbdf28f6",
+        "price_series_hash": "1e1c6919779897c4ef4c5f5cbbd896db91c873809fe7b31c1f901b40b9844fd9",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -13552,7 +13714,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -13653,7 +13815,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -13754,7 +13916,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -13855,7 +14017,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -14058,7 +14220,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -14159,7 +14321,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -14260,7 +14422,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -14361,7 +14523,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "64bbb8a438c88ed7af33dd1435cc756067dd3dade14e849599e5b8273a8a2d80",
+        "price_series_hash": "6b30e5c16f535af03d07e2272a0e3546ac515f7f915958adc4c7ad862f02b1e5",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -14462,7 +14624,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "d5e5320251c310709313e6bf1231517387c2474ebff915f080931864694dcffb",
+        "price_series_hash": "96d7743bb32fc392045f6672ba2e0a78ecf471f1f5b6ea9febabb012c04ce754",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -14563,7 +14725,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -14664,7 +14826,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -14765,7 +14927,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -14866,7 +15028,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -14967,7 +15129,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -15068,7 +15230,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "13fd3a31db697879f533cdc7d5ae6e3b9ab436dd6f3beb7de7073906bf120b50",
+        "price_series_hash": "756752c38b3153274ad94a580ec674828f13b0668e02916ff1255cea80782d3c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -15169,7 +15331,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "13fd3a31db697879f533cdc7d5ae6e3b9ab436dd6f3beb7de7073906bf120b50",
+        "price_series_hash": "756752c38b3153274ad94a580ec674828f13b0668e02916ff1255cea80782d3c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -15270,7 +15432,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "13fd3a31db697879f533cdc7d5ae6e3b9ab436dd6f3beb7de7073906bf120b50",
+        "price_series_hash": "756752c38b3153274ad94a580ec674828f13b0668e02916ff1255cea80782d3c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -15371,7 +15533,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -15472,7 +15634,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -15573,7 +15735,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -15674,7 +15836,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -15862,7 +16024,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0fe9974299224ea2f305b2a6d4f4e1f50cfaa8fe1e295a20ce872252e26151dc",
+        "price_series_hash": "493c91226e9292ff0f2a712acb61dfb12c3a8542d29bf081d150396a0a89e9d1",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -15963,7 +16125,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "92c50e7fa90f937cb863837a2317daa345e4581098b38130f7e41a3e8096e5e3",
+        "price_series_hash": "366e859e0ed1deda89d21f63067f3a59127741dfe70b4b11efa367d19ef43280",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -16066,7 +16228,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "e4cb762eb7c9cb9a8d68c30f6400664a814884aa0769327d9b7c6004a02edf2e",
+        "price_series_hash": "1a5dee7180258edc6ae2452cb23c08bf20744268ec4ad25888ed2a666cba390b",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -16169,7 +16331,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -16272,7 +16434,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -16375,7 +16537,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "b44e88558844366db36862c3d438d34e6b57eda35c60e762f21bcc6bdd41990c",
+        "price_series_hash": "60762f9f234a433c273f34aa36268a520203865aa99820bda92a12fa7ec8fb31",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -16471,7 +16633,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -16569,7 +16731,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -16757,7 +16919,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -16945,7 +17107,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "b44e88558844366db36862c3d438d34e6b57eda35c60e762f21bcc6bdd41990c",
+        "price_series_hash": "60762f9f234a433c273f34aa36268a520203865aa99820bda92a12fa7ec8fb31",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -17046,7 +17208,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -17249,7 +17411,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "d5e5320251c310709313e6bf1231517387c2474ebff915f080931864694dcffb",
+        "price_series_hash": "96d7743bb32fc392045f6672ba2e0a78ecf471f1f5b6ea9febabb012c04ce754",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -17439,7 +17601,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -17542,7 +17704,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "b44e88558844366db36862c3d438d34e6b57eda35c60e762f21bcc6bdd41990c",
+        "price_series_hash": "60762f9f234a433c273f34aa36268a520203865aa99820bda92a12fa7ec8fb31",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -17643,7 +17805,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -17746,7 +17908,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -17847,7 +18009,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -17948,7 +18110,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a47118f2bdd825d40dbdc53355141207f4ae0c032cc692432119fd61a97d0c37",
+        "price_series_hash": "d25ea5e4a524915bdf7eaf8873b98a454b8cce81c3177eef8ad86da4f38ef6fb",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -18049,7 +18211,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -18150,7 +18312,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "64c2e6f5285be024a9172c74adf8847a4adba2162edf0b528b65ae2360eaf6f4",
+        "price_series_hash": "e21ca6005a662a1b52282968cba511e213be1d7b25df8cd4a60ab04563a7f279",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -18251,7 +18413,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -18352,7 +18514,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "e47e743959bf5eea34951962683923b4477c2a1a78da4a49f114c811dbdf28f6",
+        "price_series_hash": "1e1c6919779897c4ef4c5f5cbbd896db91c873809fe7b31c1f901b40b9844fd9",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -18453,7 +18615,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -18641,7 +18803,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -18742,7 +18904,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -18843,7 +19005,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "13fd3a31db697879f533cdc7d5ae6e3b9ab436dd6f3beb7de7073906bf120b50",
+        "price_series_hash": "756752c38b3153274ad94a580ec674828f13b0668e02916ff1255cea80782d3c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -18944,7 +19106,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "13fd3a31db697879f533cdc7d5ae6e3b9ab436dd6f3beb7de7073906bf120b50",
+        "price_series_hash": "756752c38b3153274ad94a580ec674828f13b0668e02916ff1255cea80782d3c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -19045,7 +19207,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -19148,7 +19310,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -19249,7 +19411,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "51a7221c5ece4aa4511a664b27ed2540074f14587ca865a2cd0263e79ad41ad7",
+        "price_series_hash": "9535790d075c2d22c928632cb1aebf982b786f2a0e60f0a9e939ac94467f9062",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -19350,7 +19512,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -19451,7 +19613,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -19552,7 +19714,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -19742,7 +19904,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "51a7221c5ece4aa4511a664b27ed2540074f14587ca865a2cd0263e79ad41ad7",
+        "price_series_hash": "9535790d075c2d22c928632cb1aebf982b786f2a0e60f0a9e939ac94467f9062",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -19845,7 +20007,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "9a74befeebd2a41e5545789c744a018bef4f2cc904e916cfd653ab1bc8622c45",
+        "price_series_hash": "738a06fd5d10e5e24e9abc8711650c3efa676bcff4da388988834d8069f94ff9",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -19948,7 +20110,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "2654e3e078e0abcd0c8fa3293be28d94e5bee4cd956c9705f85f6890dcceb6c5",
+        "price_series_hash": "0afe1a430b47a7d70d95aa991f1d1b6de28a5c7b80f38ce0d3b1a0a49078d09c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -20051,7 +20213,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "9f768b146ccaa7bc7ebe21149f3ba0729a655794dafc51298104fff6420e3bb5",
+        "price_series_hash": "1585b69d4cccb44799830cea999eaaa3ebd4d47592a629d143571ff4faa0a9f2",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -20152,7 +20314,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "9f768b146ccaa7bc7ebe21149f3ba0729a655794dafc51298104fff6420e3bb5",
+        "price_series_hash": "1585b69d4cccb44799830cea999eaaa3ebd4d47592a629d143571ff4faa0a9f2",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -20370,7 +20532,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "e47e743959bf5eea34951962683923b4477c2a1a78da4a49f114c811dbdf28f6",
+        "price_series_hash": "1e1c6919779897c4ef4c5f5cbbd896db91c873809fe7b31c1f901b40b9844fd9",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -20486,7 +20648,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -20602,7 +20764,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -20718,7 +20880,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "51a7221c5ece4aa4511a664b27ed2540074f14587ca865a2cd0263e79ad41ad7",
+        "price_series_hash": "9535790d075c2d22c928632cb1aebf982b786f2a0e60f0a9e939ac94467f9062",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -20834,7 +20996,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -20950,7 +21112,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "d5e5320251c310709313e6bf1231517387c2474ebff915f080931864694dcffb",
+        "price_series_hash": "96d7743bb32fc392045f6672ba2e0a78ecf471f1f5b6ea9febabb012c04ce754",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -21066,7 +21228,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "d5e5320251c310709313e6bf1231517387c2474ebff915f080931864694dcffb",
+        "price_series_hash": "96d7743bb32fc392045f6672ba2e0a78ecf471f1f5b6ea9febabb012c04ce754",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -21182,7 +21344,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -21298,7 +21460,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -21414,7 +21576,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -21723,7 +21885,7 @@
         "price_source": "yfinance_validation_cache",
         "adjustment_basis": "yfinance_auto_adjust_false_native_ohlc",
         "same_source_only": true,
-        "price_series_hash": "a03fba80bdd8c528253e36090a79b9997857d2511158c9b639a5367d2545cbb0"
+        "price_series_hash": "96d7d915f24a46f9c5f737b540be48eed3dc565d3ab9835d2d0455aa3beb9ec5"
       },
       "price_provenance": {
         "price_source": "yfinance_validation_cache",
@@ -21838,7 +22000,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "6e34bc8f908e47b7e6b0d6630243ca33e9ba4577ac216c0fe259591134d10232",
+        "price_series_hash": "da15530d495fd51ff51c491f2f62a8cfaab63e9d03dd5b77cb94bbe522924bcb",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -21954,7 +22116,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "92c50e7fa90f937cb863837a2317daa345e4581098b38130f7e41a3e8096e5e3",
+        "price_series_hash": "366e859e0ed1deda89d21f63067f3a59127741dfe70b4b11efa367d19ef43280",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -22072,7 +22234,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0305794eac31db8b50dc0a408b1ea1f1e2f8178aeb1a30c997de829a9792deca",
+        "price_series_hash": "d7b342752243dd5ea14451accbfe1c42b305c1fba6769b8ce3458ffdaa329cd6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -22188,7 +22350,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0305794eac31db8b50dc0a408b1ea1f1e2f8178aeb1a30c997de829a9792deca",
+        "price_series_hash": "d7b342752243dd5ea14451accbfe1c42b305c1fba6769b8ce3458ffdaa329cd6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -22408,7 +22570,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -22511,7 +22673,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -22614,7 +22776,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -22717,7 +22879,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a47118f2bdd825d40dbdc53355141207f4ae0c032cc692432119fd61a97d0c37",
+        "price_series_hash": "d25ea5e4a524915bdf7eaf8873b98a454b8cce81c3177eef8ad86da4f38ef6fb",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -22820,7 +22982,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a47118f2bdd825d40dbdc53355141207f4ae0c032cc692432119fd61a97d0c37",
+        "price_series_hash": "d25ea5e4a524915bdf7eaf8873b98a454b8cce81c3177eef8ad86da4f38ef6fb",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -22895,7 +23057,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "92c50e7fa90f937cb863837a2317daa345e4581098b38130f7e41a3e8096e5e3",
+        "price_series_hash": "366e859e0ed1deda89d21f63067f3a59127741dfe70b4b11efa367d19ef43280",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -23013,7 +23175,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "92c50e7fa90f937cb863837a2317daa345e4581098b38130f7e41a3e8096e5e3",
+        "price_series_hash": "366e859e0ed1deda89d21f63067f3a59127741dfe70b4b11efa367d19ef43280",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -23116,7 +23278,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "13fd3a31db697879f533cdc7d5ae6e3b9ab436dd6f3beb7de7073906bf120b50",
+        "price_series_hash": "756752c38b3153274ad94a580ec674828f13b0668e02916ff1255cea80782d3c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -23234,7 +23396,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "13fd3a31db697879f533cdc7d5ae6e3b9ab436dd6f3beb7de7073906bf120b50",
+        "price_series_hash": "756752c38b3153274ad94a580ec674828f13b0668e02916ff1255cea80782d3c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -23335,7 +23497,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -23451,7 +23613,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -23554,7 +23716,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -23657,7 +23819,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -23773,7 +23935,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -23889,7 +24051,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -24005,7 +24167,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -24121,7 +24283,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -24237,7 +24399,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -24353,7 +24515,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "51a7221c5ece4aa4511a664b27ed2540074f14587ca865a2cd0263e79ad41ad7",
+        "price_series_hash": "9535790d075c2d22c928632cb1aebf982b786f2a0e60f0a9e939ac94467f9062",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -24673,7 +24835,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -24789,7 +24951,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -24905,7 +25067,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -25021,7 +25183,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -25137,7 +25299,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "13fd3a31db697879f533cdc7d5ae6e3b9ab436dd6f3beb7de7073906bf120b50",
+        "price_series_hash": "756752c38b3153274ad94a580ec674828f13b0668e02916ff1255cea80782d3c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -25253,7 +25415,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -25369,7 +25531,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -25485,7 +25647,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "51a7221c5ece4aa4511a664b27ed2540074f14587ca865a2cd0263e79ad41ad7",
+        "price_series_hash": "9535790d075c2d22c928632cb1aebf982b786f2a0e60f0a9e939ac94467f9062",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -25601,7 +25763,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a47118f2bdd825d40dbdc53355141207f4ae0c032cc692432119fd61a97d0c37",
+        "price_series_hash": "d25ea5e4a524915bdf7eaf8873b98a454b8cce81c3177eef8ad86da4f38ef6fb",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -25717,7 +25879,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "64c2e6f5285be024a9172c74adf8847a4adba2162edf0b528b65ae2360eaf6f4",
+        "price_series_hash": "e21ca6005a662a1b52282968cba511e213be1d7b25df8cd4a60ab04563a7f279",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -25833,7 +25995,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "1b933f1fce8507294bfe033bc4486cbbf16f2795dfe56df95f89a48a75ac2a37",
+        "price_series_hash": "2e3e73f86322f3eba7071fa73db816d94c0950dc1454fd92639f81673a70553f",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -25949,7 +26111,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -26065,7 +26227,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "51a7221c5ece4aa4511a664b27ed2540074f14587ca865a2cd0263e79ad41ad7",
+        "price_series_hash": "9535790d075c2d22c928632cb1aebf982b786f2a0e60f0a9e939ac94467f9062",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -26181,7 +26343,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -26297,7 +26459,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -26413,7 +26575,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -26531,7 +26693,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "e47e743959bf5eea34951962683923b4477c2a1a78da4a49f114c811dbdf28f6",
+        "price_series_hash": "1e1c6919779897c4ef4c5f5cbbd896db91c873809fe7b31c1f901b40b9844fd9",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -26647,7 +26809,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -26763,7 +26925,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -26879,7 +27041,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -26995,7 +27157,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "51a7221c5ece4aa4511a664b27ed2540074f14587ca865a2cd0263e79ad41ad7",
+        "price_series_hash": "9535790d075c2d22c928632cb1aebf982b786f2a0e60f0a9e939ac94467f9062",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -27111,7 +27273,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -27227,7 +27389,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "51a7221c5ece4aa4511a664b27ed2540074f14587ca865a2cd0263e79ad41ad7",
+        "price_series_hash": "9535790d075c2d22c928632cb1aebf982b786f2a0e60f0a9e939ac94467f9062",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -27343,7 +27505,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -27561,7 +27723,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -27677,7 +27839,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a47118f2bdd825d40dbdc53355141207f4ae0c032cc692432119fd61a97d0c37",
+        "price_series_hash": "d25ea5e4a524915bdf7eaf8873b98a454b8cce81c3177eef8ad86da4f38ef6fb",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -27793,7 +27955,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -27909,7 +28071,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -28025,7 +28187,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -28141,7 +28303,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -28259,7 +28421,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "93ba65db95bde6b6e1becb72a692eb5dc48744ea50d07a982e8533c0c479b397",
+        "price_series_hash": "164236fbee134bedb137f01028b018e0dca324b7065f01e4ff91108b04f57d21",
         "overlap_conflicts": [
           {
             "date": "2026-09-30",
@@ -28381,7 +28543,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "e47e743959bf5eea34951962683923b4477c2a1a78da4a49f114c811dbdf28f6",
+        "price_series_hash": "1e1c6919779897c4ef4c5f5cbbd896db91c873809fe7b31c1f901b40b9844fd9",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -28497,7 +28659,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -28613,7 +28775,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -28729,7 +28891,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -28845,7 +29007,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -28963,7 +29125,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "51a7221c5ece4aa4511a664b27ed2540074f14587ca865a2cd0263e79ad41ad7",
+        "price_series_hash": "9535790d075c2d22c928632cb1aebf982b786f2a0e60f0a9e939ac94467f9062",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -29079,7 +29241,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "92c50e7fa90f937cb863837a2317daa345e4581098b38130f7e41a3e8096e5e3",
+        "price_series_hash": "366e859e0ed1deda89d21f63067f3a59127741dfe70b4b11efa367d19ef43280",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -29195,7 +29357,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "92c50e7fa90f937cb863837a2317daa345e4581098b38130f7e41a3e8096e5e3",
+        "price_series_hash": "366e859e0ed1deda89d21f63067f3a59127741dfe70b4b11efa367d19ef43280",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -29311,7 +29473,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -29427,7 +29589,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "64bbb8a438c88ed7af33dd1435cc756067dd3dade14e849599e5b8273a8a2d80",
+        "price_series_hash": "6b30e5c16f535af03d07e2272a0e3546ac515f7f915958adc4c7ad862f02b1e5",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -29543,7 +29705,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -29659,7 +29821,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "13fd3a31db697879f533cdc7d5ae6e3b9ab436dd6f3beb7de7073906bf120b50",
+        "price_series_hash": "756752c38b3153274ad94a580ec674828f13b0668e02916ff1255cea80782d3c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -29775,7 +29937,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "13fd3a31db697879f533cdc7d5ae6e3b9ab436dd6f3beb7de7073906bf120b50",
+        "price_series_hash": "756752c38b3153274ad94a580ec674828f13b0668e02916ff1255cea80782d3c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -29891,7 +30053,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "13fd3a31db697879f533cdc7d5ae6e3b9ab436dd6f3beb7de7073906bf120b50",
+        "price_series_hash": "756752c38b3153274ad94a580ec674828f13b0668e02916ff1255cea80782d3c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -30007,7 +30169,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "13fd3a31db697879f533cdc7d5ae6e3b9ab436dd6f3beb7de7073906bf120b50",
+        "price_series_hash": "756752c38b3153274ad94a580ec674828f13b0668e02916ff1255cea80782d3c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -30123,7 +30285,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -30239,7 +30401,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "58c89706ecb9150a809baf5a18db174ace19d686b0770ed198ef40dd015d94b9",
+        "price_series_hash": "f310c6f4d1c9133a8675b02649c667eef76329fc5bc2395d315a5002594cbca8",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -30355,7 +30517,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -30471,7 +30633,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -30587,7 +30749,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -30705,7 +30867,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -30821,7 +30983,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -30937,7 +31099,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "13fd3a31db697879f533cdc7d5ae6e3b9ab436dd6f3beb7de7073906bf120b50",
+        "price_series_hash": "756752c38b3153274ad94a580ec674828f13b0668e02916ff1255cea80782d3c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -31053,7 +31215,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -31169,7 +31331,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -31285,7 +31447,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -31401,7 +31563,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "9a74befeebd2a41e5545789c744a018bef4f2cc904e916cfd653ab1bc8622c45",
+        "price_series_hash": "738a06fd5d10e5e24e9abc8711650c3efa676bcff4da388988834d8069f94ff9",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -31517,7 +31679,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -31633,7 +31795,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -31751,7 +31913,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -31867,7 +32029,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "92c50e7fa90f937cb863837a2317daa345e4581098b38130f7e41a3e8096e5e3",
+        "price_series_hash": "366e859e0ed1deda89d21f63067f3a59127741dfe70b4b11efa367d19ef43280",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -31983,7 +32145,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -32099,7 +32261,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -32217,7 +32379,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "42a86b58f7d491b30a3a01bf70a471f4e589ad895ea10c592e84695bd5c9ea21",
+        "price_series_hash": "33a8ef18395816d17e33e4590c9919b623f4a4a6a6b0964593577cf16294ad70",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -32333,7 +32495,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "2654e3e078e0abcd0c8fa3293be28d94e5bee4cd956c9705f85f6890dcceb6c5",
+        "price_series_hash": "0afe1a430b47a7d70d95aa991f1d1b6de28a5c7b80f38ce0d3b1a0a49078d09c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -32449,7 +32611,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "0473db7ecfcee349ce60570088c50c0438a4333d35c1aa8be3f08f23cc39560b",
+        "price_series_hash": "018106a04e6c199b0cd6b2ffe2116b43927bad2250a69fc9cb5a1956a229949c",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -32565,7 +32727,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "d5e5320251c310709313e6bf1231517387c2474ebff915f080931864694dcffb",
+        "price_series_hash": "96d7743bb32fc392045f6672ba2e0a78ecf471f1f5b6ea9febabb012c04ce754",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -32800,7 +32962,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "93ba65db95bde6b6e1becb72a692eb5dc48744ea50d07a982e8533c0c479b397",
+        "price_series_hash": "164236fbee134bedb137f01028b018e0dca324b7065f01e4ff91108b04f57d21",
         "overlap_conflicts": [
           {
             "date": "2026-09-30",
@@ -32922,7 +33084,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -33038,7 +33200,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -33156,7 +33318,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "93ba65db95bde6b6e1becb72a692eb5dc48744ea50d07a982e8533c0c479b397",
+        "price_series_hash": "164236fbee134bedb137f01028b018e0dca324b7065f01e4ff91108b04f57d21",
         "overlap_conflicts": [
           {
             "date": "2026-09-30",
@@ -33278,7 +33440,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "807421ec533c977cf239f33ec219caa60567c2416fabe9e356d6e5e7b1ff6891",
+        "price_series_hash": "6f3010dac2bc001b325a34a21917e449ae00c9eeee558d0cb0a114b0ea2410e6",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -33394,7 +33556,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -33512,7 +33674,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "93ba65db95bde6b6e1becb72a692eb5dc48744ea50d07a982e8533c0c479b397",
+        "price_series_hash": "164236fbee134bedb137f01028b018e0dca324b7065f01e4ff91108b04f57d21",
         "overlap_conflicts": [
           {
             "date": "2026-09-30",
@@ -33636,7 +33798,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "93ba65db95bde6b6e1becb72a692eb5dc48744ea50d07a982e8533c0c479b397",
+        "price_series_hash": "164236fbee134bedb137f01028b018e0dca324b7065f01e4ff91108b04f57d21",
         "overlap_conflicts": [
           {
             "date": "2026-09-30",
@@ -33758,7 +33920,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -33874,7 +34036,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "a745d95b9dae3fcf2715a44442575a2c8b4ab05579c41f8fa05f50c3651a34ed",
+        "price_series_hash": "64d3ea8087e7a7356448c161f3004c345dc9df592aa5cc89c7cbf5e67e4857ba",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -33990,7 +34152,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "51a7221c5ece4aa4511a664b27ed2540074f14587ca865a2cd0263e79ad41ad7",
+        "price_series_hash": "9535790d075c2d22c928632cb1aebf982b786f2a0e60f0a9e939ac94467f9062",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -34106,7 +34268,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "8b32c2e6f180cb9955e7751486efd7df04f23c4ec147a738dabfa9c027340275",
+        "price_series_hash": "014100f928a969530022d02c504edd36136218bc3e43ba59d1752486bb5a7e28",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -34222,7 +34384,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "92c50e7fa90f937cb863837a2317daa345e4581098b38130f7e41a3e8096e5e3",
+        "price_series_hash": "366e859e0ed1deda89d21f63067f3a59127741dfe70b4b11efa367d19ef43280",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -34338,7 +34500,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "92c50e7fa90f937cb863837a2317daa345e4581098b38130f7e41a3e8096e5e3",
+        "price_series_hash": "366e859e0ed1deda89d21f63067f3a59127741dfe70b4b11efa367d19ef43280",
         "overlap_conflicts": []
       },
       "price_provenance": {
@@ -34454,7 +34616,7 @@
         "price_source": "stooq_archive",
         "adjustment_basis": "stooq_archive_native_series",
         "same_source_only": true,
-        "price_series_hash": "13fd3a31db697879f533cdc7d5ae6e3b9ab436dd6f3beb7de7073906bf120b50",
+        "price_series_hash": "756752c38b3153274ad94a580ec674828f13b0668e02916ff1255cea80782d3c",
         "overlap_conflicts": []
       },
       "price_provenance": {

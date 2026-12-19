@@ -10,6 +10,10 @@ session, computed from data the system already holds (no network needed, no Gemi
   3. forward      — 20-session hit rate of the main forward buckets over the last 20 sessions vs all matured, so a
                     deterioration shows up weeks before a review;
   4. understanding— the latest daily understanding run: coverage, quota stop, fallback, agreement with the old method;
+  1b. falsifiers  — each open view's own invalidation_zh re-checked where it can be computed from closes (a price
+                    crossing its 200-session average); conditions that only restate the outcome (relative return > 0)
+                    are marked as such, conditions needing other data (real yield) stay manual. Recorded only: a
+                    fired falsifier never changes the view or its score;
   5. issues       — a short list of what looks wrong today, read by Claude every morning and fixed in the back end.
 
 Writes research/learning_loop/daily_check.json and appends one row per session to daily_check_log.jsonl.
@@ -26,7 +30,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "research" / "archive"
 OUT_DIR = ROOT / "research" / "learning_loop"
 CONTRACT_V11 = ROOT / "config" / "forward_scoring_contract_v1_1.json"
-VERSION = "dc-0.2"   # 0.2 (12/18): benchmark-identical symbols out of forward rates; understanding from the last labelling run
+VERSION = "dc-0.3"   # 0.2 (12/18): benchmark-identical symbols out of forward rates; understanding from the last labelling run
+#                      0.3 (12/19): falsifier watch — each open view's stated invalidation re-checked from closes
 MIN_N = 20
 EARLY_WARN_PP = 3.0          # an open view already this far against its direction gets an early warning (descriptive)
 TREND_DROP_PP = 10.0         # recent 20-session hit rate this much below the all-time rate -> issue
@@ -86,6 +91,78 @@ def open_views(views: list, outcomes: list, closes: dict, session: str) -> list:
                     "benchmark": bench, "horizon": v.get("horizon"), "sessions_elapsed": days,
                     "interim_pp": round(r, 2), "on_track": signed > 0,
                     "early_warning": signed < -EARLY_WARN_PP})
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ 1b. falsifiers
+
+SMA_N = 200
+SMA_PHRASE = "200日均线"
+UP_WORDS = ("突破", "站上", "上方", "转正", "> 0", ">0")
+NEAR_SMA_PCT = 2.0          # within this many percent below the average -> "near" (descriptive)
+REL_WORDS = ("相对", "超越", "超额", "跑赢", "累计收益率")
+MANUAL_WORDS = {"DFII10": "10 年期实际利率", "实际收益率": "10 年期实际利率", "实际利率": "10 年期实际利率"}
+
+
+def sma_gaps(series: dict, days: list) -> dict:
+    """Close vs its trailing 200-session average (percent) for each requested day; None without 200 closes."""
+    ds = sorted(series)
+    idx = {d: i for i, d in enumerate(ds)}
+    out = {}
+    for d in days:
+        i = idx.get(d)
+        if i is None or i + 1 < SMA_N:
+            out[d] = None
+            continue
+        avg = sum(series[x] for x in ds[i + 1 - SMA_N:i + 1]) / SMA_N
+        out[d] = round(100 * (series[d] / avg - 1), 2)
+    return out
+
+
+def _sma_symbol(text: str, pos: int, symbols, default: str) -> str:
+    """The ticker named closest before the '200日均线' mention ('SMH 相对 QQQ …或 SMH 站上200日均线' -> SMH)."""
+    best, at = default, -1
+    for s in symbols:
+        k = text.rfind(s, 0, pos)
+        if k > at:
+            best, at = s, k
+    return best
+
+
+def falsifier_watch(views: list, ov: list, closes: dict, session: str) -> list:
+    open_ids = {v["view_id"] for v in ov if "on_track" in v}
+    interim = {v["view_id"]: v for v in ov if "on_track" in v}
+    out = []
+    for v in views:
+        if v.get("view_id") not in open_ids:
+            continue
+        text = v.get("invalidation_zh") or ""
+        checks = []
+        pos = text.find(SMA_PHRASE)
+        if pos >= 0:
+            sym = _sma_symbol(text, pos, [s for s in closes if s in text], v["symbol"])
+            ser = closes.get(sym) or {}
+            days = [d for d in sorted(ser) if v["session"] < d <= session]
+            if not any(w in text[pos:pos + 12] or w in text[max(0, pos - 12):pos] for w in UP_WORDS):
+                checks.append({"kind": "sma200", "symbol": sym, "status": "manual", "note_zh": "看不出是向上还是向下穿越"})
+            elif not days or session not in ser:
+                checks.append({"kind": "sma200", "symbol": sym, "status": "unavailable"})
+            else:
+                g = sma_gaps(ser, days)
+                fired_on = next((d for d in days if g[d] is not None and g[d] > 0), None)
+                now = g.get(session)
+                status = ("unavailable" if now is None else "fired" if fired_on
+                          else "near" if now > -NEAR_SMA_PCT else "not_fired")
+                checks.append({"kind": "sma200", "symbol": sym, "status": status, "gap_pct": now, "fired_on": fired_on})
+        if any(w in text for w in REL_WORDS) and (v["benchmark"] in text or "累计收益率" in text):
+            checks.append({"kind": "same_as_outcome", "status": "at_maturity", "interim_pp": interim[v["view_id"]]["interim_pp"],
+                           "note_zh": "失效条件就是到期结果本身（相对收益），只能到期判断，不能提前报警"})
+        for w, zh in MANUAL_WORDS.items():
+            if w in text and not any(c.get("data_zh") == zh for c in checks):
+                checks.append({"kind": "other_data", "status": "manual", "data_zh": zh})
+        if not checks:
+            checks.append({"kind": "unparsed", "status": "manual"})
+        out.append({"view_id": v["view_id"], "topic": v["topic"], "session": v["session"], "checks": checks})
     return out
 
 
@@ -163,7 +240,7 @@ def understanding(shadow_daily: list) -> dict:
 
 # ------------------------------------------------------------------------------------------------ 5. issues
 
-def issues(ov: list, dv: dict, ft: dict, un: dict) -> list:
+def issues(ov: list, dv: dict, ft: dict, un: dict, fw: list | None = None, views: list | None = None) -> list:
     out = []
     warn = [v for v in ov if v.get("early_warning")]
     if warn:
@@ -171,6 +248,25 @@ def issues(ov: list, dv: dict, ft: dict, un: dict) -> list:
                     "zh": "；".join(f"{view_zh(v)}到今天反方向走了 {abs(v['interim_pp']):.1f} 个百分点，"
                                    f"期限过了 {v['sessions_elapsed']}/{v['horizon']} 个交易日" for v in warn)
                           + "。中间值不算打分，但要查依据是否已经失效。"})
+    fw, by_id = fw or [], {v.get("view_id"): v for v in (views or [])}
+    fired = [(f, c) for f in fw for c in f["checks"] if c["status"] == "fired"]
+    near = [(f, c) for f in fw for c in f["checks"] if c["status"] == "near"]
+    if fired:
+        out.append({"kind": "falsifier_fired", "severity": "watch",
+                    "zh": "；".join(f"{view_zh(by_id[f['view_id']])}自己写的失效条件已经出现：{c['symbol']} 在 {c['fired_on']} "
+                                   f"收在 200 日均线上方" for f, c in fired if f["view_id"] in by_id)
+                          + "。只记录，不改观点、不提前打分；写新观点时要考虑这个变化。"})
+    if near:
+        out.append({"kind": "falsifier_near", "severity": "watch",
+                    "zh": "；".join(f"{view_zh(by_id[f['view_id']])}的失效条件快到了：{c['symbol']} 离 200 日均线只差 "
+                                   f"{abs(c['gap_pct']):.1f}%" for f, c in near if f["view_id"] in by_id) + "。只记录。"})
+    same = [f for f in fw if any(c["kind"] == "same_as_outcome" for c in f["checks"])
+            and not any(c["kind"] == "sma200" for c in f["checks"])]
+    if fw and len(same) * 2 >= len(fw):
+        out.append({"kind": "falsifier_not_independent", "severity": "improve",
+                    "zh": f"{len(fw)} 个未到期观点里有 {len(same)} 个没有能每天自动核对的独立失效条件：只写了「相对收益大于 0」"
+                          "（就是到期结果本身），或者只写了没有数值的条件（如「实际利率大幅回落」），到期前没法提前报警。"
+                          "写观点时应另给一个能提前看到、有数值的条件（例如价格穿越 200 日均线，或写明实际利率下降多少）。"})
     if dv["one_way"]:
         out.append({"kind": "one_way_views", "severity": "improve",
                     "zh": f"最近 {ROLL} 个交易日的 {dv['views']} 个观点全是「{DIR_ZH.get(next(iter(dv['by_direction'])), '')}」，"
@@ -203,12 +299,17 @@ def build(session: str, views: list, outcomes: list, closes: dict, fwd: list, sh
     dv = diversity(views, session, sessions)
     ft = forward_trend(fwd, session, sessions)
     un = understanding(shadow_daily)
+    fw = falsifier_watch(views, ov, closes, session)
     on = [v for v in ov if "on_track" in v]
     return {"version": VERSION, "session": session, "production_use": False,
             "note_zh": "每日自查：中间值只用来提前发现问题，不算打分；打分仍按观点合同和及格线。",
             "open_views": {"count": len(on), "on_track": sum(v["on_track"] for v in on),
                            "early_warning": sum(v["early_warning"] for v in on), "items": ov},
-            "diversity": dv, "forward_20d": ft, "understanding": un, "issues": issues(ov, dv, ft, un)}
+            "falsifiers": {"note_zh": "按观点自己写的失效条件逐条核对；只记录，不改观点、不算打分",
+                           "fired": sum(c["status"] == "fired" for f in fw for c in f["checks"]),
+                           "near": sum(c["status"] == "near" for f in fw for c in f["checks"]),
+                           "items": fw},
+            "diversity": dv, "forward_20d": ft, "understanding": un, "issues": issues(ov, dv, ft, un, fw, views)}
 
 
 def write(check: dict, out_dir: Path = OUT_DIR) -> None:
@@ -222,6 +323,7 @@ def write(check: dict, out_dir: Path = OUT_DIR) -> None:
                                 "open": check["open_views"]["count"], "on_track": check["open_views"]["on_track"],
                                 "early_warning": check["open_views"]["early_warning"],
                                 "one_way": check["diversity"]["one_way"],
+                                "falsifiers": {k: (check.get("falsifiers") or {}).get(k) for k in ("fired", "near")},
                                 "fwd_recent": {b: x["last_20_sessions"].get("rate") for b, x in ft.items()},
                                 "understanding_coverage": check["understanding"].get("coverage"),
                                 "issues": [i["kind"] for i in check["issues"]]}, ensure_ascii=False) + "\n")

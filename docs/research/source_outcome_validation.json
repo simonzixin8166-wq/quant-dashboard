@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-18T21:29:36.819747+00:00",
+  "generated_at": "2026-12-19T02:00:38.770042+00:00",
   "methodology": {
     "executed_action_baseline": "first trading session open strictly after source date when no reliable intraday timestamp exists",
     "planned_entry_baseline": "explicit stock-entry plans begin only on the first later session whose low touches the stated level; each tranche is validated separately",
@@ -16,9 +16,9 @@
     "attribution_limit": "third-party examples are excluded; unconfirmed source context is visible but excluded from aggregate method memory"
   },
   "counts": {
-    "events": 334,
+    "events": 335,
     "author_owned": 121,
-    "unconfirmed": 213,
+    "unconfirmed": 214,
     "triggered_author_owned": 120,
     "untriggered_plans": 1,
     "mature60": 45,
@@ -527,6 +527,55 @@
         "adjustment_basis": "stooq_archive_native_series",
         "baseline_source": "stooq_archive",
         "horizon_source": "stooq_archive",
+        "same_source": true
+      },
+      "outcomes": {
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "alignment": {
+        "direction": "bullish",
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "level_checks": {},
+      "status": "developing"
+    },
+    {
+      "event_id": "225fb01c6f2c8123b213:0:GOOGL:0",
+      "author": "低手只会用均线",
+      "title": "不少基金押注GOOGL. 我太太以前只买半导体, 现在也逢低加仓GOOGL.",
+      "url": "https://bbs.wenxuecity.com/cfzh/129752.html",
+      "published_at": "2026-12-13 08:18:00",
+      "symbol": "GOOGL",
+      "operation": {
+        "symbols": [
+          "GOOGL"
+        ],
+        "actions": [
+          "add"
+        ],
+        "attribution": "unconfirmed_author_context",
+        "attribution_confidence": "needs_review"
+      },
+      "actions": [
+        "add"
+      ],
+      "attribution": "unconfirmed_author_context",
+      "attribution_confidence": "needs_review",
+      "baseline_kind": "next_session",
+      "baseline_assumption": "next trading session open because source date has no reliable intraday timestamp",
+      "planned_level": null,
+      "triggered": true,
+      "baseline_date": "2026-12-14",
+      "baseline_price": 270.0,
+      "price_provenance": {
+        "price_source": "yfinance_validation_cache",
+        "adjustment_basis": "yfinance_auto_adjust_false_native_ohlc",
+        "baseline_source": "yfinance_validation_cache",
+        "horizon_source": "yfinance_validation_cache",
         "same_source": true
       },
       "outcomes": {

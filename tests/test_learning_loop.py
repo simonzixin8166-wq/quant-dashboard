@@ -437,3 +437,49 @@ sh = dc.forward_trend(fwd_s, "2026-12-03", ["2026-12-01", "2026-12-02", "2026-12
 assert sh["forward"] == {"n": 2, "note_zh": "样本不足 20"} and sh["no_prediction"] == 30, sh
 assert sh["recalculated"]["n"] == 23 and sh["recalculated"]["hits"] == 12 and "事后重算" in sh["recalculated"]["note_zh"], sh
 print("PASS daily check: fsc-1.2-shadow forward vs recalculated, ineligible rows carry no prediction")
+
+# dc-0.3 (daily improvement check 2026-12-19): each open view's own invalidation_zh re-checked from closes.
+# 200-session average crossing -> fired / near / not_fired; "relative return > 0" is the outcome itself (at maturity);
+# real-yield conditions stay manual. Recorded only: never changes the view or its score.
+days_f = [f"2026-{m:02d}-{d:02d}" for m in range(1, 13) for d in range(1, 29)][:260]
+qqq_f = {d: 100.0 for d in days_f[:255]}
+qqq_f.update({days_f[255]: 99.0, days_f[256]: 99.5, days_f[257]: 101.0, days_f[258]: 98.9, days_f[259]: 99.2})
+smh_f = {d: 200.0 for d in days_f[:255]} | {d: 170.0 for d in days_f[255:]}
+closes_f = {"QQQ": qqq_f, "SMH": smh_f, "SPY": {d: 50.0 for d in days_f}}
+s0, today_f = days_f[255], days_f[259]
+views_f = [
+    {"view_id": "n1", "decision": "view", "topic": "nasdaq", "session": s0, "symbol": "QQQ", "benchmark": "CASH",
+     "direction": "underperform", "horizon": 20, "start_close": {"QQQ": 99.0},
+     "invalidation_zh": "若QQQ在未来20个交易日内向上突破200日均线，则本观点失效。"},                 # closed above on day 257
+    {"view_id": "n2", "decision": "view", "topic": "nasdaq", "session": days_f[257], "symbol": "QQQ", "benchmark": "CASH",
+     "direction": "underperform", "horizon": 20, "start_close": {"QQQ": 101.0},
+     "invalidation_zh": "若QQQ在未来20个交易日内向上突破200日均线，则本观点失效。"},                 # since then below, within 2%
+    {"view_id": "s1", "decision": "view", "topic": "ai_semis", "session": s0, "symbol": "SMH", "benchmark": "QQQ",
+     "direction": "underperform", "horizon": 60, "start_close": {"SMH": 170.0, "QQQ": 99.0},
+     "invalidation_zh": "若未来60个交易日内SMH相对QQQ表现出正向超额收益，或SMH价格重新站上200日均线（price:vs_sma200 > 0），则本观点被证伪。"},
+    {"view_id": "r1", "decision": "view", "topic": "rates_tech", "session": s0, "symbol": "QQQ", "benchmark": "SPY",
+     "direction": "underperform", "horizon": 20, "start_close": {"QQQ": 99.0, "SPY": 50.0},
+     "invalidation_zh": "若在未来20个交易日内QQQ的相对收益率超越SPY，或10年期实际收益率（DFII10）出现大幅回落，则本观点失效。"}]
+cf = dc.build(today_f, views_f, [], closes_f, [], sd_b)
+fz = {f["view_id"]: {c["kind"]: c for c in f["checks"]} for f in cf["falsifiers"]["items"]}
+assert fz["n1"]["sma200"]["status"] == "fired" and fz["n1"]["sma200"]["fired_on"] == days_f[257], fz["n1"]
+assert fz["n2"]["sma200"]["status"] == "near" and -2 < fz["n2"]["sma200"]["gap_pct"] < 0, fz["n2"]
+assert fz["s1"]["sma200"]["symbol"] == "SMH" and fz["s1"]["sma200"]["status"] == "not_fired"   # not QQQ's average
+assert fz["s1"]["same_as_outcome"]["status"] == "at_maturity"
+assert fz["r1"]["same_as_outcome"]["status"] == "at_maturity" and fz["r1"]["other_data"]["status"] == "manual"
+assert "sma200" not in fz["r1"]
+assert cf["falsifiers"]["fired"] == 1 and cf["falsifiers"]["near"] == 1
+kf = [i["kind"] for i in cf["issues"]]
+assert "falsifier_fired" in kf and "falsifier_near" in kf, kf
+assert "falsifier_not_independent" not in kf, kf                                  # 1 of 4 lacks an independent check
+fired_zh = next(i["zh"] for i in cf["issues"] if i["kind"] == "falsifier_fired")
+assert "纳指" in fired_zh and days_f[257] in fired_zh and "不改观点" in fired_zh
+assert cf["open_views"]["count"] == 4                                             # views themselves untouched
+cg = dc.build(today_f, [views_f[3], {**views_f[3], "view_id": "r2"}, views_f[0]], [], closes_f, [], sd_b)
+assert "falsifier_not_independent" in [i["kind"] for i in cg["issues"]]           # 2 of 3 have none
+assert dc.sma_gaps({"2026-01-01": 1.0}, ["2026-01-01"]) == {"2026-01-01": None}   # < 200 closes: unavailable
+with tempfile.TemporaryDirectory() as d:
+    dc.write(cf, Path(d))
+    row = json.loads((Path(d) / "daily_check_log.jsonl").read_text(encoding="utf-8").splitlines()[0])
+    assert row["falsifiers"] == {"fired": 1, "near": 1} and row["version"] == "dc-0.3", row
+print("PASS daily check dc-0.3: falsifier watch (200-day average fired/near, outcome-restating, manual real yield)")

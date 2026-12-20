@@ -12,6 +12,8 @@ import learning_loop as ll  # noqa: E402
 
 ll.MEMORY_DIR = Path(tempfile.mkdtemp()) / "memory"   # never write the experience-memory snapshot into the repo
 ll.CHECK_DIR = Path(tempfile.mkdtemp()) / "check"     # nor the daily self-check
+ll.SHADOW_VIEWS = Path(tempfile.mkdtemp()) / "shadow_views.jsonl"        # nor the memory shadow arm
+ll.SHADOW_OUTCOMES = ll.SHADOW_VIEWS.with_name("shadow_outcomes.jsonl")
 
 contract, chash = ll.load_contract()
 assert contract["contract_id"] == "svc-1.0" and contract["rules"]["horizons_sessions"] == [20, 60]
@@ -484,6 +486,58 @@ with tempfile.TemporaryDirectory() as d:
     assert row["falsifiers"] == {"fired": 1, "near": 1} and row["version"] == "dc-0.4", row
 print("PASS daily check dc-0.3: falsifier watch (200-day average fired/near, outcome-restating, manual real yield)")
 
+# ------------------------------------------------------------------ experience memory shadow arm (design 2026-12-14 §4)
+_tmp = Path(tempfile.mkdtemp())
+ll.SHADOW_VIEWS = _tmp / "system_views_memory_shadow.jsonl"     # never write into the repo
+ll.SHADOW_OUTCOMES = _tmp / "system_view_outcomes_memory_shadow.jsonl"
+_ctx = {"price": {"close": 100.0, "ret_60": -0.05, "ret_20": -0.03, "ret_5": 0.01, "vs_sma200": -0.02}}
+_ids = ll.evidence_ids(_ctx)
+assert _ids, "fixture has today's evidence ids"
+_today_id = sorted(_ids)[0]
+_snap = {"sha256": "f" * 64, "version": "em-0.1",
+         "topics": {"nasdaq": [{"id": "memory:replay:nasdaq:x", "kind": "replay_reconstruction", "h20": {"n": 76, "up": 50}}],
+                    "gold": []}}
+_mp = ll.memory_prompt(ll.prompt_for("nasdaq", _ctx, contract), _snap["topics"]["nasdaq"])
+assert "memory:replay:nasdaq:x" in _mp and _mp.index("Experience memory") < _mp.index("Steps: 1)")
+assert "Experience memory" not in ll.prompt_for("nasdaq", _ctx, contract), "production prompt unchanged"
+_calls = []
+
+
+def _fake(prompt, key, ans=None):
+    _calls.append(prompt)
+    return ({"decision": "view", "direction": "outperform", "horizon": 20, "evidence": [_today_id, "memory:replay:nasdaq:x"],
+             "invalidation_zh": "到期时 QQQ 收益小于 0 算错", "confidence": "low", "reason_zh": "FIXTURE"}, 200)
+
+
+_st = {"written": [{"topic": "nasdaq", "decision": "view", "view_id": "m1"}, {"topic": "gold", "decision": "view", "view_id": "m2"}]}
+_o = ll.memory_shadow("2026-12-23", _st, {"nasdaq": _ctx, "gold": _ctx}, contract, chash, _snap, "k", call=_fake)
+_rows = ll.read_jsonl(ll.SHADOW_VIEWS)
+assert len(_calls) == 1 and len(_rows) == 1 and _o["written"][0]["topic"] == "nasdaq"
+assert [s["topic"] for s in _o["skipped"]] == ["gold"] and "还没有经验记忆" in _o["skipped"][0]["reason_zh"]
+_r = _rows[0]
+assert _r["arm"] == "memory_shadow" and _r["counted_by_pass_gate"] is False and _r["main_view_id"] == "m1"
+assert _r["memory_cited"] == ["memory:replay:nasdaq:x"] and _r["memory_sha"] == "f" * 64 and _r["direction"] == "outperform"
+assert _r["view_id"] != ll.sha(f"2026-12-23|nasdaq|{chash}")[:20], "shadow id never collides with the main view"
+assert not ll.read_jsonl(ll.VIEWS) or all(v.get("arm") != "memory_shadow" for v in ll.read_jsonl(ll.VIEWS))
+# same session again: nothing new (append-only, one shadow per topic per session)
+ll.memory_shadow("2026-12-23", _st, {"nasdaq": _ctx, "gold": _ctx}, contract, chash, _snap, "k", call=_fake)
+assert len(_calls) == 1 and len(ll.read_jsonl(ll.SHADOW_VIEWS)) == 1
+# budget: three main calls already used -> no shadow call (never beyond LOOP_CALLS)
+_st3 = {"written": [{"topic": t, "decision": "view", "view_id": t} for t in ("nasdaq", "ai_semis", "rates_tech")]}
+_o3 = ll.memory_shadow("2026-12-24", _st3, {t: _ctx for t in ("nasdaq", "ai_semis", "rates_tech")}, contract, chash,
+                       {**_snap, "topics": {t: _snap["topics"]["nasdaq"] for t in ("nasdaq", "ai_semis", "rates_tech")}},
+                       "k", call=_fake)
+assert len(_calls) == 1 and not _o3["written"] and all("预留" in s["reason_zh"] for s in _o3["skipped"])
+# memory-only evidence -> abstention (design rule 5)
+_v = ll.validate_memory({"decision": "view", "direction": "outperform", "horizon": 20, "evidence": ["memory:replay:nasdaq:x"],
+                         "invalidation_zh": "x", "confidence": "low"}, contract, _ids, {"memory:replay:nasdaq:x"})
+assert _v["decision"] == "abstain" and "经验记忆" in _v["abstain_reason_zh"]
+# switch off: no call at all
+ll.MEMORY_SHADOW = False
+assert ll.memory_shadow("2026-12-28", _st, {"nasdaq": _ctx}, contract, chash, _snap, "k", call=_fake)["on"] is False
+ll.MEMORY_SHADOW = True
+assert len(_calls) == 1
+print("PASS memory shadow arm: separate file, within the loop's call reserve, memory never the only evidence, off switch")
 # dc-0.4 sample pace (W51, lessons E-27): independent views as pass_gate_v1 §2 counts them, rule-based ceiling per gate date
 _pv = [{"view_id": "p1", "decision": "view", "topic": "nasdaq", "direction": "underperform", "horizon": 20, "session": "2026-12-10"},
        {"view_id": "p2", "decision": "view", "topic": "nasdaq", "direction": "underperform", "horizon": 20, "session": "2026-12-11"},  # merged

@@ -49,6 +49,11 @@ VIEWS = ROOT / "research" / "archive" / "system_views.jsonl"
 OUTCOMES = ROOT / "research" / "archive" / "system_view_outcomes.jsonl"
 STATUS = ROOT / "research" / "learning_loop" / "status.json"
 MEMORY_DIR = ROOT / "research" / "learning_loop" / "memory"
+# experience memory shadow arm (design claude/research/experience_memory_v0_design_2026-12-14.md, section 4): the same
+# topic again with the day's memory snapshot in the prompt; separate file, never counted by pass_gate_v1
+SHADOW_VIEWS = ROOT / "research" / "archive" / "system_views_memory_shadow.jsonl"
+SHADOW_OUTCOMES = ROOT / "research" / "archive" / "system_view_outcomes_memory_shadow.jsonl"
+MEMORY_SHADOW = os.getenv("LEARNING_LOOP_MEMORY_SHADOW", "1") == "1"   # one setting rolls it back
 CLAIMS_URL = "https://raw.githubusercontent.com/simonzixin8166-wq/wxc-bot/main/state/author_claims_hp.json"
 SHADOW_DAILY_URL = "https://raw.githubusercontent.com/simonzixin8166-wq/wxc-bot/main/research/shadow/gemini_shadow_daily.jsonl"
 CHECK_DIR = ROOT / "research" / "learning_loop"
@@ -234,6 +239,26 @@ def prompt_for(topic: str, ctx: dict, contract: dict) -> str:
         "\"invalidation_zh\":...,\"confidence\":...,\"reason_zh\":...,\"red_team_zh\":...,\"abstain_reason_zh\":...}. "
         "Write the *_zh fields in plain Chinese, one or two sentences each."
     )
+
+
+def memory_prompt(base: str, items: list) -> str:
+    """The production prompt plus the matured experience-memory items for this topic (facts only)."""
+    block = ("Experience memory (matured outcomes MyAlpha already holds; each item is a fact, not a conclusion). "
+             "kind=genuine_forward and genuine_record were captured before the outcome; kind=replay_reconstruction is "
+             "after-the-fact history and weighs less. n < 20 means count only. You may cite these ids too, but a view "
+             "must also cite at least one of today's facts; memory alone is not enough.\n"
+             f"Memory (JSON): {json.dumps(items, ensure_ascii=False, sort_keys=True)}\n")
+    return base.replace("Steps: 1)", block + "Steps: 1)", 1)
+
+
+def validate_memory(ans, contract: dict, today_ids: set, memory_ids: set) -> dict:
+    """Shadow view: same checks, memory ids allowed as evidence, but at least one of today's ids (design rule 5)."""
+    v = validate(ans, contract, today_ids | memory_ids)
+    if v["decision"] == "view":
+        if not [e for e in v["evidence"] if e in today_ids]:
+            return {"decision": "abstain", "abstain_reason_zh": "只引用了经验记忆，没有当天依据"}
+        v["memory_cited"] = [e for e in v["evidence"] if e in memory_ids]
+    return v
 
 
 def validate(ans, contract: dict, evidence_ids: set) -> dict:
@@ -461,6 +486,50 @@ def evidence_ids(ctx: dict) -> set:
     return ids
 
 
+def memory_shadow(session: str, status: dict, ctxs: dict, contract: dict, chash: str, snap, key: str,
+                  call=None) -> dict:
+    """For each view written today (in order), one shadow call with the memory snapshot while calls stay within
+    LOOP_CALLS. Appends to SHADOW_VIEWS; returns what it did (for status.json)."""
+    call = call or call_gemini
+    out = {"on": MEMORY_SHADOW, "written": [], "skipped": []}
+    if not MEMORY_SHADOW:
+        out["reason_zh"] = "影子已关闭（LEARNING_LOOP_MEMORY_SHADOW=0）"
+        return out
+    if not snap or not snap.get("sha256"):
+        out["reason_zh"] = "今天没有经验记忆快照"
+        return out
+    done = {(r.get("session"), r.get("topic")) for r in read_jsonl(SHADOW_VIEWS)}
+    today = [w for w in status.get("written") or [] if w.get("decision") in ("view", "abstain")]
+    used = len(today)          # one main call per row written this session
+    for w in today:
+        t = w["topic"]
+        items = (snap.get("topics") or {}).get(t) or []
+        if (session, t) in done:
+            continue
+        if not items:
+            out["skipped"].append({"topic": t, "reason_zh": "这个主题还没有经验记忆"}); continue
+        if used >= LOOP_CALLS:
+            out["skipped"].append({"topic": t, "reason_zh": f"今天学习循环已用 {used} 次，影子不超过 {LOOP_CALLS} 次的预留"}); continue
+        ctx = ctxs[t]
+        pr = memory_prompt(prompt_for(t, ctx, contract), items)
+        ans, st = call(pr, key)
+        used += 1
+        if st != 200:
+            out["skipped"].append({"topic": t, "reason_zh": f"Gemini 返回 {st}，影子停止"}); break
+        v = validate_memory(ans, contract, evidence_ids(ctx), {i.get("id") for i in items if i.get("id")})
+        row = view_row(session, t, v, ctx, chash, pr, datetime.now(timezone.utc), MODEL)
+        row["view_id"] = sha(f"{session}|{t}|{chash}|memory")[:20]
+        row.update(arm="memory_shadow", memory_sha=snap["sha256"], memory_version=snap.get("version"),
+                   main_view_id=w.get("view_id"), counted_by_pass_gate=False)
+        row["row_sha"] = sha({k: x for k, x in row.items() if k != "row_sha"})[:16]
+        SHADOW_VIEWS.parent.mkdir(parents=True, exist_ok=True)
+        with SHADOW_VIEWS.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+        out["written"].append({"topic": t, "decision": row["decision"], "view_id": row["view_id"],
+                               "direction": row.get("direction")})
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--now", help="UTC ISO time (tests)")
@@ -483,6 +552,7 @@ def main(argv=None) -> int:
         status["skipped_reason_zh"] = f"价格数据未到 {session}（最新 {latest}）"
     else:
         # experience memory v0 (W50 gap 1): snapshot only, not in the prompt yet (shadow arm from 12/22); never blocks
+        snap = None
         try:
             import experience_memory as em
             snap = em.build(session)
@@ -541,6 +611,10 @@ def main(argv=None) -> int:
                     status["written"].append({"topic": p["topic"], "decision": row["decision"], "view_id": row["view_id"]})
                     with VIEWS.open("a", encoding="utf-8") as f:
                         f.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+                # memory shadow arm: only inside the loop's own call budget (LOOP_CALLS, the reserve the daily
+                # understanding leaves for it), so it never takes quota from understanding or images (E-21, E-23)
+                if not str(status.get("skipped_reason_zh") or "").startswith("Gemini 返回"):
+                    status["memory_shadow"] = memory_shadow(session, status, ctxs, contract, chash, snap, key)
         elif picks:
             status["skipped_reason_zh"] = "演练模式（LEARNING_LOOP_LIVE 未开启），不调用 Gemini"
         elif status["written"]:
@@ -557,6 +631,14 @@ def main(argv=None) -> int:
                 f.write(json.dumps(o, ensure_ascii=False, sort_keys=True) + "\n")
         outcomes += new_out
     status["summary"] = summary(views, outcomes, contract["rules"]["min_n_for_rate"])
+    sh_views, sh_out = read_jsonl(SHADOW_VIEWS), read_jsonl(SHADOW_OUTCOMES)
+    sh_new = score(sh_views, sh_out, closes, latest, chash)
+    if sh_new:
+        with SHADOW_OUTCOMES.open("a", encoding="utf-8") as f:
+            for o in sh_new:
+                f.write(json.dumps(o, ensure_ascii=False, sort_keys=True) + "\n")
+    status["memory_shadow_summary"] = {**summary(sh_views, sh_out + sh_new, contract["rules"]["min_n_for_rate"]),
+                                       "counted_by_pass_gate": False}
     # Owner 2026-12-17: daily self-check with leading signals (open views so far, one-way views, forward trend,
     # understanding run); read by Claude every morning. Descriptive only; never blocks the loop.
     if latest == session:

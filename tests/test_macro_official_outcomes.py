@@ -259,3 +259,25 @@ if _rec is None:
 else:
     assert _rec >= "2026-12-15T13:30:00Z" and _ppi["outcome_status"] != "pending", (_rec, _ppi.get("outcome_status"))
 print("PASS November PPI: BLS final-demand series, own parser and mirror, fail-closed, T-1 from the 12/14 session only")
+
+# January 2027 calendar (W51 review): official dates from the BLS January 2027 schedule and the Fed's revised 2027
+# FOMC schedule; checkpoints follow the NYSE calendar (1/18 MLK closed). December CPI/PPI are fetched automatically;
+# payrolls and FOMC stay date-only. Fixed times only, so the test holds before and after the Daily records them (E-25).
+import trading_calendar as _tc
+from datetime import date as _d
+_jan = {"empsit_2026_12": "2027-01-08T13:30:00Z", "cpi_2026_12": "2027-01-13T13:30:00Z",
+        "ppi_2026_12": "2027-01-14T13:30:00Z", "fomc_2027_01": "2027-01-27T19:00:00Z"}
+for _k, _utc in _jan.items():
+    _e = CAL["events"][_k]
+    assert _e["release"]["utc"] == _utc and _e["official_source"].startswith(("https://www.bls.gov/", "https://www.federalreserve.gov/"))
+    _t = _d.fromisoformat(_utc[:10])
+    assert _e["checkpoints"]["T"] == str(_t) and _e["checkpoints"]["T-1"] == str(_tc.previous_session(_t))
+    assert _e["checkpoints"]["T+10"] == str(_tc.add_sessions(_t, 10))
+assert CAL["events"]["cpi_2026_12"]["checkpoints"]["T+3"] == "2027-01-19", "MLK day 1/18 is skipped"
+assert mo.OUTCOME_EVENTS["cpi_2026_12"] == {"reference": "2026-12", "kind": "cpi"}
+assert mo.OUTCOME_EVENTS["ppi_2026_12"] == {"reference": "2026-12", "kind": "ppi"}
+assert "empsit_2026_12" not in mo.OUTCOME_EVENTS and "fomc_2027_01" not in mo.OUTCOME_EVENTS
+_fresh = {k: v for k, v in CAL["events"]["cpi_2026_12"].items() if not k.startswith("official_outcome") and k != "outcome_status"}
+_pend, _log = mo.step("cpi_2026_12", _fresh, T("2027-01-13T13:00:00Z"), fetch_api=boom, fetch_text=boom, expectations={})
+assert _pend["outcome_status"] == "pending" and _log is None, "no fetch before the release"
+print("PASS January 2027 calendar: payrolls 1/8, CPI 1/13, PPI 1/14 (auto-recorded), FOMC 1/27; NYSE checkpoints")

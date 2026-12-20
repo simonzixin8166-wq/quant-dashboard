@@ -14,6 +14,10 @@ session, computed from data the system already holds (no network needed, no Gemi
                     crossing its 200-session average); conditions that only restate the outcome (relative return > 0)
                     are marked as such, conditions needing other data (real yield) stay manual. Recorded only: a
                     fired falsifier never changes the view or its score;
+  6. sample pace  — independent views counted as pass_gate_v1 §2 does (same topic + direction within 10 sessions = 1),
+                    and the most that can mature by each evaluation date under the loop's own rules (4 topics, one
+                    independent view per topic per 10 sessions, 20-session horizon). W50 guessed 30-45 by 3/31 by
+                    extrapolation; the rule-based ceiling was ~20-24 (lessons E-27), so the system now computes it.
   5. issues       — a short list of what looks wrong today, read by Claude every morning and fixed in the back end.
 
 Writes research/learning_loop/daily_check.json and appends one row per session to daily_check_log.jsonl.
@@ -30,8 +34,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "research" / "archive"
 OUT_DIR = ROOT / "research" / "learning_loop"
 CONTRACT_V11 = ROOT / "config" / "forward_scoring_contract_v1_1.json"
-VERSION = "dc-0.3"   # 0.2 (12/18): benchmark-identical symbols out of forward rates; understanding from the last labelling run
+VERSION = "dc-0.4"   # 0.2 (12/18): benchmark-identical symbols out of forward rates; understanding from the last labelling run
 #                      0.3 (12/19): falsifier watch — each open view's stated invalidation re-checked from closes
+#                      0.4 (12/20): sample pace — independent 20-session views vs pass_gate_v1 A, computed from the rules
 MIN_N = 20
 EARLY_WARN_PP = 3.0          # an open view already this far against its direction gets an early warning (descriptive)
 TREND_DROP_PP = 10.0         # recent 20-session hit rate this much below the all-time rate -> issue
@@ -179,6 +184,69 @@ def diversity(views: list, session: str, sessions: list) -> dict:
     return {"views": len(vs), "abstentions": len(ab), "by_direction": dirs, "one_way": one_way}
 
 
+# ------------------------------------------------------------------------------------------------ 6. sample pace
+
+GATE_N = 30                                  # pass_gate_v1 §3 A: >= 30 independent 20-session views matured
+GATE_DATES = ("2027-03-31", "2027-04-30")    # pass_gate_v1 §1: earliest reading, and the one-month postponement
+MERGE_SESSIONS = 10                          # pass_gate_v1 §2 (same as learning_loop.RECENT_VIEW_SESSIONS)
+PACE_TOPICS = ("nasdaq", "ai_semis", "rates_tech", "gold")
+
+
+def _tc():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import trading_calendar as tc
+    return tc
+
+
+def independent_views(views: list, horizon: int | None = None) -> list:
+    """pass_gate_v1 §2: a view merges into the previous one of the same topic and direction when it is fewer than
+    10 sessions later. Returns the first view of each independent group (optionally one horizon only)."""
+    from datetime import date
+    tc = _tc()
+    vs = sorted((v for v in views if v.get("decision") == "view" and v.get("session")
+                 and (horizon is None or str(v.get("horizon")) == str(horizon))), key=lambda v: v["session"])
+    last, out = {}, []
+    for v in vs:
+        k = (v.get("topic"), v.get("direction"))
+        prev = last.get(k)
+        if prev is None or len(tc.sessions_between(date.fromisoformat(prev), date.fromisoformat(v["session"]))) >= MERGE_SESSIONS:
+            out.append(v)
+        last[k] = v["session"]
+    return out
+
+
+def sample_pace(views: list, session: str) -> dict:
+    """Independent 20-session views so far, and the rule-based ceiling for each pass-gate date (descriptive)."""
+    from datetime import date, timedelta
+    tc = _tc()
+    today = date.fromisoformat(session)
+    ind20 = independent_views(views, 20)
+    last_by_topic = {}
+    for v in views:
+        if v.get("decision") == "view" and v.get("session"):
+            last_by_topic[v["topic"]] = max(last_by_topic.get(v["topic"], ""), v["session"])
+    out = {"independent_20": len(ind20), "independent_all": len(independent_views(views)),
+           "matured_20": sum(1 for v in ind20 if tc.add_sessions(date.fromisoformat(v["session"]), 20) <= today),
+           "need": GATE_N, "by_date": {}}
+    for d in GATE_DATES:
+        end = date.fromisoformat(d)
+        last_write = end
+        while not tc.is_session(last_write) or tc.add_sessions(last_write, 20) > end:
+            last_write -= timedelta(days=1)
+        have = sum(1 for v in ind20 if tc.add_sessions(date.fromisoformat(v["session"]), 20) <= end)
+        extra = 0
+        for t in PACE_TOPICS:
+            nxt = tc.add_sessions(today, 1)
+            if last_by_topic.get(t):
+                nxt = max(nxt, tc.add_sessions(date.fromisoformat(last_by_topic[t]), MERGE_SESSIONS))
+            while nxt <= last_write:
+                extra += 1
+                nxt = tc.add_sessions(nxt, MERGE_SESSIONS)
+        out["by_date"][d] = {"last_write_session": last_write.isoformat(), "matured_by_then_so_far": have,
+                             "ceiling": have + extra, "reachable": have + extra >= GATE_N}
+    return out
+
+
 # ------------------------------------------------------------------------------------------------ 3. forward trend
 
 def benchmark_identical(path: Path = CONTRACT_V11) -> set:
@@ -240,7 +308,8 @@ def understanding(shadow_daily: list) -> dict:
 
 # ------------------------------------------------------------------------------------------------ 5. issues
 
-def issues(ov: list, dv: dict, ft: dict, un: dict, fw: list | None = None, views: list | None = None) -> list:
+def issues(ov: list, dv: dict, ft: dict, un: dict, fw: list | None = None, views: list | None = None,
+           sp: dict | None = None) -> list:
     out = []
     warn = [v for v in ov if v.get("early_warning")]
     if warn:
@@ -282,6 +351,16 @@ def issues(ov: list, dv: dict, ft: dict, un: dict, fw: list | None = None, views
             out.append({"kind": "forward_weak_bucket", "severity": "owner_review",
                         "zh": f"前瞻「{b}」一直不准：20 天到期只对了 {a['hits']}/{a['n']} = {a['rate']:.0%}"
                               f"（95% 区间 {a['ci95'][0]:.0%}–{a['ci95'][1]:.0%}）。这类判断的规则要复查，改规则需 Owner 批准。"})
+    if sp:
+        first = sp["by_date"][GATE_DATES[0]]
+        if not first["reachable"]:
+            later = [d for d in GATE_DATES[1:] if sp["by_date"][d]["reachable"]]
+            out.append({"kind": "sample_pace_short", "severity": "improve",
+                        "zh": f"及格线要 {sp['need']} 个到期的 20 日独立观点；现在 {sp['independent_20']} 个。按现行规则"
+                              f"（4 个主题、每主题每 {MERGE_SESSIONS} 个交易日最多 1 个），{GATE_DATES[0]} 前最多 "
+                              f"{first['ceiling']} 个，" + (f"{later[0]} 前才可能够。" if later else
+                              f"{GATE_DATES[-1]} 前最多 {sp['by_date'][GATE_DATES[-1]]['ceiling']} 个，也不够。")
+                              + "这是规则上限，实际还要扣掉弃权和没有变化的日子。"})
     if un.get("status") == "unavailable":
         out.append({"kind": "understanding_unavailable", "severity": "fix", "zh": "读不到每日理解的运行记录。"})
     else:
@@ -300,6 +379,7 @@ def build(session: str, views: list, outcomes: list, closes: dict, fwd: list, sh
     ft = forward_trend(fwd, session, sessions)
     un = understanding(shadow_daily)
     fw = falsifier_watch(views, ov, closes, session)
+    sp = sample_pace(views, session)
     on = [v for v in ov if "on_track" in v]
     return {"version": VERSION, "session": session, "production_use": False,
             "note_zh": "每日自查：中间值只用来提前发现问题，不算打分；打分仍按观点合同和及格线。",
@@ -309,7 +389,8 @@ def build(session: str, views: list, outcomes: list, closes: dict, fwd: list, sh
                            "fired": sum(c["status"] == "fired" for f in fw for c in f["checks"]),
                            "near": sum(c["status"] == "near" for f in fw for c in f["checks"]),
                            "items": fw},
-            "diversity": dv, "forward_20d": ft, "understanding": un, "issues": issues(ov, dv, ft, un, fw, views)}
+            "sample_pace": sp,
+            "diversity": dv, "forward_20d": ft, "understanding": un, "issues": issues(ov, dv, ft, un, fw, views, sp)}
 
 
 def write(check: dict, out_dir: Path = OUT_DIR) -> None:
@@ -323,6 +404,7 @@ def write(check: dict, out_dir: Path = OUT_DIR) -> None:
                                 "open": check["open_views"]["count"], "on_track": check["open_views"]["on_track"],
                                 "early_warning": check["open_views"]["early_warning"],
                                 "one_way": check["diversity"]["one_way"],
+                                "independent_20": (check.get("sample_pace") or {}).get("independent_20"),
                                 "falsifiers": {k: (check.get("falsifiers") or {}).get(k) for k in ("fired", "near")},
                                 "fwd_recent": {b: x["last_20_sessions"].get("rate") for b, x in ft.items()},
                                 "understanding_coverage": check["understanding"].get("coverage"),

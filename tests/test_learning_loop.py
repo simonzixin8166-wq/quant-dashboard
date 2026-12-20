@@ -392,7 +392,7 @@ c1 = dc.build("2026-12-03", views_t[:4] + views_t[5:], [{"view_id": "c"}], close
 assert c1["diversity"]["one_way"] is True and c1["issues"][0]["kind"] == "one_way_views" and "跑输" in c1["issues"][0]["zh"]
 assert c["forward_20d"]["等待修复"]["all"]["n"] == 30                         # rows maturing after the session not used
 kinds = [i["kind"] for i in c["issues"]]
-assert kinds == ["forward_weak_bucket", "understanding_gap"], kinds
+assert kinds == ["forward_weak_bucket", "sample_pace_short", "understanding_gap"], kinds
 assert "6/25" in c["issues"][0]["zh"] and "Owner" in c["issues"][0]["zh"]
 assert c["understanding"]["agree_with_old_method"]["rate"] == 0.75 and c["production_use"] is False
 views_t[0]["start_close"]["SMH"] = 190.0                                     # now SMH +12.1% vs QQQ +4%: early warning
@@ -481,5 +481,29 @@ assert dc.sma_gaps({"2026-01-01": 1.0}, ["2026-01-01"]) == {"2026-01-01": None} 
 with tempfile.TemporaryDirectory() as d:
     dc.write(cf, Path(d))
     row = json.loads((Path(d) / "daily_check_log.jsonl").read_text(encoding="utf-8").splitlines()[0])
-    assert row["falsifiers"] == {"fired": 1, "near": 1} and row["version"] == "dc-0.3", row
+    assert row["falsifiers"] == {"fired": 1, "near": 1} and row["version"] == "dc-0.4", row
 print("PASS daily check dc-0.3: falsifier watch (200-day average fired/near, outcome-restating, manual real yield)")
+
+# dc-0.4 sample pace (W51, lessons E-27): independent views as pass_gate_v1 §2 counts them, rule-based ceiling per gate date
+_pv = [{"view_id": "p1", "decision": "view", "topic": "nasdaq", "direction": "underperform", "horizon": 20, "session": "2026-12-10"},
+       {"view_id": "p2", "decision": "view", "topic": "nasdaq", "direction": "underperform", "horizon": 20, "session": "2026-12-11"},  # merged
+       {"view_id": "p3", "decision": "view", "topic": "nasdaq", "direction": "outperform", "horizon": 20, "session": "2026-12-14"},   # other way
+       {"view_id": "p4", "decision": "view", "topic": "nasdaq", "direction": "underperform", "horizon": 20, "session": "2026-12-28"}, # 10+ later
+       {"view_id": "p5", "decision": "view", "topic": "gold", "direction": "underperform", "horizon": 60, "session": "2026-12-09"},
+       {"view_id": "p6", "decision": "abstain", "topic": "ai_semis", "session": "2026-12-09"}]
+assert [v["view_id"] for v in dc.independent_views(_pv)] == ["p5", "p1", "p3", "p4"]
+assert [v["view_id"] for v in dc.independent_views(_pv, 20)] == ["p1", "p3", "p4"]
+_sp = dc.sample_pace(_pv[:3] + _pv[4:], "2026-12-18")
+assert _sp["independent_20"] == 2 and _sp["independent_all"] == 3 and _sp["matured_20"] == 0
+_m = _sp["by_date"]["2027-03-31"]
+assert _m["last_write_session"] == "2027-03-02" and _m["matured_by_then_so_far"] == 2
+# nasdaq next eligible 12/28 (10 sessions after 12/14), gold 12/23, ai_semis and rates_tech from 12/21: 5 slots each
+assert _m["ceiling"] == 2 + 5 * 4 and _m["reachable"] is False, _m
+assert dc.sample_pace(_pv, "2026-12-18")["by_date"]["2027-04-30"]["last_write_session"] == "2027-04-02"  # a session (Fri), not the weekend after it
+for _v in _pv[:5]:
+    _v.update(symbol="GLD" if _v["topic"] == "gold" else "QQQ", benchmark="CASH",
+              start_close={"GLD" if _v["topic"] == "gold" else "QQQ": 1.0})
+_c = dc.build("2026-12-18", _pv[:3] + _pv[4:], [], {"QQQ": {"2026-12-18": 1.0}, "GLD": {"2026-12-18": 1.0}}, [], [])
+_i = [i for i in _c["issues"] if i["kind"] == "sample_pace_short"]
+assert _i and "最多 22 个" in _i[0]["zh"] and _c["sample_pace"]["need"] == 30
+print("PASS daily check dc-0.4: sample pace counts independent views like pass_gate_v1 and states the rule-based ceiling")

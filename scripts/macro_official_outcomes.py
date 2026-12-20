@@ -49,14 +49,15 @@ SERIES = {"headline_sa": "CUSR0000SA0", "core_sa": "CUSR0000SA0L1E", "headline_n
 FRED_SERIES = {"headline_sa": "CPIAUCSL", "core_sa": "CPILFESL", "headline_nsa": "CPIAUCNS", "core_nsa": "CPILFENS"}
 # cpi_2026_11 (released 2026-12-10 13:30Z) added in the W49 weekly review so the 12/9 T-1 baseline and the official
 # November values are captured; same fail-closed path as September (BLS API, FRED mirror, release-text cross-check).
-CPI_EVENTS = {"cpi_2026_09": {"reference": "2026-09"}, "cpi_2026_11": {"reference": "2026-11"}}
+CPI_EVENTS = {"cpi_2026_09": {"reference": "2026-09"}, "cpi_2026_11": {"reference": "2026-11"},
+              "cpi_2026_12": {"reference": "2026-12"}}
 PPI_RELEASE_TEXT = "https://www.bls.gov/news.release/ppi.nr0.htm"
 # BLS PPI headline = final demand; the release's core line = final demand less foods, energy, and trade services.
 PPI_SERIES = {"headline_sa": "WPSFD4", "core_sa": "WPSFD49116", "headline_nsa": "WPUFD4", "core_nsa": "WPUFD49116"}
 PPI_FRED_SERIES = dict(PPI_SERIES)  # FRED republishes the BLS PPI commodity series under the same ids
 # ppi_2026_11 (released 2026-12-15 13:30Z) added after the W49 review (gap 3): outcomes for released events instead of
 # a date-only calendar row. Shadow only, read by no decision path.
-PPI_EVENTS = {"ppi_2026_11": {"reference": "2026-11"}}
+PPI_EVENTS = {"ppi_2026_11": {"reference": "2026-11"}, "ppi_2026_12": {"reference": "2026-12"}}
 # every event whose official outcome is fetched automatically; anything else in the calendar is date-only
 OUTCOME_EVENTS = {**{k: {**v, "kind": "cpi"} for k, v in CPI_EVENTS.items()},
                   **{k: {**v, "kind": "ppi"} for k, v in PPI_EVENTS.items()}}

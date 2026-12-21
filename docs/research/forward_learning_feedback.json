@@ -1,48 +1,48 @@
 {
   "version": "6.12.1",
-  "generated_at": "2026-12-21T18:00:43.545623+00:00",
+  "generated_at": "2026-12-21T21:28:50.567881+00:00",
   "mode": "shadow_research_only",
   "playbooks": {
     "CP-01": {
       "state": "forward_mixed",
       "forward_provenance": "forward_out_of_sample",
       "replay_provenance": "historical_replay_post_rule_design",
-      "trigger_records": 64,
-      "mature5": 51,
-      "mature20": 17,
+      "trigger_records": 65,
+      "mature5": 54,
+      "mature20": 20,
       "mature60": 0,
-      "aligned_rate5": 0.5490196078431373,
-      "aligned_rate20": 0.47058823529411764,
+      "aligned_rate5": 0.5740740740740741,
+      "aligned_rate20": 0.55,
       "aligned_rate60": null,
       "baseline_mismatch": 0,
       "timing_uncertain": 0,
-      "replay_effective_n20": 151,
-      "replay_aligned_rate20": 0.61532012850064,
+      "replay_effective_n20": 152,
+      "replay_aligned_rate20": 0.618637181570517,
       "attribution": [],
       "by_state_detail": {
         "tier1": {
-          "trigger_records": 52,
+          "trigger_records": 53,
           "late_detected": 0,
           "timing_uncertain": 0,
           "baseline_mismatch": 0,
           "horizons": {
             "5": {
-              "mature": 42,
-              "aligned": 21,
+              "mature": 44,
+              "aligned": 23,
               "not_aligned": 21,
-              "pending": 10
+              "pending": 9
             },
             "20": {
               "mature": 17,
               "aligned": 8,
               "not_aligned": 9,
-              "pending": 35
+              "pending": 36
             },
             "60": {
               "mature": 0,
               "aligned": 0,
               "not_aligned": 0,
-              "pending": 52
+              "pending": 53
             }
           }
         },
@@ -53,16 +53,16 @@
           "baseline_mismatch": 0,
           "horizons": {
             "5": {
-              "mature": 9,
-              "aligned": 7,
+              "mature": 10,
+              "aligned": 8,
               "not_aligned": 2,
-              "pending": 3
+              "pending": 2
             },
             "20": {
-              "mature": 0,
-              "aligned": 0,
+              "mature": 3,
+              "aligned": 3,
               "not_aligned": 0,
-              "pending": 12
+              "pending": 9
             },
             "60": {
               "mature": 0,
@@ -78,12 +78,12 @@
       "state": "forward_challenging",
       "forward_provenance": "forward_out_of_sample",
       "replay_provenance": "historical_replay_post_rule_design",
-      "trigger_records": 21,
-      "mature5": 19,
-      "mature20": 13,
+      "trigger_records": 22,
+      "mature5": 20,
+      "mature20": 14,
       "mature60": 0,
-      "aligned_rate5": 0.3684210526315789,
-      "aligned_rate20": 0.38461538461538464,
+      "aligned_rate5": 0.35,
+      "aligned_rate20": 0.35714285714285715,
       "aligned_rate60": null,
       "baseline_mismatch": 0,
       "timing_uncertain": 2,
@@ -99,13 +99,13 @@
         {
           "tag": "forward_direction_challenging",
           "severity": "review",
-          "evidence_n": 13,
+          "evidence_n": 14,
           "hypothesis": "20日 Forward 方向一致率偏低；需要检查触发条件是否过宽、状态持续时间或环境依赖。"
         }
       ],
       "by_state_detail": {
         "full_restore": {
-          "trigger_records": 2,
+          "trigger_records": 3,
           "late_detected": 0,
           "timing_uncertain": 0,
           "baseline_mismatch": 0,
@@ -114,19 +114,19 @@
               "mature": 2,
               "aligned": 0,
               "not_aligned": 2,
-              "pending": 0
+              "pending": 1
             },
             "20": {
               "mature": 2,
               "aligned": 0,
               "not_aligned": 2,
-              "pending": 0
+              "pending": 1
             },
             "60": {
               "mature": 0,
               "aligned": 0,
               "not_aligned": 0,
-              "pending": 2
+              "pending": 3
             }
           }
         },
@@ -215,16 +215,16 @@
           "baseline_mismatch": 0,
           "horizons": {
             "5": {
-              "mature": 9,
+              "mature": 10,
               "aligned": 2,
-              "not_aligned": 7,
-              "pending": 2
+              "not_aligned": 8,
+              "pending": 1
             },
             "20": {
-              "mature": 4,
+              "mature": 5,
               "aligned": 2,
-              "not_aligned": 2,
-              "pending": 7
+              "not_aligned": 3,
+              "pending": 6
             },
             "60": {
               "mature": 0,
@@ -242,26 +242,26 @@
       "replay_provenance": "historical_replay_post_rule_design",
       "trigger_records": 38,
       "mature5": 38,
-      "mature20": 36,
+      "mature20": 38,
       "mature60": 0,
       "aligned_rate5": 0.34210526315789475,
-      "aligned_rate20": 0.16666666666666666,
+      "aligned_rate20": 0.21052631578947367,
       "aligned_rate60": null,
       "baseline_mismatch": 0,
       "timing_uncertain": 0,
       "replay_effective_n20": 229,
-      "replay_aligned_rate20": 0.5910308034288451,
+      "replay_aligned_rate20": 0.5915162950837822,
       "attribution": [
         {
           "tag": "forward_direction_challenging",
           "severity": "review",
-          "evidence_n": 36,
+          "evidence_n": 38,
           "hypothesis": "20日 Forward 方向一致率偏低；需要检查触发条件是否过宽、状态持续时间或环境依赖。"
         },
         {
           "tag": "replay_forward_divergence",
           "severity": "review",
-          "evidence_n": 36,
+          "evidence_n": 38,
           "hypothesis": "Forward 与历史 Replay 的20日方向一致率出现明显偏离；优先检查市场环境差异、样本聚类与状态定义，不自动改阈值。"
         }
       ],
@@ -279,10 +279,10 @@
               "pending": 0
             },
             "20": {
-              "mature": 26,
-              "aligned": 4,
+              "mature": 28,
+              "aligned": 6,
               "not_aligned": 22,
-              "pending": 2
+              "pending": 0
             },
             "60": {
               "mature": 0,
@@ -372,12 +372,12 @@
   "counts": {
     "playbooks": 3,
     "challenger_candidates": 2,
-    "forward_mature20": 66,
+    "forward_mature20": 72,
     "forward_mature60": 0,
     "attribution_reviews": 4
   },
   "change_log": {
-    "previous_generated_at": "2026-12-18T21:28:47.418713+00:00",
+    "previous_generated_at": "2026-12-21T18:00:43.545623+00:00",
     "stateless_recompute": true,
     "automatic_promotion": false
   },

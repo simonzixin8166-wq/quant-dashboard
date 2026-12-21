@@ -1,6 +1,6 @@
 {
   "version": "6.11.1",
-  "generated_at": "2026-12-21T18:00:40.491940+00:00",
+  "generated_at": "2026-12-21T21:28:48.741781+00:00",
   "mode": "research_only",
   "evidence_provenance": "historical_replay_post_rule_design",
   "forward_evidence_mixed": false,
@@ -44,8 +44,8 @@
     }
   },
   "summary": {
-    "raw_events": 1765,
-    "effective_clusters": 952,
+    "raw_events": 1766,
+    "effective_clusters": 953,
     "replayable_playbooks": 3,
     "blocked_playbooks": 0,
     "history_symbols": 41
@@ -258,18 +258,18 @@
           "avg_excess_vs_qqq": 0.003346518183947483
         },
         "20": {
-          "raw_n": 120,
-          "effective_n": 54,
-          "aligned_rate": 0.65,
+          "raw_n": 123,
+          "effective_n": 55,
+          "aligned_rate": 0.6585365853658537,
           "aligned_rate_ci95": {
-            "low": 0.561213245977243,
-            "high": 0.729481004097146
+            "low": 0.5710718086813957,
+            "high": 0.7363986379896037
           },
-          "avg_return": 0.030850202638312375,
-          "median_return": 0.03662440592034932,
-          "avg_mae": -0.07682176487599503,
-          "avg_mfe": 0.10250106462746214,
-          "avg_excess_vs_qqq": 0.007011429786885974
+          "avg_return": 0.03373791225429208,
+          "median_return": 0.03835182250396185,
+          "avg_mae": -0.07510942491582161,
+          "avg_mfe": 0.1038219187977971,
+          "avg_excess_vs_qqq": 0.0077485455667736245
         },
         "60": {
           "raw_n": 120,
@@ -364,8 +364,8 @@
     "CP-02:full_restore": {
       "playbook_id": "CP-02",
       "state_detail": "full_restore",
-      "raw_events": 240,
-      "effective_clusters": 209,
+      "raw_events": 241,
+      "effective_clusters": 210,
       "independent_dates": [
         "2000-01-14",
         "2000-03-03",
@@ -575,7 +575,8 @@
         "2026-06-16",
         "2026-07-10",
         "2026-08-10",
-        "2026-09-21"
+        "2026-09-21",
+        "2026-12-21"
       ],
       "horizons": {
         "5": {
@@ -719,17 +720,17 @@
       ],
       "horizons": {
         "5": {
-          "raw_n": 120,
+          "raw_n": 121,
           "effective_n": 88,
-          "aligned_rate": 0.49166666666666664,
+          "aligned_rate": 0.48760330578512395,
           "aligned_rate_ci95": {
-            "low": 0.4038757172769723,
-            "high": 0.5799746021633394
+            "low": 0.4003029997040413,
+            "high": 0.5756665217326731
           },
-          "avg_return": -0.0011130372925266807,
-          "median_return": 0.00031413099956378865,
-          "avg_mae": -0.03932952223670827,
-          "avg_mfe": 0.034747383795463674,
+          "avg_return": -0.0004989910401057369,
+          "median_return": 0.00042541221979175425,
+          "avg_mae": -0.03907577420982899,
+          "avg_mfe": 0.03511149911159645,
           "avg_excess_vs_qqq": null
         },
         "20": {
@@ -1361,18 +1362,18 @@
           "avg_excess_vs_qqq": 0.001127450256764584
         },
         "20": {
-          "raw_n": 548,
+          "raw_n": 549,
           "effective_n": 148,
-          "aligned_rate": 0.5875912408759124,
+          "aligned_rate": 0.5883424408014571,
           "aligned_rate_ci95": {
-            "low": 0.545905292702629,
-            "high": 0.6280577150879701
+            "low": 0.5467006631395974,
+            "high": 0.6287565107976063
           },
-          "avg_return": 0.016242856640928883,
-          "median_return": 0.02323639471705674,
-          "avg_mae": -0.0720345176652839,
-          "avg_mfe": 0.07949479155912346,
-          "avg_excess_vs_qqq": 0.0015425293575071306
+          "avg_return": 0.016417301565319183,
+          "median_return": 0.02332095840956261,
+          "avg_mae": -0.07190910257266284,
+          "avg_mfe": 0.0795646283292376,
+          "avg_excess_vs_qqq": 0.0015397196501164073
         },
         "60": {
           "raw_n": 531,
@@ -1526,6 +1527,25 @@
   },
   "recent_replay_events": [
     {
+      "playbook_id": "CP-02",
+      "entity_key": "CP-02:TQQQ",
+      "symbol": "TQQQ",
+      "evaluation_asset": "QQQ",
+      "event_date": "2026-12-21",
+      "state_detail": "full_restore",
+      "objective_group": "risk_restore",
+      "expected_direction": "bullish",
+      "baseline_close": 678.05,
+      "rule_hash": "f89277cd0b6f80aa2682799ee45d3c02a0cd76633d855cb0621557bc18db8fb5",
+      "evidence_provenance": "historical_replay_post_rule_design",
+      "scoreable": true,
+      "outcomes": {
+        "5": null,
+        "20": null,
+        "60": null
+      }
+    },
+    {
       "playbook_id": "CP-01",
       "entity_key": "CP-01:VGT",
       "symbol": "VGT",
@@ -1556,7 +1576,15 @@
       "evidence_provenance": "historical_replay_post_rule_design",
       "scoreable": true,
       "outcomes": {
-        "5": null,
+        "5": {
+          "maturity_date": "2026-12-21",
+          "return": 0.07318655925040751,
+          "mae": -0.008626010984314814,
+          "mfe": 0.07880533704753034,
+          "benchmark_return": null,
+          "excess_vs_benchmark": null,
+          "aligned": false
+        },
         "20": null,
         "60": null
       }
@@ -1936,7 +1964,15 @@
           "excess_vs_benchmark": 0.005406282108234128,
           "aligned": true
         },
-        "20": null,
+        "20": {
+          "maturity_date": "2026-12-21",
+          "return": 0.11946404827656742,
+          "mae": 0.0010228086325050345,
+          "mfe": 0.1263168661143501,
+          "benchmark_return": 0.11201312013120113,
+          "excess_vs_benchmark": 0.007450928145366298,
+          "aligned": true
+        },
         "60": null
       }
     },
@@ -1961,7 +1997,15 @@
           "excess_vs_benchmark": -8.484663284624716e-05,
           "aligned": true
         },
-        "20": null,
+        "20": {
+          "maturity_date": "2026-12-21",
+          "return": 0.11191206340356041,
+          "mae": -0.003265761280815571,
+          "mfe": 0.11722888207415649,
+          "benchmark_return": 0.11201312013120113,
+          "excess_vs_benchmark": -0.00010105672764071372,
+          "aligned": true
+        },
         "60": null
       }
     },
@@ -1992,7 +2036,15 @@
           "excess_vs_benchmark": 0.0,
           "aligned": true
         },
-        "20": null,
+        "20": {
+          "maturity_date": "2026-12-21",
+          "return": 0.11201312013120113,
+          "mae": -0.0031816318163182533,
+          "mfe": 0.11783517835178348,
+          "benchmark_return": 0.11201312013120113,
+          "excess_vs_benchmark": 0.0,
+          "aligned": true
+        },
         "60": null
       }
     },
@@ -2017,7 +2069,15 @@
           "excess_vs_benchmark": 0.07344496890426333,
           "aligned": true
         },
-        "20": null,
+        "20": {
+          "maturity_date": "2026-12-21",
+          "return": 0.21636277900031442,
+          "mae": -0.017604526878340132,
+          "mfe": 0.2264225086450804,
+          "benchmark_return": 0.11201312013120113,
+          "excess_vs_benchmark": 0.1043496588691133,
+          "aligned": true
+        },
         "60": null
       }
     },
@@ -6138,47 +6198,6 @@
           "mfe": 0.3343738580550857,
           "benchmark_return": 0.24113428370292134,
           "excess_vs_benchmark": 0.08331433109854292,
-          "aligned": true
-        }
-      }
-    },
-    {
-      "playbook_id": "CP-01",
-      "entity_key": "CP-01:QLD",
-      "symbol": "QLD",
-      "event_date": "2025-04-23",
-      "state_detail": "tier1",
-      "previous_level": 2,
-      "baseline_close": 40.4733,
-      "rule_hash": "d9b0fd2812a09d4709f4df173bf6d816f4dc58c89debde69866841ca7f391c5e",
-      "evidence_provenance": "historical_replay_post_rule_design",
-      "scoreable": true,
-      "outcomes": {
-        "5": {
-          "maturity_date": "2025-04-30",
-          "return": 0.0927722720904891,
-          "mae": 0.006661181569083796,
-          "mfe": 0.10091344170107197,
-          "benchmark_return": 0.04600052798310461,
-          "excess_vs_benchmark": 0.046771744107384494,
-          "aligned": true
-        },
-        "20": {
-          "maturity_date": "2025-05-21",
-          "return": 0.2647424351362502,
-          "mae": 0.006661181569083796,
-          "mfe": 0.3148297766675807,
-          "benchmark_return": 0.1286518831397394,
-          "excess_vs_benchmark": 0.13609055199651077,
-          "aligned": true
-        },
-        "60": {
-          "maturity_date": "2025-07-24",
-          "return": 0.5185739734590458,
-          "mae": 0.006661181569083796,
-          "mfe": 0.5247484143867684,
-          "benchmark_return": 0.24113428370292134,
-          "excess_vs_benchmark": 0.27743968975612443,
           "aligned": true
         }
       }

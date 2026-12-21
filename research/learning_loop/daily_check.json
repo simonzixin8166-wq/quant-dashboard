@@ -1,5 +1,5 @@
 {
- "version": "dc-0.2",
+ "version": "dc-0.4",
  "session": "2026-12-18",
  "production_use": false,
  "note_zh": "每日自查：中间值只用来提前发现问题，不算打分；打分仍按观点合同和及格线。",
@@ -81,6 +81,130 @@
     "early_warning": true
    }
   ]
+ },
+ "falsifiers": {
+  "note_zh": "按观点自己写的失效条件逐条核对；只记录，不改观点、不算打分",
+  "fired": 0,
+  "near": 1,
+  "items": [
+   {
+    "view_id": "ba0914585a63e3f059b7",
+    "topic": "ai_semis",
+    "session": "2026-12-09",
+    "checks": [
+     {
+      "kind": "same_as_outcome",
+      "status": "at_maturity",
+      "interim_pp": 4.26,
+      "note_zh": "失效条件就是到期结果本身（相对收益），只能到期判断，不能提前报警"
+     }
+    ]
+   },
+   {
+    "view_id": "70faef801d1f30da4f13",
+    "topic": "gold",
+    "session": "2026-12-09",
+    "checks": [
+     {
+      "kind": "sma200",
+      "symbol": "GLD",
+      "status": "not_fired",
+      "gap_pct": -15.09,
+      "fired_on": null
+     },
+     {
+      "kind": "other_data",
+      "status": "manual",
+      "data_zh": "10 年期实际利率"
+     }
+    ]
+   },
+   {
+    "view_id": "b865a23f41601afe026d",
+    "topic": "ai_semis",
+    "session": "2026-12-10",
+    "checks": [
+     {
+      "kind": "sma200",
+      "symbol": "SMH",
+      "status": "not_fired",
+      "gap_pct": -10.95,
+      "fired_on": null
+     },
+     {
+      "kind": "same_as_outcome",
+      "status": "at_maturity",
+      "interim_pp": 6.53,
+      "note_zh": "失效条件就是到期结果本身（相对收益），只能到期判断，不能提前报警"
+     }
+    ]
+   },
+   {
+    "view_id": "58a448a9cbd1cb4d4cd6",
+    "topic": "nasdaq",
+    "session": "2026-12-10",
+    "checks": [
+     {
+      "kind": "sma200",
+      "symbol": "QQQ",
+      "status": "near",
+      "gap_pct": -1.26,
+      "fired_on": null
+     }
+    ]
+   },
+   {
+    "view_id": "3fbef8e0bb3f30bed1dd",
+    "topic": "rates_tech",
+    "session": "2026-12-10",
+    "checks": [
+     {
+      "kind": "same_as_outcome",
+      "status": "at_maturity",
+      "interim_pp": 3.83,
+      "note_zh": "失效条件就是到期结果本身（相对收益），只能到期判断，不能提前报警"
+     },
+     {
+      "kind": "other_data",
+      "status": "manual",
+      "data_zh": "10 年期实际利率"
+     }
+    ]
+   },
+   {
+    "view_id": "b8e80cf109e099b3c9ea",
+    "topic": "ai_semis",
+    "session": "2026-12-11",
+    "checks": [
+     {
+      "kind": "same_as_outcome",
+      "status": "at_maturity",
+      "interim_pp": 4.18,
+      "note_zh": "失效条件就是到期结果本身（相对收益），只能到期判断，不能提前报警"
+     }
+    ]
+   }
+  ]
+ },
+ "sample_pace": {
+  "independent_20": 2,
+  "independent_all": 4,
+  "matured_20": 0,
+  "need": 30,
+  "by_date": {
+   "2027-03-31": {
+    "last_write_session": "2027-03-02",
+    "matured_by_then_so_far": 2,
+    "ceiling": 22,
+    "reachable": false
+   },
+   "2027-04-30": {
+    "last_write_session": "2027-04-02",
+    "matured_by_then_so_far": 2,
+    "ceiling": 30,
+    "reachable": true
+   }
+  }
  },
  "diversity": {
   "views": 6,
@@ -166,18 +290,18 @@
   }
  },
  "understanding": {
-  "run_at": "2026-12-18T02:38:47+00:00",
-  "latest_run_at": "2026-12-18T02:38:47+00:00",
+  "run_at": "2026-12-21T02:32:33+00:00",
+  "latest_run_at": "2026-12-21T02:32:33+00:00",
   "records": 21,
   "coverage": 1.0,
   "quota_stop": false,
   "ce4_fallback": 0,
   "calls": 2,
-  "backlog_remaining": 60,
+  "backlog_remaining": 25,
   "agree_with_old_method": {
-   "both_pairs": 1,
-   "direction_agree": 1,
-   "rate": 1.0
+   "both_pairs": 0,
+   "direction_agree": 0,
+   "rate": null
   }
  },
  "issues": [
@@ -185,6 +309,16 @@
    "kind": "view_against_direction",
    "severity": "watch",
    "zh": "AI 半导体（2026-12-09 写的「跑输 QQQ」）到今天反方向走了 4.3 个百分点，期限过了 7/60 个交易日；AI 半导体（2026-12-10 写的「跑输 QQQ」）到今天反方向走了 6.5 个百分点，期限过了 6/60 个交易日；纳指（2026-12-10 写的「跑输 现金（看跌）」）到今天反方向走了 7.2 个百分点，期限过了 6/20 个交易日；利率与科技股（2026-12-10 写的「跑输 SPY」）到今天反方向走了 3.8 个百分点，期限过了 6/20 个交易日；AI 半导体（2026-12-11 写的「跑输 QQQ」）到今天反方向走了 4.2 个百分点，期限过了 5/60 个交易日。中间值不算打分，但要查依据是否已经失效。"
+  },
+  {
+   "kind": "falsifier_near",
+   "severity": "watch",
+   "zh": "纳指（2026-12-10 写的「跑输 现金（看跌）」）的失效条件快到了：QQQ 离 200 日均线只差 1.3%。只记录。"
+  },
+  {
+   "kind": "falsifier_not_independent",
+   "severity": "improve",
+   "zh": "6 个未到期观点里有 3 个没有能每天自动核对的独立失效条件：只写了「相对收益大于 0」（就是到期结果本身），或者只写了没有数值的条件（如「实际利率大幅回落」），到期前没法提前报警。写观点时应另给一个能提前看到、有数值的条件（例如价格穿越 200 日均线，或写明实际利率下降多少）。"
   },
   {
    "kind": "one_way_views",
@@ -195,6 +329,11 @@
    "kind": "forward_weak_bucket",
    "severity": "owner_review",
    "zh": "前瞻「修复候选」一直不准：20 天到期只对了 52/155 = 34%（95% 区间 27%–41%）。这类判断的规则要复查，改规则需 Owner 批准。"
+  },
+  {
+   "kind": "sample_pace_short",
+   "severity": "improve",
+   "zh": "及格线要 30 个到期的 20 日独立观点；现在 2 个。按现行规则（4 个主题、每主题每 10 个交易日最多 1 个），2027-03-31 前最多 22 个，2027-04-30 前才可能够。这是规则上限，实际还要扣掉弃权和没有变化的日子。"
   }
  ]
 }

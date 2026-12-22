@@ -1,51 +1,8 @@
 {
   "version": "6.9.0",
-  "generated_at": "2026-12-22T03:53:01.620652+00:00",
+  "generated_at": "2026-12-22T15:59:46.830839+00:00",
   "planner_version": "6.14.3",
   "results": [
-    {
-      "task_id": "ff2fe8dce9c4c9",
-      "kind": "breadth_intelligence",
-      "key": "US_BREADTH",
-      "title": "美股 · 参与度脆弱 · 权重股主导",
-      "priority": 88.0,
-      "research_status": "analyzed",
-      "supporting_evidence": [
-        "50日参与度偏弱：仅 42% 成分股站上50日线",
-        "短期宽度继续恶化：20日宽度10日斜率 -10.5%",
-        "SPY领先RSP：20日SPY相对RSP领先 +2.5%",
-        "52周新高参与不足：仅 1.8% 成分股处于52周新高",
-        "市场参与度评分：35.5/100",
-        "宽度组合状态：B20_OK|B50_LOW|B200_OK|SLOPE_DOWN|SPY_RSP_GAP|QQQ_QQQE_OK|AD_POS|NH52_THIN",
-        "历史弱宽度 5 日成熟样本 30：平均SPY收益 -0.1%",
-        "历史弱宽度 20 日成熟样本 18：平均SPY收益 -2.6%"
-      ],
-      "counter_evidence": [],
-      "unknowns": [
-        "弱宽度 60 日成熟样本仍不足"
-      ],
-      "evidence_score": 100,
-      "confidence": "high",
-      "confidence_scope": "research_result",
-      "provisional_conclusion": "已有初步支持证据，但关键外部事实仍缺失，暂不升级为结论。",
-      "next_validation": [
-        "20/50日宽度是否连续修复？",
-        "RSP是否开始追上SPY？",
-        "QQQE是否开始追上QQQ？",
-        "长期200日宽度是否重回50%以上？"
-      ],
-      "source_requirements": [
-        "breadth_intelligence",
-        "market_breadth",
-        "SPY/RSP",
-        "QQQ/QQQE",
-        "cross_asset_divergence"
-      ],
-      "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
-      "analysis_runs": 51,
-      "first_analyzed_at": "2026-12-03T21:30:29.293747+00:00",
-      "last_analyzed_at": "2026-12-22T03:53:01.620652+00:00"
-    },
     {
       "task_id": "152b739c30c6e6",
       "kind": "leverage_rebound",
@@ -87,9 +44,9 @@
         "source_method_lionhill"
       ],
       "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
-      "analysis_runs": 8,
+      "analysis_runs": 9,
       "first_analyzed_at": "2026-12-18T21:30:21.358531+00:00",
-      "last_analyzed_at": "2026-12-22T03:53:01.620652+00:00"
+      "last_analyzed_at": "2026-12-22T15:59:46.830839+00:00"
     },
     {
       "task_id": "9dd02d7dc13f4e",
@@ -99,20 +56,20 @@
       "priority": 82.0,
       "research_status": "analyzed",
       "supporting_evidence": [
-        "当前组合状态：CROSS_LOW|BREADTH_FRAGILE|VIX_LOW",
+        "当前组合状态：CROSS_LOW|BREADTH_WEAKENING|VIX_LOW",
         "跨资产层：跨资产背离有限；风险信号 0",
-        "宽度层：参与度脆弱 · 权重股主导；参与度评分 35.5"
+        "宽度层：市场宽度走弱；参与度评分 35.5",
+        "同组合 5 日成熟样本 3：平均收益 -4.1%，最差 -5.4%",
+        "同组合 20 日成熟样本 1：平均收益 -6.8%，最差 -6.8%"
       ],
       "counter_evidence": [
-        "VIX=16.98，分区 low；波动率尚未确认风险升级"
+        "VIX=17.00，分区 low；波动率尚未确认风险升级"
       ],
       "unknowns": [
-        "同组合 5 日成熟样本仍不足",
-        "同组合 20 日成熟样本仍不足",
         "同组合 60 日成熟样本仍不足"
       ],
-      "evidence_score": 34,
-      "confidence": "low",
+      "evidence_score": 78,
+      "confidence": "high",
       "confidence_scope": "research_result",
       "provisional_conclusion": "证据存在分歧，保持研究状态并优先验证反证。",
       "next_validation": [
@@ -129,9 +86,51 @@
         "VIX"
       ],
       "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
-      "analysis_runs": 8,
+      "analysis_runs": 9,
       "first_analyzed_at": "2026-12-18T21:30:21.358531+00:00",
-      "last_analyzed_at": "2026-12-22T03:53:01.620652+00:00"
+      "last_analyzed_at": "2026-12-22T15:59:46.830839+00:00"
+    },
+    {
+      "task_id": "ff2fe8dce9c4c9",
+      "kind": "breadth_intelligence",
+      "key": "US_BREADTH",
+      "title": "美股 · 市场宽度走弱",
+      "priority": 78.0,
+      "research_status": "analyzed",
+      "supporting_evidence": [
+        "50日参与度偏弱：仅 42% 成分股站上50日线",
+        "短期宽度继续恶化：20日宽度10日斜率 -10.5%",
+        "52周新高参与不足：仅 1.8% 成分股处于52周新高",
+        "市场参与度评分：35.5/100",
+        "宽度组合状态：B20_OK|B50_LOW|B200_OK|SLOPE_DOWN|SPY_RSP_OK|QQQ_QQQE_OK|AD_POS|NH52_THIN",
+        "历史弱宽度 5 日成熟样本 30：平均SPY收益 -0.1%",
+        "历史弱宽度 20 日成熟样本 18：平均SPY收益 -2.6%"
+      ],
+      "counter_evidence": [],
+      "unknowns": [
+        "弱宽度 60 日成熟样本仍不足"
+      ],
+      "evidence_score": 94,
+      "confidence": "high",
+      "confidence_scope": "research_result",
+      "provisional_conclusion": "已有初步支持证据，但关键外部事实仍缺失，暂不升级为结论。",
+      "next_validation": [
+        "20/50日宽度是否连续修复？",
+        "RSP是否开始追上SPY？",
+        "QQQE是否开始追上QQQ？",
+        "长期200日宽度是否重回50%以上？"
+      ],
+      "source_requirements": [
+        "breadth_intelligence",
+        "market_breadth",
+        "SPY/RSP",
+        "QQQ/QQQE",
+        "cross_asset_divergence"
+      ],
+      "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
+      "analysis_runs": 52,
+      "first_analyzed_at": "2026-12-03T21:30:29.293747+00:00",
+      "last_analyzed_at": "2026-12-22T15:59:46.830839+00:00"
     },
     {
       "task_id": "640ad43f52044f",
@@ -147,18 +146,19 @@
         "Source Intelligence 有 4 条与 AMZN 相关研究记录；最近 3 条已进入独立验证层",
         "SEC官方披露：最近 8-K，提交日 2026-12-04",
         "SEC文档已抓取官方原文证据片段，可用于下一步事件核验",
-        "Trend Pulse 数据校验状态：双源校验通过"
+        "高优先级事件源：GlobeNewswire · Voice and Speech Recognition Market Forecast to Grow from $15.2 Billion (2025) to $51.5 Billion by 2034, Profiling Microsoft, Google, Amazon & 10 Other Key Players"
       ],
-      "counter_evidence": [],
+      "counter_evidence": [
+        "Trend Pulse 数据校验状态：有限校验"
+      ],
       "unknowns": [
-        "已读取 5 条相关一般媒体线索，但暂无 Reuters/AP/新闻稿等高优先级事件源确认",
         "行业同业联动样本暂不足",
         "公司IR官网全文仍待专用连接；当前已使用SEC官方披露与分级媒体事件线索"
       ],
-      "evidence_score": 74,
+      "evidence_score": 92,
       "confidence": "high",
       "confidence_scope": "research_result",
-      "provisional_conclusion": "已有初步支持证据，但关键外部事实仍缺失，暂不升级为结论。",
+      "provisional_conclusion": "证据存在分歧，保持研究状态并优先验证反证。",
       "next_validation": [
         "这次变化由公司事件、行业共振还是市场因素驱动？",
         "支持原 Thesis 的证据是什么？",
@@ -173,9 +173,9 @@
         "industry_peers"
       ],
       "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
-      "analysis_runs": 8,
+      "analysis_runs": 9,
       "first_analyzed_at": "2026-12-18T21:30:21.358531+00:00",
-      "last_analyzed_at": "2026-12-22T03:53:01.620652+00:00"
+      "last_analyzed_at": "2026-12-22T15:59:46.830839+00:00"
     },
     {
       "task_id": "1e0c0f5a640215",
@@ -191,18 +191,19 @@
         "Source Intelligence 有 24 条与 TSLA 相关研究记录；最近 3 条已进入独立验证层",
         "SEC官方披露：最近 8-K，提交日 2026-12-07",
         "SEC文档已抓取官方原文证据片段，可用于下一步事件核验",
-        "Trend Pulse 数据校验状态：双源校验通过"
+        "高优先级事件源：GlobeNewswire · Mobile Energy Storage Systems Market Forecast to Grow from $30.67 Billion (2026) to $56.65 Billion by 2030, Profiling Tesla, BYD, EcoFlow & 17 Other Key Players"
       ],
-      "counter_evidence": [],
+      "counter_evidence": [
+        "Trend Pulse 数据校验状态：有限校验"
+      ],
       "unknowns": [
-        "已读取 5 条相关一般媒体线索，但暂无 Reuters/AP/新闻稿等高优先级事件源确认",
         "行业同业联动样本暂不足",
         "公司IR官网全文仍待专用连接；当前已使用SEC官方披露与分级媒体事件线索"
       ],
-      "evidence_score": 74,
+      "evidence_score": 92,
       "confidence": "high",
       "confidence_scope": "research_result",
-      "provisional_conclusion": "已有初步支持证据，但关键外部事实仍缺失，暂不升级为结论。",
+      "provisional_conclusion": "证据存在分歧，保持研究状态并优先验证反证。",
       "next_validation": [
         "这次变化由公司事件、行业共振还是市场因素驱动？",
         "支持原 Thesis 的证据是什么？",
@@ -217,9 +218,9 @@
         "industry_peers"
       ],
       "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
-      "analysis_runs": 4,
+      "analysis_runs": 5,
       "first_analyzed_at": "2026-12-21T18:03:27.217178+00:00",
-      "last_analyzed_at": "2026-12-22T03:53:01.620652+00:00"
+      "last_analyzed_at": "2026-12-22T15:59:46.830839+00:00"
     },
     {
       "task_id": "7cb6373aaddb29",
@@ -235,19 +236,20 @@
         "Source Intelligence 有 11 条与 AVGO 相关研究记录；最近 3 条已进入独立验证层",
         "SEC官方披露：最近 10-K，提交日 2026-12-16",
         "SEC文档已抓取官方原文证据片段，可用于下一步事件核验",
-        "Trend Pulse 数据校验状态：双源校验通过"
+        "高优先级事件源：Reuters · Wall St falls as chip export curbs jolt AI trade"
       ],
-      "counter_evidence": [],
+      "counter_evidence": [
+        "Trend Pulse 数据校验状态：有限校验"
+      ],
       "unknowns": [
         "外部作者自述操作的到期复盘 1 条（未经核实，仅作背景，不计入反证或失败归因）",
-        "已读取 5 条相关一般媒体线索，但暂无 Reuters/AP/新闻稿等高优先级事件源确认",
         "同业样本已读取但未形成一致共振：3 个，方向 mixed",
         "公司IR官网全文仍待专用连接；当前已使用SEC官方披露与分级媒体事件线索"
       ],
-      "evidence_score": 64,
-      "confidence": "medium",
+      "evidence_score": 82,
+      "confidence": "high",
       "confidence_scope": "research_result",
-      "provisional_conclusion": "已有初步支持证据，但关键外部事实仍缺失，暂不升级为结论。",
+      "provisional_conclusion": "证据存在分歧，保持研究状态并优先验证反证。",
       "next_validation": [
         "这次变化由公司事件、行业共振还是市场因素驱动？",
         "支持原 Thesis 的证据是什么？",
@@ -262,35 +264,38 @@
         "industry_peers"
       ],
       "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
-      "analysis_runs": 3,
+      "analysis_runs": 4,
       "first_analyzed_at": "2026-12-21T21:30:36.586869+00:00",
-      "last_analyzed_at": "2026-12-22T03:53:01.620652+00:00"
+      "last_analyzed_at": "2026-12-22T15:59:46.830839+00:00"
     },
     {
-      "task_id": "df209aa723b495",
+      "task_id": "23345e714a50c1",
       "kind": "market_anomaly",
-      "key": "VGT",
-      "title": "VGT · 异动/趋势专项研究",
+      "key": "NBIS",
+      "title": "NBIS · 异动/趋势专项研究",
       "priority": 72.0,
       "research_status": "analyzed",
       "supporting_evidence": [
-        "Trend Pulse / Situation 当前阶段：趋势启动",
-        "Learning Engine 研究优先级：66/100",
-        "相同阶段60日历史样本：849，中位收益 2.9%",
-        "Source Intelligence 有 1 条与 VGT 相关研究记录；最近 1 条已进入独立验证层",
-        "该标的是ETF/基金工具，单一公司SEC披露不适用；应使用成分股、基金文件和行业证据。",
-        "Trend Pulse 数据校验状态：双源校验通过"
+        "Trend Pulse / Situation 当前阶段：修复中",
+        "Learning Engine 研究优先级：52/100",
+        "相同阶段60日历史样本：1246，中位收益 2.4%",
+        "Source Intelligence 有 12 条与 NBIS 相关研究记录；最近 3 条已进入独立验证层",
+        "SEC官方披露：最近 6-K，提交日 2026-11-12",
+        "SEC文档已抓取官方原文证据片段，可用于下一步事件核验"
       ],
-      "counter_evidence": [],
+      "counter_evidence": [
+        "Trend Pulse 数据校验状态：有限校验"
+      ],
       "unknowns": [
+        "外部作者自述操作的到期复盘 5 条（未经核实，仅作背景，不计入反证或失败归因）",
         "已读取 5 条相关一般媒体线索，但暂无 Reuters/AP/新闻稿等高优先级事件源确认",
-        "行业同业联动样本暂不足",
+        "同业样本已读取但未形成一致共振：2 个，方向 mixed",
         "公司IR官网全文仍待专用连接；当前已使用SEC官方披露与分级媒体事件线索"
       ],
-      "evidence_score": 62,
+      "evidence_score": 60,
       "confidence": "medium",
       "confidence_scope": "research_result",
-      "provisional_conclusion": "已有初步支持证据，但关键外部事实仍缺失，暂不升级为结论。",
+      "provisional_conclusion": "证据存在分歧，保持研究状态并优先验证反证。",
       "next_validation": [
         "这次变化由公司事件、行业共振还是市场因素驱动？",
         "支持原 Thesis 的证据是什么？",
@@ -305,9 +310,9 @@
         "industry_peers"
       ],
       "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
-      "analysis_runs": 3,
-      "first_analyzed_at": "2026-12-21T21:30:36.586869+00:00",
-      "last_analyzed_at": "2026-12-22T03:53:01.620652+00:00"
+      "analysis_runs": 1,
+      "first_analyzed_at": "2026-12-22T15:59:46.830839+00:00",
+      "last_analyzed_at": "2026-12-22T15:59:46.830839+00:00"
     },
     {
       "task_id": "f53d7e0ebf3c87",
@@ -353,17 +358,17 @@
         "market_history"
       ],
       "guardrail": "该研究结果不能自动下单；未知项不得由模型猜测补全。",
-      "analysis_runs": 66,
+      "analysis_runs": 67,
       "first_analyzed_at": "2026-11-27T04:58:15.027263+00:00",
-      "last_analyzed_at": "2026-12-22T03:53:01.620652+00:00"
+      "last_analyzed_at": "2026-12-22T15:59:46.830839+00:00"
     }
   ],
   "summary": {
     "analyzed": 8,
-    "high_confidence": 4,
-    "medium_confidence": 3,
-    "low_confidence": 1,
-    "with_counter_evidence": 2,
+    "high_confidence": 6,
+    "medium_confidence": 2,
+    "low_confidence": 0,
+    "with_counter_evidence": 6,
     "with_unknowns": 8
   },
   "policy": {

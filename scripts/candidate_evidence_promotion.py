@@ -20,7 +20,7 @@ REGISTRY=ROOT/"research"/"registry"/"candidate_rules.json"
 EVENTS=ROOT/"research"/"events"/"candidate_event_scores_v1.json"
 SPEC=ROOT/"research"/"specs"/"evaluation_spec.json"
 OUT=ROOT/"research"/"reports"/"candidate_evidence_promotion.json"
-PUBLIC=ROOT/"docs"/"research"/"candidate_evidence_promotion_status.json"
+PUBLIC=ROOT/"research"/"backend"/"candidate_evidence_promotion_status.json"
 VERSION="1.0"
 
 def load(path,default):

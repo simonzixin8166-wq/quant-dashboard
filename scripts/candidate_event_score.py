@@ -39,7 +39,7 @@ except ModuleNotFoundError:
 ROOT=Path(__file__).resolve().parents[1]
 LEDGER=ROOT/"research"/"history"/"candidate_forward_events.jsonl"
 OUT=ROOT/"research"/"events"/"candidate_event_scores_v1.json"
-PUBLIC=ROOT/"docs"/"research"/"candidate_eventscore_status.json"
+PUBLIC=ROOT/"research"/"backend"/"candidate_eventscore_status.json"
 VERSION="1.0"
 ENGINE="candidate_event_score@1.0"
 HORIZONS=(5,20,60)

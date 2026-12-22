@@ -167,13 +167,14 @@ try{
 }catch(e){report.business_data={status:'FAIL',error:String(e.message).slice(0,200)}}
 report.learning_guardrails={status:'FAIL'};
 try{
-  const nonce=Date.now();
-  const [fr,er,cr,pr]=await Promise.all([
-    fetch(base+'/research/candidate_forward_status.json?qa='+nonce,{cache:'no-store'}),
-    fetch(base+'/research/candidate_eventscore_status.json?qa='+nonce,{cache:'no-store'}),
-    fetch(base+'/research/candidate_family_scorecard_status.json?qa='+nonce,{cache:'no-store'}),
-    fetch(base+'/research/candidate_evidence_promotion_status.json?qa='+nonce,{cache:'no-store'})
-  ]);
+  // Owner 2026-12-20 (inventory): the frozen candidate status files are back-end only (research/backend/), no longer
+  // published; the guardrail reads them from the checkout. Same checks, same fail-closed behaviour when one is missing.
+  const backend=name=>{
+    try{const t=fs.readFileSync(new URL('../research/backend/'+name,import.meta.url),'utf8');return {ok:true,status:200,json:async()=>JSON.parse(t)}}
+    catch(e){return {ok:false,status:e.code==='ENOENT'?404:'read_error',json:async()=>({})}}
+  };
+  const [fr,er,cr,pr]=['candidate_forward_status.json','candidate_eventscore_status.json',
+    'candidate_family_scorecard_status.json','candidate_evidence_promotion_status.json'].map(backend);
   if(fr.ok&&er.ok&&cr.ok&&pr.ok){
     const forward=await fr.json(),eventscore=await er.json(),family=await cr.json(),promotion=await pr.json();
     const forwardOk=forward?.status==='running'

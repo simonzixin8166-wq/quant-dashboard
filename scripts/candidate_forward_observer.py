@@ -34,7 +34,7 @@ except ModuleNotFoundError:
 ROOT=Path(__file__).resolve().parents[1]
 REGISTRY=ROOT/"research"/"registry"/"candidate_rules.json"
 LEDGER=ROOT/"research"/"history"/"candidate_forward_events.jsonl"
-STATUS=ROOT/"docs"/"research"/"candidate_forward_status.json"
+STATUS=ROOT/"research"/"backend"/"candidate_forward_status.json"
 VERSION="1.1"
 HORIZONS=(5,20,60)
 

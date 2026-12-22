@@ -149,7 +149,7 @@ def outcomes():
 
 
 def candidates():
-    st = {f.stem: (load(f).get("counts") or {}) for f in sorted(RES.glob("candidate_*.json"))}
+    st = {f.stem: (load(f).get("counts") or {}) for f in sorted([*RES.glob("candidate_*.json"), *(ROOT / "research" / "backend").glob("candidate_*.json")])}
     rule = st.get("candidate_rule_status", {})
     fwd = st.get("candidate_forward_status", {})
     rec = {}

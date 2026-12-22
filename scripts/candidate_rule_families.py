@@ -14,7 +14,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/"research"/"registry"/"candidate_rules.json"
 REPLAY=ROOT/"docs"/"research"/"candidate_rule_replay.json"
 OUT=ROOT/"research"/"registry"/"candidate_rule_families.json"
-PUBLIC=ROOT/"docs"/"research"/"candidate_rule_family_status.json"
+PUBLIC=ROOT/"research"/"backend"/"candidate_rule_family_status.json"
 VERSION="1.0"
 
 def load(path,default):

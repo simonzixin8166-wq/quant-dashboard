@@ -31,10 +31,24 @@ assert (e["status"] == "wired") == (e["records_citing_past_cases"] > 0)
 assert rep["read_only"] is True and rep["production_use"] is False and rep["learning_state"] == "UNPROVEN"
 # M-03: the five downstream candidate stages are frozen (flagged, skipped in reviews), never deleted
 fz = rep["frozen_modules"]
-assert len(fz["artifacts"]) == 5 and all(f in arts and "frozen" in arts[f]["flags"] for f in fz["artifacts"])
+# Owner 2026-12-20 (inventory): they are retired from docs/research and kept back-end only in research/backend/
+assert len(fz["artifacts"]) == 5 and all(f not in arts and (m.ROOT / "research" / "backend" / f).is_file() for f in fz["artifacts"])
 assert {"candidate_rule_status.json", "candidate_parameter_queue.json", "candidate_rule_replay.json"}.isdisjoint(fz["artifacts"])
 assert set(s["outcome_without_research_excluding_frozen"]) == set(s["outcome_without_research"]) - set(s["frozen"])
 assert isinstance(fz["unfreeze_due"], bool)
+# Owner 2026-12-20 inventory: six retired status files never come back to the public site, and their producers
+# write to the back end (history and producers kept)
+RETIRED = {"candidate_eventscore_status": "candidate_event_score.py", "candidate_family_scorecard_status": "candidate_family_scorecard.py",
+           "candidate_forward_status": "candidate_forward_observer.py", "candidate_rule_family_status": "candidate_rule_families.py",
+           "candidate_evidence_promotion_status": "candidate_evidence_promotion.py",
+           "autonomous_intelligence_status": "autonomous_intelligence_status.py"}
+for name, producer in RETIRED.items():
+    assert not (m.ROOT / "docs" / "research" / f"{name}.json").exists(), name
+    src = (m.ROOT / "scripts" / producer).read_text(encoding="utf-8")
+    assert f'ROOT/"research"/"backend"/"{name}.json"' in src and f'"docs"/"research"/"{name}.json"' not in src, producer
+    assert f"docs/research/{name}.json" not in src, producer
+qa = (m.ROOT / "scripts" / "autonomous_site_qa.mjs").read_text(encoding="utf-8")
+assert "/research/candidate_" not in qa and "research/backend/" in qa
 md = m.markdown(rep)
 assert "never summed" in md and "| artifact |" in md
 print("test_module_manifest_audit OK")

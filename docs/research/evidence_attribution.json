@@ -1,6 +1,6 @@
 {
   "version": "5.7.0",
-  "generated_at": "2026-12-22T15:59:04.959513+00:00",
+  "generated_at": "2026-12-22T21:30:43.754081+00:00",
   "external_outcome_evidence_role": "legacy_descriptive_only",
   "as_of": "2026-12-22",
   "architecture": [
@@ -115,7 +115,7 @@
           {
             "type": "momentum",
             "strength": "medium",
-            "evidence": "Trend Pulse 分数 83",
+            "evidence": "Trend Pulse 分数 81",
             "meaning": "分数绝对值较高表示趋势证据较集中，但高分不等于未来一定继续上涨或下跌。"
           },
           {
@@ -161,7 +161,7 @@
           {
             "type": "momentum",
             "strength": "medium",
-            "evidence": "Trend Pulse 分数 75",
+            "evidence": "Trend Pulse 分数 76",
             "meaning": "分数绝对值较高表示趋势证据较集中，但高分不等于未来一定继续上涨或下跌。"
           },
           {
@@ -172,6 +172,52 @@
           }
         ],
         "next_confirmation": "若重新跌回修复/恶化状态或周线转弱，则确认失效。",
+        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
+      },
+      {
+        "symbol": "LITE",
+        "evidence_score": 52.0,
+        "status": "evidence-accumulating",
+        "trend_state": {
+          "state": "False Break",
+          "label_cn": "假突破 / 突破失败",
+          "source_stage": "震荡观察",
+          "weekly": "空头",
+          "explanation": "此前出现过转强阶段，但当前已经快速回落到修复或恶化状态，第一次突破没有持续确认。",
+          "invalidation": "只有重新站回关键趋势结构并获得更高周期确认，才考虑再次升级。",
+          "term_help": {
+            "cn": "假突破 / 突破失败",
+            "plain": "价格或趋势指标刚转强，随后很快跌回关键区域，原来的突破没有得到持续确认。",
+            "why": "它提醒投资者重新检查原来的判断，而不是把第一次突破当成永久有效。"
+          }
+        },
+        "breadcrumbs": [
+          {
+            "type": "trend_state",
+            "strength": "medium",
+            "evidence": "Trend Pulse 当前阶段：震荡观察",
+            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
+          },
+          {
+            "type": "timeframe",
+            "strength": "medium",
+            "evidence": "周线方向：空头",
+            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
+          },
+          {
+            "type": "transition",
+            "strength": "high",
+            "evidence": "阶段从 二次启动 变化为 震荡观察",
+            "meaning": "状态变化通常比重复的同状态提醒更值得复查。"
+          },
+          {
+            "type": "market_anomaly",
+            "strength": "medium",
+            "evidence": "覆盖池出现异常波动 -8.1%",
+            "meaning": "异常波动只触发原因调查；在事件来源确认前不能当成追涨或抄底理由。"
+          }
+        ],
+        "next_confirmation": "只有重新站回关键趋势结构并获得更高周期确认，才考虑再次升级。",
         "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
       },
       {
@@ -215,6 +261,212 @@
         "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
       },
       {
+        "symbol": "MRVL",
+        "evidence_score": 44.8,
+        "status": "monitor",
+        "trend_state": {
+          "state": "Confirmed Trend",
+          "label_cn": "趋势已确认",
+          "source_stage": "趋势延续",
+          "weekly": "空头",
+          "explanation": "当前处于趋势延续阶段，结构和动量仍支持原方向。",
+          "invalidation": "若进入趋势退潮或恶化，需要重新评估趋势持续性。",
+          "term_help": {
+            "cn": "趋势已确认",
+            "plain": "价格结构、动量和较高周期大体同向，趋势证据比早期转换阶段更完整。",
+            "why": "确认提高趋势可信度，但仍不代表没有回撤风险。"
+          }
+        },
+        "breadcrumbs": [
+          {
+            "type": "trend_state",
+            "strength": "medium",
+            "evidence": "Trend Pulse 当前阶段：趋势延续",
+            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
+          },
+          {
+            "type": "timeframe",
+            "strength": "medium",
+            "evidence": "周线方向：空头",
+            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
+          },
+          {
+            "type": "transition",
+            "strength": "high",
+            "evidence": "阶段从 二次启动 变化为 趋势延续",
+            "meaning": "状态变化通常比重复的同状态提醒更值得复查。"
+          }
+        ],
+        "next_confirmation": "若进入趋势退潮或恶化，需要重新评估趋势持续性。",
+        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
+      },
+      {
+        "symbol": "VGT",
+        "evidence_score": 42.8,
+        "status": "monitor",
+        "trend_state": {
+          "state": "False Break",
+          "label_cn": "假突破 / 突破失败",
+          "source_stage": "修复中",
+          "weekly": "空头",
+          "explanation": "此前出现过转强阶段，但当前已经快速回落到修复或恶化状态，第一次突破没有持续确认。",
+          "invalidation": "只有重新站回关键趋势结构并获得更高周期确认，才考虑再次升级。",
+          "term_help": {
+            "cn": "假突破 / 突破失败",
+            "plain": "价格或趋势指标刚转强，随后很快跌回关键区域，原来的突破没有得到持续确认。",
+            "why": "它提醒投资者重新检查原来的判断，而不是把第一次突破当成永久有效。"
+          }
+        },
+        "breadcrumbs": [
+          {
+            "type": "trend_state",
+            "strength": "medium",
+            "evidence": "Trend Pulse 当前阶段：修复中",
+            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
+          },
+          {
+            "type": "timeframe",
+            "strength": "medium",
+            "evidence": "周线方向：空头",
+            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
+          },
+          {
+            "type": "transition",
+            "strength": "high",
+            "evidence": "阶段从 趋势启动 变化为 修复中",
+            "meaning": "状态变化通常比重复的同状态提醒更值得复查。"
+          }
+        ],
+        "next_confirmation": "只有重新站回关键趋势结构并获得更高周期确认，才考虑再次升级。",
+        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
+      },
+      {
+        "symbol": "QQQM",
+        "evidence_score": 42.0,
+        "status": "monitor",
+        "trend_state": {
+          "state": "False Break",
+          "label_cn": "假突破 / 突破失败",
+          "source_stage": "震荡观察",
+          "weekly": "过渡",
+          "explanation": "此前出现过转强阶段，但当前已经快速回落到修复或恶化状态，第一次突破没有持续确认。",
+          "invalidation": "只有重新站回关键趋势结构并获得更高周期确认，才考虑再次升级。",
+          "term_help": {
+            "cn": "假突破 / 突破失败",
+            "plain": "价格或趋势指标刚转强，随后很快跌回关键区域，原来的突破没有得到持续确认。",
+            "why": "它提醒投资者重新检查原来的判断，而不是把第一次突破当成永久有效。"
+          }
+        },
+        "breadcrumbs": [
+          {
+            "type": "trend_state",
+            "strength": "medium",
+            "evidence": "Trend Pulse 当前阶段：震荡观察",
+            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
+          },
+          {
+            "type": "timeframe",
+            "strength": "medium",
+            "evidence": "周线方向：过渡",
+            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
+          },
+          {
+            "type": "transition",
+            "strength": "high",
+            "evidence": "阶段从 趋势启动 变化为 震荡观察",
+            "meaning": "状态变化通常比重复的同状态提醒更值得复查。"
+          }
+        ],
+        "next_confirmation": "只有重新站回关键趋势结构并获得更高周期确认，才考虑再次升级。",
+        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
+      },
+      {
+        "symbol": "QQQ",
+        "evidence_score": 42.0,
+        "status": "monitor",
+        "trend_state": {
+          "state": "False Break",
+          "label_cn": "假突破 / 突破失败",
+          "source_stage": "震荡观察",
+          "weekly": "过渡",
+          "explanation": "此前出现过转强阶段，但当前已经快速回落到修复或恶化状态，第一次突破没有持续确认。",
+          "invalidation": "只有重新站回关键趋势结构并获得更高周期确认，才考虑再次升级。",
+          "term_help": {
+            "cn": "假突破 / 突破失败",
+            "plain": "价格或趋势指标刚转强，随后很快跌回关键区域，原来的突破没有得到持续确认。",
+            "why": "它提醒投资者重新检查原来的判断，而不是把第一次突破当成永久有效。"
+          }
+        },
+        "breadcrumbs": [
+          {
+            "type": "trend_state",
+            "strength": "medium",
+            "evidence": "Trend Pulse 当前阶段：震荡观察",
+            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
+          },
+          {
+            "type": "timeframe",
+            "strength": "medium",
+            "evidence": "周线方向：过渡",
+            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
+          },
+          {
+            "type": "transition",
+            "strength": "high",
+            "evidence": "阶段从 趋势启动 变化为 震荡观察",
+            "meaning": "状态变化通常比重复的同状态提醒更值得复查。"
+          }
+        ],
+        "next_confirmation": "只有重新站回关键趋势结构并获得更高周期确认，才考虑再次升级。",
+        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
+      },
+      {
+        "symbol": "IREN",
+        "evidence_score": 40.8,
+        "status": "monitor",
+        "trend_state": {
+          "state": "Confirmation Pending",
+          "label_cn": "等待确认",
+          "source_stage": "修复中",
+          "weekly": "空头",
+          "explanation": "当前属于修复或震荡阶段，已有改善但尚未形成稳定趋势。",
+          "invalidation": "若修复失败并重新恶化，则继续防守；若启动并获得确认，则升级。",
+          "term_help": {
+            "cn": "等待确认",
+            "plain": "已经出现改善信号，但还需要连续收盘、关键价位或更高周期共同验证。",
+            "why": "避免只因为一天反弹或一次突破就过早把状态升级。"
+          }
+        },
+        "breadcrumbs": [
+          {
+            "type": "trend_state",
+            "strength": "medium",
+            "evidence": "Trend Pulse 当前阶段：修复中",
+            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
+          },
+          {
+            "type": "timeframe",
+            "strength": "medium",
+            "evidence": "周线方向：空头",
+            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
+          },
+          {
+            "type": "momentum",
+            "strength": "medium",
+            "evidence": "Trend Pulse 分数 -71",
+            "meaning": "分数绝对值较高表示趋势证据较集中，但高分不等于未来一定继续上涨或下跌。"
+          },
+          {
+            "type": "market_anomaly",
+            "strength": "medium",
+            "evidence": "覆盖池出现异常波动 -8.7%",
+            "meaning": "异常波动只触发原因调查；在事件来源确认前不能当成追涨或抄底理由。"
+          }
+        ],
+        "next_confirmation": "若修复失败并重新恶化，则继续防守；若启动并获得确认，则升级。",
+        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
+      },
+      {
         "symbol": "SPCX",
         "evidence_score": 37.6,
         "status": "monitor",
@@ -247,7 +499,7 @@
           {
             "type": "momentum",
             "strength": "medium",
-            "evidence": "Trend Pulse 分数 67",
+            "evidence": "Trend Pulse 分数 66",
             "meaning": "分数绝对值较高表示趋势证据较集中，但高分不等于未来一定继续上涨或下跌。"
           }
         ],
@@ -287,7 +539,7 @@
           {
             "type": "momentum",
             "strength": "medium",
-            "evidence": "Trend Pulse 分数 -62",
+            "evidence": "Trend Pulse 分数 -71",
             "meaning": "分数绝对值较高表示趋势证据较集中，但高分不等于未来一定继续上涨或下跌。"
           }
         ],
@@ -295,7 +547,7 @@
         "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
       },
       {
-        "symbol": "IREN",
+        "symbol": "NVDA",
         "evidence_score": 30.8,
         "status": "monitor",
         "trend_state": {
@@ -333,216 +585,6 @@
         ],
         "next_confirmation": "若修复失败并重新恶化，则继续防守；若启动并获得确认，则升级。",
         "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
-      },
-      {
-        "symbol": "MSFT",
-        "evidence_score": 30.8,
-        "status": "monitor",
-        "trend_state": {
-          "state": "Confirmation Pending",
-          "label_cn": "等待确认",
-          "source_stage": "修复中",
-          "weekly": "空头",
-          "explanation": "当前属于修复或震荡阶段，已有改善但尚未形成稳定趋势。",
-          "invalidation": "若修复失败并重新恶化，则继续防守；若启动并获得确认，则升级。",
-          "term_help": {
-            "cn": "等待确认",
-            "plain": "已经出现改善信号，但还需要连续收盘、关键价位或更高周期共同验证。",
-            "why": "避免只因为一天反弹或一次突破就过早把状态升级。"
-          }
-        },
-        "breadcrumbs": [
-          {
-            "type": "trend_state",
-            "strength": "medium",
-            "evidence": "Trend Pulse 当前阶段：修复中",
-            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
-          },
-          {
-            "type": "timeframe",
-            "strength": "medium",
-            "evidence": "周线方向：空头",
-            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
-          },
-          {
-            "type": "momentum",
-            "strength": "medium",
-            "evidence": "Trend Pulse 分数 -62",
-            "meaning": "分数绝对值较高表示趋势证据较集中，但高分不等于未来一定继续上涨或下跌。"
-          }
-        ],
-        "next_confirmation": "若修复失败并重新恶化，则继续防守；若启动并获得确认，则升级。",
-        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
-      },
-      {
-        "symbol": "ORCL",
-        "evidence_score": 27.6,
-        "status": "monitor",
-        "trend_state": {
-          "state": "Confirmation Pending",
-          "label_cn": "等待确认",
-          "source_stage": "二次启动",
-          "weekly": "过渡",
-          "explanation": "日线出现二次启动，但周线尚未同向，先等待多周期确认。",
-          "invalidation": "若日线再次回落，则视为二次启动未完成确认。",
-          "term_help": {
-            "cn": "等待确认",
-            "plain": "已经出现改善信号，但还需要连续收盘、关键价位或更高周期共同验证。",
-            "why": "避免只因为一天反弹或一次突破就过早把状态升级。"
-          }
-        },
-        "breadcrumbs": [
-          {
-            "type": "trend_state",
-            "strength": "medium",
-            "evidence": "Trend Pulse 当前阶段：二次启动",
-            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
-          },
-          {
-            "type": "timeframe",
-            "strength": "medium",
-            "evidence": "周线方向：过渡",
-            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
-          }
-        ],
-        "next_confirmation": "若日线再次回落，则视为二次启动未完成确认。",
-        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
-      },
-      {
-        "symbol": "LITE",
-        "evidence_score": 27.6,
-        "status": "monitor",
-        "trend_state": {
-          "state": "Confirmation Pending",
-          "label_cn": "等待确认",
-          "source_stage": "二次启动",
-          "weekly": "过渡",
-          "explanation": "日线出现二次启动，但周线尚未同向，先等待多周期确认。",
-          "invalidation": "若日线再次回落，则视为二次启动未完成确认。",
-          "term_help": {
-            "cn": "等待确认",
-            "plain": "已经出现改善信号，但还需要连续收盘、关键价位或更高周期共同验证。",
-            "why": "避免只因为一天反弹或一次突破就过早把状态升级。"
-          }
-        },
-        "breadcrumbs": [
-          {
-            "type": "trend_state",
-            "strength": "medium",
-            "evidence": "Trend Pulse 当前阶段：二次启动",
-            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
-          },
-          {
-            "type": "timeframe",
-            "strength": "medium",
-            "evidence": "周线方向：过渡",
-            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
-          }
-        ],
-        "next_confirmation": "若日线再次回落，则视为二次启动未完成确认。",
-        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
-      },
-      {
-        "symbol": "MRVL",
-        "evidence_score": 27.6,
-        "status": "monitor",
-        "trend_state": {
-          "state": "Confirmation Pending",
-          "label_cn": "等待确认",
-          "source_stage": "二次启动",
-          "weekly": "过渡",
-          "explanation": "日线出现二次启动，但周线尚未同向，先等待多周期确认。",
-          "invalidation": "若日线再次回落，则视为二次启动未完成确认。",
-          "term_help": {
-            "cn": "等待确认",
-            "plain": "已经出现改善信号，但还需要连续收盘、关键价位或更高周期共同验证。",
-            "why": "避免只因为一天反弹或一次突破就过早把状态升级。"
-          }
-        },
-        "breadcrumbs": [
-          {
-            "type": "trend_state",
-            "strength": "medium",
-            "evidence": "Trend Pulse 当前阶段：二次启动",
-            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
-          },
-          {
-            "type": "timeframe",
-            "strength": "medium",
-            "evidence": "周线方向：过渡",
-            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
-          }
-        ],
-        "next_confirmation": "若日线再次回落，则视为二次启动未完成确认。",
-        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
-      },
-      {
-        "symbol": "QQQM",
-        "evidence_score": 26.4,
-        "status": "monitor",
-        "trend_state": {
-          "state": "Early Bull Transition",
-          "label_cn": "早期多头转换",
-          "source_stage": "趋势启动",
-          "weekly": "过渡",
-          "explanation": "短周期已经出现由弱转强，但趋势刚开始，仍需要更高周期和后续收盘确认。",
-          "invalidation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
-          "term_help": {
-            "cn": "早期多头转换",
-            "plain": "短周期已经明显转强，但更高周期或价格确认还没有完全跟上。",
-            "why": "它代表值得观察的早期阶段，不等于已经进入稳定主升趋势。"
-          }
-        },
-        "breadcrumbs": [
-          {
-            "type": "trend_state",
-            "strength": "medium",
-            "evidence": "Trend Pulse 当前阶段：趋势启动",
-            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
-          },
-          {
-            "type": "timeframe",
-            "strength": "medium",
-            "evidence": "周线方向：过渡",
-            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
-          }
-        ],
-        "next_confirmation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
-        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
-      },
-      {
-        "symbol": "VGT",
-        "evidence_score": 26.4,
-        "status": "monitor",
-        "trend_state": {
-          "state": "Early Bull Transition",
-          "label_cn": "早期多头转换",
-          "source_stage": "趋势启动",
-          "weekly": "过渡",
-          "explanation": "短周期已经出现由弱转强，但趋势刚开始，仍需要更高周期和后续收盘确认。",
-          "invalidation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
-          "term_help": {
-            "cn": "早期多头转换",
-            "plain": "短周期已经明显转强，但更高周期或价格确认还没有完全跟上。",
-            "why": "它代表值得观察的早期阶段，不等于已经进入稳定主升趋势。"
-          }
-        },
-        "breadcrumbs": [
-          {
-            "type": "trend_state",
-            "strength": "medium",
-            "evidence": "Trend Pulse 当前阶段：趋势启动",
-            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
-          },
-          {
-            "type": "timeframe",
-            "strength": "medium",
-            "evidence": "周线方向：过渡",
-            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
-          }
-        ],
-        "next_confirmation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
-        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
       }
     ],
     "coverage": 26,
@@ -550,15 +592,69 @@
     "note": "V5.7 首版只用已有可验证数据形成技术/市场 Breadcrumb；不会假装已经抓取到 SEC/FDA/论坛等外部事实。"
   },
   "failure_attribution": {
-    "mature_samples_scanned": 461,
-    "review_samples": 228,
+    "mature_samples_scanned": 463,
+    "review_samples": 229,
     "tag_counts": {
-      "missed_upside": 14,
       "large_adverse_move": 176,
-      "trend_false_positive": 65,
-      "timeframe_confirmation_missing": 72
+      "timeframe_confirmation_missing": 71,
+      "missed_upside": 14,
+      "trend_false_positive": 64
     },
     "recent": [
+      {
+        "symbol": "VIX",
+        "date": "2026-11-24",
+        "source_stage": "趋势退潮",
+        "weekly": "过渡",
+        "score": 84.76,
+        "return_20": -0.3406677254043202,
+        "mae_20": -0.3550834747202507,
+        "mfe_20": 0.07321700532957776,
+        "severity": "review",
+        "tags": [
+          "large_adverse_move"
+        ],
+        "attribution_hypotheses": [
+          "入档后经历较大不利波动，风险识别和无效条件应被单独复盘。"
+        ],
+        "guardrail": "这是可检验的归因假设，不是已经证明的因果关系；只有重复成熟样本才允许影响 Learning Policy。"
+      },
+      {
+        "symbol": "TLT",
+        "date": "2026-11-23",
+        "source_stage": "趋势启动",
+        "weekly": "空头",
+        "score": 4.05,
+        "return_20": -0.022156997599388495,
+        "mae_20": -0.023136238623619576,
+        "mfe_20": 0.007956835317156408,
+        "severity": "review",
+        "tags": [
+          "timeframe_confirmation_missing"
+        ],
+        "attribution_hypotheses": [
+          "日线偏强而周线未确认，多周期冲突可能是误判来源之一。"
+        ],
+        "guardrail": "这是可检验的归因假设，不是已经证明的因果关系；只有重复成熟样本才允许影响 Learning Policy。"
+      },
+      {
+        "symbol": "LITE",
+        "date": "2026-11-23",
+        "source_stage": "修复中",
+        "weekly": "空头",
+        "score": -92.94,
+        "return_20": 0.1620599092728976,
+        "mae_20": -0.12569560506161725,
+        "mfe_20": 0.28481698470128025,
+        "severity": "review",
+        "tags": [
+          "large_adverse_move"
+        ],
+        "attribution_hypotheses": [
+          "入档后经历较大不利波动，风险识别和无效条件应被单独复盘。"
+        ],
+        "guardrail": "这是可检验的归因假设，不是已经证明的因果关系；只有重复成熟样本才允许影响 Learning Policy。"
+      },
       {
         "symbol": "AVGO",
         "date": "2026-11-20",
@@ -861,64 +957,6 @@
           "large_adverse_move"
         ],
         "attribution_hypotheses": [
-          "入档后经历较大不利波动，风险识别和无效条件应被单独复盘。"
-        ],
-        "guardrail": "这是可检验的归因假设，不是已经证明的因果关系；只有重复成熟样本才允许影响 Learning Policy。"
-      },
-      {
-        "symbol": "NBIS",
-        "date": "2026-11-13",
-        "source_stage": "趋势恶化",
-        "weekly": "空头",
-        "score": -100.0,
-        "return_20": -0.27166033828098024,
-        "mae_20": -0.29811011391094233,
-        "mfe_20": -0.008629616845012067,
-        "severity": "review",
-        "tags": [
-          "large_adverse_move"
-        ],
-        "attribution_hypotheses": [
-          "入档后经历较大不利波动，风险识别和无效条件应被单独复盘。"
-        ],
-        "guardrail": "这是可检验的归因假设，不是已经证明的因果关系；只有重复成熟样本才允许影响 Learning Policy。"
-      },
-      {
-        "symbol": "MU",
-        "date": "2026-11-13",
-        "source_stage": "修复中",
-        "weekly": "过渡",
-        "score": -90.39,
-        "return_20": -0.049671690285104986,
-        "mae_20": -0.23615267485900648,
-        "mfe_20": -0.022112040223870588,
-        "severity": "review",
-        "tags": [
-          "large_adverse_move"
-        ],
-        "attribution_hypotheses": [
-          "入档后经历较大不利波动，风险识别和无效条件应被单独复盘。"
-        ],
-        "guardrail": "这是可检验的归因假设，不是已经证明的因果关系；只有重复成熟样本才允许影响 Learning Policy。"
-      },
-      {
-        "symbol": "AMD",
-        "date": "2026-11-13",
-        "source_stage": "趋势延续",
-        "weekly": "过渡",
-        "score": 22.93,
-        "return_20": -0.23514211599873458,
-        "mae_20": -0.23971089105984666,
-        "mfe_20": -0.009249893305058876,
-        "severity": "review",
-        "tags": [
-          "trend_false_positive",
-          "timeframe_confirmation_missing",
-          "large_adverse_move"
-        ],
-        "attribution_hypotheses": [
-          "当时趋势状态偏多，但20个交易日结果明显为负：优先检查趋势确认是否过早。",
-          "日线偏强而周线未确认，多周期冲突可能是误判来源之一。",
           "入档后经历较大不利波动，风险识别和无效条件应被单独复盘。"
         ],
         "guardrail": "这是可检验的归因假设，不是已经证明的因果关系；只有重复成熟样本才允许影响 Learning Policy。"
@@ -2005,6 +2043,52 @@
     },
     "external_outcome_reviews": [
       {
+        "event_id": "880adf3e09e911f206b4:0:NVDA:0",
+        "author": "bogbog",
+        "symbol": "NVDA",
+        "published_at": "2026-11-20 10:39:00",
+        "title": "我们是NVDA粉丝，看到您也加仓了",
+        "url": "https://bbs.wenxuecity.com/cfzh/125786.html",
+        "attribution": "author_action",
+        "return_20": -0.19230078429024733,
+        "mae_20": -0.29198347602227137,
+        "mfe_20": 0.026761659582110964,
+        "excess_vs_qqq_20": -0.212469082104205,
+        "alignment_20": "not_aligned",
+        "review_tags": [
+          "direction_not_aligned",
+          "large_adverse_move",
+          "underperformed_qqq"
+        ],
+        "maturity": "mature20",
+        "attribution_confidence": "high",
+        "verification_status": "unverified_author_self_report",
+        "learning_eligible": false
+      },
+      {
+        "event_id": "b5b2d14d889750882dcd:0:NBIS:0",
+        "author": "bogbog",
+        "symbol": "NBIS",
+        "published_at": "2026-11-20 09:32:00",
+        "title": "我刚刚又加仓nbis, 哈哈",
+        "url": "https://bbs.wenxuecity.com/cfzh/125728.html",
+        "attribution": "author_action",
+        "return_20": -0.15424468278494818,
+        "mae_20": -0.312761316124341,
+        "mfe_20": 0.06262497727685878,
+        "excess_vs_qqq_20": -0.17441298059890586,
+        "alignment_20": "not_aligned",
+        "review_tags": [
+          "direction_not_aligned",
+          "large_adverse_move",
+          "underperformed_qqq"
+        ],
+        "maturity": "mature20",
+        "attribution_confidence": "high",
+        "verification_status": "unverified_author_self_report",
+        "learning_eligible": false
+      },
+      {
         "event_id": "8d6f1a077a87d8e908d3:0:AMD:0",
         "author": "三心三意",
         "symbol": "AMD",
@@ -2403,51 +2487,9 @@
         "attribution_confidence": "high",
         "verification_status": "unverified_author_self_report",
         "learning_eligible": false
-      },
-      {
-        "event_id": "cde418de8ca51ae45a2d:0:NFLX:0",
-        "author": "bogbog",
-        "symbol": "NFLX",
-        "published_at": "2026-11-06 07:37:00",
-        "title": "我刚刚又加仓NFLX, 我和我的NFLX",
-        "url": "https://bbs.wenxuecity.com/cfzh/120795.html",
-        "attribution": "author_action",
-        "return_20": -0.06066351025071837,
-        "mae_20": -0.10647706074257635,
-        "mfe_20": 0.019905186993991464,
-        "excess_vs_qqq_20": -0.041061303761882106,
-        "alignment_20": "not_aligned",
-        "review_tags": [
-          "direction_not_aligned"
-        ],
-        "maturity": "mature20",
-        "attribution_confidence": "high",
-        "verification_status": "unverified_author_self_report",
-        "learning_eligible": false
-      },
-      {
-        "event_id": "65617fc7cac62e510fae:0:NFLX:0",
-        "author": "bogbog",
-        "symbol": "NFLX",
-        "published_at": "2026-10-30 07:34:22",
-        "title": "NFLX我都想加仓了，如果到40-50，我一定加。",
-        "url": "https://bbs.wenxuecity.com/cfzh/118333.html",
-        "attribution": "author_action",
-        "return_20": -0.01897106576691332,
-        "mae_20": -0.09067523023261614,
-        "mfe_20": 0.08504818385761204,
-        "excess_vs_qqq_20": 0.017206781683522965,
-        "alignment_20": "not_aligned",
-        "review_tags": [
-          "direction_not_aligned"
-        ],
-        "maturity": "mature20",
-        "attribution_confidence": "high",
-        "verification_status": "unverified_author_self_report",
-        "learning_eligible": false
       }
     ],
-    "external_outcome_review_count": 78,
+    "external_outcome_review_count": 80,
     "external_note": "旧 Source Outcome 仅保留描述性复盘；不得进入 Evidence Foundation 方法成熟度、Planner 权重或 Promotion。"
   },
   "external_source_intelligence": {
@@ -3371,8 +3413,8 @@
         "unconfirmed": 215,
         "triggered_author_owned": 120,
         "untriggered_plans": 1,
-        "mature60": 45,
-        "developing": 75,
+        "mature60": 48,
+        "developing": 72,
         "symbols": 36
       },
       "by_action": {
@@ -3385,11 +3427,11 @@
             "alignment_rate": 0.32432432432432434
           },
           "20": {
-            "n": 36,
-            "avg_return": -0.10144484892130129,
-            "median_return": -0.09013325155494895,
-            "avg_excess_vs_qqq": -0.06914458386481742,
-            "alignment_rate": 0.28125
+            "n": 39,
+            "avg_return": -0.10132726782615774,
+            "median_return": -0.09791474470917394,
+            "avg_excess_vs_qqq": -0.07306304606740016,
+            "alignment_rate": 0.2857142857142857
           },
           "60": {
             "n": 12,
@@ -3408,18 +3450,18 @@
             "alignment_rate": 0.35714285714285715
           },
           "20": {
-            "n": 28,
-            "avg_return": -0.008882081938153239,
+            "n": 29,
+            "avg_return": -0.007880344705321837,
             "median_return": -0.015761676844363803,
-            "avg_excess_vs_qqq": -0.024545550512880685,
+            "avg_excess_vs_qqq": -0.023699152219333077,
             "alignment_rate": 0.391304347826087
           },
           "60": {
-            "n": 16,
-            "avg_return": -0.0770570838044878,
-            "median_return": -0.08262564494592922,
+            "n": 19,
+            "avg_return": -0.07389883577771983,
+            "median_return": -0.08116555757209121,
             "avg_excess_vs_qqq": -0.07269984759262124,
-            "alignment_rate": 0.35714285714285715
+            "alignment_rate": 0.3333333333333333
           }
         },
         "clear": {
@@ -3461,9 +3503,9 @@
             "alignment_rate": 0.42857142857142855
           },
           "60": {
-            "n": 7,
-            "avg_return": -0.16438817366379752,
-            "median_return": -0.23739303178484106,
+            "n": 9,
+            "avg_return": -0.11568299578984509,
+            "median_return": -0.06765636253389395,
             "avg_excess_vs_qqq": -0.1488297468926472,
             "alignment_rate": 0.14285714285714285
           }
@@ -3546,16 +3588,16 @@
             "alignment_rate": 0.6666666666666666
           },
           "20": {
-            "n": 26,
-            "avg_return": -0.13110694198633505,
-            "median_return": -0.1656500475139766,
-            "avg_excess_vs_qqq": -0.09548194747234622,
+            "n": 27,
+            "avg_return": -0.12550415532706494,
+            "median_return": -0.15717158176943702,
+            "avg_excess_vs_qqq": -0.0919455790474445,
             "alignment_rate": 0.7142857142857143
           },
           "60": {
-            "n": 4,
-            "avg_return": -0.09697666782305323,
-            "median_return": -0.08630188496712748,
+            "n": 6,
+            "avg_return": -0.04638940295903935,
+            "median_return": 0.05478512676898839,
             "avg_excess_vs_qqq": -0.08433438318758305,
             "alignment_rate": 1.0
           }
@@ -3632,9 +3674,55 @@
       },
       "mature_learning": {
         "events_scanned": 336,
-        "mature20": 104,
-        "review_candidates": 78,
+        "mature20": 108,
+        "review_candidates": 80,
         "recent_reviews": [
+          {
+            "event_id": "880adf3e09e911f206b4:0:NVDA:0",
+            "author": "bogbog",
+            "symbol": "NVDA",
+            "published_at": "2026-11-20 10:39:00",
+            "title": "我们是NVDA粉丝，看到您也加仓了",
+            "url": "https://bbs.wenxuecity.com/cfzh/125786.html",
+            "attribution": "author_action",
+            "return_20": -0.19230078429024733,
+            "mae_20": -0.29198347602227137,
+            "mfe_20": 0.026761659582110964,
+            "excess_vs_qqq_20": -0.212469082104205,
+            "alignment_20": "not_aligned",
+            "review_tags": [
+              "direction_not_aligned",
+              "large_adverse_move",
+              "underperformed_qqq"
+            ],
+            "maturity": "mature20",
+            "attribution_confidence": "high",
+            "verification_status": "unverified_author_self_report",
+            "learning_eligible": false
+          },
+          {
+            "event_id": "b5b2d14d889750882dcd:0:NBIS:0",
+            "author": "bogbog",
+            "symbol": "NBIS",
+            "published_at": "2026-11-20 09:32:00",
+            "title": "我刚刚又加仓nbis, 哈哈",
+            "url": "https://bbs.wenxuecity.com/cfzh/125728.html",
+            "attribution": "author_action",
+            "return_20": -0.15424468278494818,
+            "mae_20": -0.312761316124341,
+            "mfe_20": 0.06262497727685878,
+            "excess_vs_qqq_20": -0.17441298059890586,
+            "alignment_20": "not_aligned",
+            "review_tags": [
+              "direction_not_aligned",
+              "large_adverse_move",
+              "underperformed_qqq"
+            ],
+            "maturity": "mature20",
+            "attribution_confidence": "high",
+            "verification_status": "unverified_author_self_report",
+            "learning_eligible": false
+          },
           {
             "event_id": "8d6f1a077a87d8e908d3:0:AMD:0",
             "author": "三心三意",
@@ -4029,48 +4117,6 @@
             "alignment_20": "aligned",
             "review_tags": [
               "large_adverse_move"
-            ],
-            "maturity": "mature20",
-            "attribution_confidence": "high",
-            "verification_status": "unverified_author_self_report",
-            "learning_eligible": false
-          },
-          {
-            "event_id": "cde418de8ca51ae45a2d:0:NFLX:0",
-            "author": "bogbog",
-            "symbol": "NFLX",
-            "published_at": "2026-11-06 07:37:00",
-            "title": "我刚刚又加仓NFLX, 我和我的NFLX",
-            "url": "https://bbs.wenxuecity.com/cfzh/120795.html",
-            "attribution": "author_action",
-            "return_20": -0.06066351025071837,
-            "mae_20": -0.10647706074257635,
-            "mfe_20": 0.019905186993991464,
-            "excess_vs_qqq_20": -0.041061303761882106,
-            "alignment_20": "not_aligned",
-            "review_tags": [
-              "direction_not_aligned"
-            ],
-            "maturity": "mature20",
-            "attribution_confidence": "high",
-            "verification_status": "unverified_author_self_report",
-            "learning_eligible": false
-          },
-          {
-            "event_id": "65617fc7cac62e510fae:0:NFLX:0",
-            "author": "bogbog",
-            "symbol": "NFLX",
-            "published_at": "2026-10-30 07:34:22",
-            "title": "NFLX我都想加仓了，如果到40-50，我一定加。",
-            "url": "https://bbs.wenxuecity.com/cfzh/118333.html",
-            "attribution": "author_action",
-            "return_20": -0.01897106576691332,
-            "mae_20": -0.09067523023261614,
-            "mfe_20": 0.08504818385761204,
-            "excess_vs_qqq_20": 0.017206781683522965,
-            "alignment_20": "not_aligned",
-            "review_tags": [
-              "direction_not_aligned"
             ],
             "maturity": "mature20",
             "attribution_confidence": "high",

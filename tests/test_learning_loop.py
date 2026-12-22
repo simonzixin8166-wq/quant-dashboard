@@ -428,6 +428,18 @@ assert "understanding_gap" in [i["kind"] for i in dc.build("2026-12-03", views_t
 assert dc.understanding([{"records": 0, "coverage": None}]) == {"status": "unavailable"}
 print("PASS daily check dc-0.2: benchmark-identical rows out of rates; backlog-only run is not an understanding gap")
 
+# dc-0.5 (daily improvement check 2026-12-22, lessons E-28): `calls` counts labels; the real request count and the
+# busy share come from the run's `http` field. Rows written before wxc-bot #145 have none -> unavailable, never 0.
+sd_h = sd_b[:-1] + [{**sd_b[-1], "calls": 13, "models": {"gemini-3.5-flash": 6, "gemini-3.8-flash": 6, "None": 1},
+                     "http": {"requests": 28, "failed": {"503": 16}}}]
+uh = dc.understanding(sd_h)
+assert uh["calls"] == 13 and uh["http"]["requests"] == 28 and uh["http"]["failed"] == {"503": 16}, uh
+assert uh["http"]["failed_share"] == 0.571 and "16/28" in uh["http"]["note_zh"], uh
+assert uh["labels_by_model"]["gemini-3.8-flash"] == 6, uh
+assert dc.understanding(sd_b)["http"] == {"status": "unavailable"} and dc.understanding(sd_b)["labels_by_model"] == {}
+assert dc.understanding(sd_b[:-1] + [{**sd_b[-1], "http": {"requests": 0}}])["http"] == {"status": "unavailable"}
+print("PASS daily check dc-0.5: real HTTP requests and busy share reported apart from label calls; old rows unavailable")
+
 # fsc-1.2-shadow in the daily check (Owner 2026-12-18): eligible-only 修复候选, forward from 12/18, recalculation apart
 fwd_s = ([{"group": "genuine_forward", "h": 20, "decision": "修复候选", "symbol": "AMD", "eligible": True, "hit": i < 12,
            "session": "2026-11-02", "matures_on": "2026-12-01"} for i in range(23)]
@@ -483,7 +495,7 @@ assert dc.sma_gaps({"2026-01-01": 1.0}, ["2026-01-01"]) == {"2026-01-01": None} 
 with tempfile.TemporaryDirectory() as d:
     dc.write(cf, Path(d))
     row = json.loads((Path(d) / "daily_check_log.jsonl").read_text(encoding="utf-8").splitlines()[0])
-    assert row["falsifiers"] == {"fired": 1, "near": 1} and row["version"] == "dc-0.4", row
+    assert row["falsifiers"] == {"fired": 1, "near": 1} and row["version"] == dc.VERSION, row
 print("PASS daily check dc-0.3: falsifier watch (200-day average fired/near, outcome-restating, manual real yield)")
 
 # ------------------------------------------------------------------ experience memory shadow arm (design 2026-12-14 §4)

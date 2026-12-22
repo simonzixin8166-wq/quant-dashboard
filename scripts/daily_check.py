@@ -34,9 +34,10 @@ ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "research" / "archive"
 OUT_DIR = ROOT / "research" / "learning_loop"
 CONTRACT_V11 = ROOT / "config" / "forward_scoring_contract_v1_1.json"
-VERSION = "dc-0.4"   # 0.2 (12/18): benchmark-identical symbols out of forward rates; understanding from the last labelling run
+VERSION = "dc-0.5"   # 0.2 (12/18): benchmark-identical symbols out of forward rates; understanding from the last labelling run
 #                      0.3 (12/19): falsifier watch — each open view's stated invalidation re-checked from closes
 #                      0.4 (12/20): sample pace — independent 20-session views vs pass_gate_v1 A, computed from the rules
+#                      0.5 (12/22): understanding reports real HTTP requests / busy share and labels per model (E-28)
 MIN_N = 20
 EARLY_WARN_PP = 3.0          # an open view already this far against its direction gets an early warning (descriptive)
 TREND_DROP_PP = 10.0         # recent 20-session hit rate this much below the all-time rate -> issue
@@ -286,6 +287,17 @@ def forward_trend(fwd: list, session: str, sessions: list, excluded: set | None 
 
 # ------------------------------------------------------------------------------------------------ 4. understanding
 
+def _http(run: dict) -> dict:
+    """Actual requests and failures of one run (wxc-bot #145, from 2026-12-21). Older rows: unavailable, never 0."""
+    h = run.get("http")
+    if not isinstance(h, dict) or not h.get("requests"):
+        return {"status": "unavailable"}
+    failed = {str(k): int(v) for k, v in (h.get("failed") or {}).items()}
+    n, bad = int(h["requests"]), sum(failed.values())
+    return {"requests": n, "failed": failed, "failed_share": round(bad / n, 3),
+            "note_zh": f"实际请求 {n} 次，其中失败 {bad} 次（{bad}/{n}）"}
+
+
 def understanding(shadow_daily: list) -> dict:
     """Coverage comes from the newest run that had new records to label. A run with no new records (e.g. only the
     October backlog, 12/17 23:37Z: records 0, coverage null) is not a gap; quota stop and backlog come from the
@@ -301,6 +313,8 @@ def understanding(shadow_daily: list) -> dict:
             "coverage": d.get("coverage"),
             "quota_stop": last.get("quota_stop") or d.get("quota_stop"), "ce4_fallback": d.get("ce4_fallback"),
             "calls": last.get("calls"),
+            # E-28: `calls` counts labels, not requests; a busy server makes one label send up to four requests
+            "http": _http(last), "labels_by_model": last.get("models") or {},
             "backlog_remaining": (last.get("backfill") or {}).get("remaining"),
             "agree_with_old_method": {"both_pairs": both, "direction_agree": agree,
                                       "rate": round(agree / both, 3) if both else None}}

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-19T01:12:12.285861+00:00",
+  "generated_at": "2026-12-22T03:16:25.656500+00:00",
   "records": [
     {
       "schema_version": "1.0",
@@ -4456,6 +4456,84 @@
       ],
       "generated_at": "2026-12-19T01:12:12.285861+00:00",
       "snapshot_id": "65ff87308238ef69400c4633c1ade9dcb5e40af461a64d951801cc178c8eb01a"
+    },
+    {
+      "schema_version": "1.0",
+      "window": {
+        "definition": "current persistent Source Store keys minus previous successful funnel-state keys",
+        "previous_key_count": 5471,
+        "current_key_count": 5512
+      },
+      "status": "ok",
+      "new_sources_total": 41,
+      "terminal_reason_counts": {
+        "backfill": 0,
+        "rekeyed_duplicate": 0,
+        "identity_ambiguous": 0,
+        "late_discovery": 0,
+        "admission_integrity_rejected": 37,
+        "no_operations": 3,
+        "operation_missing_symbol": 0,
+        "no_testable_proposition": 1,
+        "testable_rule_without_registry_rule": 0,
+        "rule_formed": 0,
+        "reason_not_recorded": 0
+      },
+      "terminal_reason_share": {
+        "backfill": 0.0,
+        "rekeyed_duplicate": 0.0,
+        "identity_ambiguous": 0.0,
+        "late_discovery": 0.0,
+        "admission_integrity_rejected": 0.9024390243902439,
+        "no_operations": 0.07317073170731707,
+        "operation_missing_symbol": 0.0,
+        "no_testable_proposition": 0.024390243902439025,
+        "testable_rule_without_registry_rule": 0.0,
+        "rule_formed": 0.0,
+        "reason_not_recorded": 0.0
+      },
+      "conservation": {
+        "terminal_total": 41,
+        "expected_total": 41,
+        "pass": true
+      },
+      "downstream_counts": {
+        "admission_sources_with_operations": {
+          "genuine_forward": {
+            "sources": 4,
+            "sources_with_operations": 1
+          },
+          "timestamp_unverified": {
+            "sources": 37,
+            "sources_with_operations": 0
+          }
+        },
+        "no_operations_context_split": {
+          "with_symbols_or_topics": 3,
+          "without_symbols_or_topics": 0
+        },
+        "operations_total": 1,
+        "propositions_total": 152,
+        "new_forward_rules_total": 0,
+        "independent_authors": 0,
+        "largest_author_rule_count": 0,
+        "largest_author_rule_share": null,
+        "cumulative_forward_rules": 3,
+        "cumulative_forward_authors": 1,
+        "cumulative_largest_author_rule_share": 1.0
+      },
+      "low_confidence_genuine_forward_sources": {
+        "new": 0,
+        "cumulative": 88,
+        "review_required": false
+      },
+      "guardrails": [
+        "Diagnostic only; this artifact is never a Promotion, Readiness, Planner, Agent, or trading input.",
+        "Source-level terminal reasons conserve new source identities; downstream counts are intentionally non-conserving.",
+        "No realized performance or outcome fields are read by this funnel."
+      ],
+      "generated_at": "2026-12-22T03:16:25.656500+00:00",
+      "snapshot_id": "5dd642253bc63c268b4342f97a3b26b229904f47c0d26512a3225344c1b40c35"
     }
   ]
 }

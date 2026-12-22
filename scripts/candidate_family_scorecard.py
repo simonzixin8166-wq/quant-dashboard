@@ -26,7 +26,7 @@ except ModuleNotFoundError:
 ROOT=Path(__file__).resolve().parents[1]
 EVENTS=ROOT/"research"/"events"/"candidate_event_scores_v1.json"
 OUT=ROOT/"research"/"reports"/"candidate_family_scorecards.json"
-PUBLIC=ROOT/"docs"/"research"/"candidate_family_scorecard_status.json"
+PUBLIC=ROOT/"research"/"backend"/"candidate_family_scorecard_status.json"
 VERSION="1.0"
 
 def load(path,default):

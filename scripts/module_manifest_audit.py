@@ -256,7 +256,7 @@ def frozen():
         return {"artifacts": [], "unfreeze_due": False}
     fwd = {}
     try:
-        fwd = json.loads((RES / "candidate_forward_status.json").read_text(encoding="utf-8")).get("counts") or {}
+        fwd = json.loads((ROOT / "research" / "backend" / "candidate_forward_status.json").read_text(encoding="utf-8")).get("counts") or {}
     except Exception:
         pass
     return {"artifacts": sorted(m["artifact"] for m in reg.get("modules") or []), "frozen_at": reg.get("frozen_at"),

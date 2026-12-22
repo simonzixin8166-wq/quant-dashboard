@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/"docs"/"research"/"autonomous_intelligence_status.json"
+OUT=ROOT/"research"/"backend"/"autonomous_intelligence_status.json"
 
 def load(rel,default):
     try:return json.loads((ROOT/rel).read_text(encoding="utf-8"))
@@ -27,10 +27,10 @@ def build():
     cand=load("docs/research/candidate_rule_status.json",{})
     parameter_queue=load("docs/research/candidate_parameter_queue.json",{})
     replay=load("docs/research/candidate_rule_replay.json",{})
-    forward=load("docs/research/candidate_forward_status.json",{})
-    candidate_score=load("docs/research/candidate_eventscore_status.json",{})
-    candidate_family=load("docs/research/candidate_family_scorecard_status.json",{})
-    candidate_promotion=load("docs/research/candidate_evidence_promotion_status.json",{})
+    forward=load("research/backend/candidate_forward_status.json",{})
+    candidate_score=load("research/backend/candidate_eventscore_status.json",{})
+    candidate_family=load("research/backend/candidate_family_scorecard_status.json",{})
+    candidate_promotion=load("research/backend/candidate_evidence_promotion_status.json",{})
     evidence=load("docs/research/evidence_status.json",{})
     system=load("docs/research/system_status.json",{})
     signal=load("docs/research/signal_governance.json",{})

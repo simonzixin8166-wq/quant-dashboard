@@ -34,7 +34,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import trading_calendar as tc  # noqa: E402
 
-VERSION = "em-0.1"
+VERSION = "em-0.2"   # 0.2 (12/23): n counts independent (non-overlapping) windows everywhere, not overlapping daily rows;
+#                      memory:self reads the ledger learning_loop.score really writes (view_id, matured_on)
+MERGE_SESSIONS = 10            # pass_gate_v1 §2: same topic and direction within 10 sessions is one view
 MIN_N = 20                     # pass_gate_v1 §5: fewer than 20 matured -> count only
 ARCHIVE = ROOT / "research" / "archive"
 EVENTS = ROOT / "research" / "macro_events" / "event_outcome_records"
@@ -82,6 +84,17 @@ def summarise(rets: list, ups: int, last: str) -> dict:
     return out
 
 
+def independent(rows: list, start: str, end: str, key=lambda r: None) -> list:
+    """Rows whose [start, end] windows do not overlap, per key, oldest first. Daily rows with a 20-session outcome
+    share up to 19 of 20 sessions: on 12/22 "SPY up 3/23" was two market stretches, shown with a 23-sample interval."""
+    out, busy = [], {}
+    for r in sorted((r for r in rows if r.get(start) and r.get(end)), key=lambda r: (r[start], r[end], str(key(r)))):
+        if r[start] >= busy.get(key(r), ""):
+            out.append(r)
+            busy[key(r)] = r[end]
+    return out
+
+
 # ------------------------------------------------------------------------------------------------ sources
 
 def macro_items(session: str) -> list:
@@ -101,11 +114,13 @@ def macro_items(session: str) -> list:
     if len(match) < MIN_N:
         short = "|".join(key.split("|")[:2])
         match, level, key = [r for r in rows if "|".join(r.get("regime_key", "").split("|")[:2]) == short], "rates_real_yield", short
+    raw, match = len(match), independent(match, "as_of", "horizon_end")
     rets = [r["spy_return_pct"] for r in match]
     s = summarise(rets, sum(1 for x in rets if x > 0), max((r["horizon_end"] for r in match), default=None))
     what = ("宏观状态与今天相同" if level == "full" else "利率和实际利率状态与今天相同") + f"（{key}）时，之后 20 个交易日 SPY 的表现"
     return [{"id": f"memory:macro:{key}:20", "kind": "genuine_forward", "match": level, "what_zh": what,
-             "regime_as_of": cur["as_of"], "note_overlap_zh": "相邻交易日的观察期重叠，样本不完全独立", **s}]
+             "regime_as_of": cur["as_of"], "overlapping_rows": raw,
+             "note_overlap_zh": "n 只数互不重叠的观察期；重叠的逐日记录不算新证据", **s}]
 
 
 def expectations() -> dict:
@@ -133,7 +148,7 @@ EXPECT_ZH = {"underperform_qqq": "预期跑输 QQQ", "outperform_qqq": "预期�
 
 def fwd_items(session: str) -> list:
     """Semiconductor names in the daily forward ledger: 20-session hit by decision bucket (genuine forward only).
-    A name stays in a bucket for many days, so rows overlap; the item gives the number of distinct names too."""
+    A name stays in a bucket for many days, so only non-overlapping windows per name count."""
     by, exp = {}, expectations()
     for r in read_jsonl(ARCHIVE / "forward_outcomes.jsonl"):
         if (r.get("group") != "genuine_forward" or r.get("h") != 20 or r.get("symbol") not in SEMIS
@@ -142,7 +157,9 @@ def fwd_items(session: str) -> list:
         by.setdefault(r.get("decision") or "?", []).append(r)
     out = []
     for dec in sorted(by):
-        rows = by[dec]
+        raw, rows = by[dec], independent(by[dec], "session", "matures_on", key=lambda r: r["symbol"])
+        if not rows:
+            continue
         rets = [100 * (r.get("excess_vs_qqq") or 0) for r in rows]
         s = summarise(rets, sum(1 for r in rows if r["hit"]), max(r["matures_on"] for r in rows))
         if "up" in s:   # for this source "up" means the bucket's call was right
@@ -152,7 +169,8 @@ def fwd_items(session: str) -> list:
         out.append({"id": f"memory:fwd:semis:{dec}:20", "kind": "genuine_forward",
                     "what_zh": f"半导体个股被系统归为「{dec}」（{e}）后，20 个交易日这个预期对了几次",
                     "distinct_symbols": len({r["symbol"] for r in rows}),
-                    "note_overlap_zh": "同一只股票连续多天计入，样本不独立", **s})
+                    "overlapping_rows": len(raw),
+                    "note_overlap_zh": "n 按每只股票互不重叠的观察期计；同一时期的几只半导体仍会同涨同跌", **s})
     return out
 
 
@@ -177,12 +195,22 @@ def event_items(session: str) -> list:
 
 
 def self_items(session: str, topic: str) -> list:
-    """The system's own matured views on this topic (from 2027-01-11 on); empty until then."""
-    rows = [r for r in read_jsonl(ARCHIVE / "system_view_outcomes.jsonl")
-            if r.get("topic") == topic and r.get("hit") is not None and (r.get("matures_on") or "9") <= session]
+    """The system's own matured views on this topic (from 2027-01-11 on); empty until then. Outcome rows carry only
+    view_id and matured_on (learning_loop.score), so topic, direction and session come from the views ledger.
+    Repeats within MERGE_SESSIONS count once and restated views never count, as in pass_gate_v1 §2."""
+    views = {v["view_id"]: v for v in read_jsonl(ARCHIVE / "system_views.jsonl") if v.get("topic") == topic}
+    got = sorted(((views[r["view_id"]], r) for r in read_jsonl(ARCHIVE / "system_view_outcomes.jsonl")
+                  if r.get("view_id") in views and r.get("status") == "matured" and not r.get("restated")
+                  and r.get("attested_forward") and (r.get("matured_on") or "9") <= session), key=lambda x: x[0]["session"])
+    rows, last = [], {}
+    for v, r in got:
+        prev = last.get(v["direction"])
+        if prev is None or len(tc.sessions_between(prev, v["session"])) >= MERGE_SESSIONS:
+            rows.append(r)
+        last[v["direction"]] = v["session"]
     if not rows:
         return []
-    s = summarise([0.0] * len(rows), sum(1 for r in rows if r["hit"]), max(r["matures_on"] for r in rows))
+    s = summarise([0.0] * len(rows), sum(1 for r in rows if r["hit"]), max(r["matured_on"] for r in rows))
     for k in ("mean_return_pct",):
         s.pop(k, None)
     if "up" in s:

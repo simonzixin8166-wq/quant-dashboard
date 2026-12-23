@@ -297,6 +297,9 @@ def restated(view: dict, ctx: dict) -> bool:
     return view["direction"] == crowd
 
 
+# Google's changelog (2026-10-08): gemini-3.5-flash is deprecated and its requests are routed to gemini-3.6-flash, so the
+# requested model is not proof of who answered. Every view records the name the response itself gives (None if absent).
+SERVED = {"model": None}
 BUSY_RETRY_WAIT = 45          # seconds; a 5xx is the server being busy, not a used call
 
 
@@ -313,6 +316,7 @@ def call_gemini(prompt: str, key: str, post=None, sleep=None):
 
 
 def _call_once(prompt: str, key: str, post):
+    SERVED["model"] = None
     try:
         code, body = post(ENDPOINT, {"model": MODEL, "input": [{"type": "text", "text": prompt}]},
                           {"x-goog-api-key": key, "Content-Type": "application/json"})
@@ -320,6 +324,7 @@ def _call_once(prompt: str, key: str, post):
         return None, type(e).__name__
     if code != 200:
         return None, code
+    SERVED["model"] = (body.get("model") or body.get("modelVersion")) if isinstance(body, dict) else None
     texts = []
 
     def walk(x):
@@ -378,7 +383,7 @@ def scored_as_zh(t: dict, direction: str, matures_on: str) -> str:
 
 
 def view_row(session: str, topic: str, view: dict, ctx: dict, contract_hash: str, prompt: str, now_utc: datetime,
-             model: str | None) -> dict:
+             model: str | None, served: str | None = None) -> dict:
     t = TOPICS[topic]
     sess = date.fromisoformat(session)
     row = {
@@ -395,7 +400,7 @@ def view_row(session: str, topic: str, view: dict, ctx: dict, contract_hash: str
         "captured_at": now_utc.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "attested_forward": now_utc < next_open_utc(sess),
         "contract_hash": contract_hash, "prompt_sha": sha(prompt.encode())[:16], "input_sha": sha(ctx)[:16],
-        "model": model, "engine": VERSION, "production_use": False,
+        "model": model, "model_served": served, "engine": VERSION, "production_use": False,
     }
     row["row_sha"] = sha({k: v for k, v in row.items() if k != "row_sha"})[:16]
     return row
@@ -517,7 +522,8 @@ def memory_shadow(session: str, status: dict, ctxs: dict, contract: dict, chash:
         if st != 200:
             out["skipped"].append({"topic": t, "reason_zh": f"Gemini 返回 {st}，影子停止"}); break
         v = validate_memory(ans, contract, evidence_ids(ctx), {i.get("id") for i in items if i.get("id")})
-        row = view_row(session, t, v, ctx, chash, pr, datetime.now(timezone.utc), MODEL)
+        row = view_row(session, t, v, ctx, chash, pr, datetime.now(timezone.utc), MODEL,
+                       SERVED["model"])
         row["view_id"] = sha(f"{session}|{t}|{chash}|memory")[:20]
         row.update(arm="memory_shadow", memory_sha=snap["sha256"], memory_version=snap.get("version"),
                    main_view_id=w.get("view_id"), counted_by_pass_gate=False)
@@ -606,7 +612,7 @@ def main(argv=None) -> int:
                         status["skipped_reason_zh"] = f"Gemini 返回 {st}，今天停止（不补写）"
                         break
                     row = view_row(session, p["topic"], validate(ans, contract, evidence_ids(ctx)), ctx, chash, pr,
-                                   datetime.now(timezone.utc), MODEL)
+                                   datetime.now(timezone.utc), MODEL, SERVED["model"])
                     views.append(row)
                     status["written"].append({"topic": p["topic"], "decision": row["decision"], "view_id": row["view_id"]})
                     with VIEWS.open("a", encoding="utf-8") as f:

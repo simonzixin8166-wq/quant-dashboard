@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "research" / "archive"
 OUT_DIR = ROOT / "research" / "learning_loop"
 CONTRACT_V11 = ROOT / "config" / "forward_scoring_contract_v1_1.json"
-VERSION = "dc-0.6"   # 0.2 (12/18): benchmark-identical symbols out of forward rates; understanding from the last labelling run
+VERSION = "dc-0.7"   # 0.2 (12/18): benchmark-identical symbols out of forward rates; understanding from the last labelling run
 #                      0.3 (12/19): falsifier watch — each open view's stated invalidation re-checked from closes
 #                      0.4 (12/20): sample pace — independent 20-session views vs pass_gate_v1 A, computed from the rules
 #                      0.5 (12/22): understanding reports real HTTP requests / busy share and labels per model (E-28)
@@ -42,6 +42,9 @@ VERSION = "dc-0.6"   # 0.2 (12/18): benchmark-identical symbols out of forward r
 #                                   invalidation_zh restate the scoring rule and forbids other conditions, so the issue
 #                                   fired on every view and asked for what the prompt forbids. The early signal is the
 #                                   interim early_warning above; outcome-only views are counted, not raised as an issue.
+#                      0.7 (12/23): each forward bucket is compared with the naive call (same expected direction for every
+#                                   name in the same ledger) and shows non-overlapping windows; a low hit rate that only
+#                                   equals the naive one is the market, not evidence against the rule.
 MIN_N = 20
 EARLY_WARN_PP = 3.0          # an open view already this far against its direction gets an early warning (descriptive)
 TREND_DROP_PP = 10.0         # recent 20-session hit rate this much below the all-time rate -> issue
@@ -273,10 +276,40 @@ def benchmark_identical(path: Path = CONTRACT_V11) -> set:
         return {"QQQ", "QQQM"}
 
 
+EXPECT = {"等待修复": "under", "修复候选": "over", "高位观察": "under"}   # fsc-1.1 classes (0 excess: excluded symbols only)
+
+
+def naive(rows: list, base: list, bucket: str) -> dict:
+    """What the bucket's own direction would score without any selection.
+    pooled   = share of ALL genuine rows (every decision, every scored name, same maturity window) going that way;
+    same_day = for each bucket row, that share among the OTHER decisions' names on the same session, averaged.
+    Descriptive: leveraged and broad ETFs are in the ledger, so neither is a clean skill test."""
+    ok = [r for r in base if r.get("excess_vs_qqq") is not None]
+    if len(ok) < MIN_N or not rows:
+        return {"status": "unavailable"}
+    way = (lambda r: r["excess_vs_qqq"] < 0) if EXPECT[bucket] == "under" else (lambda r: r["excess_vs_qqq"] > 0)
+    by = {}
+    for r in ok:
+        by.setdefault(r.get("session"), []).append(r)
+    peers = [[way(p) for p in by.get(r.get("session"), []) if p.get("decision") != bucket] for r in rows]
+    peers = [sum(p) / len(p) for p in peers if p]
+    k, last = [], {}
+    for r in sorted((r for r in rows if r.get("session")), key=lambda r: r["session"]):
+        if r["session"] >= last.get(r["symbol"], ""):
+            k.append(r)
+            last[r["symbol"]] = r["matures_on"]
+    return {"pooled": {"n": len(ok), "hits": sum(map(way, ok)), "rate": round(sum(map(way, ok)) / len(ok), 3)},
+            "same_day_peers": {"rows": len(peers), "rate": round(sum(peers) / len(peers), 3) if peers else None},
+            "independent_windows": {"n": len(k), "hits": sum(r["hit"] for r in k)},
+            "note_zh": "对照：同期不挑选、全部按这个方向猜的命中率。逐日记录互相重叠，上面的 95% 区间偏窄；独立观察期个数见 independent_windows"}
+
+
 def forward_trend(fwd: list, session: str, sessions: list, excluded: set | None = None) -> dict:
     recent_from = sessions[-ROLL] if len(sessions) >= ROLL else (sessions[0] if sessions else session)
     excluded = benchmark_identical() if excluded is None else excluded
     out = {}
+    base = [r for r in fwd if r.get("group") == "genuine_forward" and r.get("h") == 20 and r.get("status", "matured") == "matured"
+            and r.get("matures_on", "9") <= session and r.get("symbol") not in excluded]
     for b in BUCKETS:
         rows = [r for r in fwd if r.get("group") == "genuine_forward" and r.get("h") == 20 and r.get("decision") == b
                 and r.get("hit") in (True, False) and r.get("matures_on", "9") <= session
@@ -286,7 +319,8 @@ def forward_trend(fwd: list, session: str, sessions: list, excluded: set | None 
         all_, last = rate(sum(r["hit"] for r in rows), len(rows)), rate(sum(r["hit"] for r in rec), len(rec))
         drop = (all_.get("rate") is not None and last.get("rate") is not None
                 and 100 * (all_["rate"] - last["rate"]) >= TREND_DROP_PP)
-        out[b] = {"all": all_, "last_20_sessions": last, "matured_today": len(today), "deteriorating": drop}
+        out[b] = {"all": all_, "last_20_sessions": last, "matured_today": len(today), "deteriorating": drop,
+                  "naive": naive(rows, base, b)}
         if b == SHADOW_BUCKET:
             # fsc-1.2-shadow (Owner 2026-12-18): only eligible rows keep a prediction; forward = observed from the start
             el = [r for r in rows if r.get("eligible") is True]
@@ -372,7 +406,13 @@ def issues(ov: list, dv: dict, ft: dict, un: dict, fw: list | None = None, views
                               f"（{x['last_20_sessions']['hits']}/{x['last_20_sessions']['n']}），"
                               f"低于累计 {x['all']['rate']:.0%}（{x['all']['hits']}/{x['all']['n']}）。"})
         a = x["all"]
-        if a.get("rate") is not None and a["rate"] < WEAK_RATE and a["ci95"][1] < 0.5:
+        nv = ((x.get("naive") or {}).get("pooled") or {}).get("rate")
+        weak = a.get("rate") is not None and a["rate"] < WEAK_RATE and a["ci95"][1] < 0.5
+        if weak and nv is not None and nv <= a["ci95"][1]:
+            out.append({"kind": "forward_bucket_like_market", "severity": "watch",
+                        "zh": f"前瞻「{b}」20 天到期对了 {a['hits']}/{a['n']} = {a['rate']:.0%}，看着低，但同期不挑选、全部按同一方向猜"
+                              f"也只有 {nv:.0%}：主要是行情所致，还不能说明这条规则差，也不能说明它有用。只记录。"})
+        elif weak:
             out.append({"kind": "forward_weak_bucket", "severity": "owner_review",
                         "zh": f"前瞻「{b}」一直不准：20 天到期只对了 {a['hits']}/{a['n']} = {a['rate']:.0%}"
                               f"（95% 区间 {a['ci95'][0]:.0%}–{a['ci95'][1]:.0%}）。这类判断的规则要复查，改规则需 Owner 批准。"})

@@ -1,48 +1,48 @@
 {
   "version": "6.12.1",
-  "generated_at": "2026-12-23T15:53:56.301100+00:00",
+  "generated_at": "2026-12-23T21:28:47.674050+00:00",
   "mode": "shadow_research_only",
   "playbooks": {
     "CP-01": {
       "state": "forward_supportive",
       "forward_provenance": "forward_out_of_sample",
       "replay_provenance": "historical_replay_post_rule_design",
-      "trigger_records": 68,
-      "mature5": 57,
-      "mature20": 23,
+      "trigger_records": 69,
+      "mature5": 60,
+      "mature20": 26,
       "mature60": 0,
-      "aligned_rate5": 0.5964912280701754,
-      "aligned_rate20": 0.6086956521739131,
+      "aligned_rate5": 0.6166666666666667,
+      "aligned_rate20": 0.6538461538461539,
       "aligned_rate60": null,
       "baseline_mismatch": 0,
       "timing_uncertain": 0,
       "replay_effective_n20": 152,
-      "replay_aligned_rate20": 0.6215534446062572,
+      "replay_aligned_rate20": 0.6225498626773988,
       "attribution": [],
       "by_state_detail": {
         "tier1": {
-          "trigger_records": 56,
+          "trigger_records": 57,
           "late_detected": 0,
           "timing_uncertain": 0,
           "baseline_mismatch": 0,
           "horizons": {
             "5": {
-              "mature": 46,
-              "aligned": 25,
+              "mature": 48,
+              "aligned": 27,
               "not_aligned": 21,
-              "pending": 10
+              "pending": 9
             },
             "20": {
-              "mature": 20,
-              "aligned": 11,
+              "mature": 22,
+              "aligned": 13,
               "not_aligned": 9,
-              "pending": 36
+              "pending": 35
             },
             "60": {
               "mature": 0,
               "aligned": 0,
               "not_aligned": 0,
-              "pending": 56
+              "pending": 57
             }
           }
         },
@@ -53,16 +53,16 @@
           "baseline_mismatch": 0,
           "horizons": {
             "5": {
-              "mature": 11,
-              "aligned": 9,
+              "mature": 12,
+              "aligned": 10,
               "not_aligned": 2,
-              "pending": 1
+              "pending": 0
             },
             "20": {
-              "mature": 3,
-              "aligned": 3,
+              "mature": 4,
+              "aligned": 4,
               "not_aligned": 0,
-              "pending": 9
+              "pending": 8
             },
             "60": {
               "mature": 0,
@@ -78,12 +78,12 @@
       "state": "forward_challenging",
       "forward_provenance": "forward_out_of_sample",
       "replay_provenance": "historical_replay_post_rule_design",
-      "trigger_records": 23,
+      "trigger_records": 24,
       "mature5": 21,
-      "mature20": 15,
+      "mature20": 16,
       "mature60": 0,
       "aligned_rate5": 0.3333333333333333,
-      "aligned_rate20": 0.3333333333333333,
+      "aligned_rate20": 0.3125,
       "aligned_rate60": null,
       "baseline_mismatch": 0,
       "timing_uncertain": 2,
@@ -99,13 +99,19 @@
         {
           "tag": "forward_direction_challenging",
           "severity": "review",
-          "evidence_n": 15,
+          "evidence_n": 16,
           "hypothesis": "20日 Forward 方向一致率偏低；需要检查触发条件是否过宽、状态持续时间或环境依赖。"
+        },
+        {
+          "tag": "replay_forward_divergence",
+          "severity": "review",
+          "evidence_n": 16,
+          "hypothesis": "Forward 与历史 Replay 的20日方向一致率出现明显偏离；优先检查市场环境差异、样本聚类与状态定义，不自动改阈值。"
         }
       ],
       "by_state_detail": {
         "full_restore": {
-          "trigger_records": 3,
+          "trigger_records": 4,
           "late_detected": 0,
           "timing_uncertain": 0,
           "baseline_mismatch": 0,
@@ -114,19 +120,19 @@
               "mature": 2,
               "aligned": 0,
               "not_aligned": 2,
-              "pending": 1
+              "pending": 2
             },
             "20": {
               "mature": 2,
               "aligned": 0,
               "not_aligned": 2,
-              "pending": 1
+              "pending": 2
             },
             "60": {
               "mature": 0,
               "aligned": 0,
               "not_aligned": 0,
-              "pending": 3
+              "pending": 4
             }
           }
         },
@@ -221,10 +227,10 @@
               "pending": 0
             },
             "20": {
-              "mature": 6,
+              "mature": 7,
               "aligned": 2,
-              "not_aligned": 4,
-              "pending": 5
+              "not_aligned": 5,
+              "pending": 4
             },
             "60": {
               "mature": 0,
@@ -328,7 +334,8 @@
       "state": "shadow_candidate",
       "reason_tags": [
         "late_detection_timing",
-        "forward_direction_challenging"
+        "forward_direction_challenging",
+        "replay_forward_divergence"
       ],
       "proposal_scope": "diagnostic_only",
       "allowed_actions": [
@@ -372,12 +379,12 @@
   "counts": {
     "playbooks": 3,
     "challenger_candidates": 2,
-    "forward_mature20": 76,
+    "forward_mature20": 80,
     "forward_mature60": 0,
-    "attribution_reviews": 4
+    "attribution_reviews": 5
   },
   "change_log": {
-    "previous_generated_at": "2026-12-22T21:29:29.333211+00:00",
+    "previous_generated_at": "2026-12-23T15:53:56.301100+00:00",
     "stateless_recompute": true,
     "automatic_promotion": false
   },

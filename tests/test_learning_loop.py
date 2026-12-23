@@ -256,17 +256,20 @@ with tempfile.TemporaryDirectory() as d:
           [{"as_of": "2026-12-01", "regime_key": key}, {"as_of": "2026-12-20", "regime_key": "RISING|RISING|X|X|X|X"}])
     # 25 matured on or before 12/11 with the same rates|real-yield prefix (other parts differ), 5 maturing later
     macro = [{"horizon_sessions": 20, "regime_key": "STABLE|STABLE|NORMALIZING|HOT|NEUTRAL|NEUTRAL",
-              "horizon_end": f"2026-11-{10 + i:02d}", "spy_return_pct": (1.0 if i % 5 else -2.0)} for i in range(20)]
-    macro += [{"horizon_sessions": 20, "regime_key": key, "horizon_end": "2026-12-11", "spy_return_pct": 0.5}] * 5
+              "as_of": f"2024-{1 + i // 2:02d}-{1 + 14 * (i % 2):02d}", "horizon_end": f"2024-{1 + i // 2:02d}-{14 + 14 * (i % 2):02d}",
+              "spy_return_pct": (1.0 if i % 5 else -2.0)} for i in range(20)]
+    macro += [{"horizon_sessions": 20, "regime_key": key, "as_of": "2026-11-12", "horizon_end": "2026-12-11", "spy_return_pct": 0.5}] * 5
     macro += [{"horizon_sessions": 20, "regime_key": key, "horizon_end": "2026-12-15", "spy_return_pct": 9.9}] * 5
     macro += [{"horizon_sessions": 5, "regime_key": key, "horizon_end": "2026-12-01", "spy_return_pct": 9.9}] * 30
     write(em.ARCHIVE / "macro_regime_outcomes.jsonl", macro)
     fwd = [{"group": "genuine_forward", "h": 20, "symbol": "NVDA", "decision": "等待修复", "hit": i < 15,
-            "excess_vs_qqq": -0.02, "matures_on": "2026-12-01"} for i in range(21)]
+            "excess_vs_qqq": -0.02, "session": f"{2024 + i // 12}-{1 + i % 12:02d}-01",
+            "matures_on": f"{2024 + i // 12}-{1 + i % 12:02d}-28"} for i in range(21)]
+    fwd += [{**fwd[0], "session": f"2024-01-{2 + i:02d}", "matures_on": "2024-01-30"} for i in range(19)]    # overlapping
     fwd += [{"group": "genuine_forward", "h": 20, "symbol": "AMD", "decision": "修复候选", "hit": True,
-             "excess_vs_qqq": 0.03, "matures_on": "2026-12-01"}] * 3
+             "excess_vs_qqq": 0.03, "session": f"2026-0{i}-01", "matures_on": f"2026-0{i}-28"} for i in (1, 2, 3)]
     fwd += [{"group": "genuine_forward", "h": 20, "symbol": "AMD", "decision": "修复候选", "hit": False,
-             "excess_vs_qqq": -0.03, "matures_on": "2026-12-30"}] * 40           # not matured yet at 12/11
+             "excess_vs_qqq": -0.03, "session": "2026-12-01", "matures_on": "2026-12-30"}] * 40           # not matured yet at 12/11
     fwd += [{"group": "promoted", "h": 20, "symbol": "NVDA", "decision": "等待修复", "hit": False,
              "matures_on": "2026-12-01"}] * 9                                       # not genuine forward
     fwd += [{"group": "genuine_forward", "h": 20, "symbol": "AAPL", "decision": "等待修复", "hit": False,
@@ -286,11 +289,11 @@ with tempfile.TemporaryDirectory() as d:
     m = t["nasdaq"][0]
     # look-ahead: the 12/20 observation and outcomes ending after 12/11 are not used; 5-session rows ignored
     assert m["regime_as_of"] == "2026-12-01" and m["latest_matured"] == "2026-12-11", m
-    assert m["match"] == "rates_real_yield" and m["n"] == 25 and m["up"] == 21, m   # full key had 5 < 20 -> fallback
+    assert m["match"] == "rates_real_yield" and m["n"] == 21 and m["overlapping_rows"] == 25 and m["up"] == 17, m   # full key had 5 < 20 -> fallback
     assert 0 < m["up_rate_ci95"][0] < m["up_rate"] < m["up_rate_ci95"][1] < 1, m
     semis = {i["id"]: i for i in t["ai_semis"]}
     w = semis["memory:fwd:semis:等待修复:20"]
-    assert w["n"] == 21 and w["hit"] == 15 and w["distinct_symbols"] == 1, w          # promoted, AAPL, non-bool excluded
+    assert w["n"] == 21 and w["overlapping_rows"] == 40 and w["hit"] == 15 and w["distinct_symbols"] == 1, w          # promoted, AAPL, non-bool excluded
     r = semis["memory:fwd:semis:修复候选:20"]
     assert r["n"] == 3 and "hit" not in r and "hit_rate" not in r and "样本不足" in r["note_zh"], r   # count only
     ev = t["rates_tech"][-1]
@@ -301,10 +304,21 @@ with tempfile.TemporaryDirectory() as d:
     print("PASS experience memory: matured-before-session only, fallback match, count-only below 20, deterministic")
 
     # system's own matured views feed memory:self once they exist (from 2027-01-11)
+    # rows come from learning_loop.score itself: em-0.1 read "topic"/"matures_on", which the scorer never writes
+    import learning_loop as ll_s
+    def gv(i, sess, md, **k):
+        return {"view_id": i, "topic": "gold", "decision": "view", "session": sess, "symbol": "GLD", "benchmark": "CASH",
+                "direction": "underperform", "start_close": {"GLD": 100.0}, "matures": {"20": md}, "contract_hash": "h",
+                "attested_forward": True, **k}
+    own = [gv("g1", "2026-10-01", "2026-10-29"), gv("g2", "2026-10-05", "2026-11-02"),     # 2 sessions later: same view
+           gv("g3", "2026-11-03", "2026-12-02"), gv("g4", "2026-11-20", "2026-12-21"),     # g4 matures after 12/11
+           gv("g5", "2026-08-03", "2026-08-31", restated=True)]
+    write(em.ARCHIVE / "system_views.jsonl", own)
     write(em.ARCHIVE / "system_view_outcomes.jsonl",
-          [{"topic": "gold", "hit": True, "matures_on": "2026-12-01"}, {"topic": "gold", "hit": False, "matures_on": "2027-01-30"}])
+          ll_s.score(own, [], {"GLD": {v["matures"]["20"]: 95.0 for v in own}}, "2026-12-31", "h"))
     g = em.build("2026-12-11")["topics"]["gold"]
-    assert g and g[0]["id"] == "memory:self:gold" and g[0]["n"] == 1 and "hit_rate" not in g[0], g
+    assert g and g[0]["id"] == "memory:self:gold" and g[0]["n"] == 2 and "hit_rate" not in g[0], g
+    assert g[0]["latest_matured"] == "2026-12-02", g
     print("PASS experience memory: own matured views counted, future ones not")
 
     # main writes latest.json and logs each (session, sha) once
@@ -438,6 +452,34 @@ assert uh["http"]["failed_share"] == 0.571 and "16/28" in uh["http"]["note_zh"],
 assert uh["labels_by_model"]["gemini-3.8-flash"] == 6, uh
 assert dc.understanding(sd_b)["http"] == {"status": "unavailable"} and dc.understanding(sd_b)["labels_by_model"] == {}
 assert dc.understanding(sd_b[:-1] + [{**sd_b[-1], "http": {"requests": 0}}])["http"] == {"status": "unavailable"}
+# dc-0.7 (12/23): a low hit rate that equals the naive "everything goes this way" call is the market, not a bad rule
+def fr(sym, i, dec, x):
+    e = x < 0 if dec == "等待修复" else x > 0
+    return {"group": "genuine_forward", "h": 20, "decision": dec, "symbol": sym, "excess_vs_qqq": x, "hit": e,
+            "session": f"2026-10-{1 + i:02d}", "matures_on": f"2026-11-{1 + i:02d}"}
+mk = [fr("AMD", i, "修复候选", 0.01 if i % 4 == 0 else -0.01) for i in range(27)]                 # 7/27 right
+mk += [fr("MU", i, "等待修复", 0.01 if i % 4 == 0 else -0.01) for i in range(27)]                  # same market
+ft7 = dc.forward_trend(mk, "2026-12-03", ["2026-12-03"], excluded=set())
+nv7 = ft7["修复候选"]["naive"]
+assert nv7["pooled"] == {"n": 54, "hits": 14, "rate": 0.259} and nv7["same_day_peers"] == {"rows": 27, "rate": 0.259}, nv7
+assert nv7["independent_windows"] == {"n": 1, "hits": 1}, nv7                                        # 27 rows, one window
+assert ft7["等待修复"]["naive"]["pooled"]["rate"] == 0.741
+u_unused = dc.understanding([])
+k7 = [i["kind"] for i in dc.issues([], {"one_way": False}, ft7, u_unused)]
+assert "forward_bucket_like_market" in k7 and "forward_weak_bucket" not in k7, k7
+bad = mk[:27] + [fr("MU", i, "等待修复", 0.01) for i in range(27)]                                   # market up, rule down
+k8 = [i["kind"] for i in dc.issues([], {"one_way": False}, dc.forward_trend(bad, "2026-12-03", ["2026-12-03"], excluded=set()), u_unused)]
+assert "forward_weak_bucket" in k8, k8
+print("PASS daily check dc-0.7: buckets compared with the naive call; only worse-than-market is raised to the Owner")
+
+# the response, not the request, says which model answered (3.5-flash is routed to 3.6-flash since 2026-10-08)
+ll_m = __import__("learning_loop")
+ll_m._call_once("p", "k", lambda *a: (200, {"model": "gemini-3.6-flash", "outputs": [{"text": "{}"}]}))
+assert ll_m.SERVED["model"] == "gemini-3.6-flash"
+ll_m._call_once("p", "k", lambda *a: (503, None))
+assert ll_m.SERVED["model"] is None
+print("PASS learning loop: served model taken from the response, never carried over")
+
 # dc-0.6 (12/23): a gap whose ce-4 fallbacks were re-labelled by a later run is recorded as healed, not as a fix
 gap = {"run_at": "2026-12-22T04:05:47+00:00", "records": 49, "coverage": 0.816, "quota_stop": "http_429",
        "ce4_fallback": 9, "retried": 0}

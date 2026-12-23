@@ -1,6 +1,6 @@
 {
  "version": "p3-12.1",
- "generated_at": "2026-12-22T21:31:53.915888+00:00",
+ "generated_at": "2026-12-23T15:56:24.627421+00:00",
  "layers": [
   "discovered",
   "canonical_persisted",
@@ -23,11 +23,11 @@
   "market": {
    "learning_maturity": "forward_collecting",
    "funnel_issues": [],
-   "discovered": 73,
-   "canonical_persisted": 73,
-   "interpretable": 73,
+   "discovered": 74,
+   "canonical_persisted": 74,
+   "interpretable": 74,
    "candidate_claim_or_state": 17,
-   "effective_forward_eligible": 244,
+   "effective_forward_eligible": 245,
    "independently_matured": 158,
    "benchmark_evaluated": 41,
    "downstream_consumer_count": 1,
@@ -49,9 +49,9 @@
   "event": {
    "learning_maturity": "context_only",
    "funnel_issues": [],
-   "discovered": 6139,
-   "canonical_persisted": 6139,
-   "interpretable": 6139,
+   "discovered": 6204,
+   "canonical_persisted": 6204,
+   "interpretable": 6204,
    "candidate_claim_or_state": 0,
    "effective_forward_eligible": 0,
    "independently_matured": 0,
@@ -88,9 +88,9 @@
   "external_research": {
    "learning_maturity": "forward_collecting",
    "funnel_issues": [],
-   "discovered": 5562,
-   "canonical_persisted": 5562,
-   "interpretable": 3423,
+   "discovered": 5598,
+   "canonical_persisted": 5598,
+   "interpretable": 3459,
    "candidate_claim_or_state": 63,
    "effective_forward_eligible": 59,
    "independently_matured": 4,
@@ -102,19 +102,19 @@
  "engines": {
   "market": {
    "discovered": {
-    "count": 73,
+    "count": 74,
     "definition": "macro/regime observations captured",
     "evidence": "research/archive/macro_regime_observations.jsonl",
     "dedup_key": "observation_id"
    },
    "canonical_persisted": {
-    "count": 73,
+    "count": 74,
     "definition": "append-only archived observations",
     "evidence": "research/archive/macro_regime_observations.jsonl",
     "dedup_key": "observation_id"
    },
    "interpretable": {
-    "count": 73,
+    "count": 74,
     "definition": "observations with a regime and acceptable input quality",
     "evidence": "research/archive/macro_regime_observations.jsonl",
     "dedup_key": "observation_id"
@@ -126,7 +126,7 @@
     "dedup_key": "regime_key"
    },
    "effective_forward_eligible": {
-    "count": 244,
+    "count": 245,
     "definition": "point-in-time capable live macro observations (observed_at recorded) + live market-state snapshots tracked for outcomes",
     "evidence": "research/archive/macro_regime_observations.jsonl + research/archive/market_state_outcomes.jsonl",
     "dedup_key": "observation_id / kind|as_of|state"
@@ -236,19 +236,19 @@
   },
   "event": {
    "discovered": {
-    "count": 6139,
+    "count": 6204,
     "definition": "news/event items archived",
     "evidence": "research/archive/events",
     "dedup_key": "uuid"
    },
    "canonical_persisted": {
-    "count": 6139,
+    "count": 6204,
     "definition": "append-only monthly event shards",
     "evidence": "research/archive/events",
     "dedup_key": "uuid"
    },
    "interpretable": {
-    "count": 6139,
+    "count": 6204,
     "definition": "items with title, url and event date",
     "evidence": "research/archive/events",
     "dedup_key": "uuid"
@@ -432,29 +432,29 @@
   },
   "external_research": {
    "discovered": {
-    "count": 5562,
+    "count": 5598,
     "definition": "distinct canonical source keys (forum/blog/YouTube)",
     "evidence": "research/store/source_store.json",
     "dedup_key": "source_key"
    },
    "canonical_persisted": {
-    "count": 5562,
+    "count": 5598,
     "definition": "Source Store records (append-only)",
     "evidence": "research/store/source_store.json",
     "dedup_key": "source_key"
    },
    "interpretable": {
-    "count": 3423,
+    "count": 3459,
     "definition": "records with body text available (excerpt ≤360 chars or full text ≥1000); title-only excluded",
     "evidence": "docs/data/source_intelligence.json",
     "dedup_key": "feed id",
     "text_depth": {
      "title_only": 2145,
-     "excerpt": 3423,
+     "excerpt": 3459,
      "full_text": 0,
-     "original_length_known": 3423
+     "original_length_known": 3459
     },
-    "records_processed_by_source_reading": 5562,
+    "records_processed_by_source_reading": 5598,
     "note": "processed ≠ understood: most forum rows reach Source Reading as title/excerpt only"
    },
    "candidate_claim_or_state": {

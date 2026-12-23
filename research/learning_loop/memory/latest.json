@@ -1,5 +1,5 @@
 {
- "version": "em-0.1",
+ "version": "em-0.2",
  "session": "2026-12-22",
  "min_n": 20,
  "topics": {
@@ -10,16 +10,11 @@
     "match": "rates_real_yield",
     "what_zh": "利率和实际利率状态与今天相同（STABLE|STABLE）时，之后 20 个交易日 SPY 的表现",
     "regime_as_of": "2026-12-22",
-    "note_overlap_zh": "相邻交易日的观察期重叠，样本不完全独立",
-    "n": 23,
-    "latest_matured": "2026-12-22",
-    "up": 3,
-    "up_rate": 0.13,
-    "up_rate_ci95": [
-     0.045,
-     0.321
-    ],
-    "mean_return_pct": -4.39
+    "overlapping_rows": 23,
+    "note_overlap_zh": "n 只数互不重叠的观察期；重叠的逐日记录不算新证据",
+    "n": 2,
+    "latest_matured": "2026-12-14",
+    "note_zh": "样本不足 20，只给数量"
    },
    {
     "id": "memory:event:cpi_2026_09",
@@ -44,10 +39,10 @@
    {
     "id": "memory:event:ppi_2026_11",
     "kind": "genuine_record",
-    "what_zh": "ppi_2026_11 发布前一天到 T+3（2026-12-18）QQQ 的变化",
-    "qqq_change_pct": 7.28,
-    "checkpoint": "T+3",
-    "latest_matured": "2026-12-18",
+    "what_zh": "ppi_2026_11 发布前一天到 T+5（2026-12-22）QQQ 的变化",
+    "qqq_change_pct": 5.92,
+    "checkpoint": "T+5",
+    "latest_matured": "2026-12-22",
     "n": 1,
     "note_zh": "单次事件，只是事实，不是规律"
    },
@@ -90,16 +85,11 @@
     "match": "rates_real_yield",
     "what_zh": "利率和实际利率状态与今天相同（STABLE|STABLE）时，之后 20 个交易日 SPY 的表现",
     "regime_as_of": "2026-12-22",
-    "note_overlap_zh": "相邻交易日的观察期重叠，样本不完全独立",
-    "n": 23,
-    "latest_matured": "2026-12-22",
-    "up": 3,
-    "up_rate": 0.13,
-    "up_rate_ci95": [
-     0.045,
-     0.321
-    ],
-    "mean_return_pct": -4.39
+    "overlapping_rows": 23,
+    "note_overlap_zh": "n 只数互不重叠的观察期；重叠的逐日记录不算新证据",
+    "n": 2,
+    "latest_matured": "2026-12-14",
+    "note_zh": "样本不足 20，只给数量"
    },
    {
     "id": "memory:event:cpi_2026_09",
@@ -124,10 +114,10 @@
    {
     "id": "memory:event:ppi_2026_11",
     "kind": "genuine_record",
-    "what_zh": "ppi_2026_11 发布前一天到 T+3（2026-12-18）QQQ 的变化",
-    "qqq_change_pct": 7.28,
-    "checkpoint": "T+3",
-    "latest_matured": "2026-12-18",
+    "what_zh": "ppi_2026_11 发布前一天到 T+5（2026-12-22）QQQ 的变化",
+    "qqq_change_pct": 5.92,
+    "checkpoint": "T+5",
+    "latest_matured": "2026-12-22",
     "n": 1,
     "note_zh": "单次事件，只是事实，不是规律"
    },
@@ -163,23 +153,19 @@
     "kind": "genuine_forward",
     "what_zh": "半导体个股被系统归为「修复候选」（预期跑赢 QQQ）后，20 个交易日这个预期对了几次",
     "distinct_symbols": 5,
-    "note_overlap_zh": "同一只股票连续多天计入，样本不独立",
-    "n": 30,
-    "latest_matured": "2026-12-17",
-    "hit": 6,
-    "hit_rate": 0.2,
-    "hit_rate_ci95": [
-     0.095,
-     0.373
-    ],
-    "mean_excess_vs_qqq_pct": -7.39
+    "overlapping_rows": 30,
+    "note_overlap_zh": "n 按每只股票互不重叠的观察期计；同一时期的几只半导体仍会同涨同跌",
+    "n": 6,
+    "latest_matured": "2026-12-09",
+    "note_zh": "样本不足 20，只给数量"
    },
    {
     "id": "memory:fwd:semis:大跌机会候选:20",
     "kind": "genuine_forward",
     "what_zh": "半导体个股被系统归为「大跌机会候选」（预期跑赢 QQQ）后，20 个交易日这个预期对了几次",
     "distinct_symbols": 1,
-    "note_overlap_zh": "同一只股票连续多天计入，样本不独立",
+    "overlapping_rows": 2,
+    "note_overlap_zh": "n 按每只股票互不重叠的观察期计；同一时期的几只半导体仍会同涨同跌",
     "n": 2,
     "latest_matured": "2026-12-18",
     "note_zh": "样本不足 20，只给数量"
@@ -189,25 +175,21 @@
     "kind": "genuine_forward",
     "what_zh": "半导体个股被系统归为「等待修复」（预期跑输 QQQ）后，20 个交易日这个预期对了几次",
     "distinct_symbols": 5,
-    "note_overlap_zh": "同一只股票连续多天计入，样本不独立",
-    "n": 116,
-    "latest_matured": "2026-12-22",
-    "hit": 78,
-    "hit_rate": 0.672,
-    "hit_rate_ci95": [
-     0.583,
-     0.751
-    ],
-    "mean_excess_vs_qqq_pct": -5.31
+    "overlapping_rows": 116,
+    "note_overlap_zh": "n 按每只股票互不重叠的观察期计；同一时期的几只半导体仍会同涨同跌",
+    "n": 10,
+    "latest_matured": "2026-12-21",
+    "note_zh": "样本不足 20，只给数量"
    },
    {
     "id": "memory:fwd:semis:高位观察:20",
     "kind": "genuine_forward",
     "what_zh": "半导体个股被系统归为「高位观察」（not_outperform_qqq）后，20 个交易日这个预期对了几次",
     "distinct_symbols": 3,
-    "note_overlap_zh": "同一只股票连续多天计入，样本不独立",
-    "n": 4,
-    "latest_matured": "2026-11-06",
+    "overlapping_rows": 4,
+    "note_overlap_zh": "n 按每只股票互不重叠的观察期计；同一时期的几只半导体仍会同涨同跌",
+    "n": 3,
+    "latest_matured": "2026-11-05",
     "note_zh": "样本不足 20，只给数量"
    },
    {
@@ -266,5 +248,5 @@
  },
  "production_use": false,
  "rules_zh": "只用该交易日收盘前已到期的结果；样本不足 20 只给数量；只给事实，不给买卖结论；历史回放标「事后重建」，不与真实前瞻混算",
- "sha256": "6002614a09d264ec8b0cba01162fde065f3d08b7e0a31d3e6ebbaf88509e7817"
+ "sha256": "7796728689f8f98356fbde3662fd3763f705516beffc6ccd4a64b139c83238fd"
 }

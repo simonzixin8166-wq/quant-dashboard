@@ -1,5 +1,5 @@
 {
- "version": "dc-0.5",
+ "version": "dc-0.7",
  "session": "2026-12-22",
  "production_use": false,
  "note_zh": "每日自查：中间值只用来提前发现问题，不算打分；打分仍按观点合同和及格线。",
@@ -86,6 +86,8 @@
   "note_zh": "按观点自己写的失效条件逐条核对；只记录，不改观点、不算打分",
   "fired": 0,
   "near": 0,
+  "outcome_only": 3,
+  "outcome_only_note_zh": "只写了到期打分规则本身、没有可提前核对条件的观点个数。12/13（#384）起学习循环按规则就这样写，不是缺陷；到期前的提前信号看上面每个观点的中间值（反方向超过 3 个百分点会提醒）。",
   "items": [
    {
     "view_id": "ba0914585a63e3f059b7",
@@ -235,7 +237,23 @@
     ]
    },
    "matured_today": 19,
-   "deteriorating": false
+   "deteriorating": false,
+   "naive": {
+    "pooled": {
+     "n": 788,
+     "hits": 530,
+     "rate": 0.673
+    },
+    "same_day_peers": {
+     "rows": 518,
+     "rate": 0.491
+    },
+    "independent_windows": {
+     "n": 46,
+     "hits": 33
+    },
+    "note_zh": "对照：同期不挑选、全部按这个方向猜的命中率。逐日记录互相重叠，上面的 95% 区间偏窄；独立观察期个数见 independent_windows"
+   }
   },
   "修复候选": {
    "all": {
@@ -258,6 +276,22 @@
    },
    "matured_today": 4,
    "deteriorating": false,
+   "naive": {
+    "pooled": {
+     "n": 788,
+     "hits": 258,
+     "rate": 0.327
+    },
+    "same_day_peers": {
+     "rows": 160,
+     "rate": 0.244
+    },
+    "independent_windows": {
+     "n": 33,
+     "hits": 8
+    },
+    "note_zh": "对照：同期不挑选、全部按这个方向猜的命中率。逐日记录互相重叠，上面的 95% 区间偏窄；独立观察期个数见 independent_windows"
+   },
    "shadow_fsc_1_2": {
     "forward": {
      "n": 0,
@@ -286,30 +320,46 @@
     "note_zh": "样本不足 20"
    },
    "matured_today": 0,
-   "deteriorating": false
+   "deteriorating": false,
+   "naive": {
+    "pooled": {
+     "n": 788,
+     "hits": 530,
+     "rate": 0.673
+    },
+    "same_day_peers": {
+     "rows": 19,
+     "rate": 0.711
+    },
+    "independent_windows": {
+     "n": 10,
+     "hits": 8
+    },
+    "note_zh": "对照：同期不挑选、全部按这个方向猜的命中率。逐日记录互相重叠，上面的 95% 区间偏窄；独立观察期个数见 independent_windows"
+   }
   }
  },
  "understanding": {
-  "run_at": "2026-12-22T04:05:47+00:00",
-  "latest_run_at": "2026-12-22T04:05:47+00:00",
-  "records": 49,
-  "coverage": 0.816,
-  "quota_stop": "http_429",
-  "ce4_fallback": 9,
-  "calls": 2,
+  "run_at": "2026-12-23T03:34:02+00:00",
+  "latest_run_at": "2026-12-23T03:34:02+00:00",
+  "records": 37,
+  "coverage": 1.0,
+  "quota_stop": false,
+  "ce4_fallback": 0,
+  "retried_later": 0,
+  "calls": 3,
   "http": {
-   "requests": 10,
+   "requests": 4,
    "failed": {
-    "429": 2,
-    "503": 6
+    "429": 1
    },
-   "failed_share": 0.8,
-   "note_zh": "实际请求 10 次，其中失败 8 次（8/10）"
+   "failed_share": 0.25,
+   "note_zh": "实际请求 4 次，其中失败 1 次（1/4）"
   },
   "labels_by_model": {
-   "gemini-3.8-flash": 2
+   "gemini-3.5-flash": 3
   },
-  "backlog_remaining": 14,
+  "backlog_remaining": 5,
   "agree_with_old_method": {
    "both_pairs": 1,
    "direction_agree": 1,
@@ -323,29 +373,19 @@
    "zh": "纳指（2026-12-10 写的「跑输 现金（看跌）」）到今天反方向走了 5.8 个百分点，期限过了 8/20 个交易日。中间值不算打分，但要查依据是否已经失效。"
   },
   {
-   "kind": "falsifier_not_independent",
-   "severity": "improve",
-   "zh": "6 个未到期观点里有 3 个没有能每天自动核对的独立失效条件：只写了「相对收益大于 0」（就是到期结果本身），或者只写了没有数值的条件（如「实际利率大幅回落」），到期前没法提前报警。写观点时应另给一个能提前看到、有数值的条件（例如价格穿越 200 日均线，或写明实际利率下降多少）。"
-  },
-  {
    "kind": "one_way_views",
    "severity": "improve",
    "zh": "最近 20 个交易日的 6 个观点全是「跑输」，只在顺着趋势判断；行情一反弹就会一起错。"
   },
   {
-   "kind": "forward_weak_bucket",
-   "severity": "owner_review",
-   "zh": "前瞻「修复候选」一直不准：20 天到期只对了 54/160 = 34%（95% 区间 27%–41%）。这类判断的规则要复查，改规则需 Owner 批准。"
+   "kind": "forward_bucket_like_market",
+   "severity": "watch",
+   "zh": "前瞻「修复候选」20 天到期对了 54/160 = 34%，看着低，但同期不挑选、全部按同一方向猜也只有 33%：主要是行情所致，还不能说明这条规则差，也不能说明它有用。只记录。"
   },
   {
    "kind": "sample_pace_short",
    "severity": "improve",
    "zh": "及格线要 30 个到期的 20 日独立观点；现在 2 个。按现行规则（4 个主题、每主题每 10 个交易日最多 1 个），2027-03-31 前最多 22 个，2027-04-30 前才可能够。这是规则上限，实际还要扣掉弃权和没有变化的日子。"
-  },
-  {
-   "kind": "understanding_gap",
-   "severity": "fix",
-   "zh": "每日理解覆盖 0.816，额度停止 http_429，退回旧方法 9 条。"
   }
  ]
 }

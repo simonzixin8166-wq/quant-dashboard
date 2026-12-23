@@ -34,10 +34,14 @@ ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "research" / "archive"
 OUT_DIR = ROOT / "research" / "learning_loop"
 CONTRACT_V11 = ROOT / "config" / "forward_scoring_contract_v1_1.json"
-VERSION = "dc-0.5"   # 0.2 (12/18): benchmark-identical symbols out of forward rates; understanding from the last labelling run
+VERSION = "dc-0.6"   # 0.2 (12/18): benchmark-identical symbols out of forward rates; understanding from the last labelling run
 #                      0.3 (12/19): falsifier watch — each open view's stated invalidation re-checked from closes
 #                      0.4 (12/20): sample pace — independent 20-session views vs pass_gate_v1 A, computed from the rules
 #                      0.5 (12/22): understanding reports real HTTP requests / busy share and labels per model (E-28)
+#                      0.6 (12/23): no "falsifier_not_independent" issue. Since #384 (W50) the loop prompt makes
+#                                   invalidation_zh restate the scoring rule and forbids other conditions, so the issue
+#                                   fired on every view and asked for what the prompt forbids. The early signal is the
+#                                   interim early_warning above; outcome-only views are counted, not raised as an issue.
 MIN_N = 20
 EARLY_WARN_PP = 3.0          # an open view already this far against its direction gets an early warning (descriptive)
 TREND_DROP_PP = 10.0         # recent 20-session hit rate this much below the all-time rate -> issue
@@ -170,6 +174,16 @@ def falsifier_watch(views: list, ov: list, closes: dict, session: str) -> list:
             checks.append({"kind": "unparsed", "status": "manual"})
         out.append({"view_id": v["view_id"], "topic": v["topic"], "session": v["session"], "checks": checks})
     return out
+
+
+OUTCOME_ONLY_NOTE_ZH = ("只写了到期打分规则本身、没有可提前核对条件的观点个数。12/13（#384）起学习循环按规则就这样写，"
+                        "不是缺陷；到期前的提前信号看上面每个观点的中间值（反方向超过 3 个百分点会提醒）。")
+
+
+def outcome_only(f: dict) -> bool:
+    """A view whose only machine-checkable invalidation is the scored outcome itself (no 200-day-average check)."""
+    return (any(c["kind"] == "same_as_outcome" for c in f["checks"])
+            and not any(c["kind"] == "sma200" for c in f["checks"]))
 
 
 # ------------------------------------------------------------------------------------------------ 2. diversity
@@ -309,9 +323,13 @@ def understanding(shadow_daily: list) -> dict:
     if d is None:
         return {"status": "unavailable"}
     both, agree = d.get("both_pairs") or 0, d.get("direction_agree") or 0
+    # dc-0.6: records that fell back to ce-4 are re-labelled by the next run (`retried`); 12/22 04:05Z left 9, the
+    # 23:37Z run retried 9. Count the retries of runs after the coverage run so a healed gap is not reported as open.
+    later = shadow_daily[shadow_daily.index(d) + 1:]
     return {"run_at": d.get("run_at"), "latest_run_at": last.get("run_at"), "records": d.get("records"),
             "coverage": d.get("coverage"),
             "quota_stop": last.get("quota_stop") or d.get("quota_stop"), "ce4_fallback": d.get("ce4_fallback"),
+            "retried_later": sum(r.get("retried") or 0 for r in later),
             "calls": last.get("calls"),
             # E-28: `calls` counts labels, not requests; a busy server makes one label send up to four requests
             "http": _http(last), "labels_by_model": last.get("models") or {},
@@ -343,13 +361,6 @@ def issues(ov: list, dv: dict, ft: dict, un: dict, fw: list | None = None, views
         out.append({"kind": "falsifier_near", "severity": "watch",
                     "zh": "；".join(f"{view_zh(by_id[f['view_id']])}的失效条件快到了：{c['symbol']} 离 200 日均线只差 "
                                    f"{abs(c['gap_pct']):.1f}%" for f, c in near if f["view_id"] in by_id) + "。只记录。"})
-    same = [f for f in fw if any(c["kind"] == "same_as_outcome" for c in f["checks"])
-            and not any(c["kind"] == "sma200" for c in f["checks"])]
-    if fw and len(same) * 2 >= len(fw):
-        out.append({"kind": "falsifier_not_independent", "severity": "improve",
-                    "zh": f"{len(fw)} 个未到期观点里有 {len(same)} 个没有能每天自动核对的独立失效条件：只写了「相对收益大于 0」"
-                          "（就是到期结果本身），或者只写了没有数值的条件（如「实际利率大幅回落」），到期前没法提前报警。"
-                          "写观点时应另给一个能提前看到、有数值的条件（例如价格穿越 200 日均线，或写明实际利率下降多少）。"})
     if dv["one_way"]:
         out.append({"kind": "one_way_views", "severity": "improve",
                     "zh": f"最近 {ROLL} 个交易日的 {dv['views']} 个观点全是「{DIR_ZH.get(next(iter(dv['by_direction'])), '')}」，"
@@ -379,8 +390,12 @@ def issues(ov: list, dv: dict, ft: dict, un: dict, fw: list | None = None, views
         out.append({"kind": "understanding_unavailable", "severity": "fix", "zh": "读不到每日理解的运行记录。"})
     else:
         if (un.get("coverage") or 0) < 0.95 or un.get("quota_stop") or (un.get("ce4_fallback") or 0) > 0:
-            out.append({"kind": "understanding_gap", "severity": "fix",
-                        "zh": f"每日理解覆盖 {un.get('coverage')}，额度停止 {un.get('quota_stop')}，退回旧方法 {un.get('ce4_fallback')} 条。"})
+            fb, rl = un.get("ce4_fallback") or 0, un.get("retried_later") or 0
+            healed = fb > 0 and rl >= fb
+            out.append({"kind": "understanding_gap", "severity": "watch" if healed else "fix",
+                        "zh": f"每日理解覆盖 {un.get('coverage')}，额度停止 {un.get('quota_stop')}，退回旧方法 {fb} 条。"
+                              + (f"之后的运行已重试 {rl} 条，缺口已自动补上，只记录。" if healed
+                                 else f"之后已重试 {rl} 条，其余等下一次运行重试。" if rl else "")})
     return out
 
 
@@ -402,6 +417,8 @@ def build(session: str, views: list, outcomes: list, closes: dict, fwd: list, sh
             "falsifiers": {"note_zh": "按观点自己写的失效条件逐条核对；只记录，不改观点、不算打分",
                            "fired": sum(c["status"] == "fired" for f in fw for c in f["checks"]),
                            "near": sum(c["status"] == "near" for f in fw for c in f["checks"]),
+                           "outcome_only": sum(outcome_only(f) for f in fw),
+                           "outcome_only_note_zh": OUTCOME_ONLY_NOTE_ZH,
                            "items": fw},
             "sample_pace": sp,
             "diversity": dv, "forward_20d": ft, "understanding": un, "issues": issues(ov, dv, ft, un, fw, views, sp)}

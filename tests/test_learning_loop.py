@@ -438,6 +438,21 @@ assert uh["http"]["failed_share"] == 0.571 and "16/28" in uh["http"]["note_zh"],
 assert uh["labels_by_model"]["gemini-3.8-flash"] == 6, uh
 assert dc.understanding(sd_b)["http"] == {"status": "unavailable"} and dc.understanding(sd_b)["labels_by_model"] == {}
 assert dc.understanding(sd_b[:-1] + [{**sd_b[-1], "http": {"requests": 0}}])["http"] == {"status": "unavailable"}
+# dc-0.6 (12/23): a gap whose ce-4 fallbacks were re-labelled by a later run is recorded as healed, not as a fix
+gap = {"run_at": "2026-12-22T04:05:47+00:00", "records": 49, "coverage": 0.816, "quota_stop": "http_429",
+       "ce4_fallback": 9, "retried": 0}
+after = {"run_at": "2026-12-22T23:37:24+00:00", "records": 10, "coverage": 0.9, "quota_stop": False, "ce4_fallback": 1,
+         "retried": 9}
+u_open = dc.understanding([gap])
+assert u_open["retried_later"] == 0
+i_open = next(i for i in dc.issues([], {"one_way": False}, {}, u_open) if i["kind"] == "understanding_gap")
+assert i_open["severity"] == "fix" and "重试" not in i_open["zh"], i_open
+u_heal = dc.understanding([gap, {**after, "records": 0, "coverage": None}])   # later run only retried, no new records
+assert u_heal["run_at"] == gap["run_at"] and u_heal["retried_later"] == 9, u_heal
+i_heal = next(i for i in dc.issues([], {"one_way": False}, {}, u_heal) if i["kind"] == "understanding_gap")
+assert i_heal["severity"] == "watch" and "已自动补上" in i_heal["zh"], i_heal
+u_new = dc.understanding([gap, after])                                          # newest coverage run is the later one
+assert u_new["run_at"] == after["run_at"] and u_new["retried_later"] == 0 and u_new["ce4_fallback"] == 1
 print("PASS daily check dc-0.5: real HTTP requests and busy share reported apart from label calls; old rows unavailable")
 
 # fsc-1.2-shadow in the daily check (Owner 2026-12-18): eligible-only 修复候选, forward from 12/18, recalculation apart
@@ -485,12 +500,16 @@ assert "sma200" not in fz["r1"]
 assert cf["falsifiers"]["fired"] == 1 and cf["falsifiers"]["near"] == 1
 kf = [i["kind"] for i in cf["issues"]]
 assert "falsifier_fired" in kf and "falsifier_near" in kf, kf
-assert "falsifier_not_independent" not in kf, kf                                  # 1 of 4 lacks an independent check
+assert "falsifier_not_independent" not in kf, kf
 fired_zh = next(i["zh"] for i in cf["issues"] if i["kind"] == "falsifier_fired")
 assert "纳指" in fired_zh and days_f[257] in fired_zh and "不改观点" in fired_zh
 assert cf["open_views"]["count"] == 4                                             # views themselves untouched
 cg = dc.build(today_f, [views_f[3], {**views_f[3], "view_id": "r2"}, views_f[0]], [], closes_f, [], sd_b)
-assert "falsifier_not_independent" in [i["kind"] for i in cg["issues"]]           # 2 of 3 have none
+# dc-0.6 (12/23): since #384 the prompt makes invalidation restate the scoring rule, so outcome-only views are counted,
+# never raised as an issue asking for a condition the prompt forbids
+assert "falsifier_not_independent" not in [i["kind"] for i in cg["issues"]], cg["issues"]
+assert cg["falsifiers"]["outcome_only"] == 2 and "#384" in cg["falsifiers"]["outcome_only_note_zh"], cg["falsifiers"]
+assert cf["falsifiers"]["outcome_only"] == 1                                       # s1 has a 200-day check too
 assert dc.sma_gaps({"2026-01-01": 1.0}, ["2026-01-01"]) == {"2026-01-01": None}   # < 200 closes: unavailable
 with tempfile.TemporaryDirectory() as d:
     dc.write(cf, Path(d))

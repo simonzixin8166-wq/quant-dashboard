@@ -165,8 +165,8 @@ def macro_facts(macro: dict) -> dict:
 
 # ----------------------------------------------------------------------------------------------- plan
 
-def plan(topic_ctx: dict, matured_topics: set) -> list:
-    """Topics worth a look today, highest score first, at most MAX_TOPICS; empty when nothing changed."""
+def plan(topic_ctx: dict, matured_topics: set, limit=MAX_TOPICS) -> list:
+    """Topics worth a look today, highest score first, at most `limit` (None = all); empty when nothing changed."""
     picks = []
     for key, c in topic_ctx.items():
         p = c.get("price")
@@ -190,7 +190,7 @@ def plan(topic_ctx: dict, matured_topics: set) -> list:
         if score:
             picks.append((score, key, why))
     picks.sort(key=lambda x: (-x[0], x[1]))
-    return [{"topic": k, "score": s, "why_zh": w} for s, k, w in picks[:MAX_TOPICS]]
+    return [{"topic": k, "score": s, "why_zh": w} for s, k, w in picks[:limit]]
 
 
 RECENT_VIEW_SESSIONS = 10     # pass_gate_v1 §2: same topic and direction within 10 sessions counts as one view
@@ -211,6 +211,21 @@ def open_recent_topics(views: list, session: str, regime_changed: bool) -> dict:
         if len(tc.sessions_between(v["session"], session)) < RECENT_VIEW_SESSIONS:
             out[v["topic"]] = max(out.get(v["topic"], ""), v["session"])
     return out
+
+
+def select_topics(ctxs: dict, matured_topics: set, views: list, session: str, regime_changed: bool):
+    """(picks, deferred) for today. MAX_TOPICS is applied AFTER dropping topics already written today or within
+    RECENT_VIEW_SESSIONS, so a deferred topic never takes the slot of one that may be written (2026-12-24 daily
+    improvement check: with all four topics moving, three deferred ones would have crowded out the fourth)."""
+    picks = plan(ctxs, matured_topics, limit=None)
+    done_today = {(v.get("session"), v.get("topic")) for v in views}
+    picks = [p for p in picks if (session, p["topic"]) not in done_today]
+    recent = open_recent_topics(views, session, regime_changed)
+    deferred = [{"topic": p["topic"], "reason_zh": f"{recent[p['topic']]} 已写过同主题观点，不到 "
+                 f"{RECENT_VIEW_SESSIONS} 个交易日，按及格线会合并成同一个观点，不重复写"}
+                for p in picks if p["topic"] in recent]
+    picks = [p for p in picks if p["topic"] not in recent][:MAX_TOPICS]
+    return picks, deferred
 
 
 # ----------------------------------------------------------------------------------------------- think
@@ -580,14 +595,7 @@ def main(argv=None) -> int:
         macro = macro_facts(json.loads(MACRO.read_text(encoding="utf-8"))) if MACRO.exists() else {}
         regime = regime_change(read_jsonl(REGIME_HIST))
         ctxs = {k: build_context(k, closes, session, claims, regime, macro) for k in TOPICS}
-        picks = plan(ctxs, matured_topics)
-        done_today = {(v["session"], v["topic"]) for v in views}
-        picks = [p for p in picks if (session, p["topic"]) not in done_today]
-        recent = open_recent_topics(views, session, bool(regime.get("changed")))
-        deferred = [{"topic": p["topic"], "reason_zh": f"{recent[p['topic']]} 已写过同主题观点，不到 "
-                     f"{RECENT_VIEW_SESSIONS} 个交易日，按及格线会合并成同一个观点，不重复写"}
-                    for p in picks if p["topic"] in recent]
-        picks = [p for p in picks if p["topic"] not in recent]
+        picks, deferred = select_topics(ctxs, matured_topics, views, session, bool(regime.get("changed")))
         if deferred:
             status["deferred"] = deferred
         status["planned"] = picks

@@ -31,6 +31,25 @@ shock = {"price": {"ret_1": -0.061, "ret_5": 0.002, "ret_20": -0.016}, "authors"
 _p = ll.plan({"ai_semis": shock, "nasdaq": calm}, set())
 assert [x["topic"] for x in _p] == ["ai_semis"] and "单日涨跌 -6.1%" in _p[0]["why_zh"]
 
+# select_topics (2026-12-24): the 3-topic cap applies after dedupe, so deferred topics never crowd out a writable one.
+# Fixture: all four topics moving; ai_semis / nasdaq / rates_tech have views 1 session old, gold's view is 10 old.
+_busy = {k: {"price": {"ret_5": 0.05, "ret_20": 0.02} if k != "gold" else {"ret_5": 0.01, "ret_20": 0.09},
+             "authors": {}, "regime": {"changed": False}} for k in ll.TOPICS}            # gold scores 1, the rest 2
+_vw = [{"decision": "view", "topic": t, "session": "2026-12-22"} for t in ("ai_semis", "nasdaq", "rates_tech")]
+_vw.append({"decision": "view", "topic": "gold", "session": "2026-12-09"})
+assert len(ll.plan(_busy, set())) == 3 and "gold" not in [p["topic"] for p in ll.plan(_busy, set())]  # old order lost gold
+_sp, _sd = ll.select_topics(_busy, set(), _vw, "2026-12-23", False)
+assert [p["topic"] for p in _sp] == ["gold"], _sp
+assert sorted(d["topic"] for d in _sd) == ["ai_semis", "nasdaq", "rates_tech"]
+_sp, _sd = ll.select_topics(_busy, set(), [], "2026-12-23", False)          # nothing recent -> still at most 3
+assert len(_sp) == 3 and _sd == []
+_sp, _sd = ll.select_topics(_busy, set(), _vw, "2026-12-23", True)          # drawdown type changed -> no dedupe
+assert len(_sp) == 3 and _sd == []
+_sp, _ = ll.select_topics(_busy, set(), [{"decision": "abstain", "topic": "gold", "session": "2026-12-23"}] + _vw,
+                          "2026-12-23", False)                               # already looked at today -> not again
+assert _sp == []
+print("PASS select_topics: cap after dedupe, deferred topics never take a writable topic's slot")
+
 # validate: a view needs direction, allowed horizon, citable evidence, invalidation and confidence
 ids = {"price:ret_20", "author:bullish", "regime:type"}
 good = {"decision": "view", "direction": "underperform", "horizon": 20, "evidence": ["price:ret_20", "made:up"],
@@ -205,7 +224,7 @@ with tempfile.TemporaryDirectory() as d:
     ll.VIEWS.write_text("".join(json.dumps({**done, "session": prev, "topic": t, "view_id": f"p-{t}"}) + "\n"
                                 for t in ll.TOPICS), encoding="utf-8")
     _orig_plan = ll.plan
-    ll.plan = lambda ctxs, m: [{"topic": t, "score": 2, "why_zh": ["FIXTURE"]} for t in list(ll.TOPICS)[:3]]
+    ll.plan = lambda ctxs, m, limit=None: [{"topic": t, "score": 2, "why_zh": ["FIXTURE"]} for t in list(ll.TOPICS)[:3]]
     ll.regime_change = (lambda f: (lambda hist: {**f(hist), "changed": False}))(ll.regime_change)
     os.environ["LEARNING_LOOP_LIVE"] = "1"
     try:

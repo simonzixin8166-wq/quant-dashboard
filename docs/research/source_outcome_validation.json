@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-24T15:48:19.967059+00:00",
+  "generated_at": "2026-12-24T21:30:04.612742+00:00",
   "methodology": {
     "executed_action_baseline": "first trading session open strictly after source date when no reliable intraday timestamp exists",
     "planned_entry_baseline": "explicit stock-entry plans begin only on the first later session whose low touches the stated level; each tranche is validated separately",
@@ -16,13 +16,13 @@
     "attribution_limit": "third-party examples are excluded; unconfirmed source context is visible but excluded from aggregate method memory"
   },
   "counts": {
-    "events": 336,
-    "author_owned": 121,
+    "events": 337,
+    "author_owned": 122,
     "unconfirmed": 215,
-    "triggered_author_owned": 120,
+    "triggered_author_owned": 121,
     "untriggered_plans": 1,
     "mature60": 49,
-    "developing": 71,
+    "developing": 72,
     "symbols": 36
   },
   "missing_history": {},
@@ -445,6 +445,55 @@
     }
   },
   "events": [
+    {
+      "event_id": "0a6f13732de5cd340b48:0:AVGO:0",
+      "author": "三心三意",
+      "title": "我今天对AVGO波动仓卖出明年3月400的call for 35。主仓没动",
+      "url": "https://bbs.wenxuecity.com/cfzh/131025.html",
+      "published_at": "2026-12-23 11:53:00",
+      "symbol": "AVGO",
+      "operation": {
+        "symbols": [
+          "AVGO"
+        ],
+        "actions": [
+          "sell"
+        ],
+        "attribution": "author_action",
+        "attribution_confidence": "high"
+      },
+      "actions": [
+        "sell"
+      ],
+      "attribution": "author_action",
+      "attribution_confidence": "high",
+      "baseline_kind": "next_session",
+      "baseline_assumption": "next trading session open because source date has no reliable intraday timestamp",
+      "planned_level": null,
+      "triggered": true,
+      "baseline_date": "2026-12-24",
+      "baseline_price": 399.64999,
+      "price_provenance": {
+        "price_source": "stooq_archive",
+        "adjustment_basis": "stooq_archive_native_series",
+        "baseline_source": "stooq_archive",
+        "horizon_source": "stooq_archive",
+        "same_source": true
+      },
+      "outcomes": {
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "alignment": {
+        "direction": "bearish",
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "level_checks": {},
+      "status": "developing"
+    },
     {
       "event_id": "6ab45508db72302580d6:0:MU:0",
       "author": "unclestocknotes (Substack)",

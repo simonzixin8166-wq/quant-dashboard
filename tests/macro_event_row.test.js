@@ -68,4 +68,12 @@ assert.strictEqual(T.phase({ ...dateOnly, official_outcome: { recorded_at: '2026
 const upcoming = { ...cpi, key: 'fixture_upcoming', release: { ...cpi.release, utc: '2026-10-29T18:00:00Z' },
   windows: { ...cpi.windows, t_minus_1_start: '2026-10-28T04:00:00Z', event_day_start: '2026-10-29T04:00:00Z', release: '2026-10-29T18:00:00Z' } };
 assert.strictEqual(T.pick([dateOnly, upcoming], at('2026-10-15T12:00:00Z')).current.ev.key, 'fixture_upcoming');
+// payrolls (2026-12-25 handler): the recorded row shows jobs, unemployment and wages, never the price wording (FIXTURE)
+const pay = { ...fx('neutral_awaiting_confirmation'), events: real.events.map(e => e.key !== 'empsit_2026_12' ? e : { ...e, outcome_status: 'recorded',
+  official_outcome: { recorded_at: '2027-01-08T13:36:00Z', values: { reference_month: '2026-12', payrolls_change_k: -6, unemployment_rate: 4.1, ahe_mom_sa: 0.3, ahe_yoy_sa: 3.5 },
+    consensus_status: 'consensus_unavailable', surprise: 'unknown', published_at: '2027-01-08T13:30:00Z', captured_at: '2027-01-08T13:36:00Z', cross_check: 'match',
+    data_sha256: 'FIXTURE', release_text: 'https://www.bls.gov/news.release/empsit.nr0.htm', reference_expectation_diffs: [] } }) };
+const el5 = fakeEl(); T.render(el5, pay, real.freshness.market_as_of, at('2027-01-08T14:00:00Z'));
+assert(el5.innerHTML.includes('新增就业 -0.6 万人') && el5.innerHTML.includes('失业率 4.1%') && el5.innerHTML.includes('平均时薪 环比 +0.3% / 同比 3.5%'), el5.innerHTML);
+assert(!/美国 12 月非农就业 官方结果[^<]*<\/b>[^<]*整体 环比/.test(el5.innerHTML), 'payrolls never use the price wording');
 console.log('macro_event_row.test.js OK');

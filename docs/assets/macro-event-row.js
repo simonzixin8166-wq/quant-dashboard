@@ -77,8 +77,12 @@
       stale: '已发布超过 24 小时仍未取得官方结果（stale）', conflict: '官方 API 与发布文本数值冲突，结果暂不采用（conflict）' }[e.outcome_status] || e.outcome_status || 'pending') +
       (e.outcome_status_detail ? ' <small>' + esc(e.outcome_status_detail) + '</small>' : '') + '</p>';
     var f = function (x, sign) { return x == null ? '—' : (sign && x > 0 ? '+' : '') + Number(x).toFixed(1) + '%'; };
-    return '<p><b>' + esc(e.name_zh) + ' 官方结果</b>（统计月份 ' + esc(v.reference_month) + '）：整体 环比 ' + f(v.headline_mom_sa, 1) + ' / 同比 ' + f(v.headline_yoy_nsa) +
-      '；核心 环比 ' + f(v.core_mom_sa, 1) + ' / 同比 ' + f(v.core_yoy_nsa) + '。' +
+    // payrolls (2026-12-25): job change in 万人, unemployment rate, average hourly earnings; prices keep the CPI/PPI line
+    var body = v.payrolls_change_k != null ?
+      '新增就业 ' + (v.payrolls_change_k > 0 ? '+' : '') + (Number(v.payrolls_change_k) / 10).toFixed(1) + ' 万人（季调）；失业率 ' + f(v.unemployment_rate) +
+        '；平均时薪 环比 ' + f(v.ahe_mom_sa, 1) + ' / 同比 ' + f(v.ahe_yoy_sa) + '。' :
+      '整体 环比 ' + f(v.headline_mom_sa, 1) + ' / 同比 ' + f(v.headline_yoy_nsa) + '；核心 环比 ' + f(v.core_mom_sa, 1) + ' / 同比 ' + f(v.core_yoy_nsa) + '。';
+    return '<p><b>' + esc(e.name_zh) + ' 官方结果</b>（统计月份 ' + esc(v.reference_month) + '）：' + body +
       (o.consensus_status === 'consensus_unavailable' ? '无可靠共识预期（consensus_unavailable），不判定偏软/偏热。' :
         '相对共识（' + esc(o.surprise_measure) + '）' + esc(o.surprise_diff_pp) + 'pp → ' + esc(o.surprise) + '。') +
       ' <small>发布 ' + esc(o.published_at) + ' · 采集 ' + esc(o.captured_at) + ' · 交叉核对 ' + esc(o.cross_check) + ' · hash ' + esc(String(o.data_sha256 || '').slice(0, 12)) +

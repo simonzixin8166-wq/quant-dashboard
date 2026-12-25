@@ -58,9 +58,20 @@ PPI_FRED_SERIES = dict(PPI_SERIES)  # FRED republishes the BLS PPI commodity ser
 # ppi_2026_11 (released 2026-12-15 13:30Z) added after the W49 review (gap 3): outcomes for released events instead of
 # a date-only calendar row. Shadow only, read by no decision path.
 PPI_EVENTS = {"ppi_2026_11": {"reference": "2026-11"}, "ppi_2026_12": {"reference": "2026-12"}}
+# Payrolls handler (empsit_2026_12, added 2026-12-25; the W51 review promised it before the 1/8 release): same
+# fail-closed path with the BLS Employment Situation series
+#   CES0000000001  total nonfarm employment, SA, thousands      -> monthly change (reference minus prior month)
+#   LNS14000000    unemployment rate, SA, percent               -> level
+#   CES0500000003  average hourly earnings, total private, SA   -> month-over-month and 12-month percent
+# release text empsit.nr0.htm; FRED mirror PAYEMS / UNRATE / CES0500000003 (same BLS data).
+EMPSIT_RELEASE_TEXT = "https://www.bls.gov/news.release/empsit.nr0.htm"
+EMPSIT_SERIES = {"payrolls_sa": "CES0000000001", "unemployment_sa": "LNS14000000", "ahe_sa": "CES0500000003"}
+EMPSIT_FRED_SERIES = {"payrolls_sa": "PAYEMS", "unemployment_sa": "UNRATE", "ahe_sa": "CES0500000003"}
+EMPSIT_EVENTS = {"empsit_2026_12": {"reference": "2026-12"}}
 # every event whose official outcome is fetched automatically; anything else in the calendar is date-only
 OUTCOME_EVENTS = {**{k: {**v, "kind": "cpi"} for k, v in CPI_EVENTS.items()},
-                  **{k: {**v, "kind": "ppi"} for k, v in PPI_EVENTS.items()}}
+                  **{k: {**v, "kind": "ppi"} for k, v in PPI_EVENTS.items()},
+                  **{k: {**v, "kind": "empsit"} for k, v in EMPSIT_EVENTS.items()}}
 STALE_AFTER = timedelta(hours=24)
 CHECKPOINTS = ("T-1", "T", "T+1", "T+3", "T+5", "T+10")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -232,12 +243,69 @@ def parse_ppi_release_text(html):
     return out
 
 
-# per-indicator wiring used by step(); CPI keeps its original constants so its behaviour is unchanged
+def compute_empsit(points, ref, series=None):
+    """Payroll change in thousands (as BLS reports it: reference level minus the current-vintage prior month), the
+    unemployment rate and average hourly earnings m/m and 12-month (seasonally adjusted, one decimal)."""
+    try:
+        pay, ur, ahe = points["payrolls_sa"], points["unemployment_sa"], points["ahe_sa"]
+        return {
+            "reference_month": ref,
+            "payrolls_change_k": int(round(pay[ref] - pay[prev_month(ref)])),
+            "unemployment_rate": round(ur[ref], 1),
+            "ahe_mom_sa": pct(ahe[ref], ahe[prev_month(ref)]),
+            "ahe_yoy_sa": pct(ahe[ref], ahe[prev_month(ref, 12)]),
+            "index": {k: points[k][ref] for k in (series or EMPSIT_SERIES)},
+        }
+    except (KeyError, ZeroDivisionError, TypeError):
+        return None
+
+
+def parse_empsit_release_text(html):
+    """Payroll change, unemployment rate, AHE percents and the reference month from empsit.nr0 (first paragraphs).
+
+    Real wordings (BLS 2026): "Total nonfarm payroll employment rose by 130,000 in January, and the unemployment rate
+    changed little at 4.3 percent"; "Total nonfarm payroll employment was essentially unchanged in November (-6,000)".
+    A "little changed" sentence without a number leaves the payroll change unparsed (never guessed as 0)."""
+    txt = re.sub(r"<[^>]+>", " ", html)
+    txt = re.sub(r"\s+", " ", txt).replace("\u2212", "-").replace("\u2013", "-")
+    out = {}
+    m = re.search(r"THE EMPLOYMENT SITUATION\s*-+\s*([A-Z]+)\s+(\d{4})", txt, re.I)
+    if m and m.group(1).capitalize() in MONTHS:
+        out["reference_month"] = f"{m.group(2)}-{MONTHS.index(m.group(1).capitalize()) + 1:02d}"
+    m = re.search(rf"Total nonfarm payroll employment (?:({_UP}|{_DOWN})(?: by)? ([\d,]+)|(?:was|were) (?:essentially |little |about )?"
+                  rf"(?:unchanged|changed)|changed little|was little changed)(?: in [A-Z][a-z]+)?(?: \(([+-]?[\d,]+)\))?", txt)
+    if m:
+        if m.group(2):
+            v = int(m.group(2).replace(",", ""))
+            out["payrolls_change_k"] = round((-v if re.fullmatch(_DOWN, m.group(1)) else v) / 1000)
+        elif m.group(3):
+            out["payrolls_change_k"] = round(int(m.group(3).replace(",", "").replace("+", "")) / 1000)
+    m = re.search(r"unemployment rate[^.]{0,60}?\b(?:at|to|of) ([\d.]+) percent", txt)
+    if m:
+        out["unemployment_rate"] = float(m.group(1))
+    m = re.search(rf"average hourly earnings for all employees on private nonfarm payrolls (?:({_UP}|{_DOWN})(?: by)? \d+ cents?,"
+                  rf" or ([\d.]+) percent|(?:was|were) unchanged)", txt, re.I)
+    if m:
+        out["ahe_mom_sa"] = 0.0 if not m.group(1) else (-float(m.group(2)) if re.fullmatch(_DOWN, m.group(1)) else float(m.group(2)))
+    m = re.search(r"Over the past 12 months, average hourly earnings have (increased|risen|grown|decreased|fallen|declined) by ([\d.]+) percent", txt)
+    if m:
+        out["ahe_yoy_sa"] = -float(m.group(2)) if m.group(1) in ("decreased", "fallen", "declined") else float(m.group(2))
+    return out
+
+
+# per-indicator wiring used by step(); CPI keeps its original constants so its behaviour is unchanged.
+# check_keys disagreeing with the release text withhold the outcome (conflict); soft_keys are only noted, because the
+# text rounds average hourly earnings independently and a 0.1 difference there must not block the payroll record.
+PRICE_KEYS = ("headline_mom_sa", "headline_yoy_nsa", "core_mom_sa", "core_yoy_nsa")
 KINDS = {
     "cpi": {"label": "CPI", "series": SERIES, "fred_series": FRED_SERIES, "release_text": RELEASE_TEXT,
             "parse": parse_release_text, "mirror_label": "FRED (St. Louis Fed republication of BLS CPI series)"},
     "ppi": {"label": "PPI", "series": PPI_SERIES, "fred_series": PPI_FRED_SERIES, "release_text": PPI_RELEASE_TEXT,
             "parse": parse_ppi_release_text, "mirror_label": "FRED (St. Louis Fed republication of BLS PPI series)"},
+    "empsit": {"label": "非农", "series": EMPSIT_SERIES, "fred_series": EMPSIT_FRED_SERIES, "release_text": EMPSIT_RELEASE_TEXT,
+               "parse": parse_empsit_release_text, "compute": compute_empsit, "check_keys": ("payrolls_change_k", "unemployment_rate"),
+               "match_keys": ("payrolls_change_k", "unemployment_rate"), "soft_keys": ("ahe_mom_sa", "ahe_yoy_sa"),
+               "mirror_label": "FRED (St. Louis Fed republication of BLS Employment Situation series)"},
 }
 
 
@@ -266,7 +334,10 @@ def reference_diffs(values, expectations):
 
 
 def summary_zh(v, s, kind="cpi"):
-    if kind == "ppi":
+    if kind == "empsit":
+        t = (f"{v['reference_month'][:4]}年{int(v['reference_month'][5:])}月 非农：新增就业 {v['payrolls_change_k'] / 10:+.1f} 万人（季调）、"
+             f"失业率 {v['unemployment_rate']:.1f}%；平均时薪环比 {v['ahe_mom_sa']:+.1f}%、同比 {v['ahe_yoy_sa']:.1f}%（BLS 官方）")
+    elif kind == "ppi":
         t = (f"{v['reference_month'][:4]}年{int(v['reference_month'][5:])}月 PPI：最终需求环比 {v['headline_mom_sa']:+.1f}%（季调）、同比 {v['headline_yoy_nsa']:.1f}%；"
              f"核心（除食品、能源和贸易服务）环比 {v['core_mom_sa']:+.1f}%、同比 {v['core_yoy_nsa']:.1f}%（BLS 官方）")
     else:
@@ -302,7 +373,7 @@ def step(ev_key, ev, now, fetch_api=http_post_json, fetch_text=http_get, expecta
         if api.get("status") == "REQUEST_SUCCEEDED":
             pts = series_points(api, ser)
             log["latest_period_per_series"] = {k: (max(v) if v else None) for k, v in pts.items()}
-            values = compute(pts, ref, ser)
+            values = K.get("compute", compute)(pts, ref, ser)
             log["data_sha256"] = sha(json.dumps(pts, sort_keys=True)) if pts else None
     source_used = "bls_api" if values else None
     if not values and fetch_mirror is not None:
@@ -310,7 +381,7 @@ def step(ev_key, ev, now, fetch_api=http_post_json, fetch_text=http_get, expecta
         log["mirror"] = {"source": K["mirror_label"], **(mmeta or {})}
         if mpts:
             log["mirror"]["latest_period_per_series"] = {k: (max(v) if v else None) for k, v in mpts.items()}
-            values = compute(mpts, ref, ser)
+            values = K.get("compute", compute)(mpts, ref, ser)
             if values:
                 source_used = "fred_mirror"
                 log["data_sha256"] = sha(json.dumps(mpts, sort_keys=True))
@@ -333,8 +404,13 @@ def step(ev_key, ev, now, fetch_api=http_post_json, fetch_text=http_get, expecta
         if parsed.get("reference_month") != ref:
             cross["result"] = "release_text_not_for_reference_month"
         else:
-            diffs = {k: (parsed[k], values[k]) for k in ("headline_mom_sa", "headline_yoy_nsa", "core_mom_sa", "core_yoy_nsa") if k in parsed and parsed[k] != values[k]}
-            cross["result"] = "conflict" if diffs else ("match" if any(k in parsed for k in ("headline_mom_sa", "core_mom_sa")) else "unparsed")
+            keys = K.get("check_keys", PRICE_KEYS)
+            diffs = {k: (parsed[k], values[k]) for k in keys if k in parsed and parsed[k] != values[k]}
+            soft = {k: {"release_text": parsed[k], "api_computed": values[k]} for k in K.get("soft_keys", ())
+                    if k in parsed and parsed[k] != values[k]}
+            cross["result"] = "conflict" if diffs else ("match" if any(k in parsed for k in K.get("match_keys", ("headline_mom_sa", "core_mom_sa"))) else "unparsed")
+            if soft:
+                cross["soft_diffs"] = soft
             if diffs:
                 cross["diffs"] = {k: {"release_text": a, "api_computed": b} for k, (a, b) in diffs.items()}
     else:

@@ -262,7 +262,7 @@ print("PASS November PPI: BLS final-demand series, own parser and mirror, fail-c
 
 # January 2027 calendar (W51 review): official dates from the BLS January 2027 schedule and the Fed's revised 2027
 # FOMC schedule; checkpoints follow the NYSE calendar (1/18 MLK closed). December CPI/PPI are fetched automatically;
-# payrolls and FOMC stay date-only. Fixed times only, so the test holds before and after the Daily records them (E-25).
+# FOMC stays date-only; December payrolls are fetched automatically since 2026-12-25 (section 14). Fixed times only, so the test holds before and after the Daily records them (E-25).
 import trading_calendar as _tc
 from datetime import date as _d
 _jan = {"empsit_2026_12": "2027-01-08T13:30:00Z", "cpi_2026_12": "2027-01-13T13:30:00Z",
@@ -276,8 +276,94 @@ for _k, _utc in _jan.items():
 assert CAL["events"]["cpi_2026_12"]["checkpoints"]["T+3"] == "2027-01-19", "MLK day 1/18 is skipped"
 assert mo.OUTCOME_EVENTS["cpi_2026_12"] == {"reference": "2026-12", "kind": "cpi"}
 assert mo.OUTCOME_EVENTS["ppi_2026_12"] == {"reference": "2026-12", "kind": "ppi"}
-assert "empsit_2026_12" not in mo.OUTCOME_EVENTS and "fomc_2027_01" not in mo.OUTCOME_EVENTS
+assert mo.OUTCOME_EVENTS["empsit_2026_12"] == {"reference": "2026-12", "kind": "empsit"}  # handler added 2026-12-25
+assert "empsit_2026_11" not in mo.OUTCOME_EVENTS and "fomc_2027_01" not in mo.OUTCOME_EVENTS
 _fresh = {k: v for k, v in CAL["events"]["cpi_2026_12"].items() if not k.startswith("official_outcome") and k != "outcome_status"}
 _pend, _log = mo.step("cpi_2026_12", _fresh, T("2027-01-13T13:00:00Z"), fetch_api=boom, fetch_text=boom, expectations={})
 assert _pend["outcome_status"] == "pending" and _log is None, "no fetch before the release"
 print("PASS January 2027 calendar: payrolls 1/8, CPI 1/13, PPI 1/14 (auto-recorded), FOMC 1/27; NYSE checkpoints")
+
+# 14) December payrolls (2027-01-08 13:30Z), handler added 2026-12-25 (promised in W51 before the release): BLS
+# Employment Situation series, own release-text parser on real 2026 wordings, FRED mirror of the same data,
+# fail-closed on payroll / unemployment disagreement, AHE differences only noted, T-1 from the 1/7 session only.
+EMP = {k: v for k, v in CAL["events"]["empsit_2026_12"].items() if not k.startswith("official_outcome")
+       and k not in ("outcome_status", "surprise", "summary", "outcome_status_detail", "outcome_last_attempt_at")}
+EMP.update(outcome_status="pending", official_outcome_recorded_at=None)
+assert EMP["checkpoints"]["T-1"] == "2027-01-07" and EMP["release"]["utc"] == "2027-01-08T13:30:00Z"
+assert mo.EMPSIT_SERIES == {"payrolls_sa": "CES0000000001", "unemployment_sa": "LNS14000000", "ahe_sa": "CES0500000003"}
+# real wordings of the BLS release text (January and November 2026 releases); the numbers below are synthetic
+r1 = mo.parse_empsit_release_text("<h2>THE EMPLOYMENT SITUATION -- JANUARY 2026</h2><p>Total nonfarm payroll employment rose by "
+                                  "130,000 in January, and the unemployment rate changed little at 4.3 percent, the U.S. Bureau of Labor "
+                                  "Statistics reported today.</p><p>In January, average hourly earnings for all employees on private nonfarm "
+                                  "payrolls rose by 15 cents, or 0.4 percent, to $37.17. Over the past 12 months, average hourly earnings have "
+                                  "increased by 3.7 percent.</p>")
+assert r1 == {"reference_month": "2026-01", "payrolls_change_k": 130, "unemployment_rate": 4.3, "ahe_mom_sa": 0.4, "ahe_yoy_sa": 3.7}, r1
+r2 = mo.parse_empsit_release_text("THE EMPLOYMENT SITUATION - NOVEMBER 2026 Total nonfarm payroll employment was essentially unchanged "
+                                  "in November (-6,000), and the unemployment rate changed little at 4.0 percent")
+assert r2 == {"reference_month": "2026-11", "payrolls_change_k": -6, "unemployment_rate": 4.0}, r2
+r3 = mo.parse_empsit_release_text("THE EMPLOYMENT SITUATION -- JULY 2026 Total nonfarm payroll employment declined by 33,000 in July, "
+                                  "and the unemployment rate, at 4.5 percent, was little changed")
+assert r3 == {"reference_month": "2026-07", "payrolls_change_k": -33, "unemployment_rate": 4.5}, r3
+r4 = mo.parse_empsit_release_text("THE EMPLOYMENT SITUATION -- MAY 2026 Total nonfarm payroll employment changed little in May, and "
+                                  "the unemployment rate edged up to 4.4 percent")
+assert "payrolls_change_k" not in r4 and r4["unemployment_rate"] == 4.4, r4  # no number in the text -> not guessed as 0
+assert mo.parse_release_text("THE EMPLOYMENT SITUATION -- MAY 2026") == {} and "reference_month" not in mo.parse_ppi_release_text(
+    "THE EMPLOYMENT SITUATION -- MAY 2026")
+# synthetic levels: +64k payrolls, unemployment 4.1 %, AHE +0.3 % m/m, 3.5 % y/y
+E_PAY = {"2026-11": 159462.0, "2026-12": 159526.0}
+E_UR = {"2026-11": 4.0, "2026-12": 4.1}
+E_AHE = {"2025-12": 36.85, "2026-11": 38.03, "2026-12": 38.14}
+EAPI = {"status": "REQUEST_SUCCEEDED", "Results": {"series": [series("CES0000000001", E_PAY), series("LNS14000000", E_UR),
+                                                              series("CES0500000003", E_AHE)]}}
+ETEXT = ("<h2>THE EMPLOYMENT SITUATION -- DECEMBER 2026</h2><p>Total nonfarm payroll employment rose by 64,000 in December, and the "
+         "unemployment rate changed little at 4.1 percent.</p><p>In December, average hourly earnings for all employees on private "
+         "nonfarm payrolls rose by 11 cents, or 0.3 percent, to $38.14. Over the past 12 months, average hourly earnings have increased "
+         "by 3.5 percent.</p>")
+emp_calls = []
+def eapi(body, status=200):
+    def f(url, payload, timeout=30):
+        emp_calls.append(payload["seriesid"])
+        return status, json.dumps(body).encode()
+    return f
+ev, log = mo.step("empsit_2026_12", EMP, T("2027-01-08T13:29:59Z"), fetch_api=boom, fetch_text=boom, expectations={}, fetch_mirror=boom)
+assert ev["outcome_status"] == "pending" and log is None
+ev, log = mo.step("empsit_2026_12", EMP, T("2027-01-08T13:36:00Z"), fetch_api=eapi(EAPI), fetch_text=text(ETEXT), expectations={}, fetch_mirror=boom)
+assert emp_calls[-1] == ["CES0000000001", "LNS14000000", "CES0500000003"]
+assert ev["outcome_status"] == "recorded", ev.get("outcome_status_detail")
+ev_v = ev["official_outcome"]["values"]
+assert (ev_v["payrolls_change_k"], ev_v["unemployment_rate"], ev_v["ahe_mom_sa"], ev_v["ahe_yoy_sa"]) == (64, 4.1, 0.3, 3.5), ev_v
+assert ev["official_outcome"]["cross_check"]["result"] == "match" and "soft_diffs" not in ev["official_outcome"]["cross_check"]
+assert ev["official_outcome"]["official_source"]["release_text"].endswith("empsit.nr0.htm") and ev["surprise"] == "unknown"
+assert ev["summary"].startswith("2026年12月 非农：新增就业 +6.4 万人（季调）、失业率 4.1%") and "CPI" not in ev["summary"], ev["summary"]
+# payroll or unemployment disagreement -> conflict, outcome withheld; an AHE rounding difference is only noted
+for bad in (ETEXT.replace("rose by 64,000", "rose by 74,000"), ETEXT.replace("at 4.1 percent", "at 4.2 percent")):
+    evx, _ = mo.step("empsit_2026_12", EMP, T("2027-01-08T13:36:00Z"), fetch_api=eapi(EAPI), fetch_text=text(bad), expectations={}, fetch_mirror=boom)
+    assert evx["outcome_status"] == "conflict" and evx["official_outcome_recorded_at"] is None and "official_outcome" not in evx
+evs_, _ = mo.step("empsit_2026_12", EMP, T("2027-01-08T13:36:00Z"), fetch_api=eapi(EAPI), fetch_text=text(ETEXT.replace("by 3.5 percent", "by 3.6 percent")),
+                  expectations={}, fetch_mirror=boom)
+assert evs_["outcome_status"] == "recorded" and evs_["official_outcome"]["cross_check"]["soft_diffs"] == {
+    "ahe_yoy_sa": {"release_text": 3.6, "api_computed": 3.5}}
+# BLS blocked -> FRED mirror asked for the payroll ids; prior month only -> unavailable, then stale after 24 h
+easked = []
+def emirror(ref, fred_series=None):
+    easked.append(fred_series)
+    return mo.series_points(EAPI, mo.EMPSIT_SERIES), {"status": "ok"}
+evm, logm = mo.step("empsit_2026_12", EMP, T("2027-01-08T13:40:00Z"), fetch_api=eapi({}, 403), fetch_text=text("", 403), expectations={}, fetch_mirror=emirror)
+assert easked[-1] == mo.EMPSIT_FRED_SERIES and evm["outcome_status"] == "recorded" and evm["official_outcome"]["official_source"]["source_used"] == "fred_mirror"
+OLDE = copy.deepcopy(EAPI)
+for s in OLDE["Results"]["series"]:
+    s["data"] = [d for d in s["data"] if d["period"] != "M12"]
+evo, _ = mo.step("empsit_2026_12", EMP, T("2027-01-08T13:40:00Z"), fetch_api=eapi(OLDE), fetch_text=boom, expectations={},
+                 fetch_mirror=lambda ref, fred_series=None: (None, {"status": "test"}))
+assert evo["outcome_status"] == "official_result_unavailable" and "reference 2026-12 not available" in evo["outcome_status_detail"]
+evs, _ = mo.step("empsit_2026_12", EMP, T("2027-01-09T14:00:00Z"), fetch_api=eapi(OLDE), fetch_text=boom, expectations={},
+                 fetch_mirror=lambda ref, fred_series=None: (None, {"status": "test"}))
+assert evs["outcome_status"] == "stale"
+# checkpoints: T-1 from the 1/7 session before the release only; payroll records carry no CPI author-forecast field
+r = mo.checkpoint_records("empsit_2026_12", EMP, T("2027-01-07T21:45:00Z"), market=mk("2027-01-07", 680.0), existing=[])
+assert [x["checkpoint"] for x in r] == ["T-1"]
+assert mo.checkpoint_records("empsit_2026_12", EMP, T("2027-01-08T13:31:00Z"), market=mk("2027-01-07", 680.0), existing=[]) == []
+rt = mo.checkpoint_records("empsit_2026_12", ev, T("2027-01-08T21:45:00Z"), market=mk("2027-01-08", 683.4), existing=r)
+assert [x["checkpoint"] for x in rt] == ["T"] and "author_forecast_check" not in rt[0] and "非农" in rt[0]["risk_note_zh"]
+assert rt[0]["production_use"] is False and rt[0]["used_in_decision"] is False
+print("PASS December payrolls: BLS Employment Situation series, real-wording parser, FRED mirror, fail-closed, T-1 from 1/7 only")

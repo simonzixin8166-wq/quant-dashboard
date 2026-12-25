@@ -1,8 +1,8 @@
 {
   "version": "5.7.0",
-  "generated_at": "2026-12-25T03:00:46.099951+00:00",
+  "generated_at": "2026-12-25T15:49:14.959244+00:00",
   "external_outcome_evidence_role": "legacy_descriptive_only",
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "architecture": [
     "plain_language_glossary",
     "trend_state_machine",
@@ -261,307 +261,27 @@
         "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
       },
       {
-        "symbol": "VOO",
-        "evidence_score": 49.6,
-        "status": "evidence-accumulating",
-        "trend_state": {
-          "state": "Confirmation Pending",
-          "label_cn": "等待确认",
-          "source_stage": "二次启动",
-          "weekly": "过渡",
-          "explanation": "日线出现二次启动，但周线尚未同向，先等待多周期确认。",
-          "invalidation": "若日线再次回落，则视为二次启动未完成确认。",
-          "term_help": {
-            "cn": "等待确认",
-            "plain": "已经出现改善信号，但还需要连续收盘、关键价位或更高周期共同验证。",
-            "why": "避免只因为一天反弹或一次突破就过早把状态升级。"
-          }
-        },
-        "breadcrumbs": [
-          {
-            "type": "trend_state",
-            "strength": "medium",
-            "evidence": "Trend Pulse 当前阶段：二次启动",
-            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
-          },
-          {
-            "type": "timeframe",
-            "strength": "medium",
-            "evidence": "周线方向：过渡",
-            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
-          },
-          {
-            "type": "transition",
-            "strength": "high",
-            "evidence": "阶段从 趋势启动 变化为 二次启动",
-            "meaning": "状态变化通常比重复的同状态提醒更值得复查。"
-          }
-        ],
-        "next_confirmation": "若日线再次回落，则视为二次启动未完成确认。",
-        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
-      },
-      {
-        "symbol": "SPY",
-        "evidence_score": 49.6,
-        "status": "evidence-accumulating",
-        "trend_state": {
-          "state": "Confirmation Pending",
-          "label_cn": "等待确认",
-          "source_stage": "二次启动",
-          "weekly": "过渡",
-          "explanation": "日线出现二次启动，但周线尚未同向，先等待多周期确认。",
-          "invalidation": "若日线再次回落，则视为二次启动未完成确认。",
-          "term_help": {
-            "cn": "等待确认",
-            "plain": "已经出现改善信号，但还需要连续收盘、关键价位或更高周期共同验证。",
-            "why": "避免只因为一天反弹或一次突破就过早把状态升级。"
-          }
-        },
-        "breadcrumbs": [
-          {
-            "type": "trend_state",
-            "strength": "medium",
-            "evidence": "Trend Pulse 当前阶段：二次启动",
-            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
-          },
-          {
-            "type": "timeframe",
-            "strength": "medium",
-            "evidence": "周线方向：过渡",
-            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
-          },
-          {
-            "type": "transition",
-            "strength": "high",
-            "evidence": "阶段从 趋势启动 变化为 二次启动",
-            "meaning": "状态变化通常比重复的同状态提醒更值得复查。"
-          }
-        ],
-        "next_confirmation": "若日线再次回落，则视为二次启动未完成确认。",
-        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
-      },
-      {
-        "symbol": "GOOG",
-        "evidence_score": 48.4,
-        "status": "evidence-accumulating",
-        "trend_state": {
-          "state": "Early Bull Transition",
-          "label_cn": "早期多头转换",
-          "source_stage": "趋势启动",
-          "weekly": "过渡",
-          "explanation": "短周期已经出现由弱转强，但趋势刚开始，仍需要更高周期和后续收盘确认。",
-          "invalidation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
-          "term_help": {
-            "cn": "早期多头转换",
-            "plain": "短周期已经明显转强，但更高周期或价格确认还没有完全跟上。",
-            "why": "它代表值得观察的早期阶段，不等于已经进入稳定主升趋势。"
-          }
-        },
-        "breadcrumbs": [
-          {
-            "type": "trend_state",
-            "strength": "medium",
-            "evidence": "Trend Pulse 当前阶段：趋势启动",
-            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
-          },
-          {
-            "type": "timeframe",
-            "strength": "medium",
-            "evidence": "周线方向：过渡",
-            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
-          },
-          {
-            "type": "transition",
-            "strength": "high",
-            "evidence": "阶段从 修复中 变化为 趋势启动",
-            "meaning": "状态变化通常比重复的同状态提醒更值得复查。"
-          }
-        ],
-        "next_confirmation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
-        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
-      },
-      {
-        "symbol": "HOOD",
-        "evidence_score": 48.4,
-        "status": "evidence-accumulating",
-        "trend_state": {
-          "state": "Early Bull Transition",
-          "label_cn": "早期多头转换",
-          "source_stage": "趋势启动",
-          "weekly": "过渡",
-          "explanation": "短周期已经出现由弱转强，但趋势刚开始，仍需要更高周期和后续收盘确认。",
-          "invalidation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
-          "term_help": {
-            "cn": "早期多头转换",
-            "plain": "短周期已经明显转强，但更高周期或价格确认还没有完全跟上。",
-            "why": "它代表值得观察的早期阶段，不等于已经进入稳定主升趋势。"
-          }
-        },
-        "breadcrumbs": [
-          {
-            "type": "trend_state",
-            "strength": "medium",
-            "evidence": "Trend Pulse 当前阶段：趋势启动",
-            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
-          },
-          {
-            "type": "timeframe",
-            "strength": "medium",
-            "evidence": "周线方向：过渡",
-            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
-          },
-          {
-            "type": "transition",
-            "strength": "high",
-            "evidence": "阶段从 修复中 变化为 趋势启动",
-            "meaning": "状态变化通常比重复的同状态提醒更值得复查。"
-          }
-        ],
-        "next_confirmation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
-        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
-      },
-      {
-        "symbol": "QLD",
-        "evidence_score": 48.4,
-        "status": "evidence-accumulating",
-        "trend_state": {
-          "state": "Early Bull Transition",
-          "label_cn": "早期多头转换",
-          "source_stage": "趋势启动",
-          "weekly": "过渡",
-          "explanation": "短周期已经出现由弱转强，但趋势刚开始，仍需要更高周期和后续收盘确认。",
-          "invalidation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
-          "term_help": {
-            "cn": "早期多头转换",
-            "plain": "短周期已经明显转强，但更高周期或价格确认还没有完全跟上。",
-            "why": "它代表值得观察的早期阶段，不等于已经进入稳定主升趋势。"
-          }
-        },
-        "breadcrumbs": [
-          {
-            "type": "trend_state",
-            "strength": "medium",
-            "evidence": "Trend Pulse 当前阶段：趋势启动",
-            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
-          },
-          {
-            "type": "timeframe",
-            "strength": "medium",
-            "evidence": "周线方向：过渡",
-            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
-          },
-          {
-            "type": "transition",
-            "strength": "high",
-            "evidence": "阶段从 修复中 变化为 趋势启动",
-            "meaning": "状态变化通常比重复的同状态提醒更值得复查。"
-          }
-        ],
-        "next_confirmation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
-        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
-      },
-      {
-        "symbol": "TQQQ",
-        "evidence_score": 48.4,
-        "status": "evidence-accumulating",
-        "trend_state": {
-          "state": "Early Bull Transition",
-          "label_cn": "早期多头转换",
-          "source_stage": "趋势启动",
-          "weekly": "过渡",
-          "explanation": "短周期已经出现由弱转强，但趋势刚开始，仍需要更高周期和后续收盘确认。",
-          "invalidation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
-          "term_help": {
-            "cn": "早期多头转换",
-            "plain": "短周期已经明显转强，但更高周期或价格确认还没有完全跟上。",
-            "why": "它代表值得观察的早期阶段，不等于已经进入稳定主升趋势。"
-          }
-        },
-        "breadcrumbs": [
-          {
-            "type": "trend_state",
-            "strength": "medium",
-            "evidence": "Trend Pulse 当前阶段：趋势启动",
-            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
-          },
-          {
-            "type": "timeframe",
-            "strength": "medium",
-            "evidence": "周线方向：过渡",
-            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
-          },
-          {
-            "type": "transition",
-            "strength": "high",
-            "evidence": "阶段从 修复中 变化为 趋势启动",
-            "meaning": "状态变化通常比重复的同状态提醒更值得复查。"
-          }
-        ],
-        "next_confirmation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
-        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
-      },
-      {
-        "symbol": "ORCL",
-        "evidence_score": 46.8,
-        "status": "evidence-accumulating",
-        "trend_state": {
-          "state": "Confirmed Trend",
-          "label_cn": "趋势已确认",
-          "source_stage": "趋势延续",
-          "weekly": "过渡",
-          "explanation": "当前处于趋势延续阶段，结构和动量仍支持原方向。",
-          "invalidation": "若进入趋势退潮或恶化，需要重新评估趋势持续性。",
-          "term_help": {
-            "cn": "趋势已确认",
-            "plain": "价格结构、动量和较高周期大体同向，趋势证据比早期转换阶段更完整。",
-            "why": "确认提高趋势可信度，但仍不代表没有回撤风险。"
-          }
-        },
-        "breadcrumbs": [
-          {
-            "type": "trend_state",
-            "strength": "medium",
-            "evidence": "Trend Pulse 当前阶段：趋势延续",
-            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
-          },
-          {
-            "type": "timeframe",
-            "strength": "medium",
-            "evidence": "周线方向：过渡",
-            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
-          },
-          {
-            "type": "transition",
-            "strength": "high",
-            "evidence": "阶段从 二次启动 变化为 趋势延续",
-            "meaning": "状态变化通常比重复的同状态提醒更值得复查。"
-          }
-        ],
-        "next_confirmation": "若进入趋势退潮或恶化，需要重新评估趋势持续性。",
-        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
-      },
-      {
-        "symbol": "MRVL",
-        "evidence_score": 44.8,
+        "symbol": "IREN",
+        "evidence_score": 40.8,
         "status": "monitor",
         "trend_state": {
-          "state": "Confirmed Trend",
-          "label_cn": "趋势已确认",
-          "source_stage": "趋势延续",
+          "state": "Confirmation Pending",
+          "label_cn": "等待确认",
+          "source_stage": "修复中",
           "weekly": "空头",
-          "explanation": "当前处于趋势延续阶段，结构和动量仍支持原方向。",
-          "invalidation": "若进入趋势退潮或恶化，需要重新评估趋势持续性。",
+          "explanation": "当前属于修复或震荡阶段，已有改善但尚未形成稳定趋势。",
+          "invalidation": "若修复失败并重新恶化，则继续防守；若启动并获得确认，则升级。",
           "term_help": {
-            "cn": "趋势已确认",
-            "plain": "价格结构、动量和较高周期大体同向，趋势证据比早期转换阶段更完整。",
-            "why": "确认提高趋势可信度，但仍不代表没有回撤风险。"
+            "cn": "等待确认",
+            "plain": "已经出现改善信号，但还需要连续收盘、关键价位或更高周期共同验证。",
+            "why": "避免只因为一天反弹或一次突破就过早把状态升级。"
           }
         },
         "breadcrumbs": [
           {
             "type": "trend_state",
             "strength": "medium",
-            "evidence": "Trend Pulse 当前阶段：趋势延续",
+            "evidence": "Trend Pulse 当前阶段：修复中",
             "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
           },
           {
@@ -571,10 +291,254 @@
             "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
           },
           {
-            "type": "transition",
-            "strength": "high",
-            "evidence": "阶段从 震荡观察 变化为 趋势延续",
-            "meaning": "状态变化通常比重复的同状态提醒更值得复查。"
+            "type": "momentum",
+            "strength": "medium",
+            "evidence": "Trend Pulse 分数 -67",
+            "meaning": "分数绝对值较高表示趋势证据较集中，但高分不等于未来一定继续上涨或下跌。"
+          },
+          {
+            "type": "market_anomaly",
+            "strength": "medium",
+            "evidence": "覆盖池出现异常波动 +8.6%",
+            "meaning": "异常波动只触发原因调查；在事件来源确认前不能当成追涨或抄底理由。"
+          }
+        ],
+        "next_confirmation": "若修复失败并重新恶化，则继续防守；若启动并获得确认，则升级。",
+        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
+      },
+      {
+        "symbol": "VOO",
+        "evidence_score": 27.6,
+        "status": "monitor",
+        "trend_state": {
+          "state": "Confirmation Pending",
+          "label_cn": "等待确认",
+          "source_stage": "二次启动",
+          "weekly": "过渡",
+          "explanation": "日线出现二次启动，但周线尚未同向，先等待多周期确认。",
+          "invalidation": "若日线再次回落，则视为二次启动未完成确认。",
+          "term_help": {
+            "cn": "等待确认",
+            "plain": "已经出现改善信号，但还需要连续收盘、关键价位或更高周期共同验证。",
+            "why": "避免只因为一天反弹或一次突破就过早把状态升级。"
+          }
+        },
+        "breadcrumbs": [
+          {
+            "type": "trend_state",
+            "strength": "medium",
+            "evidence": "Trend Pulse 当前阶段：二次启动",
+            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
+          },
+          {
+            "type": "timeframe",
+            "strength": "medium",
+            "evidence": "周线方向：过渡",
+            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
+          }
+        ],
+        "next_confirmation": "若日线再次回落，则视为二次启动未完成确认。",
+        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
+      },
+      {
+        "symbol": "SPY",
+        "evidence_score": 27.6,
+        "status": "monitor",
+        "trend_state": {
+          "state": "Confirmation Pending",
+          "label_cn": "等待确认",
+          "source_stage": "二次启动",
+          "weekly": "过渡",
+          "explanation": "日线出现二次启动，但周线尚未同向，先等待多周期确认。",
+          "invalidation": "若日线再次回落，则视为二次启动未完成确认。",
+          "term_help": {
+            "cn": "等待确认",
+            "plain": "已经出现改善信号，但还需要连续收盘、关键价位或更高周期共同验证。",
+            "why": "避免只因为一天反弹或一次突破就过早把状态升级。"
+          }
+        },
+        "breadcrumbs": [
+          {
+            "type": "trend_state",
+            "strength": "medium",
+            "evidence": "Trend Pulse 当前阶段：二次启动",
+            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
+          },
+          {
+            "type": "timeframe",
+            "strength": "medium",
+            "evidence": "周线方向：过渡",
+            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
+          }
+        ],
+        "next_confirmation": "若日线再次回落，则视为二次启动未完成确认。",
+        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
+      },
+      {
+        "symbol": "GOOG",
+        "evidence_score": 26.4,
+        "status": "monitor",
+        "trend_state": {
+          "state": "Early Bull Transition",
+          "label_cn": "早期多头转换",
+          "source_stage": "趋势启动",
+          "weekly": "过渡",
+          "explanation": "短周期已经出现由弱转强，但趋势刚开始，仍需要更高周期和后续收盘确认。",
+          "invalidation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
+          "term_help": {
+            "cn": "早期多头转换",
+            "plain": "短周期已经明显转强，但更高周期或价格确认还没有完全跟上。",
+            "why": "它代表值得观察的早期阶段，不等于已经进入稳定主升趋势。"
+          }
+        },
+        "breadcrumbs": [
+          {
+            "type": "trend_state",
+            "strength": "medium",
+            "evidence": "Trend Pulse 当前阶段：趋势启动",
+            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
+          },
+          {
+            "type": "timeframe",
+            "strength": "medium",
+            "evidence": "周线方向：过渡",
+            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
+          }
+        ],
+        "next_confirmation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
+        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
+      },
+      {
+        "symbol": "HOOD",
+        "evidence_score": 26.4,
+        "status": "monitor",
+        "trend_state": {
+          "state": "Early Bull Transition",
+          "label_cn": "早期多头转换",
+          "source_stage": "趋势启动",
+          "weekly": "过渡",
+          "explanation": "短周期已经出现由弱转强，但趋势刚开始，仍需要更高周期和后续收盘确认。",
+          "invalidation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
+          "term_help": {
+            "cn": "早期多头转换",
+            "plain": "短周期已经明显转强，但更高周期或价格确认还没有完全跟上。",
+            "why": "它代表值得观察的早期阶段，不等于已经进入稳定主升趋势。"
+          }
+        },
+        "breadcrumbs": [
+          {
+            "type": "trend_state",
+            "strength": "medium",
+            "evidence": "Trend Pulse 当前阶段：趋势启动",
+            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
+          },
+          {
+            "type": "timeframe",
+            "strength": "medium",
+            "evidence": "周线方向：过渡",
+            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
+          }
+        ],
+        "next_confirmation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
+        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
+      },
+      {
+        "symbol": "QLD",
+        "evidence_score": 26.4,
+        "status": "monitor",
+        "trend_state": {
+          "state": "Early Bull Transition",
+          "label_cn": "早期多头转换",
+          "source_stage": "趋势启动",
+          "weekly": "过渡",
+          "explanation": "短周期已经出现由弱转强，但趋势刚开始，仍需要更高周期和后续收盘确认。",
+          "invalidation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
+          "term_help": {
+            "cn": "早期多头转换",
+            "plain": "短周期已经明显转强，但更高周期或价格确认还没有完全跟上。",
+            "why": "它代表值得观察的早期阶段，不等于已经进入稳定主升趋势。"
+          }
+        },
+        "breadcrumbs": [
+          {
+            "type": "trend_state",
+            "strength": "medium",
+            "evidence": "Trend Pulse 当前阶段：趋势启动",
+            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
+          },
+          {
+            "type": "timeframe",
+            "strength": "medium",
+            "evidence": "周线方向：过渡",
+            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
+          }
+        ],
+        "next_confirmation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
+        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
+      },
+      {
+        "symbol": "TQQQ",
+        "evidence_score": 26.4,
+        "status": "monitor",
+        "trend_state": {
+          "state": "Early Bull Transition",
+          "label_cn": "早期多头转换",
+          "source_stage": "趋势启动",
+          "weekly": "过渡",
+          "explanation": "短周期已经出现由弱转强，但趋势刚开始，仍需要更高周期和后续收盘确认。",
+          "invalidation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
+          "term_help": {
+            "cn": "早期多头转换",
+            "plain": "短周期已经明显转强，但更高周期或价格确认还没有完全跟上。",
+            "why": "它代表值得观察的早期阶段，不等于已经进入稳定主升趋势。"
+          }
+        },
+        "breadcrumbs": [
+          {
+            "type": "trend_state",
+            "strength": "medium",
+            "evidence": "Trend Pulse 当前阶段：趋势启动",
+            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
+          },
+          {
+            "type": "timeframe",
+            "strength": "medium",
+            "evidence": "周线方向：过渡",
+            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
+          }
+        ],
+        "next_confirmation": "若趋势分数重新显著转弱、关键结构失守或周线继续背离，则早期转换失败。",
+        "source_scope": "当前仅使用已验证的行情、Trend Pulse、历史学习与覆盖池异动；尚未把论坛/SEC/FDA/公司新闻自动写入此评分。"
+      },
+      {
+        "symbol": "ORCL",
+        "evidence_score": 24.8,
+        "status": "monitor",
+        "trend_state": {
+          "state": "Confirmed Trend",
+          "label_cn": "趋势已确认",
+          "source_stage": "趋势延续",
+          "weekly": "过渡",
+          "explanation": "当前处于趋势延续阶段，结构和动量仍支持原方向。",
+          "invalidation": "若进入趋势退潮或恶化，需要重新评估趋势持续性。",
+          "term_help": {
+            "cn": "趋势已确认",
+            "plain": "价格结构、动量和较高周期大体同向，趋势证据比早期转换阶段更完整。",
+            "why": "确认提高趋势可信度，但仍不代表没有回撤风险。"
+          }
+        },
+        "breadcrumbs": [
+          {
+            "type": "trend_state",
+            "strength": "medium",
+            "evidence": "Trend Pulse 当前阶段：趋势延续",
+            "meaning": "说明当前技术结构处于什么阶段；它是研究线索，不是单独买卖信号。"
+          },
+          {
+            "type": "timeframe",
+            "strength": "medium",
+            "evidence": "周线方向：过渡",
+            "meaning": "用更高周期检查日线信号是否得到确认，减少一次性反弹造成的误判。"
           }
         ],
         "next_confirmation": "若进入趋势退潮或恶化，需要重新评估趋势持续性。",
@@ -1176,6 +1140,131 @@
         "learning_eligible": false
       },
       {
+        "id": "108b7d3502be05dd3923",
+        "source": "youtube",
+        "source_kind": "video",
+        "author": "RhinoFinance / 视野环球财经",
+        "published_at": "2026-12-23",
+        "title": "美股 美国家庭，抄底现金不多！标普下调NVDA信用评级！INTC、AVGO、AMZN！CTA更新！",
+        "url": "https://www.youtube.com/watch?v=vdzxXEctjqA",
+        "excerpt": "大家好 欢迎回到视野环球财经 我是Ryno现在是美东时间26年12月22号周二晚上的7点15分今天的市场是集体呈压,受到昨天芯片出口管制法案的影响,今天的半导体表现非常的差,是跌了4.6%那么在四大指数中,纳指100表现是尤其疲软,低开后是一路走低,最低下跌2.1%那么午后虽然反弹但反弹的也只是回到开盘价位置全天是下跌1.3%标普总体表现不算特别的差 今天标普有309只成分股上涨 191只下跌 今天的倒置表现最后只微跌了0.04%所以这个半导体看起来还是在歪歪扭扭这个圣诞行情似乎尽管前段时间有所反弹吧但是离它所需要的高点去突破往前走趋势性的行情还路比较的远所以大家只能够耐心的等一等好那么今天的节目咱们会聊一下12月的消费者信心指数还有今天看到一个关于美联储的金融资产报告涉及到美国家庭目前的股票的情况以及还有可用",
+        "content_chars": 6751,
+        "symbols": [
+          "INTC",
+          "NVDA",
+          "AVGO",
+          "AMZN",
+          "AMD"
+        ],
+        "primary_symbols": [],
+        "symbol_attribution": [
+          {
+            "symbol": "INTC",
+            "role": "comparison_peer",
+            "confidence": "medium",
+            "evidence_basis": [
+              "detected_in_source",
+              "comparison_language"
+            ]
+          },
+          {
+            "symbol": "NVDA",
+            "role": "comparison_peer",
+            "confidence": "medium",
+            "evidence_basis": [
+              "detected_in_source",
+              "comparison_language"
+            ]
+          },
+          {
+            "symbol": "AVGO",
+            "role": "comparison_peer",
+            "confidence": "medium",
+            "evidence_basis": [
+              "detected_in_source",
+              "comparison_language"
+            ]
+          },
+          {
+            "symbol": "AMZN",
+            "role": "comparison_peer",
+            "confidence": "medium",
+            "evidence_basis": [
+              "detected_in_source",
+              "comparison_language"
+            ]
+          },
+          {
+            "symbol": "AMD",
+            "role": "contextual_mention",
+            "confidence": "low",
+            "evidence_basis": [
+              "detected_in_source"
+            ]
+          }
+        ],
+        "topics": [
+          "风险管理",
+          "趋势确认",
+          "失败复盘",
+          "长期持有纪律",
+          "止损纪律",
+          "INTC"
+        ],
+        "actions": [
+          "buy",
+          "hold"
+        ],
+        "operations": [
+          {
+            "symbols": [
+              "INTC",
+              "NVDA",
+              "AMD"
+            ],
+            "actions": [
+              "buy",
+              "hold"
+            ],
+            "attribution": "unconfirmed_author_context",
+            "attribution_confidence": "needs_review"
+          },
+          {
+            "symbols": [
+              "INTC",
+              "NVDA",
+              "AMD"
+            ],
+            "actions": [
+              "hold"
+            ],
+            "attribution": "unconfirmed_author_context",
+            "attribution_confidence": "needs_review"
+          }
+        ],
+        "portfolio_rules": [],
+        "lessons": [],
+        "method_signals": [],
+        "failure_candidate": true,
+        "archive_only": false,
+        "deep_analysis": false,
+        "source_notice": "公开视频研究来源；仅保存短摘录与原视频链接。作者观点属于未验证假设，MyAlpha需独立验证后才可进入正式证据。",
+        "source_role": "rule_supply",
+        "transcript_status": "available",
+        "content_quality": "Q2",
+        "content_provider": "reducer.xgoose.org",
+        "content_provider_url": "https://reducer.xgoose.org/items/16072",
+        "content_origin": "third_party_transcript",
+        "timestamp_evidence": true,
+        "rule_candidate_allowed": true,
+        "captured_at": "2026-12-25T13:39:24Z",
+        "intake_class_hint": null,
+        "capture_mode": null,
+        "myalpha_validation": "needs_independent_validation",
+        "verification_status": "unverified_author_self_report",
+        "learning_eligible": false
+      },
+      {
         "id": "265aaa7e35643168d02b",
         "source": "youtube",
         "source_kind": "video",
@@ -1447,6 +1536,281 @@
         "captured_at": "2026-12-20T01:19:12Z",
         "intake_class_hint": "live_candidate",
         "capture_mode": "owner_forward_timely",
+        "myalpha_validation": "needs_independent_validation",
+        "verification_status": "unverified_author_self_report",
+        "learning_eligible": false
+      },
+      {
+        "id": "7304c4ba7bdfc119e186",
+        "source": "youtube",
+        "source_kind": "video",
+        "author": "RhinoFinance / 视野环球财经",
+        "published_at": "2026-12-19",
+        "title": "美股 三连涨，圣诞老人提前送礼！后面你愿意抬轿子吗？短期看点7250争夺！",
+        "url": "https://www.youtube.com/watch?v=WQCJfFODFVM",
+        "excerpt": "大家好,欢迎回到视野环球财经,我是Ryno,现在是美东时间20年12月18号周晚上的6点45分。正代老人提前是送来了礼物啊三天时间把标普可以涨的所有的简单部分是一点不差的全部涨完今天标普是收到了7301点那么这个星期呢整个标普是上涨了3.3%纳指100这个星期上涨了5.7%这个指数看上去涨得还不错啊但实际上如果你拆开来看还是人工智能半导体相关股票贡献最大咱们可以对照着这张图表来看一下其实费城半导体指数啊这个星期是上涨了11%是5月以来的最佳单周表现科技板块XLK是上涨了7%但是等全众标普指数只上涨了不到2%特别是整个的半导体和人工智能两天时间如果按照高盛的一篮子的AI指数它是上涨了14%是自2002年以来半导体板块相对于标普500指数表现第二好的两日涨幅的股票之后实际上标普五百指数本周是基本保持不变所以之前跌的",
+        "content_chars": 7324,
+        "symbols": [
+          "TSLA"
+        ],
+        "primary_symbols": [],
+        "symbol_attribution": [
+          {
+            "symbol": "TSLA",
+            "role": "contextual_mention",
+            "confidence": "low",
+            "evidence_basis": [
+              "detected_in_source"
+            ]
+          }
+        ],
+        "topics": [
+          "AI研究方法",
+          "风险管理",
+          "失败复盘",
+          "长期持有纪律",
+          "趋势确认",
+          "TSLA"
+        ],
+        "actions": [
+          "hold",
+          "add",
+          "buy"
+        ],
+        "operations": [
+          {
+            "symbols": [
+              "MU"
+            ],
+            "actions": [
+              "hold"
+            ],
+            "attribution": "unconfirmed_author_context",
+            "attribution_confidence": "needs_review"
+          },
+          {
+            "symbols": [
+              "TSLA"
+            ],
+            "actions": [
+              "add",
+              "buy"
+            ],
+            "attribution": "unconfirmed_author_context",
+            "attribution_confidence": "needs_review"
+          }
+        ],
+        "portfolio_rules": [],
+        "lessons": [
+          "admit_wrong"
+        ],
+        "method_signals": [],
+        "failure_candidate": true,
+        "archive_only": false,
+        "deep_analysis": false,
+        "source_notice": "公开视频研究来源；仅保存短摘录与原视频链接。作者观点属于未验证假设，MyAlpha需独立验证后才可进入正式证据。",
+        "source_role": "rule_supply",
+        "transcript_status": "available",
+        "content_quality": "Q2",
+        "content_provider": "reducer.xgoose.org",
+        "content_provider_url": "https://reducer.xgoose.org/items/15931",
+        "content_origin": "third_party_transcript",
+        "timestamp_evidence": true,
+        "rule_candidate_allowed": true,
+        "captured_at": "2026-12-25T13:39:27Z",
+        "intake_class_hint": null,
+        "capture_mode": null,
+        "myalpha_validation": "needs_independent_validation",
+        "verification_status": "unverified_author_self_report",
+        "learning_eligible": false
+      },
+      {
+        "id": "c6a3aca21c1128309a45",
+        "source": "youtube",
+        "source_kind": "video",
+        "author": "RhinoFinance / 视野环球财经",
+        "published_at": "2026-12-18",
+        "title": "美股 最简单部分近尾声！MU财报大幅回吐！AVGO、MRVL、NVDA、AMD、AMZN、META、MSFT！",
+        "url": "https://www.youtube.com/watch?v=pM8YyE6xErg",
+        "excerpt": "大家好欢迎回到视野环球财经我是Ryno现在是美东时间26年12月17号周四晚上的7点20分今天市场是大幅上涨让大家回血的第二根大阳线来了标普是大涨了3%纳指100暴涨了4.3%今天的标普是创下了年内的第二号的单日表现年内上涨最好的那天是黄仁勋的回归那么今天有一件事啊也是推动了整体市场情绪不错啊就是今天商务部长卢特尼克在讲话中呢是为黄仁勋辩护啊所以也是推动了英伟达大涨同时也提振了整个半导体的市场情绪不过呢说实话啊这个行情涨得太快了今天伴随着各股指数的大涨很多的股票其实都已经顶到了屋檐了再加上今天美光盘后是财报大跌截至我录节目的时候是已经完全回吐了盘中的所有涨幅咱们稍后讲解另外今天还会跟踪几只个股包括等会讲一下美光的财报还有我们标题上的一些个股的情况有一些强一些的有一些是顶到了比较重要的地方来过一下为什么说我们反弹",
+        "content_chars": 8234,
+        "symbols": [
+          "NVDA",
+          "MU",
+          "AVGO",
+          "AMZN",
+          "MRVL",
+          "MSFT",
+          "META",
+          "AMD",
+          "SPY",
+          "QQQ"
+        ],
+        "primary_symbols": [],
+        "symbol_attribution": [
+          {
+            "symbol": "NVDA",
+            "role": "comparison_peer",
+            "confidence": "medium",
+            "evidence_basis": [
+              "detected_in_source",
+              "comparison_language"
+            ]
+          },
+          {
+            "symbol": "MU",
+            "role": "comparison_peer",
+            "confidence": "medium",
+            "evidence_basis": [
+              "detected_in_source",
+              "comparison_language"
+            ]
+          },
+          {
+            "symbol": "AVGO",
+            "role": "comparison_peer",
+            "confidence": "medium",
+            "evidence_basis": [
+              "detected_in_source",
+              "comparison_language"
+            ]
+          },
+          {
+            "symbol": "AMZN",
+            "role": "comparison_peer",
+            "confidence": "medium",
+            "evidence_basis": [
+              "detected_in_source",
+              "comparison_language"
+            ]
+          },
+          {
+            "symbol": "MRVL",
+            "role": "comparison_peer",
+            "confidence": "medium",
+            "evidence_basis": [
+              "detected_in_source",
+              "comparison_language"
+            ]
+          },
+          {
+            "symbol": "MSFT",
+            "role": "comparison_peer",
+            "confidence": "medium",
+            "evidence_basis": [
+              "detected_in_source",
+              "comparison_language"
+            ]
+          },
+          {
+            "symbol": "META",
+            "role": "comparison_peer",
+            "confidence": "medium",
+            "evidence_basis": [
+              "detected_in_source",
+              "comparison_language"
+            ]
+          },
+          {
+            "symbol": "AMD",
+            "role": "comparison_peer",
+            "confidence": "medium",
+            "evidence_basis": [
+              "detected_in_source",
+              "comparison_language"
+            ]
+          },
+          {
+            "symbol": "SPY",
+            "role": "contextual_mention",
+            "confidence": "low",
+            "evidence_basis": [
+              "detected_in_source"
+            ]
+          },
+          {
+            "symbol": "QQQ",
+            "role": "contextual_mention",
+            "confidence": "low",
+            "evidence_basis": [
+              "detected_in_source"
+            ]
+          }
+        ],
+        "topics": [
+          "风险管理",
+          "失败复盘",
+          "长期持有纪律",
+          "趋势确认"
+        ],
+        "actions": [
+          "buy",
+          "sell",
+          "hold",
+          "add"
+        ],
+        "operations": [
+          {
+            "symbols": [
+              "MU"
+            ],
+            "actions": [
+              "buy"
+            ],
+            "attribution": "unconfirmed_author_context",
+            "attribution_confidence": "needs_review"
+          },
+          {
+            "symbols": [
+              "SPY"
+            ],
+            "actions": [
+              "buy",
+              "sell",
+              "hold"
+            ],
+            "attribution": "unconfirmed_author_context",
+            "attribution_confidence": "needs_review"
+          },
+          {
+            "symbols": [
+              "NVDA"
+            ],
+            "actions": [
+              "hold"
+            ],
+            "attribution": "unconfirmed_author_context",
+            "attribution_confidence": "needs_review"
+          },
+          {
+            "symbols": [
+              "QQQ"
+            ],
+            "actions": [
+              "add"
+            ],
+            "attribution": "unconfirmed_author_context",
+            "attribution_confidence": "needs_review"
+          }
+        ],
+        "portfolio_rules": [],
+        "lessons": [],
+        "method_signals": [],
+        "failure_candidate": true,
+        "archive_only": false,
+        "deep_analysis": false,
+        "source_notice": "公开视频研究来源；仅保存短摘录与原视频链接。作者观点属于未验证假设，MyAlpha需独立验证后才可进入正式证据。",
+        "source_role": "rule_supply",
+        "transcript_status": "available",
+        "content_quality": "Q2",
+        "content_provider": "reducer.xgoose.org",
+        "content_provider_url": "https://reducer.xgoose.org/items/15887",
+        "content_origin": "third_party_transcript",
+        "timestamp_evidence": true,
+        "rule_candidate_allowed": true,
+        "captured_at": "2026-12-25T13:39:28Z",
+        "intake_class_hint": null,
+        "capture_mode": null,
         "myalpha_validation": "needs_independent_validation",
         "verification_status": "unverified_author_self_report",
         "learning_eligible": false
@@ -1814,150 +2178,6 @@
         "captured_at": "2026-12-12T06:31:20Z",
         "intake_class_hint": "live_candidate",
         "capture_mode": "owner_forum_export_timely",
-        "myalpha_validation": "needs_independent_validation",
-        "verification_status": "unverified_author_self_report",
-        "learning_eligible": false
-      },
-      {
-        "id": "a1d4d56a90c4e834b3ae",
-        "source": "wenxuecity",
-        "source_kind": "blog",
-        "author": "wxc_blog_83266",
-        "published_at": "2026-12-10",
-        "title": "claude 最新预测，75%概率底块到了。",
-        "url": "https://blog.wenxuecity.com/myblog/83266/202612/6968.html",
-        "excerpt": "mobius\nmobius's blog\n首页\n文章列表\n博文目录\n将我的博客复制一份至《海外博客》\n由于数据量较大，请您耐心等待复制完成\n复制\n个人资料\nmobius\n给我悄悄话\n博客访问：\n最新文章\nclaude 最新预测，75%概率底块到了。\n老黃 VS 國會\n克劳德预测QQQ，明年再回头看看准不准\n10% 年回报原来是大牛及格线阿。好多超大盘的，都怎么高。\n这里财主门评评，我只去过又贵又不值的地方\nClaude 唱个反调：大约 30% 的概率，如果 12/9 美联储会议的点阵图偏鹰，QQQ 可能再探 590–600。\nclaude: 为什么今天会\"突然暴跌、再拉回来\"\n与傅鹏的对话 | 完整版：为什么大多数人在市场崩盘时无法逃脱？\n这次最大的收获，发现一个oracle. Gene 11/15 就预测老黄",
-        "content_chars": 633,
-        "symbols": [
-          "QQQ"
-        ],
-        "primary_symbols": [],
-        "symbol_attribution": [
-          {
-            "symbol": "QQQ",
-            "role": "contextual_mention",
-            "confidence": "low",
-            "evidence_basis": [
-              "detected_in_source"
-            ]
-          }
-        ],
-        "topics": [
-          "AI研究方法",
-          "失败复盘"
-        ],
-        "actions": [],
-        "operations": [],
-        "portfolio_rules": [],
-        "lessons": [],
-        "method_signals": [],
-        "failure_candidate": true,
-        "archive_only": false,
-        "deep_analysis": false,
-        "source_notice": "作者原始观点/操作记录，仅作研究来源；公开归档仅保留短摘录与原文链接，MyAlpha需独立验证后才形成本站判断。",
-        "source_role": null,
-        "transcript_status": null,
-        "content_quality": null,
-        "content_provider": null,
-        "content_provider_url": null,
-        "content_origin": null,
-        "timestamp_evidence": false,
-        "rule_candidate_allowed": null,
-        "captured_at": "2026-12-12T06:31:19Z",
-        "intake_class_hint": "live_candidate",
-        "capture_mode": "owner_forward_timely",
-        "myalpha_validation": "needs_independent_validation",
-        "verification_status": "unverified_author_self_report",
-        "learning_eligible": false
-      },
-      {
-        "id": "a1cf5badd247292bd278",
-        "source": "wenxuecity",
-        "source_kind": "forum",
-        "author": "bogbog",
-        "published_at": "2026-12-08 12:03:00",
-        "title": "泡泡玛特基本面如何？ 没了解过，  他没卖应该是依然看好。 只是浮亏， 不算亏很正常的",
-        "url": "https://bbs.wenxuecity.com/cfzh/129044.html",
-        "excerpt": "泡泡玛特基本面如何？ 没了解过，  他没卖应该是依然看好。 只是浮亏， 不算亏很正常的",
-        "content_chars": 43,
-        "symbols": [],
-        "primary_symbols": [],
-        "symbol_attribution": [],
-        "topics": [
-          "失败复盘"
-        ],
-        "actions": [],
-        "operations": [],
-        "portfolio_rules": [],
-        "lessons": [],
-        "method_signals": [],
-        "failure_candidate": true,
-        "archive_only": false,
-        "deep_analysis": false,
-        "source_notice": "作者原始观点/操作记录，仅作研究来源；公开归档仅保留短摘录与原文链接，MyAlpha需独立验证后才形成本站判断。",
-        "source_role": null,
-        "transcript_status": null,
-        "content_quality": null,
-        "content_provider": null,
-        "content_provider_url": null,
-        "content_origin": null,
-        "timestamp_evidence": false,
-        "rule_candidate_allowed": null,
-        "captured_at": "2026-12-09T07:00:42Z",
-        "intake_class_hint": "live_candidate",
-        "capture_mode": "owner_forum_export_timely",
-        "myalpha_validation": "needs_independent_validation",
-        "verification_status": "unverified_author_self_report",
-        "learning_eligible": false
-      },
-      {
-        "id": "d8c8962fcf2bb89ea7c6",
-        "source": "wenxuecity",
-        "source_kind": "blog",
-        "author": "wxc_blog_83266",
-        "published_at": "2026-12-08",
-        "title": "老黃 VS 國會",
-        "url": "https://blog.wenxuecity.com/myblog/83266/202612/5133.html",
-        "excerpt": "mobius\nmobius's blog\n首页\n文章列表\n博文目录\n将我的博客复制一份至《海外博客》\n由于数据量较大，请您耐心等待复制完成\n复制\n个人资料\nmobius\n给我悄悄话\n博客访问：\n最新文章\n老黃 VS 國會\n克劳德预测QQQ，明年再回头看看准不准\n10% 年回报原来是大牛及格线阿。好多超大盘的，都怎么高。\n这里财主门评评，我只去过又贵又不值的地方\nClaude 唱个反调：大约 30% 的概率，如果 12/9 美联储会议的点阵图偏鹰，QQQ 可能再探 590–600。\nclaude: 为什么今天会\"突然暴跌、再拉回来\"\n与傅鹏的对话 | 完整版：为什么大多数人在市场崩盘时无法逃脱？\n这次最大的收获，发现一个oracle. Gene 11/15 就预测老黄要回家。\nAnthropic本周启动IPO，其",
-        "content_chars": 611,
-        "symbols": [
-          "QQQ"
-        ],
-        "primary_symbols": [],
-        "symbol_attribution": [
-          {
-            "symbol": "QQQ",
-            "role": "contextual_mention",
-            "confidence": "low",
-            "evidence_basis": [
-              "detected_in_source"
-            ]
-          }
-        ],
-        "topics": [
-          "AI研究方法",
-          "失败复盘"
-        ],
-        "actions": [],
-        "operations": [],
-        "portfolio_rules": [],
-        "lessons": [],
-        "method_signals": [],
-        "failure_candidate": true,
-        "archive_only": false,
-        "deep_analysis": false,
-        "source_notice": "作者原始观点/操作记录，仅作研究来源；公开归档仅保留短摘录与原文链接，MyAlpha需独立验证后才形成本站判断。",
-        "source_role": null,
-        "transcript_status": null,
-        "content_quality": null,
-        "content_provider": null,
-        "content_provider_url": null,
-        "content_origin": null,
-        "timestamp_evidence": false,
-        "rule_candidate_allowed": null,
-        "captured_at": "2026-12-10T04:06:39Z",
-        "intake_class_hint": "live_candidate",
-        "capture_mode": "owner_forward_timely",
         "myalpha_validation": "needs_independent_validation",
         "verification_status": "unverified_author_self_report",
         "learning_eligible": false
@@ -2989,6 +3209,64 @@
         "priority": 80
       },
       {
+        "author": "RhinoFinance / 视野环球财经",
+        "title": "美股 圣诞行情周期正式开启！CTA小突破助买！计划内加仓一只！",
+        "url": "https://www.youtube.com/watch?v=Y03b4IQbPWs",
+        "published_at": "2026-12-24",
+        "symbols": [
+          "TSLA",
+          "NVDA",
+          "SPY",
+          "QQQ"
+        ],
+        "primary_symbols": [],
+        "symbol_attribution": [
+          {
+            "symbol": "TSLA",
+            "role": "contextual_mention",
+            "confidence": "low",
+            "evidence_basis": [
+              "detected_in_source"
+            ]
+          },
+          {
+            "symbol": "NVDA",
+            "role": "contextual_mention",
+            "confidence": "low",
+            "evidence_basis": [
+              "detected_in_source"
+            ]
+          },
+          {
+            "symbol": "SPY",
+            "role": "contextual_mention",
+            "confidence": "low",
+            "evidence_basis": [
+              "detected_in_source"
+            ]
+          },
+          {
+            "symbol": "QQQ",
+            "role": "contextual_mention",
+            "confidence": "low",
+            "evidence_basis": [
+              "detected_in_source"
+            ]
+          }
+        ],
+        "topics": [
+          "仓位与加减仓",
+          "趋势确认",
+          "风险管理",
+          "长期持有纪律",
+          "TSLA"
+        ],
+        "source_view": "出现明确操作：加仓 / clear / add / hold；涉及：TSLA / NVDA / SPY / QQQ",
+        "myalpha_view": "先核对行情、估值、事件与现有 Thesis；外部作者观点不能单独触发买卖。",
+        "what_changes_view": "只有独立证据与后续结果支持，才允许升级为 Breadcrumb / Thesis 样本。",
+        "priority": 80
+      },
+      {
         "author": "三心三意",
         "title": "不要忘记，今年6月后亏损的所有人，都是在4个字上“贪婪+恐慌”.",
         "url": "https://bbs.wenxuecity.com/cfzh/131080.html",
@@ -3031,6 +3309,78 @@
           "其他研究"
         ],
         "source_view": "出现明确操作：卖出/退出 / sell；主研究标的：AVGO；涉及：AVGO",
+        "myalpha_view": "先核对行情、估值、事件与现有 Thesis；外部作者观点不能单独触发买卖。",
+        "what_changes_view": "只有独立证据与后续结果支持，才允许升级为 Breadcrumb / Thesis 样本。",
+        "priority": 80
+      },
+      {
+        "author": "RhinoFinance / 视野环球财经",
+        "title": "美股 美国家庭，抄底现金不多！标普下调NVDA信用评级！INTC、AVGO、AMZN！CTA更新！",
+        "url": "https://www.youtube.com/watch?v=vdzxXEctjqA",
+        "published_at": "2026-12-23",
+        "symbols": [
+          "INTC",
+          "NVDA",
+          "AVGO",
+          "AMZN",
+          "AMD"
+        ],
+        "primary_symbols": [],
+        "symbol_attribution": [
+          {
+            "symbol": "INTC",
+            "role": "comparison_peer",
+            "confidence": "medium",
+            "evidence_basis": [
+              "detected_in_source",
+              "comparison_language"
+            ]
+          },
+          {
+            "symbol": "NVDA",
+            "role": "comparison_peer",
+            "confidence": "medium",
+            "evidence_basis": [
+              "detected_in_source",
+              "comparison_language"
+            ]
+          },
+          {
+            "symbol": "AVGO",
+            "role": "comparison_peer",
+            "confidence": "medium",
+            "evidence_basis": [
+              "detected_in_source",
+              "comparison_language"
+            ]
+          },
+          {
+            "symbol": "AMZN",
+            "role": "comparison_peer",
+            "confidence": "medium",
+            "evidence_basis": [
+              "detected_in_source",
+              "comparison_language"
+            ]
+          },
+          {
+            "symbol": "AMD",
+            "role": "contextual_mention",
+            "confidence": "low",
+            "evidence_basis": [
+              "detected_in_source"
+            ]
+          }
+        ],
+        "topics": [
+          "风险管理",
+          "趋势确认",
+          "失败复盘",
+          "长期持有纪律",
+          "止损纪律",
+          "INTC"
+        ],
+        "source_view": "出现明确操作：buy / hold；涉及：INTC / NVDA / AVGO / AMZN / AMD；可进入失败复盘",
         "myalpha_view": "先核对行情、估值、事件与现有 Thesis；外部作者观点不能单独触发买卖。",
         "what_changes_view": "只有独立证据与后续结果支持，才允许升级为 Breadcrumb / Thesis 样本。",
         "priority": 80
@@ -3151,66 +3501,6 @@
         "myalpha_view": "先核对行情、估值、事件与现有 Thesis；外部作者观点不能单独触发买卖。",
         "what_changes_view": "只有独立证据与后续结果支持，才允许升级为 Breadcrumb / Thesis 样本。",
         "priority": 80
-      },
-      {
-        "author": "三心三意",
-        "title": "SMH entered at 414, SOXL total return 80%+ :)",
-        "url": "https://bbs.wenxuecity.com/cfzh/130726.html",
-        "published_at": "2026-12-21 13:24:00",
-        "symbols": [
-          "SMH"
-        ],
-        "primary_symbols": [
-          "SMH"
-        ],
-        "symbol_attribution": [
-          {
-            "symbol": "SMH",
-            "role": "primary_subject",
-            "confidence": "high",
-            "evidence_basis": [
-              "detected_in_source",
-              "unique_title_symbol"
-            ]
-          }
-        ],
-        "topics": [
-          "其他研究"
-        ],
-        "source_view": "出现明确操作：买入/建仓；主研究标的：SMH；涉及：SMH",
-        "myalpha_view": "先核对行情、估值、事件与现有 Thesis；外部作者观点不能单独触发买卖。",
-        "what_changes_view": "只有独立证据与后续结果支持，才允许升级为 Breadcrumb / Thesis 样本。",
-        "priority": 80
-      },
-      {
-        "author": "三心三意",
-        "title": "AVGO almost 400 now. Who bought below 300 :)",
-        "url": "https://bbs.wenxuecity.com/cfzh/130715.html",
-        "published_at": "2026-12-21 13:04:00",
-        "symbols": [
-          "AVGO"
-        ],
-        "primary_symbols": [
-          "AVGO"
-        ],
-        "symbol_attribution": [
-          {
-            "symbol": "AVGO",
-            "role": "primary_subject",
-            "confidence": "high",
-            "evidence_basis": [
-              "detected_in_source",
-              "unique_title_symbol"
-            ]
-          }
-        ],
-        "topics": [
-          "其他研究"
-        ],
-        "source_view": "出现明确操作：买入/建仓；主研究标的：AVGO；涉及：AVGO",
-        "myalpha_view": "先核对行情、估值、事件与现有 Thesis；外部作者观点不能单独触发买卖。",
-        "what_changes_view": "只有独立证据与后续结果支持，才允许升级为 Breadcrumb / Thesis 样本。",
-        "priority": 80
       }
     ],
     "authors": [
@@ -3233,9 +3523,9 @@
     ],
     "outcome_validation": {
       "counts": {
-        "events": 337,
+        "events": 349,
         "author_owned": 122,
-        "unconfirmed": 215,
+        "unconfirmed": 227,
         "triggered_author_owned": 121,
         "untriggered_plans": 1,
         "mature60": 49,
@@ -3498,7 +3788,7 @@
         }
       },
       "mature_learning": {
-        "events_scanned": 337,
+        "events_scanned": 349,
         "mature20": 109,
         "review_candidates": 80,
         "recent_reviews": [

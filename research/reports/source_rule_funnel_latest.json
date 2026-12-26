@@ -2,18 +2,18 @@
   "schema_version": "1.0",
   "window": {
     "definition": "current persistent Source Store keys minus previous successful funnel-state keys",
-    "previous_key_count": 5601,
-    "current_key_count": 5641
+    "previous_key_count": 5641,
+    "current_key_count": 5688
   },
   "status": "ok",
-  "new_sources_total": 40,
+  "new_sources_total": 47,
   "terminal_reason_counts": {
-    "backfill": 0,
+    "backfill": 1,
     "rekeyed_duplicate": 0,
     "identity_ambiguous": 0,
-    "late_discovery": 1,
-    "admission_integrity_rejected": 38,
-    "no_operations": 1,
+    "late_discovery": 0,
+    "admission_integrity_rejected": 44,
+    "no_operations": 2,
     "operation_missing_symbol": 0,
     "no_testable_proposition": 0,
     "testable_rule_without_registry_rule": 0,
@@ -21,12 +21,12 @@
     "reason_not_recorded": 0
   },
   "terminal_reason_share": {
-    "backfill": 0.0,
+    "backfill": 0.02127659574468085,
     "rekeyed_duplicate": 0.0,
     "identity_ambiguous": 0.0,
-    "late_discovery": 0.025,
-    "admission_integrity_rejected": 0.95,
-    "no_operations": 0.025,
+    "late_discovery": 0.0,
+    "admission_integrity_rejected": 0.9361702127659575,
+    "no_operations": 0.0425531914893617,
     "operation_missing_symbol": 0.0,
     "no_testable_proposition": 0.0,
     "testable_rule_without_registry_rule": 0.0,
@@ -34,31 +34,31 @@
     "reason_not_recorded": 0.0
   },
   "conservation": {
-    "terminal_total": 40,
-    "expected_total": 40,
+    "terminal_total": 47,
+    "expected_total": 47,
     "pass": true
   },
   "downstream_counts": {
     "admission_sources_with_operations": {
-      "genuine_forward": {
+      "backfill": {
         "sources": 1,
-        "sources_with_operations": 0
+        "sources_with_operations": 1
       },
-      "late_discovery": {
-        "sources": 1,
+      "genuine_forward": {
+        "sources": 2,
         "sources_with_operations": 0
       },
       "timestamp_unverified": {
-        "sources": 38,
-        "sources_with_operations": 1
+        "sources": 44,
+        "sources_with_operations": 4
       }
     },
     "no_operations_context_split": {
-      "with_symbols_or_topics": 1,
+      "with_symbols_or_topics": 2,
       "without_symbols_or_topics": 0
     },
-    "operations_total": 1,
-    "propositions_total": 89,
+    "operations_total": 11,
+    "propositions_total": 131,
     "new_forward_rules_total": 0,
     "independent_authors": 0,
     "largest_author_rule_count": 0,
@@ -74,242 +74,284 @@
   },
   "assignments": [
     {
-      "source_key": "05b4a7d5200fa11a9b48",
-      "source_id": "05b4a7d5200fa11a9b48",
+      "source_key": "001b178d27eaf9dd3afa",
+      "source_id": "001b178d27eaf9dd3afa",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "0964c65c75818acf53a0",
-      "source_id": "0964c65c75818acf53a0",
+      "source_key": "05df8fb617b05b88fa35",
+      "source_id": "05df8fb617b05b88fa35",
+      "admission_class": "timestamp_unverified",
+      "terminal_reason": "admission_integrity_rejected"
+    },
+    {
+      "source_key": "0630a78e741955fbe5fe",
+      "source_id": "0630a78e741955fbe5fe",
+      "admission_class": "timestamp_unverified",
+      "terminal_reason": "admission_integrity_rejected"
+    },
+    {
+      "source_key": "07826e2f1c4ea1004ad2",
+      "source_id": "07826e2f1c4ea1004ad2",
+      "admission_class": "backfill",
+      "terminal_reason": "backfill"
+    },
+    {
+      "source_key": "108b7d3502be05dd3923",
+      "source_id": "108b7d3502be05dd3923",
+      "admission_class": "timestamp_unverified",
+      "terminal_reason": "admission_integrity_rejected"
+    },
+    {
+      "source_key": "22342d6b3f3cc2f8c9e5",
+      "source_id": "22342d6b3f3cc2f8c9e5",
+      "admission_class": "timestamp_unverified",
+      "terminal_reason": "admission_integrity_rejected"
+    },
+    {
+      "source_key": "229b4e1a799c3b61df28",
+      "source_id": "229b4e1a799c3b61df28",
+      "admission_class": "timestamp_unverified",
+      "terminal_reason": "admission_integrity_rejected"
+    },
+    {
+      "source_key": "268283b27a6bd924ce16",
+      "source_id": "268283b27a6bd924ce16",
+      "admission_class": "timestamp_unverified",
+      "terminal_reason": "admission_integrity_rejected"
+    },
+    {
+      "source_key": "2f13f9edf4c57df0ca05",
+      "source_id": "2f13f9edf4c57df0ca05",
       "admission_class": "genuine_forward",
       "terminal_reason": "no_operations"
     },
     {
-      "source_key": "0a6f13732de5cd340b48",
-      "source_id": "0a6f13732de5cd340b48",
+      "source_key": "3e3f08b102b1f5afb476",
+      "source_id": "3e3f08b102b1f5afb476",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "0dfc617205c01388ffdc",
-      "source_id": "0dfc617205c01388ffdc",
+      "source_key": "432abf86a3264f07fb1c",
+      "source_id": "432abf86a3264f07fb1c",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "1090bfe5768a5379fa6d",
-      "source_id": "1090bfe5768a5379fa6d",
+      "source_key": "484e55028508a23bccba",
+      "source_id": "484e55028508a23bccba",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "15115460bd8e57e646b7",
-      "source_id": "15115460bd8e57e646b7",
+      "source_key": "4aca918be6a66aea247c",
+      "source_id": "4aca918be6a66aea247c",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "1c6ff12b788983ab647b",
-      "source_id": "1c6ff12b788983ab647b",
+      "source_key": "4bccae634ccd6f8ded76",
+      "source_id": "4bccae634ccd6f8ded76",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "1e3b24c5798926e862ae",
-      "source_id": "1e3b24c5798926e862ae",
+      "source_key": "5462abddde9d0b87a403",
+      "source_id": "5462abddde9d0b87a403",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "1f2d4728cb6e7ac86a76",
-      "source_id": "1f2d4728cb6e7ac86a76",
+      "source_key": "579bfb48e1e5d6ba2115",
+      "source_id": "579bfb48e1e5d6ba2115",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "1fa6d25ab565c0d7cf3a",
-      "source_id": "1fa6d25ab565c0d7cf3a",
+      "source_key": "61a1f73102016a147b2e",
+      "source_id": "61a1f73102016a147b2e",
+      "admission_class": "genuine_forward",
+      "terminal_reason": "no_operations"
+    },
+    {
+      "source_key": "680301246bcc5ee07ff1",
+      "source_id": "680301246bcc5ee07ff1",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "2e8c64b68d1e82180be3",
-      "source_id": "2e8c64b68d1e82180be3",
+      "source_key": "6f7482ad20afb7df5d30",
+      "source_id": "6f7482ad20afb7df5d30",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "2ea0e4b9622c01147451",
-      "source_id": "2ea0e4b9622c01147451",
+      "source_key": "7304c4ba7bdfc119e186",
+      "source_id": "7304c4ba7bdfc119e186",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "2ea28625ced330fc1402",
-      "source_id": "2ea28625ced330fc1402",
+      "source_key": "734201db2bfb731e2e77",
+      "source_id": "734201db2bfb731e2e77",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "3191606e7bb0eee27d29",
-      "source_id": "3191606e7bb0eee27d29",
+      "source_key": "7e041c96d425444ca3bb",
+      "source_id": "7e041c96d425444ca3bb",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "3aa049ac933fecec5376",
-      "source_id": "3aa049ac933fecec5376",
+      "source_key": "8629170f9ce8070412f2",
+      "source_id": "8629170f9ce8070412f2",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "3b297e8cda6988419ee7",
-      "source_id": "3b297e8cda6988419ee7",
+      "source_key": "8c05015d5cb194f7a908",
+      "source_id": "8c05015d5cb194f7a908",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "3c26f2ef4e865edcaf28",
-      "source_id": "3c26f2ef4e865edcaf28",
+      "source_key": "8e0ee5e9d2c349a4d0d3",
+      "source_id": "8e0ee5e9d2c349a4d0d3",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "4c3b4546843d54d1af79",
-      "source_id": "4c3b4546843d54d1af79",
+      "source_key": "9ed1f6c4023c037ccc52",
+      "source_id": "9ed1f6c4023c037ccc52",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "52267e2e660b0e71c13a",
-      "source_id": "52267e2e660b0e71c13a",
+      "source_key": "a03606d15263c485b0b5",
+      "source_id": "a03606d15263c485b0b5",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "548d14cace36d862f9c2",
-      "source_id": "548d14cace36d862f9c2",
+      "source_key": "aa7ebdc41e1c62915837",
+      "source_id": "aa7ebdc41e1c62915837",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "5b0b7ee5e16eed03d222",
-      "source_id": "5b0b7ee5e16eed03d222",
+      "source_key": "aa84e959c2c0c257ffbb",
+      "source_id": "aa84e959c2c0c257ffbb",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "5d2bafd595f79e94103f",
-      "source_id": "5d2bafd595f79e94103f",
+      "source_key": "b2bb54ebafe000e2cee2",
+      "source_id": "b2bb54ebafe000e2cee2",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "60feb53e55853484464e",
-      "source_id": "60feb53e55853484464e",
+      "source_key": "b36e67b25458aac126b2",
+      "source_id": "b36e67b25458aac126b2",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "6e8aa4805f298ed6f3ae",
-      "source_id": "6e8aa4805f298ed6f3ae",
+      "source_key": "bacdb0c7cc6ab768aaca",
+      "source_id": "bacdb0c7cc6ab768aaca",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "78fe3155e04cf1415c40",
-      "source_id": "78fe3155e04cf1415c40",
+      "source_key": "bc18818b36c2a18f9f9e",
+      "source_id": "bc18818b36c2a18f9f9e",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "7b7dd456209b52b388f4",
-      "source_id": "7b7dd456209b52b388f4",
+      "source_key": "bd159c37bc57393193fb",
+      "source_id": "bd159c37bc57393193fb",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "7bd2c06fdbe2238e3c80",
-      "source_id": "7bd2c06fdbe2238e3c80",
+      "source_key": "c540c8833976721c35e6",
+      "source_id": "c540c8833976721c35e6",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "84d02ec81ef9c41f927d",
-      "source_id": "84d02ec81ef9c41f927d",
+      "source_key": "c6a3aca21c1128309a45",
+      "source_id": "c6a3aca21c1128309a45",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "8d6bb2025d27d994ac74",
-      "source_id": "8d6bb2025d27d994ac74",
-      "admission_class": "late_discovery",
-      "terminal_reason": "late_discovery"
-    },
-    {
-      "source_key": "8e78385d2eaba1e00149",
-      "source_id": "8e78385d2eaba1e00149",
+      "source_key": "c988235656124269e4db",
+      "source_id": "c988235656124269e4db",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "9006ae5f2908c5d515ba",
-      "source_id": "9006ae5f2908c5d515ba",
+      "source_key": "cafea666dd4e4c7c4373",
+      "source_id": "cafea666dd4e4c7c4373",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "91006b2d5f25cde96c37",
-      "source_id": "91006b2d5f25cde96c37",
+      "source_key": "e0176c2ac09ed6744e33",
+      "source_id": "e0176c2ac09ed6744e33",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "a3e266b920e84cda6c41",
-      "source_id": "a3e266b920e84cda6c41",
+      "source_key": "e17e9468703bd3884a75",
+      "source_id": "e17e9468703bd3884a75",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "a448af3e45df48f36077",
-      "source_id": "a448af3e45df48f36077",
+      "source_key": "e1eead2fe05ff3ef379a",
+      "source_id": "e1eead2fe05ff3ef379a",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "d327a489060e1c3a92f5",
-      "source_id": "d327a489060e1c3a92f5",
+      "source_key": "e2da3cb598fe44def11b",
+      "source_id": "e2da3cb598fe44def11b",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "d4036e1b8a097af83681",
-      "source_id": "d4036e1b8a097af83681",
+      "source_key": "e32f5fde5bfc4fe2a3e2",
+      "source_id": "e32f5fde5bfc4fe2a3e2",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "d6319713a4a5060320c7",
-      "source_id": "d6319713a4a5060320c7",
+      "source_key": "e4d07d6ddc3c13eddeef",
+      "source_id": "e4d07d6ddc3c13eddeef",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "db69b65ac0bf74a1ac20",
-      "source_id": "db69b65ac0bf74a1ac20",
+      "source_key": "e5fb147d4bb952fd340b",
+      "source_id": "e5fb147d4bb952fd340b",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "e84ccba67d71ec033538",
-      "source_id": "e84ccba67d71ec033538",
+      "source_key": "e6ef453e27d3ce5d4714",
+      "source_id": "e6ef453e27d3ce5d4714",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     },
     {
-      "source_key": "fc74bceb148d4cd07902",
-      "source_id": "fc74bceb148d4cd07902",
+      "source_key": "f35630483c54dee2fe0d",
+      "source_id": "f35630483c54dee2fe0d",
       "admission_class": "timestamp_unverified",
       "terminal_reason": "admission_integrity_rejected"
     }
@@ -319,6 +361,6 @@
     "Source-level terminal reasons conserve new source identities; downstream counts are intentionally non-conserving.",
     "No realized performance or outcome fields are read by this funnel."
   ],
-  "generated_at": "2026-12-25T02:27:15.295167+00:00",
-  "snapshot_id": "d3e2d3aa5a7d21f0a16ead52374505c639a5da783b6000554a2789b7193ee496"
+  "generated_at": "2026-12-26T02:14:24.202192+00:00",
+  "snapshot_id": "f4cd9f0065cb4f41fdf892ac7dd1527a579c4a44a44c7f0f4bd7a2f8ffc40a6d"
 }

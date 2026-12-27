@@ -213,11 +213,50 @@ def open_recent_topics(views: list, session: str, regime_changed: bool) -> dict:
     return out
 
 
+# Periodic review (W52 gap 1): from 12/14 to 12/24 the loop wrote nothing for 10 sessions because a topic is looked
+# at only after a large move (plan) and then not again for 10 sessions. A topic not looked at (view OR abstention)
+# for RECENT_VIEW_SESSIONS sessions is looked at once, even in a quiet market, so each topic gets a view or an
+# explicit abstention about every 10 sessions. At most PERIODIC_PER_DAY such topics a day, after the scored ones, so
+# the memory shadow arm keeps room inside LOOP_CALLS. LEARNING_LOOP_PERIODIC=0 rolls it back.
+PERIODIC = os.getenv("LEARNING_LOOP_PERIODIC", "1") != "0"
+PERIODIC_PER_DAY = 1
+
+
+def last_looked(views: list, session: str) -> dict:
+    """topic -> latest session before `session` with any decision (view or abstention)."""
+    out = {}
+    for v in views:
+        s = v.get("session")
+        if v.get("topic") and s and s < session:
+            out[v["topic"]] = max(out.get(v["topic"], ""), s)
+    return out
+
+
+def periodic_picks(ctxs: dict, views: list, session: str, taken: set) -> list:
+    """Topics due for a periodic look today (oldest first), at most PERIODIC_PER_DAY; none when switched off."""
+    if not PERIODIC or any(v.get("session") == session for v in views):
+        return []  # a later run for a session that already wrote something adds no periodic look (late duplicate Daily)
+    looked = last_looked(views, session)
+    due = []
+    for key, c in ctxs.items():
+        if key in taken or not c.get("price"):
+            continue
+        last = looked.get(key)
+        if last is None or len(tc.sessions_between(last, session)) >= RECENT_VIEW_SESSIONS:
+            due.append((last or "", key))
+    due.sort()
+    return [{"topic": k, "score": 0, "periodic": True,
+             "why_zh": [f"定期复查：上次看是 {last or '从未'}，已满 {RECENT_VIEW_SESSIONS} 个交易日（行情没有大变化也看一次，证据不够就弃权）"]}
+            for last, k in due[:PERIODIC_PER_DAY]]
+
+
 def select_topics(ctxs: dict, matured_topics: set, views: list, session: str, regime_changed: bool):
     """(picks, deferred) for today. MAX_TOPICS is applied AFTER dropping topics already written today or within
     RECENT_VIEW_SESSIONS, so a deferred topic never takes the slot of one that may be written (2026-12-24 daily
-    improvement check: with all four topics moving, three deferred ones would have crowded out the fourth)."""
+    improvement check: with all four topics moving, three deferred ones would have crowded out the fourth).
+    Scored topics come first; a periodic review (see PERIODIC) only fills a slot they leave free."""
     picks = plan(ctxs, matured_topics, limit=None)
+    picks += periodic_picks(ctxs, views, session, {p["topic"] for p in picks})
     done_today = {(v.get("session"), v.get("topic")) for v in views}
     picks = [p for p in picks if (session, p["topic"]) not in done_today]
     recent = open_recent_topics(views, session, regime_changed)

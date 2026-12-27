@@ -50,6 +50,34 @@ _sp, _ = ll.select_topics(_busy, set(), [{"decision": "abstain", "topic": "gold"
 assert _sp == []
 print("PASS select_topics: cap after dedupe, deferred topics never take a writable topic's slot")
 
+# periodic review (W52 gap 1): a quiet topic not looked at for 10 sessions is looked at once; one a day, oldest first,
+# after scored topics; an abstention counts as a look; a later run for the same session adds none; switch rolls back
+_quiet = {k: {"price": {"ret_1": 0.0, "ret_5": 0.01, "ret_20": 0.02}, "authors": {}, "regime": {"changed": False}}
+          for k in ll.TOPICS}
+_hist = [{"decision": "view", "topic": "gold", "session": "2026-12-09"},
+         {"decision": "view", "topic": "nasdaq", "session": "2026-12-10"},
+         {"decision": "view", "topic": "rates_tech", "session": "2026-12-10"},
+         {"decision": "view", "topic": "ai_semis", "session": "2026-12-11"}]
+assert ll.plan(_quiet, set()) == []                                               # nothing moved: old loop idles
+_sp, _sd = ll.select_topics(_quiet, set(), _hist, "2026-12-22", False)            # gold 9 sessions old: not yet due
+assert _sp == [] and _sd == [], _sp
+_sp, _ = ll.select_topics(_quiet, set(), _hist, "2026-12-23", False)               # gold 10 sessions old: due
+assert [(p["topic"], p.get("periodic")) for p in _sp] == [("gold", True)] and "定期复查" in _sp[0]["why_zh"][0], _sp
+_h2 = _hist + [{"decision": "abstain", "topic": "gold", "session": "2026-12-23"}]  # abstaining counts as a look
+_sp, _ = ll.select_topics(_quiet, set(), _h2, "2026-12-24", False)
+assert [p["topic"] for p in _sp] == ["nasdaq"], _sp                               # one a day, oldest first (tie: name)
+assert ll.select_topics(_quiet, set(), _h2 + [{"decision": "view", "topic": "nasdaq", "session": "2026-12-24"}],
+                        "2026-12-24", False)[0] == []                             # same session again: no second look
+_mv = {**_quiet, "gold": {"price": {"ret_1": 0.0, "ret_5": 0.05, "ret_20": 0.02}, "authors": {}, "regime": {"changed": False}}}
+_sp, _ = ll.select_topics(_mv, set(), _h2, "2026-12-28", False)                   # scored topic first, periodic fills
+assert [(p["topic"], bool(p.get("periodic"))) for p in _sp] == [("gold", False), ("nasdaq", True)], _sp
+_sp, _ = ll.select_topics(_quiet, set(), [], "2026-12-23", False)                 # never looked at: due
+assert len(_sp) == ll.PERIODIC_PER_DAY == 1
+ll.PERIODIC = False
+assert ll.select_topics(_quiet, set(), _hist, "2026-12-23", False)[0] == []       # LEARNING_LOOP_PERIODIC=0
+ll.PERIODIC = True
+print("PASS periodic review: a quiet topic gets a view or an abstention about every 10 sessions, one a day")
+
 # validate: a view needs direction, allowed horizon, citable evidence, invalidation and confidence
 ids = {"price:ret_20", "author:bullish", "regime:type"}
 good = {"decision": "view", "direction": "underperform", "horizon": 20, "evidence": ["price:ret_20", "made:up"],

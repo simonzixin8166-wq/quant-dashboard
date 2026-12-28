@@ -31,4 +31,15 @@ import macro_official_outcomes as mo  # noqa: E402
 assert ev["cpi_2026_09"]["outcome_tracking"] == "auto" and ev["ppi_2026_11"]["outcome_tracking"] == "auto"
 assert ev["empsit_2026_11"]["outcome_tracking"] == "calendar_only" and ev["fomc_2026_12"]["outcome_tracking"] == "calendar_only"
 assert all((e["outcome_tracking"] == "auto") == (e["key"] in mo.OUTCOME_EVENTS) for e in out["events"])
+# 12/28 daily check: the tranche-2 text said "12 月 FOMC 未到" after the 12/9 meeting; the phrase follows the clock now
+cal = {"events": {"fomc_2026_12": {"release": {"utc": "2026-12-09T19:00:00Z"}, "checkpoints": {"T": "2026-12-09"},
+                                    "official_outcome_recorded_at": None}}}
+assert mew.fomc_dec_phrase(cal, datetime(2026, 12, 9, 18, 59, tzinfo=timezone.utc)) == "12 月 FOMC 未到"
+after = mew.fomc_dec_phrase(cal, datetime(2026, 12, 9, 19, 0, tzinfo=timezone.utc))
+assert "未到" not in after and "12/09" in after and "未自动记录" in after
+cal["events"]["fomc_2026_12"]["official_outcome_recorded_at"] = "2026-12-09T20:00:00Z"
+assert mew.fomc_dec_phrase(cal, datetime(2026, 12, 28, tzinfo=timezone.utc)) == "12 月 FOMC 结果已记录"
+assert mew.fomc_dec_phrase({}, datetime(2026, 12, 28, tzinfo=timezone.utc)) == "12 月 FOMC 结果暂不可用"
+now_out = mew.build(datetime(2026, 12, 28, 2, 0, tzinfo=timezone.utc))
+assert all("12 月 FOMC 未到" not in l["text"] for l in now_out["lines"])
 print("PASS macro event watch")

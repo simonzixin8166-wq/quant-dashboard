@@ -57,7 +57,22 @@ def pct(x):
     return None if x is None else f"{x * 100:.1f}%"
 
 
-def action_lines(st, inp):
+def fomc_dec_phrase(cal, now):
+    """Tranche-2 wording for the December FOMC branch, from the calendar and the clock (never a fixed "未到"):
+    before the statement → 未到; after it with no recorded official outcome → 已开过、结果未记录 (FOMC is calendar_only,
+    so the outcome stays unavailable rather than implied); recorded → 结果已记录."""
+    ev = ((cal or {}).get("events") or {}).get("fomc_2026_12")
+    if not ev or now is None:
+        return "12 月 FOMC 结果暂不可用"
+    if ev.get("official_outcome_recorded_at"):
+        return "12 月 FOMC 结果已记录"
+    rel = datetime.fromisoformat(ev["release"]["utc"].replace("Z", "+00:00"))
+    if now < rel:
+        return "12 月 FOMC 未到"
+    return f"12 月 FOMC 已于 {ev['checkpoints']['T'][5:].replace('-', '/')} 召开、官方结果系统未自动记录"
+
+
+def action_lines(st, inp, cal=None, now=None):
     y = inp["macro"]["y10"]
     br = inp["breadth"]
     t = st["tranches"]
@@ -71,7 +86,7 @@ def action_lines(st, inp):
     s2 = t["2_breadth_confirmation"]["state"]
     lines.append({"tranche": 2, "state": s2, "text": {
         "not_met": f"宽度未确认（S&P 500 站上 MA200 {pct(br.get('b200'))}，截至 {br.get('as_of')}）｜第二批继续观察",
-        "unknown": f"宽度与确认条件未齐（站上 MA200 {pct(br.get('b200'))}；10Y 未持续低于 5%；12 月 FOMC 未到）｜第二批继续观察",
+        "unknown": f"宽度与确认条件未齐（站上 MA200 {pct(br.get('b200'))}；10Y 未持续低于 5%；{fomc_dec_phrase(cal, now)}）｜第二批继续观察",
         "candidate": "第二批确认条件出现（Shadow）｜仍需人工核对预算与风险护栏",
         "conflict_frozen": "风险条件触发｜第二批冻结"}[s2]})
     s3 = t["3_price_levels"]["state"]
@@ -117,7 +132,7 @@ def build(now=None):
         "judgment": {"key": overall, "zh": {"risk_elevated": "偏风险", "neutral_awaiting_confirmation": "中性待确认",
                                              "conditions_improving": "条件改善", "data_insufficient": "数据不足"}[overall],
                      "basis": "MyAlpha Shadow evaluation of the author's tranche rules plus MyAlpha data guards — not the author's forecast"},
-        "lines": action_lines(st, inp),
+        "lines": action_lines(st, inp, cal, now),
         "risk_off": {"active": st["risk_off"]["active"], "conditions": [{"name": c["name"], "status": c["status"], "rule": c["rule"]} for c in st["risk_off"]["conditions"]]},
         "tranche_state": {k: v["state"] for k, v in st["tranches"].items()},
         "rules_version": st["rules_version"], "freshness": freshness, "events": events,

@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-26T17:49:35Z",
+ "generated_at": "2026-12-28T19:05:29Z",
  "latest_session": "2026-12-24",
  "counts": {
-  "new": 8,
+  "new": 11,
   "invalidated": 8,
   "abstained": 2,
   "revisited_cross_day": 38,
@@ -15,9 +15,12 @@
  "new_symbols": [
   "AAPL",
   "AMD",
+  "AMZN",
+  "AVGO",
   "MSFT",
   "QLD",
   "SPY",
+  "TSLA",
   "VOO",
   "XLE",
   "XLF"
@@ -75,8 +78,8 @@
   }
  ],
  "last_run": {
-  "at": "2026-12-26T17:49:25Z",
-  "run_id": "51985078118",
+  "at": "2026-12-28T19:05:19Z",
+  "run_id": "52363090740",
   "generator_version": "auto-research-6",
   "market_as_of": "2026-12-24"
  },
@@ -476,40 +479,33 @@
   },
   {
    "symbol": "AMZN",
-   "stance": "bullish",
-   "hypothesis_id": "AMZN-2026-12-17-auto-research-6-h",
-   "market_as_of": "2026-12-17",
-   "research_date": "2026-12-17",
-   "generated_at": "2026-12-17T21:29:08Z",
+   "stance": "neutral",
+   "hypothesis_id": "AMZN-2026-12-24-auto-research-6-h",
+   "market_as_of": "2026-12-24",
+   "research_date": "2026-12-28",
+   "generated_at": "2026-12-28T19:05:19Z",
    "generator_version": "auto-research-6",
-   "decision_reason": "rule_view=bullish: close 259.56 vs MA50 256.38 / MA200 249.48, weekly 多头, dist MA200 +4.0%, pulse 趋势启动; +4 / -0 signed evidence; fundamentals +1/-0 (shown separately; stance from trend rules)",
-   "research_hint": "Watch (research: upside thesis holds; not an order)",
+   "decision_reason": "rule_view=neutral: close 274.21 vs MA50 257.69 / MA200 250.89, weekly None, dist MA200 +9.3%, pulse None; +3 / -0 signed evidence; fundamentals +1/-0 (shown separately; stance from trend rules)",
+   "research_hint": "Hold/Watch (research: no new thesis; not an order)",
    "supporting": [
     {
      "name": "close_vs_ma50",
      "group": "trend",
-     "note": "close 259.56 above MA50 256.38",
+     "note": "close 274.21 above MA50 257.69",
      "source": "stooq archive",
-     "as_of": "2026-12-17"
+     "as_of": "2026-12-24"
     },
     {
      "name": "close_vs_ma200",
      "group": "trend",
-     "note": "close above MA200 249.48",
+     "note": "close above MA200 250.89",
      "source": "stooq archive",
-     "as_of": "2026-12-17"
-    },
-    {
-     "name": "weekly_trend",
-     "group": "trend",
-     "note": "weekly 多头, structure LH/HL",
-     "source": "trend_pulse",
-     "as_of": "2026-12-17"
+     "as_of": "2026-12-24"
     },
     {
      "name": "sec_revenue_yoy",
      "group": "fundamental",
-     "note": "quarterly revenue 201,944M for 2026-07-01–2026-09-30 (Q3 FY2026), +12.1% YoY; filed 2026-10-30; freshness current (period end 78d ago)",
+     "note": "quarterly revenue 201,944M for 2026-07-01–2026-09-30 (Q3 FY2026), +12.1% YoY; filed 2026-10-30; freshness current (period end 89d ago)",
      "source": "SEC XBRL RevenueFromContractWithCustomerExcludingAssessedTax 10-Q accn 0001018724-26-000040",
      "as_of": "2026-09-30",
      "available_at": "2026-10-30"
@@ -527,13 +523,13 @@
     "not_checked_or_unavailable": [
      "valuation (not in free pipeline)"
     ],
-    "why_empty": "no counter-evidence to 'bullish' among the checks that ran; this is not evidence that no risk exists"
+    "why_empty": "no counter-evidence to 'neutral' among the checks that ran; this is not evidence that no risk exists"
    },
    "invalidation": [
-    "close below MA50",
-    "break of 60-session low"
+    "neutral → bearish review below MA50",
+    "neutral → bullish review above 60-session high"
    ],
-   "next_review": "2027-01-19",
+   "next_review": "2027-01-26",
    "inputs": [
     "author_claims",
     "fred_macro",
@@ -547,45 +543,45 @@
    ],
    "pre_sec_gate": false,
    "annotations": [],
-   "new_this_session": false,
+   "new_this_session": true,
    "experience_basis": {
     "contract": "experience-basis-1",
-    "evidence_id": "AMZN-2026-12-17-auto-research-6-h",
-    "record_sha256": "2500f014514a",
+    "evidence_id": "AMZN-2026-12-24-auto-research-6-h",
+    "record_sha256": "c3dd9ef7e5a1",
     "symbol": "AMZN",
-    "session": "2026-12-17",
+    "session": "2026-12-24",
     "generator_version": "auto-research-6",
     "informational_only": true,
     "used_in_decision": false,
     "shadow": true,
     "status": "used",
     "precedents": {
-     "n": 6,
-     "supports": 1,
-     "conflicts": 5,
-     "median_return_60": -0.15567167092664685,
+     "n": 7,
+     "supports": 0,
+     "conflicts": 0,
+     "median_return_60": -0.22657220776321574,
      "maturity": "60-session windows closed on/before the memory date and the research session",
      "examples": [
       {
-       "case_id": "CRWV:2026-09-15:趋势恶化",
-       "date": "2026-09-15",
-       "stage": "趋势恶化",
-       "return_60": -0.41992092651125823,
-       "supports_or_conflicts": "conflicts"
+       "case_id": "XLK:2026-09-21:二次启动",
+       "date": "2026-09-21",
+       "stage": "二次启动",
+       "return_60": -0.22011800506098433,
+       "supports_or_conflicts": "context"
       },
       {
-       "case_id": "GLD:2026-09-01:趋势恶化",
-       "date": "2026-09-01",
-       "stage": "趋势恶化",
-       "return_60": -0.1745179337980466,
-       "supports_or_conflicts": "conflicts"
+       "case_id": "TSM:2026-09-21:二次启动",
+       "date": "2026-09-21",
+       "stage": "二次启动",
+       "return_60": -0.25126926360246205,
+       "supports_or_conflicts": "context"
       },
       {
-       "case_id": "HOOD:2026-08-20:趋势恶化",
-       "date": "2026-08-20",
-       "stage": "趋势恶化",
-       "return_60": -0.24211356466876965,
-       "supports_or_conflicts": "conflicts"
+       "case_id": "DRAM:2026-09-21:二次启动",
+       "date": "2026-09-21",
+       "stage": "二次启动",
+       "return_60": -0.3276226047417993,
+       "supports_or_conflicts": "context"
       }
      ]
     },
@@ -613,60 +609,53 @@
     ],
     "memory_inputs": {
      "evidence": {
-      "as_of": "2026-12-17",
-      "sha256": "3219d365fd4b",
+      "as_of": "2026-12-25",
+      "sha256": "f0a55856e94e",
       "source": "docs/research/evidence_attribution.json"
      },
      "learning": {
-      "as_of": "2026-12-17",
-      "sha256": "ac7e39e0df8a",
+      "as_of": "2026-12-25",
+      "sha256": "37c33068696e",
       "source": "docs/research/learning_engine.json"
      },
      "method": {
-      "as_of": "2026-12-17T15:10:34.007766+00:00",
-      "sha256": "505c18461d89",
+      "as_of": "2026-12-28T02:47:55.201922+00:00",
+      "sha256": "0c5cca6645ea",
       "source": "docs/research/method_memory.json"
      }
     },
-    "excluded_n": 4
+    "excluded_n": 3
    }
   },
   {
    "symbol": "AVGO",
-   "stance": "bullish",
-   "hypothesis_id": "AVGO-2026-12-21-auto-research-6-h",
-   "market_as_of": "2026-12-21",
-   "research_date": "2026-12-21",
-   "generated_at": "2026-12-21T21:29:21Z",
+   "stance": "neutral",
+   "hypothesis_id": "AVGO-2026-12-24-auto-research-6-h",
+   "market_as_of": "2026-12-24",
+   "research_date": "2026-12-28",
+   "generated_at": "2026-12-28T19:05:19Z",
    "generator_version": "auto-research-6",
-   "decision_reason": "rule_view=bullish: close 399.81 vs MA50 335.52 / MA200 368.56, weekly 多头, dist MA200 +8.5%, pulse 二次启动; +4 / -0 signed evidence; fundamentals +1/-0 (shown separately; stance from trend rules)",
-   "research_hint": "Watch (research: upside thesis holds; not an order)",
+   "decision_reason": "rule_view=neutral: close 398.35 vs MA50 338.09 / MA200 369.40, weekly None, dist MA200 +7.8%, pulse None; +3 / -0 signed evidence; fundamentals +1/-0 (shown separately; stance from trend rules)",
+   "research_hint": "Hold/Watch (research: no new thesis; not an order)",
    "supporting": [
     {
      "name": "close_vs_ma50",
      "group": "trend",
-     "note": "close 399.81 above MA50 335.52",
+     "note": "close 398.35 above MA50 338.09",
      "source": "stooq archive",
-     "as_of": "2026-12-21"
+     "as_of": "2026-12-24"
     },
     {
      "name": "close_vs_ma200",
      "group": "trend",
-     "note": "close above MA200 368.56",
+     "note": "close above MA200 369.40",
      "source": "stooq archive",
-     "as_of": "2026-12-21"
-    },
-    {
-     "name": "weekly_trend",
-     "group": "trend",
-     "note": "weekly 多头, structure HH/LL",
-     "source": "trend_pulse",
-     "as_of": "2026-12-21"
+     "as_of": "2026-12-24"
     },
     {
      "name": "sec_revenue_yoy",
      "group": "fundamental",
-     "note": "annual revenue 106,531M for 2025-11-03–2026-11-01 (FY FY2026), +66.7% YoY; filed 2026-12-16; freshness current (period end 50d ago)",
+     "note": "annual revenue 106,531M for 2025-11-03–2026-11-01 (FY FY2026), +66.7% YoY; filed 2026-12-16; freshness current (period end 57d ago)",
      "source": "SEC XBRL RevenueFromContractWithCustomerExcludingAssessedTax 10-K accn 0001730168-26-000094",
      "as_of": "2026-11-01",
      "available_at": "2026-12-16"
@@ -685,13 +674,13 @@
     "not_checked_or_unavailable": [
      "valuation (not in free pipeline)"
     ],
-    "why_empty": "no counter-evidence to 'bullish' among the checks that ran; this is not evidence that no risk exists"
+    "why_empty": "no counter-evidence to 'neutral' among the checks that ran; this is not evidence that no risk exists"
    },
    "invalidation": [
-    "close below MA50",
-    "break of 60-session low"
+    "neutral → bearish review below MA50",
+    "neutral → bullish review above 60-session high"
    ],
-   "next_review": "2027-01-21",
+   "next_review": "2027-01-26",
    "inputs": [
     "author_claims",
     "fred_macro",
@@ -705,51 +694,52 @@
    ],
    "pre_sec_gate": false,
    "annotations": [],
-   "new_this_session": false,
+   "new_this_session": true,
    "experience_basis": {
     "contract": "experience-basis-1",
-    "evidence_id": "AVGO-2026-12-21-auto-research-6-h",
-    "record_sha256": "107bcb8760d6",
+    "evidence_id": "AVGO-2026-12-24-auto-research-6-h",
+    "record_sha256": "cb6b3bf34a2e",
     "symbol": "AVGO",
-    "session": "2026-12-21",
+    "session": "2026-12-24",
     "generator_version": "auto-research-6",
     "informational_only": true,
     "used_in_decision": false,
     "shadow": true,
     "status": "used",
     "precedents": {
-     "n": 5,
-     "supports": 1,
-     "conflicts": 4,
-     "median_return_60": -0.20295745452517988,
+     "n": 3,
+     "supports": 0,
+     "conflicts": 0,
+     "median_return_60": -0.22657220776321574,
      "maturity": "60-session windows closed on/before the memory date and the research session",
      "examples": [
       {
-       "case_id": "AAPL:2026-09-03:二次启动",
-       "date": "2026-09-03",
+       "case_id": "AAPL:2026-09-22:二次启动",
+       "date": "2026-09-22",
        "stage": "二次启动",
-       "return_60": 0.07857773986167405,
-       "supports_or_conflicts": "supports"
+       "return_60": -0.03879320875873804,
+       "supports_or_conflicts": "context"
       },
       {
-       "case_id": "GLD:2026-08-25:二次启动",
-       "date": "2026-08-25",
+       "case_id": "HOOD:2026-09-22:二次启动",
+       "date": "2026-09-22",
        "stage": "二次启动",
-       "return_60": -0.20295745452517988,
-       "supports_or_conflicts": "conflicts"
+       "return_60": -0.41657947686116703,
+       "supports_or_conflicts": "context"
       },
       {
-       "case_id": "IREN:2026-09-21:二次启动",
-       "date": "2026-09-21",
+       "case_id": "NOW:2026-08-21:二次启动",
+       "date": "2026-08-21",
        "stage": "二次启动",
-       "return_60": -0.7405250899851789,
-       "supports_or_conflicts": "conflicts"
+       "return_60": -0.22657220776321574,
+       "supports_or_conflicts": "context"
       }
      ]
     },
     "error_attribution": {
-     "symbol_cases_n": 1,
+     "symbol_cases_n": 2,
      "tags": {
+      "missed_upside": 1,
       "large_adverse_move": 1
      },
      "base_rates_scope": "all symbols, 20-session outcomes",
@@ -773,22 +763,22 @@
     ],
     "memory_inputs": {
      "evidence": {
-      "as_of": "2026-12-21",
-      "sha256": "9cc76eb69b8e",
+      "as_of": "2026-12-25",
+      "sha256": "f0a55856e94e",
       "source": "docs/research/evidence_attribution.json"
      },
      "learning": {
-      "as_of": "2026-12-21",
-      "sha256": "37683874c674",
+      "as_of": "2026-12-25",
+      "sha256": "37c33068696e",
       "source": "docs/research/learning_engine.json"
      },
      "method": {
-      "as_of": "2026-12-21T18:02:31.269209+00:00",
-      "sha256": "d54f8f3591c1",
+      "as_of": "2026-12-28T02:47:55.201922+00:00",
+      "sha256": "0c5cca6645ea",
       "source": "docs/research/method_memory.json"
      }
     },
-    "excluded_n": 5
+    "excluded_n": 7
    }
   },
   {
@@ -4067,42 +4057,35 @@
   },
   {
    "symbol": "TSLA",
-   "stance": "bullish",
-   "hypothesis_id": "TSLA-2026-12-18-auto-research-6-h",
-   "market_as_of": "2026-12-18",
-   "research_date": "2026-12-18",
-   "generated_at": "2026-12-18T21:29:09Z",
+   "stance": "neutral",
+   "hypothesis_id": "TSLA-2026-12-24-auto-research-6-h",
+   "market_as_of": "2026-12-24",
+   "research_date": "2026-12-28",
+   "generated_at": "2026-12-28T19:05:19Z",
    "generator_version": "auto-research-6",
-   "decision_reason": "rule_view=bullish: close 393.46 vs MA50 381.62 / MA200 379.30, weekly 多头, dist MA200 +3.7%, pulse 趋势启动; +3 / -1 signed evidence; fundamentals +0/-1 (shown separately; stance from trend rules)",
-   "research_hint": "Watch (research: upside thesis holds; not an order)",
+   "decision_reason": "rule_view=neutral: close 393.52 vs MA50 382.98 / MA200 379.16, weekly None, dist MA200 +3.8%, pulse None; +2 / -1 signed evidence; fundamentals +0/-1 (shown separately; stance from trend rules)",
+   "research_hint": "Hold/Watch (research: no new thesis; not an order)",
    "supporting": [
     {
      "name": "close_vs_ma50",
      "group": "trend",
-     "note": "close 393.46 above MA50 381.62",
+     "note": "close 393.52 above MA50 382.98",
      "source": "stooq archive",
-     "as_of": "2026-12-18"
+     "as_of": "2026-12-24"
     },
     {
      "name": "close_vs_ma200",
      "group": "trend",
-     "note": "close above MA200 379.30",
+     "note": "close above MA200 379.16",
      "source": "stooq archive",
-     "as_of": "2026-12-18"
-    },
-    {
-     "name": "weekly_trend",
-     "group": "trend",
-     "note": "weekly 多头, structure HH/HL",
-     "source": "trend_pulse",
-     "as_of": "2026-12-18"
+     "as_of": "2026-12-24"
     }
    ],
    "opposing": [
     {
      "name": "sec_revenue_yoy",
      "group": "fundamental",
-     "note": "quarterly revenue 28,046M for 2026-07-01–2026-09-30 (Q3 FY2026), -0.2% YoY; filed 2026-10-22; freshness current (period end 79d ago)",
+     "note": "quarterly revenue 28,046M for 2026-07-01–2026-09-30 (Q3 FY2026), -0.2% YoY; filed 2026-10-22; freshness current (period end 89d ago)",
      "source": "SEC XBRL RevenueFromContractWithCustomerExcludingAssessedTax 10-Q accn 0001628280-26-066775",
      "as_of": "2026-09-30",
      "available_at": "2026-10-22"
@@ -4110,10 +4093,10 @@
    ],
    "opposing_note": null,
    "invalidation": [
-    "close below MA50",
-    "break of 60-session low"
+    "neutral → bearish review below MA50",
+    "neutral → bullish review above 60-session high"
    ],
-   "next_review": "2027-01-20",
+   "next_review": "2027-01-26",
    "inputs": [
     "author_claims",
     "fred_macro",
@@ -4127,38 +4110,45 @@
    ],
    "pre_sec_gate": false,
    "annotations": [],
-   "new_this_session": false,
+   "new_this_session": true,
    "experience_basis": {
     "contract": "experience-basis-1",
-    "evidence_id": "TSLA-2026-12-18-auto-research-6-h",
-    "record_sha256": "625fa408421a",
+    "evidence_id": "TSLA-2026-12-24-auto-research-6-h",
+    "record_sha256": "f886e5f4df05",
     "symbol": "TSLA",
-    "session": "2026-12-18",
+    "session": "2026-12-24",
     "generator_version": "auto-research-6",
     "informational_only": true,
     "used_in_decision": false,
     "shadow": true,
     "status": "used",
     "precedents": {
-     "n": 2,
-     "supports": 1,
-     "conflicts": 1,
-     "median_return_60": -0.005090423295644242,
+     "n": 7,
+     "supports": 0,
+     "conflicts": 0,
+     "median_return_60": -0.21240971766250816,
      "maturity": "60-session windows closed on/before the memory date and the research session",
      "examples": [
       {
-       "case_id": "TSM:2026-08-25:修复中",
-       "date": "2026-08-25",
-       "stage": "修复中",
-       "return_60": -0.15648883352099863,
-       "supports_or_conflicts": "conflicts"
+       "case_id": "VGT:2026-09-17:二次启动",
+       "date": "2026-09-17",
+       "stage": "二次启动",
+       "return_60": -0.1777247283503458,
+       "supports_or_conflicts": "context"
       },
       {
-       "case_id": "AAPL:2026-08-14:修复中",
-       "date": "2026-08-14",
-       "stage": "修复中",
-       "return_60": 0.14630798692971014,
-       "supports_or_conflicts": "supports"
+       "case_id": "QLD:2026-08-27:二次启动",
+       "date": "2026-08-27",
+       "stage": "二次启动",
+       "return_60": -0.21240971766250816,
+       "supports_or_conflicts": "context"
+      },
+      {
+       "case_id": "TQQQ:2026-08-27:二次启动",
+       "date": "2026-08-27",
+       "stage": "二次启动",
+       "return_60": -0.44051844075582836,
+       "supports_or_conflicts": "context"
       }
      ]
     },
@@ -4186,22 +4176,22 @@
     ],
     "memory_inputs": {
      "evidence": {
-      "as_of": "2026-12-18",
-      "sha256": "19e6591c26a2",
+      "as_of": "2026-12-25",
+      "sha256": "f0a55856e94e",
       "source": "docs/research/evidence_attribution.json"
      },
      "learning": {
-      "as_of": "2026-12-18",
-      "sha256": "53ab57a07721",
+      "as_of": "2026-12-25",
+      "sha256": "37c33068696e",
       "source": "docs/research/learning_engine.json"
      },
      "method": {
-      "as_of": "2026-12-18T15:06:32.378628+00:00",
-      "sha256": "fd2cfb55da0e",
+      "as_of": "2026-12-28T02:47:55.201922+00:00",
+      "sha256": "0c5cca6645ea",
       "source": "docs/research/method_memory.json"
      }
     },
-    "excluded_n": 9
+    "excluded_n": 4
    }
   },
   {
@@ -4916,7 +4906,7 @@
   "used": 27,
   "none": 10,
   "unavailable_or_unknown": 1,
-  "precedent_items": 64,
+  "precedent_items": 68,
   "with_historical_reliability": 19,
   "reliability_symbol_n_ge_min": 0,
   "used_in_decision": 0,

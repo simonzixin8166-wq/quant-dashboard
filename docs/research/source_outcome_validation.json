@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-29T16:38:50.417945+00:00",
+  "generated_at": "2026-12-29T21:32:22.254857+00:00",
   "methodology": {
     "executed_action_baseline": "first trading session open strictly after source date when no reliable intraday timestamp exists",
     "planned_entry_baseline": "explicit stock-entry plans begin only on the first later session whose low touches the stated level; each tranche is validated separately",
@@ -16,9 +16,9 @@
     "attribution_limit": "third-party examples are excluded; unconfirmed source context is visible but excluded from aggregate method memory"
   },
   "counts": {
-    "events": 359,
+    "events": 360,
     "author_owned": 122,
-    "unconfirmed": 237,
+    "unconfirmed": 238,
     "triggered_author_owned": 121,
     "untriggered_plans": 1,
     "mature60": 49,
@@ -59,11 +59,11 @@
         "alignment_rate": 0.35714285714285715
       },
       "20": {
-        "n": 30,
-        "avg_return": -0.006723151308631644,
-        "median_return": -0.008433322935615273,
-        "avg_excess_vs_qqq": -0.023951583876801748,
-        "alignment_rate": 0.4166666666666667
+        "n": 31,
+        "avg_return": -0.008905809078310454,
+        "median_return": -0.015761676844363803,
+        "avg_excess_vs_qqq": -0.026508169679408083,
+        "alignment_rate": 0.4
       },
       "60": {
         "n": 20,
@@ -383,11 +383,11 @@
         "alignment_rate": 0.625
       },
       "20": {
-        "n": 6,
-        "avg_return": -0.08649706515435575,
-        "median_return": 0.0223957355576333,
-        "avg_excess_vs_qqq": -0.08785427026238661,
-        "alignment_rate": 0.8333333333333334
+        "n": 7,
+        "avg_return": -0.08476684758497274,
+        "median_return": 0.017956013919882885,
+        "avg_excess_vs_qqq": -0.09004733790455967,
+        "alignment_rate": 0.7142857142857143
       },
       "60": {
         "n": 0,
@@ -445,6 +445,57 @@
     }
   },
   "events": [
+    {
+      "event_id": "f233ac781d96bf9a8aad:0:MU:0",
+      "author": "RhinoFinance / 视野环球财经",
+      "title": "美股 交投清淡，四个消息！（好好过节）",
+      "url": "https://www.youtube.com/watch?v=y17JvYmsAFk",
+      "published_at": "2026-12-28",
+      "symbol": "MU",
+      "operation": {
+        "symbols": [
+          "MU"
+        ],
+        "actions": [
+          "buy",
+          "hold"
+        ],
+        "attribution": "unconfirmed_author_context",
+        "attribution_confidence": "needs_review"
+      },
+      "actions": [
+        "buy",
+        "hold"
+      ],
+      "attribution": "unconfirmed_author_context",
+      "attribution_confidence": "needs_review",
+      "baseline_kind": "next_session",
+      "baseline_assumption": "next trading session open because source date has no reliable intraday timestamp",
+      "planned_level": null,
+      "triggered": true,
+      "baseline_date": "2026-12-29",
+      "baseline_price": 739.0750122070312,
+      "price_provenance": {
+        "price_source": "stooq_archive",
+        "adjustment_basis": "stooq_archive_native_series",
+        "baseline_source": "stooq_archive",
+        "horizon_source": "stooq_archive",
+        "same_source": true
+      },
+      "outcomes": {
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "alignment": {
+        "direction": "bullish",
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "level_checks": {},
+      "status": "developing"
+    },
     {
       "event_id": "734201db2bfb731e2e77:1:TSLA:0",
       "author": "RhinoFinance / 视野环球财经",
@@ -948,13 +999,20 @@
         "same_source": true
       },
       "outcomes": {
-        "5": null,
+        "5": {
+          "date": "2026-12-29",
+          "return": -0.04421497885046022,
+          "mae": -0.05498880318487176,
+          "mfe": 0.01050012440905701,
+          "benchmark_return": -0.007706675687202957,
+          "excess_vs_qqq": -0.03650830316325726
+        },
         "20": null,
         "60": null
       },
       "alignment": {
         "direction": "bullish",
-        "5": null,
+        "5": "not_aligned",
         "20": null,
         "60": null
       },
@@ -997,13 +1055,20 @@
         "same_source": true
       },
       "outcomes": {
-        "5": null,
+        "5": {
+          "date": "2026-12-29",
+          "return": -0.11350189834069413,
+          "mae": -0.11783262928066618,
+          "mfe": 0.005158352034435598,
+          "benchmark_return": -0.007706675687202957,
+          "excess_vs_qqq": -0.10579522265349117
+        },
         "20": null,
         "60": null
       },
       "alignment": {
         "direction": "bullish",
-        "5": null,
+        "5": "not_aligned",
         "20": null,
         "60": null
       },
@@ -1050,13 +1115,20 @@
         "same_source": true
       },
       "outcomes": {
-        "5": null,
+        "5": {
+          "date": "2026-12-29",
+          "return": 0.006548636270421682,
+          "mae": -0.009399138697108511,
+          "mfe": 0.012331669970606196,
+          "benchmark_return": -0.007706675687202957,
+          "excess_vs_qqq": 0.014255311957624639
+        },
         "20": null,
         "60": null
       },
       "alignment": {
         "direction": "mixed",
-        "5": null,
+        "5": "not_scored",
         "20": null,
         "60": null
       },
@@ -1099,13 +1171,20 @@
         "same_source": true
       },
       "outcomes": {
-        "5": null,
+        "5": {
+          "date": "2026-12-29",
+          "return": -0.007706675687202957,
+          "mae": -0.024370155751327283,
+          "mfe": 0.005213742591149151,
+          "benchmark_return": -0.007706675687202957,
+          "excess_vs_qqq": 0.0
+        },
         "20": null,
         "60": null
       },
       "alignment": {
         "direction": "bullish",
-        "5": null,
+        "5": "not_aligned",
         "20": null,
         "60": null
       },
@@ -1148,13 +1227,20 @@
         "same_source": true
       },
       "outcomes": {
-        "5": null,
+        "5": {
+          "date": "2026-12-29",
+          "return": -0.03412616339193397,
+          "mae": -0.0786625301620133,
+          "mfe": 0.005928990003446932,
+          "benchmark_return": -0.007706675687202957,
+          "excess_vs_qqq": -0.026419487704731015
+        },
         "20": null,
         "60": null
       },
       "alignment": {
         "direction": "bullish",
-        "5": null,
+        "5": "not_aligned",
         "20": null,
         "60": null
       },
@@ -1197,13 +1283,20 @@
         "same_source": true
       },
       "outcomes": {
-        "5": null,
+        "5": {
+          "date": "2026-12-29",
+          "return": -0.11350189834069413,
+          "mae": -0.11783262928066618,
+          "mfe": 0.005158352034435598,
+          "benchmark_return": -0.007706675687202957,
+          "excess_vs_qqq": -0.10579522265349117
+        },
         "20": null,
         "60": null
       },
       "alignment": {
         "direction": "bullish",
-        "5": null,
+        "5": "not_aligned",
         "20": null,
         "60": null
       },
@@ -1246,13 +1339,20 @@
         "same_source": true
       },
       "outcomes": {
-        "5": null,
+        "5": {
+          "date": "2026-12-29",
+          "return": -0.11350189834069413,
+          "mae": -0.11783262928066618,
+          "mfe": 0.005158352034435598,
+          "benchmark_return": -0.007706675687202957,
+          "excess_vs_qqq": -0.10579522265349117
+        },
         "20": null,
         "60": null
       },
       "alignment": {
         "direction": "bullish",
-        "5": null,
+        "5": "not_aligned",
         "20": null,
         "60": null
       },
@@ -2157,13 +2257,20 @@
           "benchmark_return": -0.01778008203845738,
           "excess_vs_qqq": -0.09530425531094022
         },
-        "20": null,
+        "20": {
+          "date": "2026-12-29",
+          "return": -0.07438554216867466,
+          "mae": -0.1719759036144578,
+          "mfe": 0.0371325301204819,
+          "benchmark_return": 0.0288202015889234,
+          "excess_vs_qqq": -0.10320574375759806
+        },
         "60": null
       },
       "alignment": {
         "direction": "bullish",
         "5": "not_aligned",
-        "20": null,
+        "20": "not_aligned",
         "60": null
       },
       "level_checks": {},
@@ -14441,16 +14548,23 @@
           "benchmark_return": -0.08085876668751912,
           "excess_vs_qqq": -0.12016711934224122
         },
-        "60": null
+        "60": {
+          "date": "2026-12-29",
+          "return": -0.3567045721198565,
+          "mae": -0.5050051005304355,
+          "mfe": 0.0005915049058784483,
+          "benchmark_return": -0.10198187166415984,
+          "excess_vs_qqq": -0.25472270045569667
+        }
       },
       "alignment": {
         "direction": "bullish",
         "5": "not_aligned",
         "20": "not_aligned",
-        "60": null
+        "60": "not_aligned"
       },
       "level_checks": {},
-      "status": "developing"
+      "status": "mature"
     },
     {
       "event_id": "89ef97c4172e54edd2af:0:VGT:0",

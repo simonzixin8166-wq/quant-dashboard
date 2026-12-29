@@ -219,6 +219,7 @@ def open_recent_topics(views: list, session: str, regime_changed: bool) -> dict:
 # explicit abstention about every 10 sessions. At most PERIODIC_PER_DAY such topics a day, after the scored ones, so
 # the memory shadow arm keeps room inside LOOP_CALLS. LEARNING_LOOP_PERIODIC=0 rolls it back.
 PERIODIC = os.getenv("LEARNING_LOOP_PERIODIC", "1") != "0"
+STALE_GUARD = os.getenv("LEARNING_LOOP_STALE_GUARD", "1") != "0"
 PERIODIC_PER_DAY = 1
 
 
@@ -641,7 +642,14 @@ def main(argv=None) -> int:
         # A later run for the same session (e.g. a late duplicate Daily) keeps what that session already wrote.
         status["written"] = [{"topic": v["topic"], "decision": v["decision"], "view_id": v["view_id"]}
                              for v in views if v.get("session") == session]
-        if picks and live:
+        # 12/28: GitHub started the 08:15Z Daily at 18:56Z, after the 12/28 open; the loop then wrote a 12/24 gold view
+        # that can never count (attested_forward=false) and spent 2 Gemini calls of the day. Once the next session
+        # has opened, a new view cannot be forward, so no call is made. LEARNING_LOOP_STALE_GUARD=0 rolls it back.
+        stale = STALE_GUARD and now >= next_open_utc(date.fromisoformat(session))
+        if picks and live and stale:
+            status["skipped_reason_zh"] = (f"下一个交易日已开盘（{session} 之后），现在写的观点不算前瞻，"
+                                           "不调用 Gemini（迟到的 Daily）")
+        elif picks and live:
             try:
                 ok, why = quota_gate(fetch_json(SHADOW_URL, lines=True), now)
             except Exception as e:  # noqa: BLE001

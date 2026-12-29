@@ -681,3 +681,37 @@ _c = dc.build("2026-12-18", _pv[:3] + _pv[4:], [], {"QQQ": {"2026-12-18": 1.0}, 
 _i = [i for i in _c["issues"] if i["kind"] == "sample_pace_short"]
 assert _i and "最多 22 个" in _i[0]["zh"] and _c["sample_pace"]["need"] == 30
 print("PASS daily check dc-0.4: sample pace counts independent views like pass_gate_v1 and states the rule-based ceiling")
+
+# 2026-12-28 (lessons E-37): GitHub started the 08:15Z Daily at 18:56Z, after the 12/28 open. The loop wrote a
+# 12/24 gold view with attested_forward=false and spent 2 Gemini calls. Once the next session has opened, no call.
+with tempfile.TemporaryDirectory() as d:
+    d = Path(d)
+    ll.VIEWS, ll.OUTCOMES, ll.STATUS = d / "v.jsonl", d / "o.jsonl", d / "s.json"
+    ll.SHADOW_VIEWS = d / "sv.jsonl"
+    ll.fetch_json = lambda url, lines=False: [] if lines else {}   # quota gate open, no author claims
+    latest = max(ll.load_closes()["QQQ"])
+    _ls = __import__("datetime").date.fromisoformat(latest)
+    _nxt = ll.tc.next_session(_ls)
+    _orig_plan, _orig_sel, _orig_call = ll.plan, ll.select_topics, ll.call_gemini
+    ll.select_topics = lambda *a, **k: ([{"topic": "gold", "score": 0, "periodic": True, "why_zh": ["FIXTURE"]}], [])
+    _late_calls = []
+    ll.call_gemini = lambda *a, **k: (_late_calls.append(1), (None, 503))[1]
+    os.environ["LEARNING_LOOP_LIVE"] = "1"; os.environ["GEMINI_API_KEY"] = "test-not-a-key"
+    try:
+        # after the next session's open (14:30Z) but before its close: latest completed session is still `latest`
+        assert ll.tc.expected_latest_completed_session(datetime.combine(_nxt, __import__("datetime").time(19, 6), timezone.utc)).isoformat() == latest
+        assert ll.main(["--now", f"{_nxt.isoformat()}T19:06:00+00:00"]) == 0
+        st = json.loads(ll.STATUS.read_text(encoding="utf-8"))
+        assert _late_calls == [] and not ll.VIEWS.exists(), st
+        assert "不算前瞻" in st["skipped_reason_zh"] and st["planned"], st
+        # a fresh run (same evening) still calls; switch off restores the old behaviour
+        assert ll.main(["--now", f"{latest}T23:30:00+00:00"]) == 0
+        assert len(_late_calls) == 1 and "不算前瞻" not in str(json.loads(ll.STATUS.read_text(encoding="utf-8"))["skipped_reason_zh"])
+        ll.STALE_GUARD = False
+        assert ll.main(["--now", f"{_nxt.isoformat()}T19:06:00+00:00"]) == 0
+        assert len(_late_calls) == 2
+    finally:
+        ll.STALE_GUARD = True
+        os.environ.pop("LEARNING_LOOP_LIVE", None); os.environ.pop("GEMINI_API_KEY", None)
+        ll.select_topics, ll.call_gemini = _orig_sel, _orig_call
+print("PASS learning loop: no Gemini call once the next session has opened (late Daily), off switch restores it")

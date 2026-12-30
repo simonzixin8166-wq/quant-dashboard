@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "research"
 MATURE_MIN_SESSIONS = 20  # charter: only matured 20/60/120 NYSE-session outcomes count
 D = ROOT / "docs" / "research"
+CFM = ROOT / "research" / "backend" / "company_fundamental_memory.json"   # back end only since 12/30
 OUT = D / "learning_funnel.json"
 LAYERS = ("discovered", "canonical_persisted", "interpretable", "candidate_claim_or_state",
           "effective_forward_eligible", "independently_matured", "benchmark_evaluated",
@@ -155,11 +156,11 @@ def market():
 def fundamental():
     obs = {r.get("observation_id"): r for r in jsonl(R / "archive" / "fundamental_observations.jsonl") if r.get("observation_id")}
     outs = jsonl(R / "archive" / "fundamental_outcomes.jsonl")
-    mem = load(D / "company_fundamental_memory.json").get("counts") or {}
+    mem = load(CFM).get("counts") or {}
     ev = rel(R / "archive" / "fundamental_observations.jsonl")
     return {
         "discovered": layer(int(mem.get("archive_total") or 0), "XBRL facts captured (company_fundamental_memory archive)",
-                            rel(D / "company_fundamental_memory.json"), "fact"),
+                            rel(CFM), "fact"),
         "canonical_persisted": layer(len(obs), "filing-level observations persisted", ev, "observation_id (accn)"),
         "interpretable": layer(sum(1 for r in obs.values() if r.get("metrics")), "observations with parsed metrics", ev, "observation_id"),
         "candidate_claim_or_state": layer(sum(1 for r in obs.values() if r.get("derived")), "observations with a derived fundamental state", ev, "observation_id"),

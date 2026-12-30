@@ -41,12 +41,27 @@ assert isinstance(fz["unfreeze_due"], bool)
 RETIRED = {"candidate_eventscore_status": "candidate_event_score.py", "candidate_family_scorecard_status": "candidate_family_scorecard.py",
            "candidate_forward_status": "candidate_forward_observer.py", "candidate_rule_family_status": "candidate_rule_families.py",
            "candidate_evidence_promotion_status": "candidate_evidence_promotion.py",
-           "autonomous_intelligence_status": "autonomous_intelligence_status.py"}
+           "autonomous_intelligence_status": "autonomous_intelligence_status.py",
+           # Owner 2026-12-30: the SEC fact snapshot leaves the site too. It is NOT merged into sec_fundamentals
+           # (different period selection; its producer still feeds the append-only research/archive/fundamentals/)
+           "company_fundamental_memory": "company_fundamental_memory.py"}
 for name, producer in RETIRED.items():
     assert not (m.ROOT / "docs" / "research" / f"{name}.json").exists(), name
     src = (m.ROOT / "scripts" / producer).read_text(encoding="utf-8")
     assert f'ROOT/"research"/"backend"/"{name}.json"' in src and f'"docs"/"research"/"{name}.json"' not in src, producer
     assert f"docs/research/{name}.json" not in src, producer
+# the snapshot's readers and both commit steps follow it; the producer still writes the point-in-time archive
+for reader in ("data_learning_coverage_audit.py", "learning_funnel_contract.py", "module_manifest_audit.py",
+               "sec_fact_reconcile.py", "sec_v2_migration_audit.py", "symbol_registry.py"):
+    src = (m.ROOT / "scripts" / reader).read_text(encoding="utf-8")
+    assert "docs/research/company_fundamental_memory.json" not in src and 'RES / "company_fundamental_memory.json"' not in src \
+        and 'D / "company_fundamental_memory.json"' not in src and '"docs" / "research" / "company_fundamental_memory.json"' not in src, reader
+    assert "company_fundamental_memory.json" in src and "backend" in src, reader
+for wf in ("daily.yml", "source-intelligence-validation.yml"):
+    w = (m.ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8")
+    assert "git add research/backend/company_fundamental_memory.json" in w or " research/backend/company_fundamental_memory.json " in w, wf
+    assert "docs/research/company_fundamental_memory.json" not in w, wf
+assert 'ARCH=ROOT/"research"/"archive"/"fundamentals"' in (m.ROOT / "scripts" / "company_fundamental_memory.py").read_text(encoding="utf-8")
 qa = (m.ROOT / "scripts" / "autonomous_site_qa.mjs").read_text(encoding="utf-8")
 assert "/research/candidate_" not in qa and "research/backend/" in qa
 md = m.markdown(rep)

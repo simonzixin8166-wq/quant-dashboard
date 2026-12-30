@@ -37,7 +37,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-OLD = ROOT / "docs" / "research" / "company_fundamental_memory.json"
+OLD = ROOT / "research" / "backend" / "company_fundamental_memory.json"
 NEW = ROOT / "docs" / "research" / "sec_fundamentals.json"
 SHADOW = ROOT / "docs" / "research" / "shadow" / "company_fundamental_memory_v2.json"
 OLD_ARCH = ROOT / "research" / "archive" / "fundamentals"

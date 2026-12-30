@@ -2,7 +2,7 @@
 """Read-only SEC fact reconciliation — step 1 of unifying the SEC source (#133 6116685851 P1-A).
 
 Compares the two existing SEC companyfacts outputs WITHOUT changing either or any consumer:
-  old  docs/research/company_fundamental_memory.json  (+ its append-only archive research/archive/fundamentals/)
+  old  research/backend/company_fundamental_memory.json  (+ its append-only archive research/archive/fundamentals/)
   new  docs/research/sec_fundamentals.json            (multi-concept merge, USD only, period-consistent, freshness,
                                                         anomaly_review gate; consumed by daily_research_job)
 For every symbol and metric (revenue, net income) it classifies the difference and its cause:
@@ -24,7 +24,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OLD = ROOT / "docs" / "research" / "company_fundamental_memory.json"
+OLD = ROOT / "research" / "backend" / "company_fundamental_memory.json"
 NEW = ROOT / "docs" / "research" / "sec_fundamentals.json"
 ARCH = ROOT / "research" / "archive" / "fundamentals"
 OUT = ROOT / "research" / "audit" / "sec_fact_reconciliation.json"

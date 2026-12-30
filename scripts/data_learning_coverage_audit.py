@@ -153,7 +153,7 @@ def build():
     reading=load("docs/research/source_reading_memory.json")
     method=load("docs/research/method_memory.json")
     official=load("docs/research/official_evidence.json")
-    fundamentals=load("docs/research/company_fundamental_memory.json")
+    fundamentals=load("research/backend/company_fundamental_memory.json")
     fundamental_outcomes=load("docs/research/company_fundamental_outcome_memory.json")
     evidence_archive=load("research/archive/evidence_archive_manifest.json")
     events=load("docs/research/event_evidence.json")

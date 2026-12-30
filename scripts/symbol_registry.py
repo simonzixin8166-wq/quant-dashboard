@@ -77,7 +77,7 @@ def build(now=None):
         used[s].add("auto_research_price_archive" if s != "VIX" else "market_context")
     for s in (load(RES / "sec_fundamentals.json").get("symbols") or {}):
         used[s].add("sec_facts")
-    for s in (load(RES / "company_fundamental_memory.json").get("symbols") or {}):
+    for s in (load(ROOT / "research" / "backend" / "company_fundamental_memory.json").get("symbols") or {}):
         used[s].add("sec_memory")
     for s in (load(RES / "event_evidence.json").get("symbols") or {}):
         used[s].add("event_evidence")

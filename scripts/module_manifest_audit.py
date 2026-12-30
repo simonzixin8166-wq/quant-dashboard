@@ -337,7 +337,7 @@ def experience_citation():
 def duplicates():
     rec = ROOT / "research" / "audit" / "sec_fact_reconciliation.json"
     d = json.loads(rec.read_text(encoding="utf-8")) if rec.exists() else {}
-    return {"sec_companyfacts": {"sources": ["docs/research/company_fundamental_memory.json", "docs/research/sec_fundamentals.json"],
+    return {"sec_companyfacts": {"sources": ["research/backend/company_fundamental_memory.json", "docs/research/sec_fundamentals.json"],
                                  "overlap_agreement": d.get("overlap_agreement"), "coverage": d.get("coverage"),
                                  "evidence": "research/audit/sec_fact_reconciliation.json (PR #203)"},
             "research_judgment_streams": {"streams": ["docs/research/research_execution.json (V6 executor briefs)",

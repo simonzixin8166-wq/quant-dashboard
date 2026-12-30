@@ -17,7 +17,7 @@ except ModuleNotFoundError:  # loaded by file path (tests) without scripts/ on s
 
 ROOT=Path(__file__).resolve().parents[1]
 OFFICIAL=ROOT/"docs"/"research"/"official_evidence.json"
-OUT=ROOT/"docs"/"research"/"company_fundamental_memory.json"
+OUT=ROOT/"research"/"backend"/"company_fundamental_memory.json"  # back end only since 12/30 (Owner, inventory v1); archive unchanged
 ARCH=ROOT/"research"/"archive"/"fundamentals"
 BASE="https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
 

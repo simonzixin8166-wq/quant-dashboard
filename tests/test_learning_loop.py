@@ -598,6 +598,17 @@ cg = dc.build(today_f, [views_f[3], {**views_f[3], "view_id": "r2"}, views_f[0]]
 # never raised as an issue asking for a condition the prompt forbids
 assert "falsifier_not_independent" not in [i["kind"] for i in cg["issues"]], cg["issues"]
 assert cg["falsifiers"]["outcome_only"] == 2 and "#384" in cg["falsifiers"]["outcome_only_note_zh"], cg["falsifiers"]
+# dc-0.8 (12/30): a CASH-benchmark view names its benchmark as "现金基准" (the 12/24 gold row), never "CASH";
+# that is still the scored outcome itself, not "unparsed"
+g_cash = {"view_id": "g1", "decision": "view", "topic": "gold", "session": s0, "symbol": "SPY", "benchmark": "CASH",
+          "direction": "underperform", "horizon": 60, "start_close": {"SPY": 50.0},
+          "invalidation_zh": "在该期限最后一个交易日收盘时，GLD相对于现金基准的相对收益率大于0%。"}
+fc = {f["view_id"]: [c["kind"] for c in f["checks"]] for f in dc.build(today_f, [g_cash], [], closes_f, [], sd_b)["falsifiers"]["items"]}
+assert fc["g1"] == ["same_as_outcome"], fc
+g_other = {**g_cash, "view_id": "g2", "invalidation_zh": "若金价大幅上涨，则本观点失效。"}   # no relative-return wording
+fo = {f["view_id"]: [c["kind"] for c in f["checks"]] for f in dc.build(today_f, [g_other], [], closes_f, [], sd_b)["falsifiers"]["items"]}
+assert fo["g2"] == ["unparsed"], fo
+print("PASS daily check dc-0.8: a CASH view's \"相对于现金基准的相对收益率\" is the outcome itself, not unparsed")
 assert cf["falsifiers"]["outcome_only"] == 1                                       # s1 has a 200-day check too
 assert dc.sma_gaps({"2026-01-01": 1.0}, ["2026-01-01"]) == {"2026-01-01": None}   # < 200 closes: unavailable
 with tempfile.TemporaryDirectory() as d:

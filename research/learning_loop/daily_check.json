@@ -1,5 +1,5 @@
 {
- "version": "dc-0.7",
+ "version": "dc-0.8",
  "session": "2026-12-29",
  "production_use": false,
  "note_zh": "每日自查：中间值只用来提前发现问题，不算打分；打分仍按观点合同和及格线。",
@@ -110,7 +110,7 @@
   "note_zh": "按观点自己写的失效条件逐条核对；只记录，不改观点、不算打分",
   "fired": 0,
   "near": 0,
-  "outcome_only": 4,
+  "outcome_only": 5,
   "outcome_only_note_zh": "只写了到期打分规则本身、没有可提前核对条件的观点个数。12/13（#384）起学习循环按规则就这样写，不是缺陷；到期前的提前信号看上面每个观点的中间值（反方向超过 3 个百分点会提醒）。",
   "items": [
    {
@@ -216,8 +216,10 @@
     "session": "2026-12-24",
     "checks": [
      {
-      "kind": "unparsed",
-      "status": "manual"
+      "kind": "same_as_outcome",
+      "status": "at_maturity",
+      "interim_pp": -2.47,
+      "note_zh": "失效条件就是到期结果本身（相对收益），只能到期判断，不能提前报警"
      }
     ]
    },
@@ -388,9 +390,9 @@
   }
  },
  "understanding": {
-  "run_at": "2026-12-29T04:50:30+00:00",
-  "latest_run_at": "2026-12-29T04:50:30+00:00",
-  "records": 10,
+  "run_at": "2026-12-30T03:42:06+00:00",
+  "latest_run_at": "2026-12-30T03:42:06+00:00",
+  "records": 8,
   "coverage": 1.0,
   "quota_stop": false,
   "ce4_fallback": 0,

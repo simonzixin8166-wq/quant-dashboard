@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "research" / "archive"
 OUT_DIR = ROOT / "research" / "learning_loop"
 CONTRACT_V11 = ROOT / "config" / "forward_scoring_contract_v1_1.json"
-VERSION = "dc-0.7"   # 0.2 (12/18): benchmark-identical symbols out of forward rates; understanding from the last labelling run
+VERSION = "dc-0.8"   # 0.2 (12/18): benchmark-identical symbols out of forward rates; understanding from the last labelling run
 #                      0.3 (12/19): falsifier watch — each open view's stated invalidation re-checked from closes
 #                      0.4 (12/20): sample pace — independent 20-session views vs pass_gate_v1 A, computed from the rules
 #                      0.5 (12/22): understanding reports real HTTP requests / busy share and labels per model (E-28)
@@ -45,6 +45,8 @@ VERSION = "dc-0.7"   # 0.2 (12/18): benchmark-identical symbols out of forward r
 #                      0.7 (12/23): each forward bucket is compared with the naive call (same expected direction for every
 #                                   name in the same ledger) and shows non-overlapping windows; a low hit rate that only
 #                                   equals the naive one is the market, not evidence against the rule.
+#                      0.8 (12/30): a CASH-benchmark view whose invalidation says "相对于现金基准的相对收益率" is the scored
+#                                   outcome itself; it was reported as "unparsed" because the text never says "CASH".
 MIN_N = 20
 EARLY_WARN_PP = 3.0          # an open view already this far against its direction gets an early warning (descriptive)
 TREND_DROP_PP = 10.0         # recent 20-session hit rate this much below the all-time rate -> issue
@@ -114,6 +116,7 @@ SMA_PHRASE = "200日均线"
 UP_WORDS = ("突破", "站上", "上方", "转正", "> 0", ">0")
 NEAR_SMA_PCT = 2.0          # within this many percent below the average -> "near" (descriptive)
 REL_WORDS = ("相对", "超越", "超额", "跑赢", "累计收益率")
+BENCH_WORDS = {"CASH": ("CASH", "现金")}   # how the loop's Chinese text names a benchmark that is not a ticker
 MANUAL_WORDS = {"DFII10": "10 年期实际利率", "实际收益率": "10 年期实际利率", "实际利率": "10 年期实际利率"}
 
 
@@ -167,7 +170,8 @@ def falsifier_watch(views: list, ov: list, closes: dict, session: str) -> list:
                 status = ("unavailable" if now is None else "fired" if fired_on
                           else "near" if now > -NEAR_SMA_PCT else "not_fired")
                 checks.append({"kind": "sma200", "symbol": sym, "status": status, "gap_pct": now, "fired_on": fired_on})
-        if any(w in text for w in REL_WORDS) and (v["benchmark"] in text or "累计收益率" in text):
+        if any(w in text for w in REL_WORDS) and (any(b in text for b in BENCH_WORDS.get(v["benchmark"], (v["benchmark"],)))
+                                                 or "累计收益率" in text):
             checks.append({"kind": "same_as_outcome", "status": "at_maturity", "interim_pp": interim[v["view_id"]]["interim_pp"],
                            "note_zh": "失效条件就是到期结果本身（相对收益），只能到期判断，不能提前报警"})
         for w, zh in MANUAL_WORDS.items():

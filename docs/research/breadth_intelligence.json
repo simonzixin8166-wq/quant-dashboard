@@ -1,26 +1,26 @@
 {
   "version": "6.8.0",
-  "generated_at": "2026-12-31T16:28:58.665457+00:00",
-  "as_of": "2026-12-30",
+  "generated_at": "2026-12-31T21:30:03.553409+00:00",
+  "as_of": "2026-12-31",
   "level": "weakening",
   "label": "市场宽度走弱",
-  "participation_score": 58.1,
-  "risk_hits": 2,
-  "high_hits": 1,
+  "participation_score": 44.1,
+  "risk_hits": 4,
+  "high_hits": 2,
   "known_inputs": 8,
   "metrics": {
-    "b20": 0.5060483870967742,
-    "b50": 0.42943548387096775,
-    "b200": 0.5544354838709677,
-    "slope_10d": 0.3447580645161291,
-    "spy_minus_rsp_20d": 0.0019118356904791467,
-    "qqq_minus_qqqe_20d": 0.005529301674591869,
-    "ad_net_pct": -0.7419354838709677,
-    "ad_line_20d": 0.16733870967741926,
-    "ad_line_60d": 2.39516129032258,
-    "new_high_52w_pct": 0.02620967741935484,
-    "near_high_52w_pct": 0.0967741935483871,
-    "new_low_52w_pct": 0.012096774193548387,
+    "b20": 0.3911290322580645,
+    "b50": 0.3649193548387097,
+    "b200": 0.5161290322580645,
+    "slope_10d": 0.18145161290322578,
+    "spy_minus_rsp_20d": 0.007315109969699529,
+    "qqq_minus_qqqe_20d": 0.009997675073477819,
+    "ad_net_pct": -0.7580645161290323,
+    "ad_line_20d": -0.8830645161290325,
+    "ad_line_60d": 1.2802419354838699,
+    "new_high_52w_pct": 0.004032258064516129,
+    "near_high_52w_pct": 0.05241935483870968,
+    "new_low_52w_pct": 0.016129032258064516,
     "coverage": 496,
     "universe": 503
   },
@@ -28,69 +28,69 @@
     {
       "key": "b20_weak",
       "label": "20日参与度偏弱",
-      "hit": false,
+      "hit": true,
       "severity": "high",
-      "value": 0.5060483870967742,
-      "reason": "仅 51% 成分股站上20日线"
+      "value": 0.3911290322580645,
+      "reason": "仅 39% 成分股站上20日线"
     },
     {
       "key": "b50_weak",
       "label": "50日参与度偏弱",
       "hit": true,
       "severity": "high",
-      "value": 0.42943548387096775,
-      "reason": "仅 43% 成分股站上50日线"
+      "value": 0.3649193548387097,
+      "reason": "仅 36% 成分股站上50日线"
     },
     {
       "key": "b200_weak",
       "label": "长期参与度不足",
       "hit": false,
       "severity": "medium",
-      "value": 0.5544354838709677,
-      "reason": "55% 成分股站上200日线"
+      "value": 0.5161290322580645,
+      "reason": "52% 成分股站上200日线"
     },
     {
       "key": "breadth_falling",
       "label": "短期宽度继续恶化",
       "hit": false,
       "severity": "medium",
-      "value": 0.3447580645161291,
-      "reason": "20日宽度10日斜率 +34.5%"
+      "value": 0.18145161290322578,
+      "reason": "20日宽度10日斜率 +18.1%"
     },
     {
       "key": "sp500_concentration",
       "label": "SPY领先RSP",
       "hit": false,
       "severity": "high",
-      "value": 0.0019118356904791467,
-      "reason": "20日SPY相对RSP领先 +0.2%"
+      "value": 0.007315109969699529,
+      "reason": "20日SPY相对RSP领先 +0.7%"
     },
     {
       "key": "nasdaq_concentration",
       "label": "QQQ领先QQQE",
       "hit": false,
       "severity": "medium",
-      "value": 0.005529301674591869,
-      "reason": "20日QQQ相对QQQE领先 +0.6%"
+      "value": 0.009997675073477819,
+      "reason": "20日QQQ相对QQQE领先 +1.0%"
     },
     {
       "key": "ad_pressure",
       "label": "A/D累计线偏弱",
-      "hit": false,
+      "hit": true,
       "severity": "medium",
-      "value": 0.16733870967741926,
-      "reason": "20日标准化A/D累计 +0.17"
+      "value": -0.8830645161290325,
+      "reason": "20日标准化A/D累计 -0.88"
     },
     {
       "key": "new_highs_thin",
       "label": "52周新高参与不足",
       "hit": true,
       "severity": "medium",
-      "value": 0.02620967741935484,
-      "reason": "仅 2.6% 成分股处于52周新高"
+      "value": 0.004032258064516129,
+      "reason": "仅 0.4% 成分股处于52周新高"
     }
   ],
-  "combination_key": "B20_OK|B50_LOW|B200_OK|SLOPE_UP|SPY_RSP_OK|QQQ_QQQE_OK|AD_POS|NH52_THIN",
+  "combination_key": "B20_LOW|B50_LOW|B200_OK|SLOPE_UP|SPY_RSP_OK|QQQ_QQQE_OK|AD_NEG|NH52_THIN",
   "interpretation": [
     "指数上涨若伴随等权指数落后和成分股宽度下降，说明上涨参与度收窄。",
     "宽度恶化可提高风险研究优先级，但不能单独等同于顶部或卖出信号。",

@@ -101,10 +101,27 @@ def load_binary_review(path: Path = BINARY_REVIEW) -> set:
     return {r["sha256"] for r in json.loads(Path(path).read_text(encoding="utf-8")).get("reviewed", [])}
 
 
+# 2026-12-30 (daily improvement check): Source Intelligence Validation runs 52669224934 / 52671027028 were blocked by
+# a public Yahoo Finance news URL whose slug ends in "...-account-<article id>.html" (e.g. a "Trump account" story).
+# The digit run there is the site's article id, not an account number. Only that exact shape is exempt: the match
+# must sit inside an http(s) URL AND its digits must be followed directly by ".html"/".htm". Account-like digits
+# anywhere else, including in a URL query or path without the .html suffix, are still flagged.
+URL_RX = re.compile(r"https?://[^\s\"'<>]+", re.I)
+ARTICLE_ID_TAIL = re.compile(r"\.html?(?![\w])", re.I)
+
+
+def _news_article_id(s: str, m) -> bool:
+    if not ARTICLE_ID_TAIL.match(s, m.end()):
+        return False
+    return any(u.start() <= m.start() and m.end() <= u.end() for u in URL_RX.finditer(s))
+
+
 def scan_string(s: str, where: str, allow: set, out: list) -> None:
     for cat, rx in PATTERNS:
         for m in rx.finditer(s):
             v = m.group(0)
+            if cat == "account_number" and _news_article_id(s, m):
+                continue
             core = re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", v) if cat == "email" else None
             key = hashlib.sha256((core.group(0) if core else v).encode()).hexdigest()
             if allow.get(key) == cat:  # exact value AND same category; dict form only

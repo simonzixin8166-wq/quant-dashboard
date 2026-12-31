@@ -332,3 +332,25 @@ for content, want_fail in ((CAN, True), ("ok", False)):
     r = subprocess.run(["bash", "-e", "-c", js[gi][3]], cwd=work, capture_output=True, text=True)
     assert (r.returncode != 0) == want_fail, (content, r.returncode, r.stdout[-300:])
 print("PASS D4-3: WXC_DEPLOY_PAGES publish path scans docs/ before upload-pages-artifact and deploy-pages; a canary blocks both")
+
+# E-41 (2026-12-30): a public news URL whose slug ends in "...-account-<article id>.html" blocked Source Intelligence
+# Validation (runs 52669224934 / 52671027028). The article id is not an account number; every other account shape
+# (free text, URL query, URL path without .html, a different word before the digits) is still flagged.
+def acct_hits(s):
+    out = []
+    pcs.scan_string(s, "t", {}, out)
+    return [h for h in out if h["category"] == "account_number"]
+
+news = ("https://finance.yahoo.com/technology/article/spacex-stock-donations-how-to-claim-your-trump-account-202344377.html",
+        "https://finance.yahoo.com/markets/article/what-is-a-trump-account-205719872.htm")
+for u in news:
+    assert acct_hits(u) == [], u
+    assert acct_hits(json.dumps({"news": [{"url": u}]})) == [], u
+still = ("my account 2023443771234 at the broker",
+         "https://bank.example/login?account=202344377",
+         "https://bank.example/u/account-202344377/statement",       # URL path, no .html after the digits
+         "account 202344377.html",                                 # no URL around it
+         "https://x.example/a.html see account-202344377.html")     # the digits are outside the URL
+for s in still:
+    assert len(acct_hits(s)) == 1, s
+print("PASS E-41: news-article id after '-account-' in a .html URL is not an account; 5 other account shapes still flagged")
